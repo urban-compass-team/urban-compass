@@ -1,5 +1,7 @@
 # Urban Compass — Claude Code Project Guide
 
+> **CURRENT TEAM DECISION (2026-11-20):** Five active participants choose their **own** unassigned tracks; see `.claude/skills/urban-compass-pm/SKILL.md`. Active GitHub issues are TRACK 1 #11 (map/parcel selection), TRACK 2 #20 (site/applicability), TRACK 3 #14 (requirement registry), TRACK 4 #16 (tool-based agent), TRACK 5 #18 (**mandatory interactive 3D**). Cross-track demo checklist #19 is a shared gate, not a sixth track. **GitHub is the only task system; no Linear.** Earlier references to individual owners, four participants, 3D as optional, or a particular implementation sequence are superseded by this decision. **Both map click and plan+parcel search are required**. 3D works on labelled demo/user inputs and must not claim official regulation compliance.
+
 > **Status:** Hackathon project | **Working language for project documentation:** English | **End-user UI:** Arabic
 > **Purpose:** Shared instructions for Claude Code used by all team members. This file guides development; it is not a source of urban-planning law.
 
