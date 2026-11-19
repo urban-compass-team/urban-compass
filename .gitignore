@@ -1,0 +1,12 @@
+# Keep any app and workspace secrets out of version control
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+**/.next/
+**/dist/
+.DS_Store
+
+# Reference documents: excluded until sharing permissions are confirmed
+docs/references/*.pdf
+docs/references/*.docx
