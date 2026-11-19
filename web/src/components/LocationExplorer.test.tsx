@@ -37,6 +37,14 @@ describe("LocationExplorer", () => {
     expect(screen.queryByText(UNVERIFIED_NOTICE)).toBeNull();
   });
 
+  it("marks the map as the only active navigation item", () => {
+    render(<LocationExplorer />);
+
+    const navigation = screen.getByRole("navigation", { name: "التنقل الرئيسي" });
+    expect(navigation.querySelector('[aria-current="page"]')?.textContent).toBe("الخريطة");
+    expect(navigation.querySelectorAll('[aria-disabled="true"]')).toHaveLength(2);
+  });
+
   it("updates the sidebar and shows the unverified notice when a location is selected", async () => {
     const user = userEvent.setup();
     render(<LocationExplorer />);
