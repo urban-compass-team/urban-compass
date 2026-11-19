@@ -22,7 +22,7 @@ Before proposing or modifying tasks, inspect:
 
 ## 1. Mission and locked MVP
 
-Urban Compass (بوصلة العمران) helps a designer/reviewer identify planning guidance and the conditions that may apply to a selected Riyadh land parcel, with source, edition, geographic and use-specific scope, uncertainty and citations. A conceptual 3D view is secondary.
+Urban Compass (بوصلة العمران) helps a designer/reviewer identify planning guidance and the conditions that may apply to a selected Riyadh land parcel, with source, edition, geographic and use-specific scope, uncertainty and citations. Interactive 3D massing is a **mandatory core demo component**, not a secondary feature. Khaled owns its implementation.
 
 **Time-boxed initial vertical slice (review against live status):**
 - ONE primary research case/parcel and ONE proposed project/use.
@@ -31,7 +31,7 @@ Urban Compass (بوصلة العمران) helps a designer/reviewer identify pla
 - The user supports **both** entry methods: map click, and exact plan-number + parcel-number lookup. Both lead to one typed evidence/result flow.
 - Begin with 3–5 **page-checked clauses as a clearly incomplete sample**, not a comprehensive checklist.
 - At most two optional additional cases when the first end-to-end slice is already working. **No promise of entire-neighbourhood coverage.**
-- 3D is optional and deterministic from labelled user/demo or verified numeric inputs. No permit-compliance claim.
+- **3D is P0 / mandatory.** Khaled builds interactive, deterministic massing from explicitly displayed user/demo inputs (dimensions, setbacks, floors, building count), with provenance and validation. It must work **in parallel** with evidence research; do not wait for official parcel regulations. No permit-compliance claim.
 
 **Non-goals:** citywide parcel mapping, real-time unauthorized municipality integration, multi-agent sprawl, rebuilding the stack, full BIM, a large vector database, and UI polish that delays evidence or core flow.
 
@@ -39,7 +39,7 @@ Urban Compass (بوصلة العمران) helps a designer/reviewer identify pla
 
 | Owner | Primary accountability | First handoff |
 | --- | --- | --- |
-| **Khaled (Project Lead)** | Architecture, Next.js/MapLibre map, both input methods, integration, final PR/demo approval | One running vertical slice and shared data contract |
+| **Khaled (Project Lead)** | Architecture, Next.js/MapLibre map, both input methods, **core interactive 3D massing**, integration, final PR/demo approval | Reproducible 3D demo plus one running vertical slice and shared data contract |
 | **Rahaf Alshammari** | Official source discovery and **evidence linking a specific site to a guide**, without mandating GIS | Parcel evidence record, source log, applicability matrix |
 | **Layan Alshahin** | Guide triage, page-level clause extraction, exception/edition review, tiny rule registry | 3–5 genuine cited records and a coverage checklist |
 | **Turki Alharbi** | One runtime AI agent, bounded tool contracts, retrieval coordination, honest answer rendering | Tested mock tools and grounded explanation |
@@ -49,7 +49,7 @@ Urban Compass (بوصلة العمران) helps a designer/reviewer identify pla
 ## 3. Core PM loop — do this whenever invoked
 
 1. **Inspect reality.** Fetch open issues, in-flight PRs, recent merges and evidence documents. Separate **reported**, **observed**, **tested**, and **unknown** states.
-2. **Identify the critical path.** Normally: candidate site evidence → official source/edition/scope → 3–5 reviewed clauses → agent retrieval/uncertainty logic → frontend integration → tests/demo.
+2. **Identify two parallel critical tracks.** Evidence track: candidate site → source/edition/scope → 3–5 page-checked clauses → tool-grounded agent answer. Product track: map/search entry → **interactive validated 3D** → final integration/tests/demo. Do not make 3D depend on official zoning facts when all geometric inputs are explicitly user/demo and labelled.
 3. **Choose the smallest independently executable tasks.** Each mini-task should preferably be doable in a short focused session, with one owner, one concrete output, acceptance test, and dependency. Split research from implementation; avoid assignments that all wait for Rahaf.
 4. **Keep parallel progress.** Rahaf researches proof, Layan extracts sources, Turki tests interfaces against explicitly demo fixtures, Khaled integrates into the existing app. Use mock data marked **demo**, never fabricated official facts.
 5. **Check at the next agreed checkpoint.** Ask each owner: done (with link), next, blocked, time at risk. Treat lack of evidence as **unknown**, never as success.
@@ -70,12 +70,12 @@ Do not promise autonomous/background monitoring. Inspect GitHub only when tools 
 - The repository may contain **PR #1** (map), **PR #22** (official guide research), and earlier MVP issues. Their statuses are **historical references**, NOT current facts: fetch live status every time.
 
 **Existing work anchors** (verify before reusing):
-- **#10** project lead: scope and integration baseline.
+- **#10** project lead: scope and integration baseline; coordinate **P0 3D #18** with frontend and agent tool contract.
 - **#11** two entry modes and shared parcel evidence.
 - **#20, #21** Rahaf: site/source research and applicability proof.
 - **#14, #15** Layan: clauses, coverage and structured records.
 - **#16, #17** Turki: runtime agent interfaces and grounded explanation.
-- **#19** end-to-end dry run; **#18** optional 3D after core flow.
+- **#18** Khaled's **mandatory P0 3D** implementation; **#19** combined live demo that must include 3D interaction. #8 is superseded duplicate.
 
 ## 5. Definition of a good mini-task
 
@@ -130,9 +130,9 @@ The runtime LLM may select tools, retrieve, summarize and explain; deterministic
 3. Show relevant **candidate** guides with explicit applicability status.
 4. Show 3–5 **page-cited** extracted clauses and a **partial-coverage** warning.
 5. Let one bounded agent explain the finding and uncertainty in Arabic via typed tools.
-6. Optionally draw conceptual 3D blocks from user/demo dimensions, with status visible.
+6. **Must** generate an interactive, deterministic 3D massing preview from explicit user/demo or independently verified input dimensions, with status/provenance visible and validated errors. Rotate/zoom and update one input in the live demo; never claim official compliance.
 
-**Cut in this order when under pressure:** extra neighbourhoods/sites → advanced visual polish → embeddings/vector DB → advanced 3D → nonessential chat/multi-agent features. Do **not** cut source citations, uncertainty labels, both requested selection paths, or a stable core walkthrough.
+**Cut in this order when under pressure:** extra neighbourhoods/sites → advanced visual polish → embeddings/vector DB → nonessential chat/multi-agent features → extra 3D rendering sophistication. **Do not cut core interactive 3D massing**, source citations, uncertainty labels, both requested selection paths, or a stable core walkthrough.
 
 **Before submission:** production build, lint/typecheck/tests that were actually run, Arabic RTL map interactions, missing-data cases, legal-truth guardrails, first-use onboarding, 2–3 minute live demo, backup screenshots, and statement of what remains unverified.
 
