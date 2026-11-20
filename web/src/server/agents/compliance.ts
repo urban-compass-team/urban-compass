@@ -3,7 +3,7 @@ import { z } from "zod";
 import { siteAnalysisSchema, statusSchema } from "../../contracts";
 import { publicConflictEvidence } from "../../lib/analyzeSite";
 import { citationSchema, publicCitation } from "./evidence";
-import { configuredTopicModel, topicSchema, type Topic, type TopicModel } from "./model";
+import { configuredTopicModel, routeTopic, topicSchema, type Topic, type TopicModel } from "./model";
 
 const inputSchema = z.strictObject({ analysis: siteAnalysisSchema, question: z.string().trim().min(1).max(1000) });
 const outputSchema = z.strictObject({
@@ -24,11 +24,12 @@ const outputSchema = z.strictObject({
 });
 
 function knownTopic(question: string): Topic | undefined {
-  if (/تعارض|conflict/i.test(question)) return "conflicts";
-  if (/استخدام|تجاري|سكني|activity|commercial|residential|use\b/i.test(question)) return "use";
-  if (/التصميم|مخالفة|violation|design/i.test(question)) return "design";
-  if (/نقص|مجهول|تحقق|unknown|missing|gaps/i.test(question)) return "gaps";
-  if (/اشتراط|ارتداد|ارتفاع|setback|height|requirements/i.test(question)) return "requirements";
+  const normalized = question.normalize("NFKC").replace(/[\u064B-\u065F\u0670ـ]/g, "").replace(/[أإآٱ]/g, "ا");
+  if (/تعارض|تناقض|يتناقض|تضارب|اللوايح.*مختلف|conflict/i.test(normalized)) return "conflicts";
+  if (/استخدام|تجاري|سكني|(?:اقدر|ينفع|مسموح).*(?:افتح|محل|نشاط|مطعم)|activity|commercial|residential|\buse\b/i.test(normalized)) return "use";
+  if (/تصميم|مخالف|مطابق|violation|design/i.test(normalized)) return "design";
+  if (/ناقص|نقص|مجهول|تحقق|تحتاجون|وش اللي باقي|unknown|missing|gaps/i.test(normalized)) return "gaps";
+  if (/اشتراط|ارتداد|ارتفاع|كم لازم ابعد|كم دور|setback|height|requirements/i.test(normalized)) return "requirements";
 }
 
 export function createUrbanComplianceAgent(model: TopicModel | undefined = configuredTopicModel()) {
@@ -37,15 +38,11 @@ export function createUrbanComplianceAgent(model: TopicModel | undefined = confi
     let topic = knownTopic(question);
     let mode: "llm-assisted" | "deterministic" = "deterministic";
     if (!topic && model) {
-      try {
-        // The model receives only the user question. Its output can select a topic, never facts or text.
-        const selection = topicSchema.safeParse(await model(question));
-        if (selection.success) {
-          topic = selection.data;
-          mode = "llm-assisted";
-        }
-      } catch {
-        // Deterministic Arabic output remains available.
+      // The model sees only the question and may select a topic. It cannot supply answer text.
+      const selection = await routeTopic(model, question);
+      if (selection) {
+        topic = selection;
+        mode = "llm-assisted";
       }
     }
     topic ??= "overview";
@@ -60,9 +57,13 @@ export function createUrbanComplianceAgent(model: TopicModel | undefined = confi
       const publicCitations = refs.flatMap(({ clause }) => byClause.get(clause.id) ?? []);
       if (publicCitations.length === 0) return [];
       const relation = conflictRecords[index];
-      const referral = relation.referral;
+      const referral = publicCitations.length === 2 ? relation.referral : undefined;
+      const explanationAr = publicCitations.length === 1 && conflict.status !== "demo"
+        ? "يوجد تعارض محتمل قيد المراجعة. الإحالة المرفقة هي المتاحة للنشر."
+        : conflict.explanationAr;
       return {
         ...conflict,
+        explanationAr,
         citations: publicCitations,
         referral: relation.status === "verified" && referral?.responsibilityEvidence.disclosure === "public" &&
           referral.responsibilityEvidence.url ? { authority: referral.authority, sourceUrl: referral.responsibilityEvidence.url } : undefined,

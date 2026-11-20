@@ -21,7 +21,9 @@ export function publicCitation(analysis: SiteAnalysis, clause: Clause): Citation
     documentId === document.id && editionId === document.edition.id);
   if (guide?.status === "verified" && guide.spatial === "outside") return undefined;
   const demo = clause.status === "demo" || document.edition.status === "demo" ||
-    guide?.status === "demo" || analysis.site.matches.some(({ identityStatus }) => identityStatus === "demo");
+    guide?.status === "demo" || clause.provenance.kind === "demo" ||
+    document.edition.provenance.kind === "demo" || guide?.provenance?.kind === "demo" ||
+    analysis.site.matches.some(({ identityStatus }) => identityStatus === "demo");
   return citationSchema.parse({
     clauseId: clause.id, documentId: document.id, document: document.title, issuer: document.issuer,
     editionId: document.edition.id, edition: document.edition.label, ...clause.locator,

@@ -40,7 +40,7 @@ const comparisonSchema = z.strictObject({
   changes: z.array(changeSchema),
   impacts: z.array(z.strictObject({
     projectId: identifierSchema, status: z.enum(["possible", "confirmed"]),
-    clauseKeys: z.array(identifierSchema), evidenceClauseIds: z.array(identifierSchema), explanationAr: z.string(),
+    clauseKeys: z.array(identifierSchema), possibleClauseKeys: z.array(identifierSchema), evidenceClauseIds: z.array(identifierSchema), explanationAr: z.string(),
   })),
 });
 
@@ -104,7 +104,9 @@ export function createRegulatoryGovernanceAgent(resolvePrincipal: ResolvePrincip
       const changes = diff(before, after);
       const statuses = [before.document.edition.status, after.document.edition.status,
         ...[...before.entries, ...after.entries].map(({ clause }) => clause.status)];
-      const evidenceStatus = statuses.includes("demo") ? "demo" :
+      const sources = [before.document.edition.provenance, after.document.edition.provenance,
+        ...[...before.entries, ...after.entries].map(({ clause }) => clause.provenance)];
+      const evidenceStatus = statuses.includes("demo") || sources.some((source) => source?.kind === "demo") ? "demo" :
         before.complete && after.complete && statuses.every((status) => status === "verified") ? "official-evidence" : "unverified";
       const impacts = changes.length ? projects.map((project) => {
         const match = project.site.outcome === "match" ? project.site.matches[0] : undefined;
@@ -114,14 +116,19 @@ export function createRegulatoryGovernanceAgent(resolvePrincipal: ResolvePrincip
         const supportsChange = (clause: z.infer<typeof clauseSchema> | null) => clause !== null &&
           supportedIds.has(clause.id) && project.clauses.some((item) =>
             item.id === clause.id && item.source.documentId === clause.source.documentId &&
-            item.source.editionId === clause.source.editionId && item.provenance?.url === clause.provenance?.url);
+            item.source.editionId === clause.source.editionId && item.provenance?.url === clause.provenance?.url &&
+            item.locator.printedPage === clause.locator.printedPage && item.locator.pdfPage === clause.locator.pdfPage &&
+            item.locator.section === clause.locator.section && item.summary === clause.summary &&
+            item.conditions === clause.conditions && item.exceptions === clause.exceptions);
         const related = changes.filter(({ before, after }) => supportsChange(before) || supportsChange(after));
         const confirmed = evidenceStatus === "official-evidence" && related.length > 0;
         const relevant = confirmed ? related : changes;
         const evidenceClauseIds = [...new Set(relevant.flatMap(({ before, after }) =>
           [before, after].flatMap((clause) => clause && supportsChange(clause) ? [clause.id] : [])))];
         return { projectId: project.projectId, status: confirmed ? "confirmed" : "possible",
-          clauseKeys: relevant.map(({ key }) => key), evidenceClauseIds,
+          clauseKeys: relevant.map(({ key }) => key),
+          possibleClauseKeys: changes.filter((change) => !confirmed || !related.includes(change)).map(({ key }) => key),
+          evidenceClauseIds,
           explanationAr: confirmed ? "يتغير بند ثبت انطباقه على المشروع في الأدلة المقدمة. يلزم تقييم الأثر التفصيلي."
             : "الأثر محتمل. يلزم إثبات انطباق البنود المتغيرة على المشروع." };
       }) : [];
