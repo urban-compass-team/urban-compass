@@ -1,0 +1,100 @@
+{
+  "asset": "Urban Compass \u2014 Asset 01: Modern Modular Commercial Building",
+  "units": "meters",
+  "coordinate_system": {
+    "X": "width",
+    "Y": "depth",
+    "Z": "height"
+  },
+  "illustrative_building": {
+    "footprint_m": [
+      8.0,
+      10.0
+    ],
+    "floor_height_m": 3.2,
+    "floor_count": 3
+  },
+  "components": [
+    {
+      "name": "GROUND_FLOOR",
+      "dimensions_m": [
+        8.0,
+        10.0,
+        0.22
+      ],
+      "origin": "geometric center",
+      "runtime": "Generate base slab at z=0 from width/depth."
+    },
+    {
+      "name": "FLOOR_MODULE",
+      "dimensions_m": [
+        8.0,
+        10.0,
+        0.22
+      ],
+      "origin": "geometric center",
+      "runtime": "Duplicate at z=n*3.2; generate slab width/depth rather than scale GLB."
+    },
+    {
+      "name": "ROOF_MODULE",
+      "dimensions_m": [
+        8.34,
+        10.34,
+        0.28
+      ],
+      "origin": "geometric center",
+      "runtime": "Place roof bottom at floor_count*3.2; regenerate plan dimensions/overhang."
+    },
+    {
+      "name": "FACADE_PANEL",
+      "dimensions_m": [
+        0.46,
+        0.14,
+        2.72
+      ],
+      "origin": "geometric center",
+      "runtime": "Reuse as opaque pier; procedural grid determines placement/count."
+    },
+    {
+      "name": "WINDOW_MODULE",
+      "dimensions_m": [
+        1.46,
+        0.065,
+        2.48
+      ],
+      "origin": "geometric center",
+      "runtime": "Reuse as glazing; procedural facade layout determines arrangement."
+    },
+    {
+      "name": "ENTRANCE_MODULE",
+      "dimensions_m": [
+        0.94,
+        0.07,
+        2.58
+      ],
+      "origin": "geometric center",
+      "runtime": "Reuse as double glass entry, anchored at front-center."
+    }
+  ],
+  "runtime_geometry": {
+    "procedural_in_javascript": [
+      "footprint slabs",
+      "floor count and z-stacking",
+      "facade grid coordinates",
+      "window/panel arrangement",
+      "roof elevation and plan"
+    ],
+    "reusable_glb_visuals": [
+      "FACADE_PANEL",
+      "WINDOW_MODULE",
+      "ENTRANCE_MODULE",
+      "ROOF_MODULE materials/edge language",
+      "mullion profiles"
+    ]
+  },
+  "export": {
+    "blend": "urban_compass_asset_01_modular_commercial.blend",
+    "glb": "urban_compass_asset_01_modular_commercial.glb",
+    "preserves_named_nodes": true
+  }
+}
