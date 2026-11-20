@@ -1,0 +1,46 @@
+[
+  {
+    "id": "irqah-193-rear-upper",
+    "clauseId": "wadi-hanifa-t31-2024-v3.0-setback-rear-upper",
+    "kind": "setback",
+    "value": 2,
+    "unit": "m",
+    "edgeRole": "rear",
+    "streetNameAr": null,
+    "conditions": [
+      "Track 4 confirms that Wadi Hanifah T3.1 edition 3.0 (2024) governs the proposed work on plot 193, plan 3164 (parcel 318872), and that the cited clause applies.",
+      "Track 2 provides verified parcel geometry and identifies the matching regulatory façade and polygon edge.",
+      "Apply this setback to upper floors only. Track 5 needs a floor-specific envelope to use it.",
+      "The verified edge is the regulatory rear façade for the proposed villa."
+    ],
+    "status": "unknown",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 9; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+      "disclosure": "public"
+    }
+  },
+  {
+    "id": "irqah-193-left-upper-existing-neighbour",
+    "clauseId": "wadi-hanifa-t31-2024-v3.0-setback-left-upper-existing-neighbour",
+    "kind": "setback",
+    "value": 2,
+    "unit": "m",
+    "edgeRole": "side",
+    "streetNameAr": null,
+    "conditions": [
+      "Track 4 confirms that Wadi Hanifah T3.1 edition 3.0 (2024) governs the proposed work on plot 193, plan 3164 (parcel 318872), and that the cited clause applies.",
+      "Track 2 provides verified parcel geometry and identifies the matching regulatory façade and polygon edge.",
+      "Apply this setback to upper floors only. Track 5 needs a floor-specific envelope to use it.",
+      "The verified edge is side 1 (left façade), facing an existing neighbour that completed construction under earlier controls."
+    ],
+    "status": "unknown",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 33; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=33",
+      "disclosure": "public"
+    }
+  }
+]
