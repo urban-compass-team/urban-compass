@@ -1,0 +1,107 @@
+[
+  {
+    "id": "wadi-hanifa-t31-2024-v3.0-setback-main-ground",
+    "source": {
+      "documentId": "wadi-hanifa-t31",
+      "editionId": "wadi-hanifa-t31-2024-v3.0"
+    },
+    "locator": {
+      "printedPage": 9,
+      "pdfPage": 9,
+      "section": "Development and building controls — Setbacks, main frontage, ground floor"
+    },
+    "summary": "For T3.1 villas, at least 30% of the regulatory main frontage at ground level must be within a setback band of 0–2 m. The diagram shows no setback condition for the remaining frontage under this row. Confirm frontage under the definitions on pp. 9 and 11. Preserve the frontage share and range together.",
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 9; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+      "disclosure": "public"
+    },
+    "category": "setbacks"
+  },
+  {
+    "id": "wadi-hanifa-t31-2024-v3.0-setback-rear-upper",
+    "source": {
+      "documentId": "wadi-hanifa-t31",
+      "editionId": "wadi-hanifa-t31-2024-v3.0"
+    },
+    "locator": {
+      "printedPage": 9,
+      "pdfPage": 9,
+      "section": "Development and building controls — Setbacks, rear façade, upper floors"
+    },
+    "summary": "For T3.1 villas, the rear façade has a minimum setback of 2 m on upper floors. Identify the regulatory rear façade. The table treats the ground floor separately.",
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 9; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+      "disclosure": "public"
+    },
+    "category": "setbacks"
+  },
+  {
+    "id": "wadi-hanifa-t31-2024-v3.0-setback-right-upper",
+    "source": {
+      "documentId": "wadi-hanifa-t31",
+      "editionId": "wadi-hanifa-t31-2024-v3.0"
+    },
+    "locator": {
+      "printedPage": 9,
+      "pdfPage": 9,
+      "section": "Development and building controls — Setbacks, side 2 (right façade), upper floors"
+    },
+    "summary": "For T3.1 villas, side 2 has a minimum setback of 2 m on upper floors. Identify the right façade under the guide. Page 33 separately addresses screening when windows face an existing right neighbour built under earlier controls.",
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 9; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+      "disclosure": "public"
+    },
+    "category": "setbacks"
+  },
+  {
+    "id": "wadi-hanifa-t31-2024-v3.0-setback-left-upper-general",
+    "source": {
+      "documentId": "wadi-hanifa-t31",
+      "editionId": "wadi-hanifa-t31-2024-v3.0"
+    },
+    "locator": {
+      "printedPage": 9,
+      "pdfPage": 9,
+      "section": "Development and building controls — Setbacks, side 1 (left façade), upper floors"
+    },
+    "summary": "For T3.1 villas, the general table specifies no setback condition for upper floors on side 1. The row supplies no numeric value. Check the page 33 special case for an existing left neighbour built under earlier controls.",
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 9; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+      "disclosure": "public"
+    },
+    "category": "setbacks"
+  },
+  {
+    "id": "wadi-hanifa-t31-2024-v3.0-setback-left-upper-existing-neighbour",
+    "source": {
+      "documentId": "wadi-hanifa-t31",
+      "editionId": "wadi-hanifa-t31-2024-v3.0"
+    },
+    "locator": {
+      "printedPage": 33,
+      "pdfPage": 33,
+      "section": "Special cases — §2, left façade"
+    },
+    "summary": "For T3.1 villas, upper floors facing an existing left neighbour that completed construction under earlier controls require a 2 m setback. First-floor windows are permitted with a 1.8 m screen. The figure also calls for screening the setback if it faces the street.",
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 Large Villas, edition 3.0 (2024), printed p. 33; visually checked 2026-11-20",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=33",
+      "disclosure": "public"
+    },
+    "category": "setbacks"
+  }
+]
