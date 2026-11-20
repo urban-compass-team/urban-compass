@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { type Clause, type Provenance, type SiteAnalysis, type SourceDocument } from "../../contracts";
 import { createSiteAnalyzer } from "../../lib/analyzeSite";
-import { createUrbanComplianceAgent } from "./compliance";
+import { createComplianceConversation, createUrbanComplianceAgent } from "./compliance";
 import { createRegulatoryGovernanceAgent } from "./governance";
 
 vi.mock("server-only", () => ({}));
@@ -58,6 +58,26 @@ describe("Urban Compliance Agent", () => {
     expect(result.conflicts[0].referral).toBeUndefined();
   });
 
+  it("selects the relevant verified height fragment and its exact citation in a multi-intent answer", async () => {
+    const analysis: SiteAnalysis = { ...verified, clauses: [
+      { ...verified.clauses[0], summary: "حد الارتفاع حسب نص سجل الاختبار" },
+      { ...verified.clauses[1], summary: "اشتراط الارتداد حسب نص سجل الاختبار" },
+    ] };
+    const input = { analysis, question: "أقدر أفتح مطعم وكم دور أبني؟" };
+    const answer = await createUrbanComplianceAgent(async () => undefined)(input);
+    expect(answer.intents).toEqual(["use", "height"]);
+    expect(answer.citations.map(({ clauseId }) => clauseId)).toEqual(["a@2025"]);
+    expect(answer.citations[0]).toMatchObject({ editionId: "2025", pdfPage: 9, printedPage: 17, url: citationSource.url });
+    expect(answer.answerAr).toContain("بند ثبت انطباقه — حد الارتفاع حسب نص سجل الاختبار");
+    const fragment = answer.fragments.find(({ citationIds }) => citationIds.length)!;
+    expect(fragment).toMatchObject({ status: "verified", applicability: "verified", disclosure: "public" });
+    expect((await createUrbanComplianceAgent(async () => undefined)(input)).fragments).toEqual(answer.fragments);
+    const conversation = createComplianceConversation(async () => undefined);
+    await conversation(input);
+    expect((await conversation({ analysis, question: "طيب وين مكتوب؟" })).citations.map(({ clauseId }) => clauseId))
+      .toEqual(["a@2025"]);
+  });
+
   it("keeps Irqah's residential classification and commercial permissibility separate", async () => {
     const result = await createUrbanComplianceAgent()({ analysis: irqa, question: "هل يُسمح بالاستخدام التجاري؟" });
     expect(result.answerAr).toContain("الاستخدام المسجل: سكني");
@@ -68,7 +88,7 @@ describe("Urban Compliance Agent", () => {
 
   it("shows unknown applicability and omits restricted clauses, gaps and reviewer material", async () => {
     const unknown: SiteAnalysis = { ...verified,
-      clauses: [verified.clauses[0], { ...verified.clauses[1], provenance: { ...citationSource, disclosure: "restricted" }, summary: "PRIVATE CLAUSE" }],
+      clauses: [{ ...verified.clauses[0], summary: "اشتراط الارتداد في سجل الاختبار" }, { ...verified.clauses[1], provenance: { ...citationSource, disclosure: "restricted" }, summary: "PRIVATE CLAUSE" }],
       guides: [{ ...verified.guides[0], spatial: "unknown", status: "unknown", method: "none" }],
       relationships: [{ ...verified.relationships[0], kind: "unresolved", status: "unknown" }],
       designFindings: [], applicableClauseIds: [], overall: "unknown",
@@ -98,10 +118,10 @@ describe("Urban Compliance Agent", () => {
   });
 
   it("uses the optional model only for routing and rejects fabricated text", async () => {
-    const model = vi.fn(async () => "gaps");
+    const model = vi.fn(async () => ({ intents: ["gaps"], fragmentIds: ["answer:gaps"] }));
     const result = await createUrbanComplianceAgent(model)({ analysis: irqa, question: "وش وضعها؟" });
     expect(result).toMatchObject({ mode: "llm-assisted", topic: "gaps", citations: [] });
-    expect(model).toHaveBeenCalledExactlyOnceWith("وش وضعها؟", expect.any(AbortSignal));
+    expect(model).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ question: "وش وضعها؟" }), expect.any(AbortSignal));
     const broken = createUrbanComplianceAgent(async () => { throw new Error("offline"); });
     expect(await broken({ analysis: irqa, question: "وش وضعها؟" })).toMatchObject({ mode: "deterministic", topic: "overview" });
     const fabricated = createUrbanComplianceAgent(async () => "invented statute and 99m setback");
