@@ -1,0 +1,117 @@
+{
+  "sourceDocument": {
+    "id": "SRC-01",
+    "issuer": "Royal Commission for Riyadh City",
+    "title": "Design & Architectural Guidelines (Applied Reference Guide), Volume I",
+    "edition": "2026",
+    "effectiveDate": null,
+    "scope": "Published central commercial spine zone between Al-Orouba Road and the Northern Ring Road, Riyadh.",
+    "url": "https://www.rcrc.gov.sa/static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf",
+    "retrievedOn": "2026-11-20"
+  },
+  "coverage": {
+    "overall": "partial",
+    "setbacks": {
+      "status": "partial",
+      "note": "All five rows in the p. 17 setback table reviewed. Other provisions, including projection allowances and Green Spine requirements, are outside this review."
+    },
+    "landUse": "unreviewed",
+    "height": "unreviewed",
+    "facades": "unreviewed",
+    "parkingAndAccess": "unreviewed",
+    "exceptions": "unreviewed"
+  },
+  "clauses": [
+    {
+      "documentId": "SRC-01",
+      "page": 17,
+      "pdfPage": 9,
+      "section": "1.1",
+      "table": "Setbacks",
+      "category": "setbacks",
+      "textVerificationStatus": "verified",
+      "exceptions": null,
+      "id": "SRC-01-SETBACK-KING-FAHD",
+      "conditions": "King Fahd Road frontage",
+      "summary": "Setback of 8 metres.",
+      "value": 8,
+      "unit": "m",
+      "minimumValue": null,
+      "streetWidthMultiplier": null
+    },
+    {
+      "documentId": "SRC-01",
+      "page": 17,
+      "pdfPage": 9,
+      "section": "1.1",
+      "table": "Setbacks",
+      "category": "setbacks",
+      "textVerificationStatus": "verified",
+      "exceptions": null,
+      "id": "SRC-01-SETBACK-OLAYA",
+      "conditions": "Olaya Street frontage",
+      "summary": "Setback of 6 metres.",
+      "value": 6,
+      "unit": "m",
+      "minimumValue": null,
+      "streetWidthMultiplier": null
+    },
+    {
+      "documentId": "SRC-01",
+      "page": 17,
+      "pdfPage": 9,
+      "section": "1.1",
+      "table": "Setbacks",
+      "category": "setbacks",
+      "textVerificationStatus": "verified",
+      "exceptions": null,
+      "id": "SRC-01-SETBACK-MAIN-STREET",
+      "conditions": "Main-street frontage, defined in footnote 1 as a street at least 30 metres wide.",
+      "summary": "Setback of 6 metres.",
+      "value": 6,
+      "unit": "m",
+      "minimumValue": null,
+      "streetWidthMultiplier": null
+    },
+    {
+      "documentId": "SRC-01",
+      "page": 17,
+      "pdfPage": 9,
+      "section": "1.1",
+      "table": "Setbacks",
+      "category": "setbacks",
+      "textVerificationStatus": "verified",
+      "exceptions": null,
+      "id": "SRC-01-SETBACK-SIDE-STREET",
+      "conditions": "Side-street frontage.",
+      "summary": "Setback of one-fifth of the street width, with a 3-metre minimum.",
+      "value": null,
+      "unit": "m",
+      "minimumValue": 3,
+      "streetWidthMultiplier": 0.2
+    },
+    {
+      "documentId": "SRC-01",
+      "page": 17,
+      "pdfPage": 9,
+      "section": "1.1",
+      "table": "Setbacks",
+      "category": "setbacks",
+      "textVerificationStatus": "verified",
+      "exceptions": null,
+      "id": "SRC-01-SETBACK-NEIGHBOUR",
+      "conditions": "Boundary adjoining a neighbouring property.",
+      "summary": "Minimum setback of 3 metres.",
+      "value": null,
+      "unit": "m",
+      "minimumValue": 3,
+      "streetWidthMultiplier": null
+    }
+  ],
+  "notes": [
+    "All rows were visually checked against the original printed table and its footnote. The table supplies the values and the diagram provides context.",
+    "Null exceptions mean no row-specific exception was captured. General exceptions and interactions remain unreviewed.",
+    "Clause conditions describe the text context. Site-specific applicability is determined separately.",
+    "Portable handoff field names are provisional pending validation against the shared TASK-002 Clause schema."
+  ]
+}
