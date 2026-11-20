@@ -81,3 +81,13 @@ because jsdom has no WebGL.
 - The initial viewport centre is approximate and only positions the map.
 - Depends on the public OpenFreeMap service being reachable; there is no offline fallback.
 - No parcel, zoning, regulation, AI, 3D, authentication, or deployment features (out of scope).
+
+## Irqah parcel explorer
+
+`src/data/irqah.ts` holds the neighborhood boundary and parcel records used by
+the map and plan/parcel search. The current starter dataset has two synthetic
+polygons and a null neighborhood boundary. The reference mockup supplies the
+example details for 3164 / 193. To populate the district, replace the starter
+dataset with the approved Track 2 export in WGS84 longitude/latitude order.
+Give each parcel a unique ID and keep plan and parcel numbers as strings.
+The map accepts Polygon and MultiPolygon boundaries and parcel geometries.
