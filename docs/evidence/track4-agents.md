@@ -15,7 +15,7 @@ const answer = await urbanComplianceAgent({
 
 The deterministic answer is «الاستخدام المسجل: سكني. هذا التصنيف لا يثبت السماح بالنشاط المقترح.» Without verified geographic and condition evidence, the result has no verified applicable clauses. The municipal parcel record in PR #28 does not establish boundaries, frontage or the controlling edition. The commercial 3D model in PR #29 is illustrative. The Central Commercial Spine guide is never inferred from the district name.
 
-With both `OPENAI_API_KEY` and `OPENAI_MODEL` configured, an ambiguous question can make one server-side model call to choose a topic. The model sees only the user question, and its output is validated against a short enum. Citation selection, Arabic answer rendering and every regulatory or design statement are deterministic. Familiar questions, missing configuration, timeouts, bad output and provider errors use deterministic fallback. `mode` reports `llm-assisted` for successful model routing or `deterministic` otherwise.
+With both `OPENAI_API_KEY` and `OPENAI_MODEL` configured, ambiguous or multi-part questions can make one server-side call to select approved public fragments. See the upgrade section below for validation, fallback, and response modes.
 
 ## Regulatory Governance & Impact Agent
 
@@ -36,5 +36,44 @@ Connect Track 2 parcel/coverage evidence and Track 3 retrieval to the T4.4 compo
 - Pin upstream inputs for an integration smoke run: PR #24 commit `cc64ad1` for `retrieveRules.ts`, `track3Handoff.ts`, and their two JSON fixtures, plus PR #28 commit `cba6f9d` for `parcel-001.json`. Bind `{ retrieveRules, relateClauses }` to `createSiteAnalyzer`; map the asserted parcel ID, municipal provenance and recorded land use into the shared contract. Leave Irqah geometry and geographic scope unknown. The output for «أقدر أفتح مطعم؟» keeps the recorded residential use separate from permission, with zero verified applicable clauses. When the Spine document is included as an unverified reference in the smoke harness, its five citations remain potential only.
 - Backend regression tests use DEMO substitutes for unavailable verified case and edition records. Reviewers need a real server session resolver with verified permissions and durable case storage before deployment. The default governance instance denies access, and the test workflow uses a per-instance in-memory store. No legal approval, closure or resolution action is exposed.
 - For impact, a confirmed link requires a verified complete comparison and exact project-applicable clause edition, locator and citation. `possibleClauseKeys` preserves remaining changes even when some changes have a confirmed link. A DEMO or incomplete comparison cannot confirm impact.
-- Arabic topic routing handles common diacritics and paraphrases locally. Ambiguous requests may use one model call, bounded to five seconds including response decoding. Its validated enum controls which deterministic Arabic explanation is rendered. This is AI-assisted routing, not open-ended AI-written regulatory explanation. If the team requires model-assisted composition, the smallest follow-up is to let the model select and order a bounded list of pre-rendered public evidence fragments by validated IDs, then render only those fragments. Keep the same timeout and deterministic fallback. Do not accept model-generated citations, figures, permissions, or legal conclusions.
+- Arabic fallback and model selection are bounded to five seconds for provider calls. The grounded Arabic answering upgrade below implements evidence-fragment selection without accepting model-generated regulatory text.
 - The remaining integration gates are shared contract reconciliation, the application composition/presentation path, licensed evidence for Irqah boundaries/frontage, and controlling edition and site applicability review. Track 5's commercial model is an illustrative visual and does not change the recorded use or regulatory status.
+
+## Grounded Arabic answering upgrade
+
+Use the stateless agent for isolated questions. For follow-ups, bind `createComplianceConversation()` to one trusted server conversation. It remembers only the previous validated response's intents and selected citation IDs for the same parcel, project and proposed use. It clears that context on selection change. It does not accept browser-supplied history or use previous answers as evidence. Current provenance and applicability are checked on every turn.
+
+The server builds the public fragment pool. IDs such as `answer:use` and `answer:height` identify mandatory intent anchors. `clause:<hash>` keys bind the document, edition and clause ID. Conflict and design fragments have their own ID namespaces. Fragments carry verification, applicability, public-disclosure classification, and exact citation IDs. The response delivers selected citation records with issuers, edition IDs, printed and PDF pages, sections and public links. The top-level `topic` remains for compatibility. Render `intents` for full coverage.
+
+For a clear single intent, local Arabic rules select the fragments. For ambiguous or multi-part questions, the optional model sees at most 30 prefiltered fragments with up to 600 characters of public text per fragment. It proposes only intent names and fragment IDs. Zod and the per-request allowlist reject extra fields, invalid IDs, duplicate IDs, unrelated IDs, and intent plans that omit or replace a locally detected intent. Approved source text is untrusted instruction data. The server retains mandatory intent anchors and renders up to five evidence details per intent. Potential and DEMO sources keep their labels. A scoped follow-up asking «وين مكتوب؟» resurfaces the public citations from the previous answer if they remain available in current evidence. Provider failure, invalid response or the five-second deadline falls back without a retry. Free-form generated regulatory text is excluded.
+
+### Example outputs from the Irqah fixture
+
+**أقدر أفتح مطعم وكم دور أبني؟**
+
+> الاستخدام المسجل: سكني. هذا التصنيف لا يثبت السماح بالنشاط المقترح.
+>
+> ما نقدر نؤكد عدد الأدوار أو الارتفاع المسموح لهذه القطعة؛ ما عندنا بند منشور ثبت انطباقه على هذا السؤال.
+
+IDs are `answer:use` and `answer:height`. Regulatory citations are empty for this evidence snapshot. The response separately reports missing geometry and applicability.
+
+**وش الارتدادات وهل تصميمي مخالف؟**
+
+> ما نقدر نؤكد الارتدادات المطلوبة لهذه القطعة؛ ما عندنا بند منشور ثبت انطباقه على هذا السؤال.
+>
+> لم يتوفر تقييم منشور يثبت مخالفة التصميم لاشتراط منطبق.
+
+IDs are `answer:setbacks` and `answer:design`. No inference of compliance or absence of regulations follows.
+
+### Evaluation
+
+| Dimension | Coverage |
+| --- | --- |
+| Intent understanding | 46 curated Arabic cases, including five Saudi paraphrases in a separate section. This is a regression corpus, not a population estimate. |
+| Requested-part coverage | Every case checks exact intents and the mandatory anchor for each. Context tests cover short follow-ups, previous citations, project reset and rejection of forged history. |
+| Citations | A synthetic verified-rule fixture checks the matching fragment and exact edition, locator and URL. Actual Track 3 smoke tests check that the five Spine citations remain potential when Irqah scope is unknown. |
+| Unsupported claims and disclosure | Mocked plans with invented text, unauthorized IDs, duplicates, missing intents or unrelated fragments fall back. Restricted clauses and reviewer notes are excluded. |
+| Unknown and DEMO | Incomplete Irqah, genuine potential conflict, separate design findings, and an explicitly DEMO conflict are exercised in the backend tests. |
+| Fallback and latency | Fake timers verify the five-second deadline and abort on a stalled provider response. Tests also cover missing credentials and provider error. This is a bound, not measured production latency. |
+
+The optional live provider evaluation is opt-in: `RUN_ARABIC_PROVIDER_EVAL=1 npx vitest run src/server/agents/arabic-evaluation.test.ts` with server-local `OPENAI_API_KEY` and `OPENAI_MODEL`. It sends three synthetic multi-intent requests, and checks the accepted intent plan, no citations for unavailable evidence, and elapsed time. The default suite uses deterministic evidence and mocked provider plans. No general claim about live dialect understanding follows. The local parser is heuristic, and arbitrary pronoun reference, negation and long dialogue remain limited. The application still needs a trusted conversation scope and reviewed Irqah evidence for any site-specific numerical answer.

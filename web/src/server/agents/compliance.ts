@@ -1,15 +1,27 @@
 import "server-only";
 import { z } from "zod";
+import { createHash } from "node:crypto";
 import { siteAnalysisSchema, statusSchema } from "../../contracts";
 import { publicConflictEvidence } from "../../lib/analyzeSite";
 import { citationSchema, publicCitation } from "./evidence";
-import { configuredTopicModel, routeTopic, topicSchema, type Topic, type TopicModel } from "./model";
+import { detectIntents, intentSchema, requirementIntent, type Intent } from "./compliance-intents";
+import { configuredFragmentModel, selectFragments, topicSchema, type FragmentModel } from "./model";
 
 const inputSchema = z.strictObject({ analysis: siteAnalysisSchema, question: z.string().trim().min(1).max(1000) });
+const fragmentSchema = z.strictObject({
+  id: z.string(), intents: z.array(intentSchema), text: z.string().min(1),
+  citationIds: z.array(z.string()), status: statusSchema,
+  applicability: z.enum(["verified", "potential", "demo", "unknown"]),
+  disclosure: z.literal("public"),
+});
+type Fragment = z.infer<typeof fragmentSchema>;
+
 const outputSchema = z.strictObject({
   agent: z.literal("urban-compliance"),
   mode: z.enum(["llm-assisted", "deterministic"]),
   topic: topicSchema,
+  intents: z.array(intentSchema),
+  fragments: z.array(fragmentSchema),
   answerAr: z.string(),
   gapsAr: z.array(z.string()),
   citations: z.array(citationSchema),
@@ -23,29 +35,22 @@ const outputSchema = z.strictObject({
   })),
 });
 
-function knownTopic(question: string): Topic | undefined {
-  const normalized = question.normalize("NFKC").replace(/[\u064B-\u065F\u0670ـ]/g, "").replace(/[أإآٱ]/g, "ا");
-  if (/تعارض|تناقض|يتناقض|تضارب|اللوايح.*مختلف|conflict/i.test(normalized)) return "conflicts";
-  if (/استخدام|تجاري|سكني|(?:اقدر|ينفع|مسموح).*(?:افتح|محل|نشاط|مطعم)|activity|commercial|residential|\buse\b/i.test(normalized)) return "use";
-  if (/تصميم|مخالف|مطابق|violation|design/i.test(normalized)) return "design";
-  if (/ناقص|نقص|مجهول|تحقق|تحتاجون|وش اللي باقي|unknown|missing|gaps/i.test(normalized)) return "gaps";
-  if (/اشتراط|ارتداد|ارتفاع|كم لازم ابعد|كم دور|setback|height|requirements/i.test(normalized)) return "requirements";
+function stableId(prefix: string, parts: readonly string[]) {
+  return `${prefix}:${createHash("sha256").update(JSON.stringify(parts)).digest("hex").slice(0, 24)}`;
 }
 
-export function createUrbanComplianceAgent(model: TopicModel | undefined = configuredTopicModel()) {
+function composeUrbanComplianceAgent(model: FragmentModel | undefined, carryContext: boolean) {
+  let previous: { key: string; intents: Intent[]; citations: string[] } | undefined;
+  let sequence = 0;
   return async function urbanComplianceAgent(input: z.input<typeof inputSchema>) {
     const { analysis, question } = inputSchema.parse(input);
-    let topic = knownTopic(question);
-    let mode: "llm-assisted" | "deterministic" = "deterministic";
-    if (!topic && model) {
-      // The model sees only the question and may select a topic. It cannot supply answer text.
-      const selection = await routeTopic(model, question);
-      if (selection) {
-        topic = selection;
-        mode = "llm-assisted";
-      }
-    }
-    topic ??= "overview";
+    const request = ++sequence;
+    const selectedParcel = analysis.site.outcome === "match" ? analysis.site.matches[0] : undefined;
+    const key = selectedParcel && JSON.stringify([selectedParcel.id, analysis.projectId, analysis.intendedUse]);
+    const sameContext = key && previous?.key === key ? previous : undefined;
+    const prior = sameContext?.intents ?? [];
+    if (previous && previous.key !== key) previous = undefined;
+    const detected = detectIntents(question, prior);
     const citations = analysis.clauses.flatMap((clause) => {
       const citation = publicCitation(analysis, clause);
       return citation ? [citation] : [];
@@ -93,20 +98,122 @@ export function createUrbanComplianceAgent(model: TopicModel | undefined = confi
     }
     if (!analysis.applicableClauseIds?.length) gapsAr.push("لم يثبت انطباق البنود على ظروف القطعة والنشاط.");
     gapsAr.push("السماح بالنشاط المقترح غير مؤكد.");
-    const answers: Record<Topic, string> = {
-      overview: `${requirements} ${use}`,
-      requirements: `${requirements} تُوسم البنود المحتملة والتوضيحية في الإحالات.`,
-      use,
-      gaps: gapsAr.join(" "),
-      conflicts: conflicts.length ? conflicts.map(({ explanationAr }) => explanationAr).join(" ")
-        : "لا توجد نتيجة تعارض تنظيمي قابلة للعرض في الأدلة المتاحة.",
-      design: designFindings.length ? "تقييم مطابقة التصميم يظهر في نتائج التصميم. التعارض التنظيمي يتعلق بالعلاقة بين البنود."
-        : "لم يتوفر تقييم منشور يثبت مخالفة التصميم لاشتراط منطبق.",
+    const anchors = new Map<Intent, Fragment>();
+    const addAnchor = (intent: Intent, text: string, status: Fragment["status"] = "unknown") => {
+      anchors.set(intent, fragmentSchema.parse({
+        id: `answer:${intent}`, intents: [intent], text, status, applicability: "unknown",
+        citationIds: [], disclosure: "public",
+      }));
     };
-    return outputSchema.parse({
-      agent: "urban-compliance", mode, topic, answerAr: answers[topic], gapsAr, citations, conflicts, designFindings,
+    const details: Fragment[] = [];
+    for (const citation of citations) {
+      const field = requirementIntent(`${citation.summary} ${citation.conditions ?? ""}`);
+      const label = { verified: "بند ثبت انطباقه", potential: "بند محتمل؛ انطباقه غير مؤكد", demo: "مثال توضيحي" }[citation.applicability];
+      details.push(fragmentSchema.parse({
+        id: stableId("clause", [citation.documentId, citation.editionId, citation.clauseId]),
+        intents: ["overview", "requirements", "sources", ...(field ? [field] : [])],
+        text: `${label} — ${citation.summary}`, citationIds: [citation.clauseId],
+        status: citation.verification, applicability: citation.applicability, disclosure: "public",
+      }));
+    }
+    addAnchor("overview", `${requirements} ${use}`);
+    addAnchor("use", use, landUse?.status === "verified" && landUse.provenance?.disclosure === "public" ? "verified" : "unknown");
+    addAnchor("requirements", requirements);
+    for (const [intent, subject] of [["height", "عدد الأدوار أو الارتفاع المسموح"], ["setbacks", "الارتدادات المطلوبة"]] as const) {
+      addAnchor(intent, details.some((detail) => detail.intents.includes(intent) && detail.applicability === "verified")
+        ? `توجد بنود مرتبطة بـ${subject} ثبت انطباقها وفق الأدلة المتاحة. راجع نصوصها وشروطها أدناه.`
+        : `ما نقدر نؤكد ${subject} لهذه القطعة؛ ما عندنا بند منشور ثبت انطباقه على هذا السؤال.`);
+    }
+    addAnchor("gaps", gapsAr.join(" "));
+    const sourceFollowUp = sameContext && /^(?:طيب[،,]?\s*)?(?:وين مكتوب|وش المصدر|مصدره|ما مصدره)[؟?!\s]*$/.test(question);
+    const sourceCitations = sourceFollowUp ? citations.filter(({ clauseId }) => sameContext.citations.includes(clauseId)) : citations;
+    addAnchor("sources", sourceCitations.length ? "هذه الإحالات المتاحة للنشر. حالة كل بند توضح هل ثبت انطباقه."
+      : "لا تتوفر إحالة منشورة يمكن الاستناد إليها في هذه الإجابة.");
+    addAnchor("conflicts", conflicts.length ? "هذه التعارضات أو الاختلافات التي تظهر في الأدلة المتاحة للنشر."
+      : "لا توجد نتيجة تعارض تنظيمي قابلة للعرض في الأدلة المتاحة.");
+    addAnchor("design", designFindings.length
+      ? "هذه نتائج تقييم التصميم المتاحة. مخالفة التصميم لا تعني تعارضًا بين الاشتراطات."
+      : "لم يتوفر تقييم منشور يثبت مخالفة التصميم لاشتراط منطبق.");
+    addAnchor("referral", conflicts.some((conflict) => conflict.referral)
+      ? "الجهات المذكورة أدناه لها دليل منشور على الاختصاص."
+      : "ما عندنا دليل منشور يكفي لتحديد جهة مختصة بهذه المسألة. إذا فيه تعارض، فالبت النهائي يحتاج مراجعة.");
+    for (const conflict of conflicts) {
+      const ids = conflict.citations.map(({ clauseId }) => clauseId);
+      details.push(fragmentSchema.parse({
+        id: stableId("conflict", [...ids, conflict.kind, conflict.status]),
+        intents: ["conflicts", ...(conflict.referral ? ["referral"] : [])],
+        text: conflict.referral ? `${conflict.explanationAr} الجهة المشار إليها في الدليل: ${conflict.referral.authority}.`
+          : conflict.explanationAr,
+        citationIds: ids, status: conflict.status, applicability: conflict.status === "demo" ? "demo" : "potential",
+        disclosure: "public",
+      }));
+    }
+    for (const finding of designFindings) {
+      details.push(fragmentSchema.parse({
+        id: stableId("design", [finding.citation.clauseId, finding.kind]), intents: ["design"],
+        text: finding.explanationAr, citationIds: [finding.citation.clauseId],
+        status: finding.kind === "non-compliant" ? "verified" : "unknown", applicability: "verified", disclosure: "public",
+      }));
+    }
+
+    const sourceIds = new Set(sourceCitations.map(({ clauseId }) => clauseId));
+    const contextDetails = sourceFollowUp ? details.map((fragment) => fragment.intents.includes("sources") &&
+      !fragment.citationIds.some((id) => sourceIds.has(id))
+      ? { ...fragment, intents: fragment.intents.filter((intent) => intent !== "sources") } : fragment) : details;
+    const unique = [...new Map(contextDetails.map((fragment) => [fragment.id, fragment])).values()];
+    const matches = (fragment: Fragment, intents: readonly Intent[]) => fragment.intents.some((intent) => intents.includes(intent));
+    const pool = [...anchors.values(), ...unique].filter((fragment) => !detected.length || matches(fragment, detected)).slice(0, 30);
+    const allowed = new Map(pool.map((fragment) => [fragment.id, fragment]));
+    let intents: Intent[] = detected.length ? detected : ["overview"];
+    let ordered: Fragment[] = [];
+    let mode: "deterministic" | "llm-assisted" = "deterministic";
+    if (model && (!detected.length || detected.length > 1)) {
+      const plan = await selectFragments(model, {
+        question, requestedIntents: detected, priorIntents: detected.length ? [] : prior,
+        fragments: pool.map(({ id, intents, text }) => ({ id, intents, text: text.slice(0, 600) })),
+      });
+      if (plan && (!detected.length || (plan.intents.length === detected.length && detected.every((intent) => plan.intents.includes(intent)))) &&
+          plan.fragmentIds.length > 0 && plan.fragmentIds.every((id) => {
+            const fragment = allowed.get(id);
+            return fragment && matches(fragment, plan.intents);
+          })) {
+        ordered = plan.fragmentIds.map((id) => allowed.get(id)!);
+        intents = plan.intents;
+        mode = "llm-assisted";
+      }
+    }
+    const selected = new Map<string, Fragment>();
+    for (const intent of intents) {
+      const anchor = anchors.get(intent)!;
+      selected.set(anchor.id, anchor);
+      // Safety and coverage are server-owned. Use provider ordering only after validating every ID.
+      const relevant = [...ordered, ...unique].filter((fragment) =>
+        !fragment.id.startsWith("answer:") && fragment.intents.includes(intent));
+      const perIntent = [...new Map(relevant.map((fragment) => [fragment.id, fragment])).values()].slice(0, 5);
+      for (const fragment of perIntent) selected.set(fragment.id, fragment);
+    }
+    const fragments = [...selected.values()];
+    const selectedIds = new Set(fragments.flatMap(({ citationIds }) => citationIds));
+    const first = intents[0];
+    const topic = topicSchema.safeParse(first).success ? first :
+      first === "referral" ? "conflicts" : "requirements";
+    const response = outputSchema.parse({
+      agent: "urban-compliance", mode, topic, intents, fragments,
+      answerAr: fragments.map(({ text }) => text).join("\n"),
+      gapsAr, citations: citations.filter(({ clauseId }) => selectedIds.has(clauseId)), conflicts, designFindings,
     });
+    if (carryContext && key && request === sequence) previous = { key, intents: [...response.intents], citations: response.citations.map(({ clauseId }) => clauseId) };
+    return response;
   };
+}
+
+export function createUrbanComplianceAgent(model = configuredFragmentModel()) {
+  return composeUrbanComplianceAgent(model, false);
+}
+
+/** Create one instance per trusted server conversation. No browser history is accepted. */
+export function createComplianceConversation(model = configuredFragmentModel()) {
+  return composeUrbanComplianceAgent(model, true);
 }
 
 export const urbanComplianceAgent = createUrbanComplianceAgent();

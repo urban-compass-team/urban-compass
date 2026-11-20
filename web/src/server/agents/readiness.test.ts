@@ -4,7 +4,7 @@ import { createTrack4Demo } from "../../data/track4Demo";
 import { createSiteAnalyzer } from "../../lib/analyzeSite";
 import { createUrbanComplianceAgent } from "./compliance";
 import { createRegulatoryGovernanceAgent } from "./governance";
-import { configuredTopicModel } from "./model";
+import { configuredFragmentModel } from "./model";
 
 vi.mock("server-only", () => ({}));
 
@@ -62,7 +62,7 @@ describe("Track 4 backend readiness", () => {
     const model = vi.fn(async () => undefined);
     const result = await createUrbanComplianceAgent(model)({ analysis, question });
     expect(result).toMatchObject({ topic, mode: "deterministic" });
-    expect(result.citations.map(({ verification }) => verification)).toEqual(["demo", "demo"]);
+    expect(result.citations.every(({ verification }) => verification === "demo")).toBe(true);
     expect(result.designFindings).toEqual([]);
     if (topic !== "overview") expect(model).not.toHaveBeenCalled();
   });
@@ -70,7 +70,7 @@ describe("Track 4 backend readiness", () => {
   it("returns an Arabic fallback when credentials are missing, the provider fails, or the body stalls", async () => {
     vi.stubEnv("OPENAI_API_KEY", "");
     vi.stubEnv("OPENAI_MODEL", "");
-    expect(configuredTopicModel()).toBeUndefined();
+    expect(configuredFragmentModel()).toBeUndefined();
     const input = { analysis, question: "وش وضعها؟" };
     const fallback = await createUrbanComplianceAgent()(input);
     expect(fallback.mode).toBe("deterministic");
@@ -89,7 +89,7 @@ describe("Track 4 backend readiness", () => {
     await vi.advanceTimersByTimeAsync(5_000);
     expect(await pending).toEqual(fallback);
     expect(fetchMock.mock.lastCall?.[1]?.signal?.aborted).toBe(true);
-    expect(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body)).input).toBe(input.question);
+    expect(JSON.parse(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body)).input).question).toBe(input.question);
   });
 
   it("compares DEMO editions, deduplicates concurrent case creation and rechecks reviewer access", async () => {
