@@ -1,6 +1,9 @@
 import type { FormEvent } from "react";
 import { normalizeIdentifier, type Parcel, type SiteResolution } from "@/lib/site-resolution";
 
+import evidence from "@/data/fixtures/parcel-001.json";
+import coverageAreas from "@/data/fixtures/coverage-areas.json";
+
 const statusLabels = {
   demo: "تجريبي",
   verified: "موثّق",
@@ -53,13 +56,29 @@ export function ParcelPanel({ result, parcel, hasDemo, onSearch, onChoose }: {
           <h2 className="font-bold text-brand-900">قطعة {parcel.parcelNumber} · مخطط {parcel.planNumber}</h2>
           <span className="inline-block rounded bg-brand-50 px-2 py-1 text-xs">{statusLabels[parcel.status]}</span>
           <dl className="grid grid-cols-2 gap-2 text-sm">
-            <dt>المساحة</dt><dd>{parcel.areaM2 === null ? "غير متاحة" : `${parcel.areaM2} م²`}</dd>
+            <dt>المساحة</dt><dd>{parcel.areaM2 === null ? "غير متاحة" : `${Number(parcel.areaM2.toFixed(2))} م²`}</dd>
             <dt>استعمال الأرض</dt><dd>{parcel.landUse ?? "غير متاح"}</dd>
             <dt>المصدر</dt><dd>{parcel.source.url
               ? <a className="underline" href={parcel.source.url} target="_blank" rel="noreferrer">{parcel.source.label}</a>
               : parcel.source.label}</dd>
           </dl>
-          <p className="text-sm text-ink-muted">الاشتراطات المنطبقة على هذه القطعة غير متوفرة بعد.</p>
+          {parcel.id === evidence.id ? <div className="space-y-3 text-sm">
+            <dl className="grid grid-cols-2 gap-2">
+              <dt>رمز القطعة</dt><dd>{evidence.id}</dd>
+              <dt>البلوك</dt><dd>{evidence.blockNumber}</dd>
+              <dt>نظام البناء</dt><dd>{evidence.classification.value} · {evidence.classification.labelAr}</dd>
+              <dt>تاريخ توثيق البطاقة</dt><dd>{evidence.source.loggedAt.slice(0, 10)}</dd>
+            </dl>
+            <p>هوية القطعة واستخدامها ونظامها موثقة في بطاقة الأمانة. العلامة تحدد موقعًا داخل القطعة، وحدودها المساحية غير معروضة.</p>
+            <details><summary className="cursor-pointer font-semibold">ما مصدر كل دليل؟</summary>
+              <ul className="space-y-2 pt-2">{coverageAreas.filter(area => area.parcelLink.parcelId === parcel.id).map(area =>
+                <li key={area.id}><a className="underline" href={area.scopeSource} target="_blank" rel="noreferrer">{area.titleAr}</a>
+                  <p>{area.editionNoteAr}</p></li>)}</ul>
+            </details>
+            <details><summary className="cursor-pointer font-semibold">ماذا نحتاج لتقييم التصميم؟</summary>
+              <ul className="list-inside list-disc">{evidence.missingEvidence.map(gap => <li key={gap}>{gap}</li>)}</ul>
+            </details>
+          </div> : <p className="text-sm text-ink-muted">الاشتراطات المنطبقة على هذه القطعة غير متوفرة بعد.</p>}
         </article>}
       </div>
     </section>

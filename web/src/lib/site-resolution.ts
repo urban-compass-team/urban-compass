@@ -4,7 +4,8 @@ export type Parcel = {
   id: string;
   planNumber: string;
   parcelNumber: string;
-  geometry: Polygon | MultiPolygon;
+  geometry: Polygon | MultiPolygon | null;
+  referencePoint?: { longitude: number; latitude: number };
   areaM2: number | null;
   landUse: string | null;
   status: "demo" | "verified" | "partial" | "unknown" | "conflicting";
@@ -36,7 +37,7 @@ function contains(ring: Position[], x: number, y: number) {
   return inside ? "inside" : "outside";
 }
 
-function covers(geometry: Parcel["geometry"], lon: number, lat: number) {
+function covers(geometry: NonNullable<Parcel["geometry"]>, lon: number, lat: number) {
   const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
   return polygons.some(([outer, ...holes]) =>
     outer && contains(outer, lon, lat) !== "outside" &&
@@ -50,7 +51,9 @@ export function normalizeIdentifier(value: string) {
 
 export function resolveSite(query: SiteQuery, parcels: readonly Parcel[]): SiteResolution {
   const matches = query.kind === "point"
-    ? parcels.filter(({ geometry }) => covers(geometry, query.lon, query.lat))
+    ? parcels.filter(({ geometry, referencePoint }) => geometry
+        ? covers(geometry, query.lon, query.lat)
+        : referencePoint?.longitude === query.lon && referencePoint.latitude === query.lat)
     : parcels.filter(({ planNumber, parcelNumber }) =>
         normalizeIdentifier(planNumber) === normalizeIdentifier(query.planNumber) &&
         normalizeIdentifier(parcelNumber) === normalizeIdentifier(query.parcelNumber));
