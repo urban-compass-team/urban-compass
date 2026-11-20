@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const intentSchema = z.enum([
-  "overview", "use", "height", "setbacks", "requirements", "design", "conflicts", "referral", "sources", "gaps",
+  "overview", "category", "use", "height", "setbacks", "requirements", "design", "conflicts", "referral", "sources", "gaps",
 ]);
 export type Intent = z.infer<typeof intentSchema>;
 
@@ -11,6 +11,7 @@ function normalize(value: string): string {
 }
 
 const patterns: ReadonlyArray<readonly [Intent, RegExp]> = [
+  ["category", /تصنيف.*(?:البناء|المبني|المبنى)|فئ[هة]|نوع (?:البناء|المبني)|فلل كبيرة|T3\.1/i],
   ["use", /استخدام|تجاري|سكني|نشاط|مطعم|كوفي|مقهي|محل|ترخيص|رخصة|usage|commercial|residential/i],
   ["height", /ارتفاع|(?:كم|عدد)\s*(?:ال)?(?:دور|ادوار|طابق|طوابق)|الدور|ارتفاعات|height|storeys/i],
   ["setbacks", /ارتداد|(?:كم|لازم|اقدر).*ابعد|بعد.*(?:الشارع|الجار)|مسافة.*(?:الجار|حدود)|setback/i],

@@ -4,7 +4,7 @@ import { intentSchema, type Intent } from "./compliance-intents";
 
 export const topicSchema = z.enum(["overview", "requirements", "use", "conflicts", "design", "gaps"]);
 export const modelPlanSchema = z.strictObject({
-  intents: z.array(intentSchema).min(1).max(10),
+  intents: z.array(intentSchema).min(1).max(intentSchema.options.length),
   fragmentIds: z.array(z.string().min(1).max(100)).max(30),
 }).refine(({ intents, fragmentIds }) =>
   new Set(intents).size === intents.length && new Set(fragmentIds).size === fragmentIds.length);

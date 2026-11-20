@@ -51,7 +51,7 @@ export function createSiteAnalyzer(evidence: SiteAnalysisEvidence) {
       ? "توجد عدة قطع مطابقة؛ اختر قطعة واحدة قبل تحديد الاشتراطات."
       : "لا توجد قطعة مطابقة في البيانات المتاحة.");
 
-    if (parcel && !evidence.coverageAreas.length) gaps.push("لا تتوفر أدلة نطاق جغرافي للأدلة التنظيمية.");
+    if (parcel && !evidence.coverageAreas.length && !parcel.guideFamilyAssignments?.length) gaps.push("لا تتوفر أدلة نطاق جغرافي للأدلة التنظيمية.");
     if (parcel && !parcel.geometry) gaps.push("حدود القطعة غير متاحة.");
     if (parcel && parcel.landUse.status !== "verified") gaps.push("تصنيف استخدام الأرض غير موثق لهذه القطعة.");
     if (!use) gaps.push("الاستخدام المقترح غير محدد.");
@@ -85,6 +85,27 @@ export function createSiteAnalyzer(evidence: SiteAnalysisEvidence) {
           });
         } else {
           assessments.set(key, result);
+        }
+      }
+      for (const family of parcel.guideFamilyAssignments ?? []) {
+        if (family.status !== "verified" && family.status !== "demo") continue;
+        const matching = evidence.documents.filter(({ id }) => id === family.familyId);
+        const editionIds = [...new Set(matching.map(({ edition }) => edition.id))];
+        for (const editionId of editionIds.length ? editionIds : [null]) {
+          const key = referenceKey(family.familyId, editionId);
+          if (assessments.has(key)) continue;
+          const documentsForEdition = matching.filter(({ edition }) => edition.id === editionId);
+          const document = documentsForEdition.length === 1 ? documentsForEdition[0] : undefined;
+          const ref = document ? editionId : null;
+          const candidateKey = referenceKey(family.familyId, ref);
+          if (assessments.has(candidateKey)) continue;
+          if (document && !documents.includes(document)) documents.push(document);
+          assessments.set(candidateKey, {
+            parcelId: parcel.id, documentId: family.familyId, editionId: ref,
+            method: "official-record", spatial: "unknown", status: family.status === "demo" ? "demo" : "unknown",
+            provenance: family.provenance, parcelProvenance: parcel.provenance,
+            missingEvidence: ["يثبت سجل القطعة الارتباط بعائلة الدليل فقط؛ يلزم إثبات الإصدار الحاكم وانطباق البند."],
+          });
         }
       }
       guides.push(...assessments.values());

@@ -19,6 +19,7 @@ export function publicCitation(analysis: SiteAnalysis, clause: Clause): Citation
       clause.provenance?.disclosure !== "public" || !clause.provenance.url) return undefined;
   const guide = analysis.guides.find(({ documentId, editionId }) =>
     documentId === document.id && editionId === document.edition.id);
+  if (guide?.method === "official-record" && guide.provenance?.disclosure !== "public") return undefined;
   if (guide?.status === "verified" && guide.spatial === "outside") return undefined;
   const demo = clause.status === "demo" || document.edition.status === "demo" ||
     guide?.status === "demo" || clause.provenance.kind === "demo" ||

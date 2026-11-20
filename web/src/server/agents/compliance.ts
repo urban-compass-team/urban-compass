@@ -25,6 +25,10 @@ const outputSchema = z.strictObject({
   answerAr: z.string(),
   gapsAr: z.array(z.string()),
   citations: z.array(citationSchema),
+  municipalFacts: z.array(z.strictObject({
+    kind: z.enum(["land-use", "building-category", "guide-family"]),
+    text: z.string(), sourceUrl: z.url({ protocol: /^https?$/ }),
+  })),
   conflicts: z.array(z.strictObject({
     kind: z.enum(["conflicting", "unresolved"]), status: statusSchema, explanationAr: z.string(),
     citations: z.array(citationSchema), finalDeterminationPending: z.boolean(),
@@ -84,6 +88,23 @@ function composeUrbanComplianceAgent(model: FragmentModel | undefined, carryCont
     const use = landUse?.status === "verified" && landUse.provenance?.disclosure === "public" && landUse.valueAr
       ? `الاستخدام المسجل: ${landUse.valueAr}. هذا التصنيف لا يثبت السماح بالنشاط المقترح.`
       : "لم يتوفر تصنيف موثق وقابل للنشر يثبت السماح بالنشاط المقترح.";
+    const category = parcel?.buildingCategory;
+    const municipalFacts: z.infer<typeof outputSchema>["municipalFacts"] = [];
+    if (parcel?.identityStatus === "verified") {
+      if (landUse?.status === "verified" && landUse.provenance?.disclosure === "public" && landUse.provenance.url && landUse.valueAr) {
+        municipalFacts.push({ kind: "land-use", text: `الاستخدام المسجل: ${landUse.valueAr}.`, sourceUrl: landUse.provenance.url });
+      }
+      if (category?.status === "verified" && category.provenance.disclosure === "public" && category.provenance.url) {
+        municipalFacts.push({ kind: "building-category", text: `فئة البناء المسجلة: ${category.code} — ${category.descriptionAr}.`, sourceUrl: category.provenance.url });
+      }
+      for (const family of parcel.guideFamilyAssignments ?? []) {
+        if (family.status !== "verified" || family.provenance.disclosure !== "public" || !family.provenance.url) continue;
+        municipalFacts.push({ kind: "guide-family", text: `تربط بطاقة البلدية القطعة بعائلة دليل ${family.code}.`, sourceUrl: family.provenance.url });
+      }
+    }
+    const showsRecordedCategory = municipalFacts.some(({ kind }) => kind !== "land-use");
+    const originalMunicipalFacts = showsRecordedCategory ? municipalFacts.map(({ text }) => text).join("\n") : "";
+    const recordLimit = "تحديد الإصدار الحاكم والاشتراطات الرقمية المنطبقة يتطلب أدلة خاصة بهذه القطعة والعمل المقترح.";
     const requirements = citations.some(({ applicability }) => applicability === "verified")
       ? "تتضمن الإحالات أدناه اشتراطات ثبت انطباقها وفق الأدلة المتاحة."
       : "لم يثبت انطباق اشتراط قابل للنشر على القطعة وفق الأدلة المتاحة.";
@@ -116,8 +137,9 @@ function composeUrbanComplianceAgent(model: FragmentModel | undefined, carryCont
         status: citation.verification, applicability: citation.applicability, disclosure: "public",
       }));
     }
-    addAnchor("overview", `${requirements} ${use}`);
-    addAnchor("use", use, landUse?.status === "verified" && landUse.provenance?.disclosure === "public" ? "verified" : "unknown");
+    addAnchor("overview", showsRecordedCategory ? `${recordLimit} ${requirements}` : `${requirements} ${use}`);
+    addAnchor("category", showsRecordedCategory ? recordLimit : "لا تتوفر فئة بناء مؤكدة وقابلة للنشر.");
+    addAnchor("use", showsRecordedCategory && municipalFacts.some(({ kind }) => kind === "land-use") ? "الاستخدام المسجل لا يثبت السماح بالنشاط المقترح." : use, landUse?.status === "verified" && landUse.provenance?.disclosure === "public" ? "verified" : "unknown");
     addAnchor("requirements", requirements);
     for (const [intent, subject] of [["height", "عدد الأدوار أو الارتفاع المسموح"], ["setbacks", "الارتدادات المطلوبة"]] as const) {
       addAnchor(intent, details.some((detail) => detail.intents.includes(intent) && detail.applicability === "verified")
@@ -199,7 +221,8 @@ function composeUrbanComplianceAgent(model: FragmentModel | undefined, carryCont
       first === "referral" ? "conflicts" : "requirements";
     const response = outputSchema.parse({
       agent: "urban-compliance", mode, topic, intents, fragments,
-      answerAr: fragments.map(({ text }) => text).join("\n"),
+      answerAr: [originalMunicipalFacts, ...fragments.map(({ text }) => text)].filter(Boolean).join("\n"),
+      municipalFacts,
       gapsAr, citations: citations.filter(({ clauseId }) => selectedIds.has(clauseId)), conflicts, designFindings,
     });
     if (carryContext && key && request === sequence) previous = { key, intents: [...response.intents], citations: response.citations.map(({ clauseId }) => clauseId) };
