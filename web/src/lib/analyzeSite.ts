@@ -175,7 +175,7 @@ export function createSiteAnalyzer(evidence: SiteAnalysisEvidence) {
 
 /** Public conflict evidence only. Keep raw analysis at the trusted consumer boundary. */
 export function publicConflictEvidence(analysis: SiteAnalysis) {
-  return analysis.relationships.flatMap(({ clauseIds, kind, status, explanationAr }) => {
+  return analysis.relationships.flatMap(({ clauseIds, kind, status }) => {
     if (kind === "complementary") return [];
     const citations = clauseIds.flatMap((id) => {
       const clause = analysis.clauses.find((entry) => entry.id === id);
@@ -184,6 +184,10 @@ export function publicConflictEvidence(analysis: SiteAnalysis) {
       if (clause?.provenance?.disclosure !== "public" || document?.edition.provenance?.disclosure !== "public") return [];
       return [{ clause, document }];
     });
+    const explanationAr = status === "demo" ? "تعارض توضيحي." :
+      kind === "conflicting" && status === "verified"
+        ? "تشير الأدلة إلى أحكام متعارضة في الظروف نفسها. أولوية التطبيق والبت التنظيمي النهائي معلّقان."
+        : "تعارض محتمل. انطباق البنود أو أولوية تطبيقها غير محسوم، والبت التنظيمي النهائي معلّق.";
     return [{ kind, status, explanationAr, citations,
       finalDeterminationPending: status !== "demo" }];
   });
