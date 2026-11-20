@@ -1,0 +1,17 @@
+{
+  "id": "wadi-hanifa-t31",
+  "title": "Wadi Hanifah Urban Code — Residential Segment, Large Villas (T3.1)",
+  "issuer": "Royal Commission for Riyadh City (RCRC)",
+  "edition": {
+    "id": "wadi-hanifa-t31-2024-v3.0",
+    "label": "3.0 (2024)",
+    "effectiveDate": null,
+    "status": "verified",
+    "provenance": {
+      "label": "RCRC T3.1 PDF, cover and terms page (accessed 2026-11-20 Asia/Riyadh)",
+      "kind": "official",
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf",
+      "disclosure": "public"
+    }
+  }
+}
