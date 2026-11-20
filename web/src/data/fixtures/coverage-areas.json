@@ -1,0 +1,40 @@
+[
+  {
+    "id": "wadi-hanifa-t31",
+    "documentId": "wadi-hanifa-t31",
+    "titleAr": "كود وادي حنيفة · T3.1",
+    "issuerAr": "الهيئة الملكية لمدينة الرياض",
+    "scopeAr": "المقطع السكني للفلل الكبيرة في نطاق كود وادي حنيفة",
+    "scopeSource": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf",
+    "geometry": null,
+    "parcelLink": {
+      "parcelId": "318872",
+      "method": "official-record",
+      "sourceId": "riyadh-portal-card",
+      "status": "verified",
+      "spatial": "inside"
+    },
+    "editionId": null,
+    "editionNoteAr": "يسمّي سجل القطعة المقطع T3.1. يحتاج الإصدار الساري على الطلب إلى تأكيد.",
+    "exceptionsAr": "تعتمد الحالات الخاصة على الواجهة والدور ووضع المبنى المجاور."
+  },
+  {
+    "id": "national-residential",
+    "documentId": "momah-residential-2024",
+    "titleAr": "اشتراطات إنشاء المباني السكنية",
+    "issuerAr": "وزارة البلديات والإسكان",
+    "scopeAr": "متطلبات للمباني السكنية، تُراجع حسب نوع العمل واستثناءات النطاق.",
+    "scopeSource": "https://momah.gov.sa/sites/default/files/2024-07/ashtratat%20a%27nsha%20almbany%20alsknyt%20almnshwrt%20%60ly%20mwq%60%20alwzart%20.pdf",
+    "geometry": null,
+    "parcelLink": {
+      "parcelId": "318872",
+      "method": "none",
+      "sourceId": null,
+      "status": "partial",
+      "spatial": "unknown"
+    },
+    "editionId": "momah-residential-2024",
+    "editionNoteAr": "الاستخدام الرسمي سكني. يتوقف تطبيق بند بعينه على نوع الطلب وحالة الرخصة.",
+    "exceptionsAr": "الفصل الأول، البنود 2–4، ومتطلبات الفلل §4-1(8) للبناء الأرضي في الارتدادات."
+  }
+]

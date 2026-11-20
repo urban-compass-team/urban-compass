@@ -4,14 +4,11 @@ Arabic, right-to-left web app with an interactive map of Riyadh. Clicking the ma
 selected latitude/longitude in a side panel, together with the notice
 «لم يتم التحقق من بيانات قطعة الأرض أو نظام البناء لهذا الموقع».
 
-This is Milestone A groundwork only. It contains **no** parcel boundaries, zoning, permitted
-uses, regulation citations, or numerical limits.
+The Irqah case below adds a municipal parcel card to the initial map prototype.
 
 ## Data and evidence status
 
-- **A map click is a coordinate, not an identified cadastral parcel.** Every selection is
-  modelled as `verification: "unverified"` (`src/lib/coordinates.ts`) and stays unverified
-  until it is linked to a trusted parcel and zone record (future work).
+- An arbitrary map click is an unverified coordinate. A case-study marker or an exact plan/parcel lookup can select a sourced parcel.
 - **The basemap is visual context only.** It is not an authoritative source for parcel
   boundaries, zoning, or building regulations.
 - No government Geoportal or GIS service is called. External data rights are not yet verified.
@@ -80,10 +77,8 @@ because jsdom has no WebGL.
 
 ## Irqah parcel explorer
 
-`src/data/irqah.ts` holds the neighborhood boundary and parcel records used by
-the map and plan/parcel search. The current starter dataset has two synthetic
-polygons and a null neighborhood boundary. The reference mockup supplies the
-example details for 3164 / 193. To populate the district, replace the starter
-dataset with the approved Track 2 export in WGS84 longitude/latitude order.
-Give each parcel a unique ID and keep plan and parcel numbers as strings.
-The map accepts Polygon and MultiPolygon boundaries and parcel geometries.
+Search for plan `3164` and parcel `193`, or select marker 193. Both routes use
+`resolveSite` and show the same municipal record. The other two polygons are
+synthetic UI samples in demo plan `0001`. The verified parcel has an interior
+navigation point and no published perimeter in this dataset.
+See [Track 2 evidence and demo](../docs/evidence/applicability-matrix.md).

@@ -6,10 +6,13 @@ describe("Irqah parcel resolution", () => {
   const parcels = irqahDataset.parcels;
 
   it("resolves a map click and an Arabic-digit search to the same parcel", () => {
-    const click = resolveSite({ kind: "point", lon: 46.5824, lat: 24.6842 }, parcels);
+    const click = resolveSite({ kind: "point", lon: 46.57410, lat: 24.68990 }, parcels);
     const search = resolveSite({ kind: "plan-parcel", planNumber: "٣١٦٤", parcelNumber: "١٩٣" }, parcels);
     expect(click.outcome).toBe("match");
     expect(click.matches).toEqual(search.matches);
+    expect(search.matches[0].id).toBe("318872");
+    expect(search.matches[0].geometry).toBeNull();
+    expect(resolveSite({ kind: "point", lon: 46.57411, lat: 24.68990 }, parcels).outcome).toBe("none");
   });
 
   it("preserves leading zeroes and exposes missing fields", () => {

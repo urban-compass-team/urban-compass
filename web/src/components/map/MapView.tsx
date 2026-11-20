@@ -73,6 +73,7 @@ export default function MapView({
       };
     }
 
+    const siteMarkers: Marker[] = [];
     let loaded = false;
     map.addControl(new NavigationControl({ showCompass: false }), "top-left");
     map.on("load", () => {
@@ -85,9 +86,9 @@ export default function MapView({
       if (parcels) {
         map.addSource("land-parcels", { type: "geojson", data: {
           type: "FeatureCollection",
-          features: parcels.map(({ id, status, geometry }) => ({
-            type: "Feature", geometry, properties: { id, status },
-          })),
+          features: parcels.flatMap(({ id, status, geometry }) => geometry ? [{
+            type: "Feature" as const, geometry, properties: { id, status },
+          }] : []),
         } });
         map.addLayer({ id: "land-parcels", type: "fill", source: "land-parcels",
           paint: { "fill-color": ["case", ["==", ["get", "status"], "demo"], "#b7791f", "#2f6b55"],
@@ -95,6 +96,20 @@ export default function MapView({
         map.addLayer({ id: "active-parcel", type: "line", source: "land-parcels",
           filter: ["==", ["get", "id"], ""],
           paint: { "line-color": "#1b3f33", "line-width": 4 } });
+      }
+      for (const parcel of parcels ?? []) {
+        if (parcel.geometry || !parcel.referencePoint) continue;
+        const { longitude, latitude } = parcel.referencePoint;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "rounded-full border-2 border-white bg-brand-700 px-3 py-1 font-bold text-white shadow";
+        button.textContent = parcel.parcelNumber;
+        button.setAttribute("aria-label", "اختيار القطعة " + parcel.parcelNumber);
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          onSelectRef.current(toSelectedLocation({ lng: longitude, lat: latitude }));
+        });
+        siteMarkers.push(new Marker({ element: button }).setLngLat([longitude, latitude]).addTo(map));
       }
       setStatus("ready");
     });
@@ -115,6 +130,7 @@ export default function MapView({
     return () => {
       markerRef.current = null;
       mapRef.current = null;
+      for (const siteMarker of siteMarkers) siteMarker.remove();
       map.remove();
     };
   }, [attempt, boundary, center, parcels, zoom]);
@@ -126,6 +142,11 @@ export default function MapView({
     if (!activeParcel || !focusParcel) return;
 
     const geometry = activeParcel.geometry;
+    if (!geometry) {
+      const point = activeParcel.referencePoint;
+      if (point) map.easeTo({ center: [point.longitude, point.latitude], zoom: 17 });
+      return;
+    }
     const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
     const bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const polygon of polygons) {
