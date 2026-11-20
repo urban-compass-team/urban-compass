@@ -1,0 +1,100 @@
+{
+  "agent": "regulatory-governance-impact",
+  "mode": "deterministic",
+  "evidenceStatus": "unverified",
+  "summaryAr": "مقارنة بين سجلات إصدارات تحتاج إلى تحقق.",
+  "before": {
+    "id": "wadi-hanifa-t31",
+    "title": "الكود العمراني لمنطقة وادي حنيفة — T3.1 فلل (كبيرة)",
+    "issuer": "الهيئة الملكية لمدينة الرياض",
+    "edition": {
+      "id": "wadi-hanifa-t31-2021-v2.0",
+      "label": "2.0 (2021)",
+      "effectiveDate": null,
+      "status": "verified",
+      "provenance": {
+        "label": "2.0 (2021)",
+        "kind": "official",
+        "url": "https://mobapps.alriyadh.gov.sa/Documents/BuildingCodes/T3.1%20v2.2.pdf",
+        "disclosure": "public"
+      }
+    }
+  },
+  "after": {
+    "id": "wadi-hanifa-t31",
+    "title": "الكود العمراني لمنطقة وادي حنيفة — T3.1 فلل (كبيرة)",
+    "issuer": "الهيئة الملكية لمدينة الرياض",
+    "edition": {
+      "id": "wadi-hanifa-t31-2024-v3.0",
+      "label": "3.0 (2024)",
+      "effectiveDate": null,
+      "status": "verified",
+      "provenance": {
+        "label": "3.0 (2024)",
+        "kind": "official",
+        "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf",
+        "disclosure": "public"
+      }
+    }
+  },
+  "changes": [
+    {
+      "key": "upper-annex-area",
+      "kind": "modified",
+      "before": {
+        "id": "wadi-hanifa-t31-2021-v2.0-upper-annex-area",
+        "source": {
+          "documentId": "wadi-hanifa-t31",
+          "editionId": "wadi-hanifa-t31-2021-v2.0"
+        },
+        "locator": {
+          "printedPage": 9,
+          "pdfPage": null,
+          "section": "اشتراطات التطوير وضوابط البناء"
+        },
+        "summary": "نسبة البناء في الملحق العلوي لا تتجاوز 50% من مساحة السطح.",
+        "status": "verified",
+        "provenance": {
+          "label": "2.0 (2021)",
+          "kind": "official",
+          "url": "https://mobapps.alriyadh.gov.sa/Documents/BuildingCodes/T3.1%20v2.2.pdf",
+          "disclosure": "public"
+        }
+      },
+      "after": {
+        "id": "wadi-hanifa-t31-2024-v3.0-upper-annex-area",
+        "source": {
+          "documentId": "wadi-hanifa-t31",
+          "editionId": "wadi-hanifa-t31-2024-v3.0"
+        },
+        "locator": {
+          "printedPage": 9,
+          "pdfPage": 9,
+          "section": "اشتراطات التطوير وضوابط البناء"
+        },
+        "summary": "نسبة البناء في الملحق العلوي لا تتجاوز 50% من مساحة الدور الأرضي.",
+        "status": "verified",
+        "provenance": {
+          "label": "3.0 (2024)",
+          "kind": "official",
+          "url": "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T3.1-2.pdf#page=9",
+          "disclosure": "public"
+        }
+      }
+    }
+  ],
+  "impacts": [
+    {
+      "projectId": "irqah-318872",
+      "status": "possible",
+      "clauseKeys": [
+        "upper-annex-area"
+      ],
+      "possibleClauseKeys": [
+        "upper-annex-area"
+      ],
+      "evidenceClauseIds": [],
+      "explanationAr": "الأثر محتمل. يلزم إثبات انطباق البنود المتغيرة على المشروع."
+    }
+  ]
+}
