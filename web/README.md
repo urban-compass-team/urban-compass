@@ -46,12 +46,6 @@ npm run build      # production build
 ## Structure
 
 ```
-
-## Asset 01 runtime demo
-
-`/asset-01` is an isolated React Three Fiber integration check for the Modern Modular Commercial Building. It loads the authored GLB from `public/`, then rebuilds its floor stack from the `FLOOR_MODULE` slice at the manifest's 3.2 m spacing. The roof is positioned at `floorCount × 3.2 m`; the complete GLB is never globally stretched.
-
-The DEMO control supports two to four floors, orbit, and zoom. It is illustrative only and intentionally contains no planning or regulatory logic. The export contains one legacy `UrbanCompass_Test` node, which the runtime deliberately excludes; it should be removed from the source export in a future asset-cleanup pass.
 src/
   app/                    layout (lang="ar" dir="rtl", Arabic font), page, global theme tokens
   components/
@@ -66,6 +60,12 @@ src/
 
 Tests sit next to the code (`*.test.ts(x)`). MapLibre is replaced with a small fake in tests
 because jsdom has no WebGL.
+
+## Asset 01 runtime demo
+
+`/asset-01` is an isolated React Three Fiber integration check for the Modern Modular Commercial Building. It loads the authored GLB from `public/`, then rebuilds its floor stack from the `FLOOR_MODULE` slice at the manifest's 3.2 m spacing. The roof is positioned at `floorCount × 3.2 m`; the complete GLB is never globally stretched.
+
+The DEMO control supports two to four floors, orbit, and zoom. Changing the floor count keeps the current orbit/zoom vector while shifting the framing centre. The clean editable source is tracked at `assets/asset-01/`; its exported GLB has no legacy test nodes. The demo remains illustrative and intentionally contains no planning or regulatory logic.
 
 ## Implementation notes
 
@@ -82,4 +82,4 @@ because jsdom has no WebGL.
 
 - The initial viewport centre is approximate and only positions the map.
 - Depends on the public OpenFreeMap service being reachable; there is no offline fallback.
-- No parcel, zoning, regulation, AI, 3D, authentication, or deployment features (out of scope).
+- No parcel, zoning, regulation, AI, authentication, or deployment features are implemented. Asset 01 is an isolated 3D integration demo, not a planning engine.

@@ -1,10 +1,20 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { REQUIRED_ASSET_01_NODES } from "./asset-01-runtime";
+import { FORBIDDEN_ASSET_01_NODES, REQUIRED_ASSET_01_NODES } from "./asset-01-runtime";
 
-type GltfNode = { name?: string; scale?: [number, number, number]; translation?: [number, number, number] };
-type GltfDocument = { nodes: GltfNode[]; materials: unknown[]; meshes: unknown[] };
+type GltfNode = {
+  children?: number[];
+  name?: string;
+  scale?: [number, number, number];
+  translation?: [number, number, number];
+};
+type GltfDocument = {
+  nodes: GltfNode[];
+  materials: unknown[];
+  meshes: unknown[];
+  scenes: Array<{ nodes?: number[] }>;
+};
 
 function readGlbJson() {
   const file = resolve(process.cwd(), "public/urban_compass_asset_01_modular_commercial.glb");
@@ -14,13 +24,18 @@ function readGlbJson() {
 }
 
 describe("Asset 01 GLB contract", () => {
-  it("contains the separately named runtime components and authored materials", () => {
+  it("contains a clean, flat Asset 01 hierarchy with unit local transforms", () => {
     const gltf = readGlbJson();
     const names = new Set(gltf.nodes.map((node) => node.name));
 
     expect([...REQUIRED_ASSET_01_NODES].every((name) => names.has(name))).toBe(true);
-    expect(gltf.meshes).toHaveLength(15);
+    expect(FORBIDDEN_ASSET_01_NODES.some((name) => names.has(name))).toBe(false);
+    expect(gltf.meshes).toHaveLength(14);
     expect(gltf.materials).toHaveLength(5);
+    expect(gltf.nodes).toHaveLength(105);
+    expect(gltf.scenes).toHaveLength(1);
+    expect(gltf.scenes[0].nodes).toHaveLength(105);
+    expect(gltf.nodes.every((node) => node.children === undefined)).toBe(true);
 
     const byName = (name: string) => gltf.nodes.find((node) => node.name === name)!;
     // glTF is Y-up: these are the Blender Z elevations exported from Asset 01.

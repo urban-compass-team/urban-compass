@@ -8,7 +8,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
   ASSET_01_GLB_PATH,
   createAsset01RuntimeBuilding,
+  FLOOR_HEIGHT_METERS,
 } from "@/lib/asset-01-runtime";
+import { preserveOrbitOnFloorChange } from "@/lib/asset-01-camera";
 
 type Asset01CanvasProps = {
   floorCount: number;
@@ -17,9 +19,11 @@ type Asset01CanvasProps = {
 function CameraControls({ floorCount }: Asset01CanvasProps) {
   const { camera, gl } = useThree();
   const controlsRef = useRef<OrbitControls | null>(null);
+  const initialFloorCount = useRef(floorCount);
+  const previousFloorCount = useRef(floorCount);
 
   useEffect(() => {
-    const targetY = (floorCount * 3.2) / 2;
+    const targetY = (initialFloorCount.current * FLOOR_HEIGHT_METERS) / 2;
     const controls = new OrbitControls(camera, gl.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -31,7 +35,17 @@ function CameraControls({ floorCount }: Asset01CanvasProps) {
     controls.update();
     controlsRef.current = controls;
     return () => controls.dispose();
-  }, [camera, floorCount, gl]);
+  }, [camera, gl]);
+
+  useEffect(() => {
+    const controls = controlsRef.current;
+    if (!controls || previousFloorCount.current === floorCount) return;
+
+    // Shift the framing centre only; preserve the user's orbit and zoom vector.
+    preserveOrbitOnFloorChange(camera, controls.target, previousFloorCount.current, floorCount);
+    previousFloorCount.current = floorCount;
+    controls.update();
+  }, [camera, floorCount]);
 
   useFrame(() => controlsRef.current?.update());
   return null;

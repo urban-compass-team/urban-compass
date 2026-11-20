@@ -14,18 +14,18 @@ export const REQUIRED_ASSET_01_NODES = [
   "ENTRANCE_MODULE",
 ] as const;
 
-// This node is a Blender test object that was exported alongside Asset 01. It is
-// deliberately omitted at runtime; the component allowlist below remains intact.
-export const EXCLUDED_ASSET_01_NODES = new Set(["UrbanCompass_Test"]);
+export const FORBIDDEN_ASSET_01_NODES = ["UrbanCompass_Test"] as const;
 
 type AssetManifest = {
-  illustrative_building: {
-    floor_height_m: number;
-  };
-  components: Array<{
-    name: string;
-    dimensions_m: [number, number, number];
-  }>;
+  illustrative_building: { floor_height_m: number };
+  components: Array<{ name: string; dimensions_m: [number, number, number] }>;
+};
+
+type MeshNode = {
+  source: THREE.Mesh;
+  worldPosition: THREE.Vector3;
+  worldQuaternion: THREE.Quaternion;
+  worldScale: THREE.Vector3;
 };
 
 const manifest = manifestData as unknown as AssetManifest;
@@ -65,70 +65,96 @@ export function getFloorConfiguration(floorCount: number): FloorConfiguration {
   };
 }
 
-function meshNodes(scene: THREE.Object3D) {
-  const nodes: THREE.Mesh[] = [];
+/**
+ * Extracts mesh nodes with their world transforms. This lets a future authored GLB
+ * safely use grouping nodes: runtime slicing never assumes mesh local positions.
+ */
+function meshNodes(scene: THREE.Object3D): MeshNode[] {
+  scene.updateWorldMatrix(true, true);
+  const nodes: MeshNode[] = [];
   scene.traverse((node) => {
-    if (node instanceof THREE.Mesh && !EXCLUDED_ASSET_01_NODES.has(node.name)) nodes.push(node);
+    if (!(node instanceof THREE.Mesh)) return;
+    const worldPosition = new THREE.Vector3();
+    const worldQuaternion = new THREE.Quaternion();
+    const worldScale = new THREE.Vector3();
+    node.matrixWorld.decompose(worldPosition, worldQuaternion, worldScale);
+    nodes.push({ source: node, worldPosition, worldQuaternion, worldScale });
   });
   return nodes;
 }
 
 /** Verifies the authored node contract before any floor modules are instanced. */
 export function assertAsset01NodeContract(scene: THREE.Object3D) {
-  const names = new Set(meshNodes(scene).map((node) => node.name));
+  const names = new Set(meshNodes(scene).map(({ source }) => source.name));
   const missing = REQUIRED_ASSET_01_NODES.filter((name) => !names.has(name));
+  const forbidden = FORBIDDEN_ASSET_01_NODES.filter((name) => names.has(name));
   if (missing.length > 0) {
     throw new Error(`Asset 01 is missing required node(s): ${missing.join(", ")}.`);
   }
+  if (forbidden.length > 0) {
+    throw new Error(`Asset 01 contains forbidden node(s): ${forbidden.join(", ")}.`);
+  }
 }
 
-function cloneForRuntime(source: THREE.Mesh, instanceName: string, yOffset = 0) {
-  // Object3D.clone() retains references to the source geometry and material: floors
-  // are independently positioned without needlessly duplicating GPU geometry.
-  const clone = source.clone(false);
-  clone.name = `${source.name}__${instanceName}`;
+function cloneForRuntime(node: MeshNode, instanceName: string, yOffset = 0) {
+  // Object3D.clone() retains source geometry/material references: independently
+  // positioned floors do not create duplicate GPU meshes or materials.
+  const clone = node.source.clone(false);
+  clone.name = `${node.source.name}__${instanceName}`;
+  clone.position.copy(node.worldPosition);
   clone.position.y += yOffset;
-  clone.userData.sourceNode = source.name;
+  clone.quaternion.copy(node.worldQuaternion);
+  clone.scale.copy(node.worldScale);
+  clone.userData.sourceNode = node.source.name;
   return clone;
 }
 
 /**
  * Builds a new scene graph from the authored GLB without globally scaling it.
- * The file's glTF conversion is Y-up, so Blender's Z elevation becomes Y here.
+ * World transforms are flattened into the runtime nodes, making slice placement
+ * robust to parent groups in the imported asset hierarchy.
  */
 export function createAsset01RuntimeBuilding(sourceScene: THREE.Object3D, floorCount: number) {
   assertAsset01NodeContract(sourceScene);
 
   const configuration = getFloorConfiguration(floorCount);
   const nodes = meshNodes(sourceScene);
-  const floorHeight = FLOOR_HEIGHT_METERS;
   const building = new THREE.Group();
   building.name = `URBAN_COMPASS_ASSET_01_${floorCount}F`;
 
-  const roof = nodes.find((node) => node.name === "ROOF_MODULE");
-  if (!roof) throw new Error("Asset 01 is missing ROOF_MODULE.");
+  const groundFloor = nodes.find(({ source }) => source.name === "GROUND_FLOOR");
+  const floorModule = nodes.find(({ source }) => source.name === "FLOOR_MODULE");
+  const roof = nodes.find(({ source }) => source.name === "ROOF_MODULE");
+  if (!groundFloor || !floorModule || !roof) {
+    throw new Error("Asset 01 floor or roof component is missing.");
+  }
+
+  const groundBottom = groundFloor.worldPosition.y - componentDimensions("GROUND_FLOOR")[2] / 2;
+  const templateStart = floorModule.worldPosition.y;
+  const templateEnd = templateStart + FLOOR_HEIGHT_METERS;
 
   // Keep the authored ground-floor facade, windows, and entrance as-is.
   const groundNodes = nodes.filter(
-    (node) => node.name !== "ROOF_MODULE" && node.position.y < floorHeight,
+    ({ source, worldPosition }) => source.name !== "ROOF_MODULE" && worldPosition.y < templateStart,
   );
   groundNodes.forEach((node) => building.add(cloneForRuntime(node, "ground")));
 
   // The authored second-floor slice is the reusable floor module template.
   const floorTemplate = nodes.filter(
-    (node) => node.position.y >= floorHeight && node.position.y < floorHeight * 2,
+    ({ worldPosition }) => worldPosition.y >= templateStart && worldPosition.y < templateEnd,
   );
-  if (!floorTemplate.some((node) => node.name === "FLOOR_MODULE")) {
+  if (!floorTemplate.some(({ source }) => source.name === "FLOOR_MODULE")) {
     throw new Error("Asset 01 has no reusable FLOOR_MODULE slice.");
   }
 
   configuration.upperFloorElevations.forEach((elevation, index) => {
-    const offset = elevation - floorHeight;
+    const targetElevation = groundBottom + elevation;
+    const offset = targetElevation - templateStart;
     floorTemplate.forEach((node) => building.add(cloneForRuntime(node, `floor-${index + 2}`, offset)));
   });
 
-  const roofClone = cloneForRuntime(roof, "roof", configuration.roofCenter - roof.position.y);
-  building.add(roofClone);
+  const roofTargetCenter = groundBottom + configuration.roofCenter;
+  building.add(cloneForRuntime(roof, "roof", roofTargetCenter - roof.worldPosition.y));
 
   return building;
 }
