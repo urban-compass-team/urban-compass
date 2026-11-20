@@ -43,6 +43,10 @@ npm test           # Vitest + React Testing Library (jsdom)
 npm run build      # production build
 ```
 
+GitHub Actions runs the same four checks on every pull request and on pushes to `main`
+(`.github/workflows/ci.yml`, Node 22). Every check runs even when an earlier one fails, so a PR
+shows all problems at once.
+
 ## Structure
 
 ```
