@@ -53,8 +53,11 @@ export const applicabilityResultSchema = z.strictObject({
   status: statusSchema,
   missingEvidence: z.array(identifierSchema),
   provenance: provenanceSchema.nullable(),
-}).refine(({ spatial, method, status, provenance, editionId }) =>
-  evidenceSupports(status, provenance) &&
+  parcelProvenance: provenanceSchema.nullable().optional(),
+}).refine(({ spatial, method, status, provenance, parcelProvenance, editionId }) =>
+  (evidenceSupports(status, provenance) ||
+    (status === "demo" && parcelProvenance?.kind === "demo")) &&
+  (status !== "verified" || parcelProvenance === undefined || parcelProvenance?.kind === "official") &&
   (method !== "none" || spatial === "unknown") &&
   (status !== "verified" || (spatial !== "unknown" && editionId !== null)));
 
