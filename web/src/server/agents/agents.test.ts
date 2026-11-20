@@ -78,6 +78,8 @@ describe("Urban Compliance Agent", () => {
     expect(result.citations).toHaveLength(1);
     expect(result.citations[0]).toMatchObject({ verification: "verified", applicability: "potential" });
     expect(result.conflicts[0]).toMatchObject({ finalDeterminationPending: true, citations: [expect.objectContaining({ clauseId: "a@2025" })] });
+    expect(result.conflicts[0].explanationAr).toContain("الإحالة المرفقة هي المتاحة للنشر.");
+    expect(result.conflicts[0].referral).toBeUndefined();
     expect(JSON.stringify(result)).not.toContain("PRIVATE");
   });
 
@@ -99,7 +101,7 @@ describe("Urban Compliance Agent", () => {
     const model = vi.fn(async () => "gaps");
     const result = await createUrbanComplianceAgent(model)({ analysis: irqa, question: "وش وضعها؟" });
     expect(result).toMatchObject({ mode: "llm-assisted", topic: "gaps", citations: [] });
-    expect(model).toHaveBeenCalledExactlyOnceWith("وش وضعها؟");
+    expect(model).toHaveBeenCalledExactlyOnceWith("وش وضعها؟", expect.any(AbortSignal));
     const broken = createUrbanComplianceAgent(async () => { throw new Error("offline"); });
     expect(await broken({ analysis: irqa, question: "وش وضعها؟" })).toMatchObject({ mode: "deterministic", topic: "overview" });
     const fabricated = createUrbanComplianceAgent(async () => "invented statute and 99m setback");
@@ -124,8 +126,16 @@ describe("Regulatory Governance & Impact Agent", () => {
     expect(result.changes.map(({ key, kind }) => [key, kind])).toEqual([["a", "modified"], ["b", "removed"], ["c", "added"]]);
     expect(result.impacts).toMatchObject([
       { projectId: "irqah-193", status: "possible", evidenceClauseIds: [] },
-      { projectId: "project-1", status: "confirmed", evidenceClauseIds: ["a@2025", "b@2025"] },
+      { projectId: "project-1", status: "confirmed", evidenceClauseIds: ["a@2025", "b@2025"], possibleClauseKeys: ["c"] },
     ]);
+  });
+
+  it("keeps edition-scoped impact possible when the project citation content differs", async () => {
+    const project: SiteAnalysis = { ...verified, clauses: verified.clauses.map((record) => ({
+      ...record, locator: { ...record.locator, printedPage: 18 },
+    })) };
+    const result = await reviewer().compareEditions({ ...comparison, projects: [project] });
+    expect(result.impacts[0]).toMatchObject({ status: "possible", possibleClauseKeys: ["a", "b", "c"], evidenceClauseIds: [] });
   });
 
   it("rejects identical, mismatched and incorrectly linked editions", async () => {
