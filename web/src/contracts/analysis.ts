@@ -11,6 +11,9 @@ export const designFindingSchema = z.strictObject({
 
 export const siteAnalysisSchema = z.strictObject({
   projectId: identifierSchema.optional(),
+  intendedUse: identifierSchema.optional(),
+  landUsePermissibility: z.literal("unknown").optional(),
+  applicableClauseIds: z.array(identifierSchema).optional(),
   site: siteResolutionSchema,
   guides: z.array(applicabilityResultSchema),
   documents: z.array(sourceDocumentSchema),
@@ -75,6 +78,9 @@ export const siteAnalysisSchema = z.strictObject({
           relationship.status === "verified" && !linked.every(verifiedForSite))) {
       reject("relationships", "Relationships require cited clauses and official conflicts require verified site evidence");
     }
+  }
+  if (analysis.applicableClauseIds?.some((id) => !clauses.some((clause) => clause.id === id && verifiedForSite(clause)))) {
+    reject("applicableClauseIds", "Applicable clauses require verified site evidence");
   }
   if (designFindings.some(({ clauseId, kind }) =>
     !clauses.some((clause) => clause.id === clauseId && (kind !== "non-compliant" || verifiedForSite(clause))))) {
