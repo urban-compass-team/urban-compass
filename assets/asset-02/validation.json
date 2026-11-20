@@ -1,0 +1,89 @@
+{
+  "asset_objects": 470,
+  "mesh_objects": 434,
+  "assembly_nodes": 36,
+  "unique_mesh_datablocks": 137,
+  "evaluated_triangles": 5208,
+  "gltf_nodes": 470,
+  "gltf_meshes": 137,
+  "gltf_materials": 7,
+  "glb_bytes": 225008,
+  "glb_sha256": "0b854a70bcdeb6426ccf13eca586de171cd423de4ef1074eb99b1c37ae92eb00",
+  "required_components_present": [
+    "GROUND_SLAB",
+    "GROUND_FLOOR_ENVELOPE",
+    "UPPER_FLOOR_MODULE",
+    "ROOF_MODULE",
+    "ANNEX_MODULE",
+    "COURTYARD_MODULE",
+    "ENTRANCE_MODULE",
+    "WINDOW_MODULE",
+    "FACADE_PANEL",
+    "PRIVACY_SCREEN",
+    "GARAGE_MODULE"
+  ],
+  "unit_scales": true,
+  "closed_outward_leaf_meshes": true,
+  "core_wall_plate_objects_checked": 181,
+  "core_wall_plate_overlaps": [],
+  "coincident_duplicate_meshes": 0,
+  "courtyard_plate_volume_passed": true,
+  "roundtrip_hierarchy_and_world_bounds_passed": true,
+  "roundtrip_max_matrix_error": 2.384185791015625e-07,
+  "tests": [
+    {
+      "configuration": "two floors + annex + open courtyard",
+      "passed": true,
+      "courtyard_vertical_ray_heights_m": [
+        0.07999900728464127,
+        0.3999979496002197,
+        0.08000091463327408,
+        0.08000091463327408,
+        0.08000091463327408,
+        0.08000091463327408,
+        0.08000091463327408,
+        0.39999985694885254,
+        0.08000091463327408
+      ],
+      "roof_underside_m": 6.4
+    },
+    {
+      "configuration": "two floors without annex",
+      "passed": true,
+      "visible_asset_mesh_objects": 401
+    },
+    {
+      "configuration": "UPPER_FLOOR_MODULE moved independently and restored",
+      "passed": true,
+      "delta_m": [
+        0.0,
+        0.0,
+        0.6000000238418579
+      ]
+    },
+    {
+      "configuration": "ROOF_MODULE moved independently and restored",
+      "passed": true,
+      "delta_m": [
+        0.0,
+        0.0,
+        1.100000023841858
+      ]
+    },
+    {
+      "configuration": "two floors without courtyard (procedurally rebuilt)",
+      "passed": true,
+      "roof_vertical_ray_heights_m": [
+        6.619998931884766,
+        6.619998931884766,
+        6.619998931884766,
+        6.619998931884766,
+        6.620000839233398,
+        6.620000839233398,
+        6.619998931884766,
+        6.619998931884766,
+        6.619999885559082
+      ]
+    }
+  ]
+}
