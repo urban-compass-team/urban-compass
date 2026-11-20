@@ -46,6 +46,12 @@ npm run build      # production build
 ## Structure
 
 ```
+
+## Asset 01 runtime demo
+
+`/asset-01` is an isolated React Three Fiber integration check for the Modern Modular Commercial Building. It loads the authored GLB from `public/`, then rebuilds its floor stack from the `FLOOR_MODULE` slice at the manifest's 3.2 m spacing. The roof is positioned at `floorCount × 3.2 m`; the complete GLB is never globally stretched.
+
+The DEMO control supports two to four floors, orbit, and zoom. It is illustrative only and intentionally contains no planning or regulatory logic. The export contains one legacy `UrbanCompass_Test` node, which the runtime deliberately excludes; it should be removed from the source export in a future asset-cleanup pass.
 src/
   app/                    layout (lang="ar" dir="rtl", Arabic font), page, global theme tokens
   components/
