@@ -26,3 +26,9 @@ Find candidate guides using Track 2's scope records. Evaluate the parcel polygon
 | All dependencies return identical evidence on two runs | Identical validated SiteAnalysis |
 
 Compose the production parcel resolution, guide assessments, and Track 3 retrieval/relationships in a deterministic function. Validate the assembled output and derive the evidence summary from its independent dimensions. Retain unresolved gaps for Arabic UI disclosure. Keep model calls out of this flow.
+
+### T4.3 spatial tools
+
+The tools use JSTS topology checks on local WGS84 longitude/latitude coordinates. They report spatial relationships without calculating an area or a legal determination. Edge-only and corner-only contact have zero shared interior area and return `outside`. A fully covered parcel can touch the guide boundary and still return `inside`. Holes and valid MultiPolygon components are respected. Missing, invalid or unsupported geometries produce `unknown`, as do unknown or contradictory official scope records. A usable partial official scope can yield a tentative geometric result with `partial` verification.
+
+The provisional parcel contract has one provenance record. Producers must use it for the parcel identity and associated boundary when supplying verified geometry, or downgrade the evidence. The result preserves parcel and coverage provenance independently. Verified spatial results describe geography only. Document currency, usage, exceptions and precedence require separate evidence. Candidate selection excludes only verified spatial exclusions and retains uncertain and demo coverage records for review.
