@@ -12,6 +12,10 @@ The project documentation is organised as follows:
 
 Source-of-truth priority for **project requirements** is defined in the repository's `CLAUDE.md`; it is not a precedence rule between planning regulations.
 
+## Official regulatory sources
+
+[Official regulatory sources for Riyadh](references/official-regulatory-sources.md) lists regulations, planning guides and services by authority.
+
 ## Source handling
 
 Read `docs/references/README.md` before citing any extracted text. Machine-readable extracts are for indexing and search, not layout-faithful copies of PDFs or Word documents. Check source pages/tables and revisions when a decision hinges on wording or spatial applicability.
