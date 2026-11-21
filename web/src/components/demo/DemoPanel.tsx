@@ -24,6 +24,7 @@ export type DemoPanelProps = {
   onToggle3D: () => void;
   showVilla: boolean;
   onToggleVilla: () => void;
+  onOpenVillaModal: () => void;
   onGoToParcel: () => void;
   onViewScopes: () => void;
 };
@@ -158,6 +159,7 @@ export function DemoPanel({
   onToggle3D,
   showVilla,
   onToggleVilla,
+  onOpenVillaModal,
   onGoToParcel,
   onViewScopes,
 }: DemoPanelProps) {
@@ -428,6 +430,19 @@ export function DemoPanel({
               )}
             </section>
           )}
+
+          <section aria-labelledby="villa-popup-title" className="flex flex-col gap-2">
+            <h2 id="villa-popup-title" className="sr-only">
+              {ar.demo.villaModalTitle}
+            </h2>
+            <button
+              type="button"
+              onClick={onOpenVillaModal}
+              className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            >
+              {ar.demo.openVillaModal}
+            </button>
+          </section>
 
           <ExplainBox activity={activity} />
         </div>
