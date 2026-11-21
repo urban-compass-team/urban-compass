@@ -9,7 +9,7 @@
  * deterministic Arabic summary, so the demo works offline too.
  */
 import { z } from "zod";
-import { demoAgentContext, demoActivities } from "@/data/spatialIdentityDemo";
+import { demoAgentContext } from "@/data/spatialIdentityDemo";
 
 const requestSchema = z.strictObject({
   activity: z.enum(["residential", "restaurant"]),
@@ -21,6 +21,10 @@ const requestSchema = z.strictObject({
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 5;
 const MAX_PER_INSTANCE_PER_DAY = 300;
+// Cap the tracked addresses so a scanner cannot grow the Map without bound on
+// a long-lived server. When the cap is hit, expired entries are dropped first;
+// if the Map is still full the request is refused (fail closed under a flood).
+const MAX_TRACKED_IPS = 2_000;
 const recentByIp = new Map<string, number[]>();
 let dayStamp = "";
 let dayCount = 0;
@@ -39,6 +43,12 @@ function allowRequest(ip: string, now: number): boolean {
     dayCount = 0;
   }
   if (dayCount >= MAX_PER_INSTANCE_PER_DAY) return false;
+  if (!recentByIp.has(ip) && recentByIp.size >= MAX_TRACKED_IPS) {
+    for (const [key, stamps] of recentByIp) {
+      if (now - (stamps[stamps.length - 1] ?? 0) >= WINDOW_MS) recentByIp.delete(key);
+    }
+    if (recentByIp.size >= MAX_TRACKED_IPS) return false;
+  }
   const recent = (recentByIp.get(ip) ?? []).filter((at) => now - at < WINDOW_MS);
   if (recent.length >= MAX_PER_WINDOW) {
     recentByIp.set(ip, recent);
@@ -93,11 +103,11 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  if (!demoActivities.some(({ id }) => id === parsed.activity)) {
-    return Response.json({ error: "نشاط غير معروف." }, { status: 400 });
-  }
-
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  // Use the LAST x-forwarded-for entry: proxies append the address they saw,
+  // so the last value is the one our own proxy wrote, while the first can be
+  // prepended freely by the client to dodge a per-address limit.
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").map((part) => part.trim()).filter(Boolean);
+  const ip = forwarded?.[forwarded.length - 1] || "local";
   if (!allowRequest(ip, Date.now())) {
     return Response.json(
       { error: "تم تجاوز حد الطلبات المسموح به في هذا العرض التوضيحي. حاول لاحقًا." },

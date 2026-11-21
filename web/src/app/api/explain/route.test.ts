@@ -83,4 +83,13 @@ describe("POST /api/explain", () => {
     // A different address is still served.
     expect((await post(question, "198.51.100.9")).status).toBe(200);
   });
+
+  it("keys the limit on the last forwarded address, ignoring spoofable prefixes", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    for (let i = 0; i < 5; i += 1) {
+      expect((await post(question, `10.9.9.${i}, 203.0.113.50`)).status).toBe(200);
+    }
+    // A fresh random prefix must NOT buy a fresh rate-limit bucket.
+    expect((await post(question, "10.1.2.3, 203.0.113.50")).status).toBe(429);
+  });
 });

@@ -1,14 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import type { SelectedLocation } from "@/lib/coordinates";
 import { ringContains, type Ring } from "@/lib/demoGeometry";
 import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
-
-type ActivityId = "residential" | "restaurant";
 
 /**
  * Public demo shell: synthetic overlapping scopes + one DEMO parcel.
@@ -18,7 +17,7 @@ type ActivityId = "residential" | "restaurant";
 export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [selection, setSelection] = useState<DemoSelectionState>(null);
   const [location, setLocation] = useState<SelectedLocation | null>(null);
-  const [activity, setActivity] = useState<ActivityId>("residential");
+  const [activity, setActivity] = useState<DemoActivityId>("residential");
   const [show3D, setShow3D] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
 
@@ -47,7 +46,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   };
 
   return (
-    <div className="flex h-dvh flex-col-reverse md:flex-row">
+    // `fixed inset-0`: the demo owns the whole viewport and its panels scroll
+    // internally, so none of its (clipped) content can ever create page-level
+    // scroll via wheel chaining — without locking scrolling for other routes.
+    <div className="fixed inset-0 flex flex-col-reverse md:flex-row">
       <div className="h-[48dvh] shrink-0 border-t border-line md:h-full md:w-[26rem] md:border-t-0 md:border-e">
         <DemoPanel
           model={model}

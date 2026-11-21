@@ -59,7 +59,8 @@ export type EdgeSetback = { edge: number; metres: number };
 /**
  * Inset a CONVEX closed ring by per-edge setbacks (metres). Edge `i` runs from
  * vertex `i` to vertex `i + 1`. Edges without an entry keep their position.
- * Returns the inset ring, or null when the setbacks leave no interior.
+ * Returns the inset ring, or null when the ring is not strictly convex
+ * (including collinear vertices) or the setbacks leave no interior.
  */
 export function insetConvexRing(ring: Ring, setbacks: EdgeSetback[]): Ring | null {
   const projection = projectionAround(ring[0]);
@@ -67,6 +68,16 @@ export function insetConvexRing(ring: Ring, setbacks: EdgeSetback[]): Ring | nul
   const clockwise = signedArea([...points, points[0]]) < 0;
   if (clockwise) points = points.reverse();
   const edgeCount = points.length;
+
+  // Enforce the convex contract: a concave ring would make non-adjacent offset
+  // edges intersect and silently produce a self-intersecting "inset".
+  for (let i = 0; i < edgeCount; i += 1) {
+    const a = points[i];
+    const b = points[(i + 1) % edgeCount];
+    const c = points[(i + 2) % edgeCount];
+    const turn = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (turn <= 0) return null;
+  }
   // Reversing the open vertex list maps the caller's edge `e` to edge (n-2-e) mod n.
   const metresByEdge = new Map(setbacks.map(({ edge, metres }) => {
     const index = clockwise ? (((edgeCount - 2 - edge) % edgeCount) + edgeCount) % edgeCount : edge;

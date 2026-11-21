@@ -102,6 +102,15 @@ describe("DemoExplorer", () => {
     expect(screen.getByText(/اختيار النشاط لا يعني السماح به/)).toBeTruthy();
   });
 
+  it("offers no 3D view at all when the model has no envelope to draw", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={{ ...model, envelope: null }} />);
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    expect(screen.getByText("DEMO-P001")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /ثلاثية الأبعاد/ })).toBeNull();
+  });
+
   it("toggles the illustrative 3D envelope with a tilted camera and a massing disclaimer", async () => {
     const user = userEvent.setup();
     renderExplorer();

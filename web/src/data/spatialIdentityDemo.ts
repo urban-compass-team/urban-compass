@@ -51,11 +51,8 @@ export const demoProvenance: Provenance = {
   disclosure: "public",
 };
 
-export type DemoActivityId = "residential" | "restaurant";
-export const demoActivities: { id: DemoActivityId; labelAr: string }[] = [
-  { id: "residential", labelAr: "مبنى سكني" },
-  { id: "restaurant", labelAr: "مطعم" },
-];
+export { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
+import { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
 
 export type DemoAuthority = {
   id: string;
@@ -162,7 +159,7 @@ export const demoParcelApproxAreaM2 = Math.round(approximateAreaM2(parcelRing));
 export type DemoClause = {
   clause: Clause;
   /** Which selected activity makes this clause a candidate. */
-  appliesTo: "all" | DemoActivityId;
+  appliesTo: ActivityScope;
   /** Candidate status explanation shown in the UI. */
   noteAr: string | null;
 };
@@ -291,7 +288,7 @@ export function assessSpatialIdentity(): ScopeAssessment[] {
 }
 
 export function clausesForActivity(activity: DemoActivityId): DemoClause[] {
-  return demoClauses.filter(({ appliesTo }) => appliesTo === "all" || appliesTo === activity);
+  return demoClauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
 }
 
 export type DemoSelection = { kind: "parcel" } | { kind: "outside" };
@@ -309,14 +306,24 @@ export type BuildingEnvelope = {
   floorsLabelAr: string;
 };
 
-/** Illustrative buildable envelope from the two demo numeric constraints. */
+/**
+ * Illustrative buildable envelope DERIVED from the demo constraints, so the
+ * rendered volume can never drift from the cited clause values.
+ */
 export function buildingEnvelope(): BuildingEnvelope | null {
-  const inset = insetConvexRing(parcelRing, [{ edge: 0, metres: 3 }]);
+  const setback = demoConstraints.find(({ kind }) => kind === "setback");
+  const height = demoConstraints.find(({ kind }) => kind === "max_height");
+  if (!setback || !height || setback.unit !== "m" || height.unit !== "m") return null;
+  const edges = setback.edgeRole === null
+    ? demoParcel.edges.map(({ index }) => index)
+    : demoParcel.edges.filter(({ role }) => role === setback.edgeRole).map(({ index }) => index);
+  if (edges.length === 0) return null;
+  const inset = insetConvexRing(parcelRing, edges.map((edge) => ({ edge, metres: setback.value })));
   if (!inset) return null;
   return {
     geometry: { type: "Polygon", coordinates: [inset] },
-    heightM: 8,
-    setbackM: 3,
+    heightM: height.value,
+    setbackM: setback.value,
     floorsLabelAr: "دوران",
   };
 }

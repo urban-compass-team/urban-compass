@@ -1,10 +1,11 @@
 import { ar } from "@/content/ar";
+import { appliesToActivity, type DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatCoordinate, type SelectedLocation } from "@/lib/coordinates";
 import { ExplainBox } from "./ExplainBox";
 import { StatusChip } from "./StatusChip";
 
-type ActivityId = "residential" | "restaurant";
+type ActivityId = DemoActivityId;
 
 export type DemoSelectionState =
   | { kind: "parcel" }
@@ -58,9 +59,7 @@ export function DemoPanel({
   onGoToParcel,
   onViewScopes,
 }: DemoPanelProps) {
-  const clauses = model.clauses.filter(
-    ({ appliesTo }) => appliesTo === "all" || appliesTo === activity,
-  );
+  const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
 
   return (
     <aside
@@ -205,22 +204,27 @@ export function DemoPanel({
               {ar.demo.activityTitle}
             </h2>
             <p className="text-xs leading-5 text-ink-muted">{ar.demo.activityBody}</p>
+            {/* Native radio inputs: arrow-key group navigation comes for free. */}
             <div role="radiogroup" aria-labelledby="activity-title" className="flex gap-2">
               {model.activities.map(({ id, labelAr }) => (
-                <button
+                <label
                   key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={activity === id}
-                  onClick={() => onActivityChange(id)}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium ring-1 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-700 ${
                     activity === id
                       ? "bg-brand-700 text-white ring-brand-700"
                       : "bg-white text-ink ring-line hover:bg-brand-50"
                   }`}
                 >
+                  <input
+                    type="radio"
+                    name="demo-activity"
+                    value={id}
+                    checked={activity === id}
+                    onChange={() => onActivityChange(id)}
+                    className="sr-only"
+                  />
                   {labelAr}
-                </button>
+                </label>
               ))}
             </div>
           </section>
@@ -249,24 +253,27 @@ export function DemoPanel({
             </ul>
           </section>
 
-          <section aria-labelledby="massing-title" className="flex flex-col gap-2">
-            <h2 id="massing-title" className="sr-only">
-              3D
-            </h2>
-            <button
-              type="button"
-              aria-pressed={show3D}
-              onClick={onToggle3D}
-              className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-            >
-              {show3D ? ar.demo.hide3D : ar.demo.show3D}
-            </button>
-            {show3D && (
-              <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
-                {ar.demo.massingNote}
-              </p>
-            )}
-          </section>
+          {/* Offer the 3D view only when an envelope actually exists to draw. */}
+          {model.envelope && (
+            <section aria-labelledby="massing-title" className="flex flex-col gap-2">
+              <h2 id="massing-title" className="sr-only">
+                3D
+              </h2>
+              <button
+                type="button"
+                aria-pressed={show3D}
+                onClick={onToggle3D}
+                className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+              >
+                {show3D ? ar.demo.hide3D : ar.demo.show3D}
+              </button>
+              {show3D && (
+                <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
+                  {ar.demo.massingNote(model.envelope.setbackM, model.envelope.heightM)}
+                </p>
+              )}
+            </section>
+          )}
 
           <ExplainBox activity={activity} />
         </div>

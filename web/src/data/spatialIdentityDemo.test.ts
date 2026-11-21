@@ -79,6 +79,11 @@ describe("spatial identity demo data", () => {
     expect(envelope).not.toBeNull();
     expect(envelope!.heightM).toBe(8);
     expect(envelope!.setbackM).toBe(3);
+    // The envelope is DERIVED from the constraints, so it cannot drift from them.
+    const setbackConstraint = demoConstraints.find(({ kind }) => kind === "setback")!;
+    const heightConstraint = demoConstraints.find(({ kind }) => kind === "max_height")!;
+    expect(envelope!.setbackM).toBe(setbackConstraint.value);
+    expect(envelope!.heightM).toBe(heightConstraint.value);
     const ring = envelope!.geometry.coordinates[0];
     const parcelRing = (demoParcel.geometry as { coordinates: Ring[] }).coordinates[0];
     const envelopeArea = approximateAreaM2(ring);
@@ -127,5 +132,18 @@ describe("demo geometry helpers", () => {
 
   it("returns null when setbacks consume the parcel", () => {
     expect(insetConvexRing(square, [{ edge: 0, metres: 200 }])).toBeNull();
+  });
+
+  it("rejects concave rings instead of producing a self-intersecting inset", () => {
+    const lShape: Ring = [
+      [46.6, 24.6],
+      [46.602, 24.6],
+      [46.602, 24.602],
+      [46.601, 24.602],
+      [46.601, 24.601], // concave corner
+      [46.6, 24.601],
+      [46.6, 24.6],
+    ];
+    expect(insetConvexRing(lShape, [{ edge: 0, metres: 5 }])).toBeNull();
   });
 });
