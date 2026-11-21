@@ -172,6 +172,27 @@ describe("DemoExplorer", () => {
     expect(captured.view?.pitch).toBe(0);
   });
 
+  it("opens the villa popup viewer and closes it with the close button and Escape", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    await user.click(screen.getByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.textContent).toContain("مجسم الفيلا التوضيحي — المسار الخامس");
+    expect(dialog.textContent).toContain("ليس إثبات مطابقة");
+    // jsdom has no WebGL, so the viewer must degrade to the Arabic fallback.
+    expect((await within(dialog).findByRole("alert")).textContent).toContain("WebGL");
+
+    await user.click(within(dialog).getByRole("button", { name: "إغلاق" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" }));
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("offers the Track 5 villa only inside 3D mode and resets it when 3D closes", async () => {
     const user = userEvent.setup();
     renderExplorer();

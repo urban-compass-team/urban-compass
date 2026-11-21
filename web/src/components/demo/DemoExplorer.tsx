@@ -8,6 +8,7 @@ import { ringContains, type Ring } from "@/lib/demoGeometry";
 import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
+import { VillaModal } from "./VillaModal";
 
 /**
  * Public demo shell: synthetic overlapping scopes + one DEMO parcel.
@@ -20,6 +21,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [activity, setActivity] = useState<DemoActivityId>("residential");
   const [show3D, setShow3D] = useState(false);
   const [showVilla, setShowVilla] = useState(false);
+  const [villaModalOpen, setVillaModalOpen] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
 
   const overlay: DemoOverlay = useMemo(
@@ -75,6 +77,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           onToggle3D={toggle3D}
           showVilla={showVilla}
           onToggleVilla={toggleVilla}
+          onOpenVillaModal={() => setVillaModalOpen(true)}
           onGoToParcel={goToParcel}
           onViewScopes={viewScopes}
         />
@@ -82,6 +85,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
       <main className="min-h-0 flex-1">
         <LazyMapView selected={location} onSelect={handleSelect} overlay={overlay} view={view} />
       </main>
+      {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
     </div>
   );
 }

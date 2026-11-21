@@ -88,6 +88,13 @@ export const ar = {
 
     show3D: "عرض الكتلة ثلاثية الأبعاد (توضيحي)",
     hide3D: "إخفاء الكتلة ثلاثية الأبعاد",
+    openVillaModal: "مجسم الفيلا في نافذة تفاعلية",
+    villaModalTitle: "مجسم الفيلا التوضيحي — المسار الخامس",
+    villaModalClose: "إغلاق",
+    villaModalHint: "اسحب بالفأرة لتدوير المجسم، واستخدم العجلة للتقريب والإبعاد.",
+    villaModalWebglError: "تعذّر تشغيل WebGL في هذا المتصفح لعرض المجسم التفاعلي.",
+    villaModalLoadError: "تعذّر تحميل ملف المجسم. أعد المحاولة لاحقًا.",
+
     showVilla: "إظهار نموذج الفيلا التوضيحي",
     hideVilla: "إخفاء نموذج الفيلا",
     villaNote:
