@@ -95,7 +95,7 @@ We have **not established** that Riyadh regulatory bodies expose permissioned ch
 
 **Primary judged demo (Option B):** one reproducible, artificial parcel on a Riyadh basemap; two or more overlapping **synthetic** scopes; a small sourced/illustrative ruleset with source and scope clearly distinguished; user activity selection; at least one rule-condition change; uncertainty states; agent explanation; interactive 3D. Every synthetic legal/geometry result is visually labeled **DEMO** in map, report, agent and 3D.
 
-**Secondary real-evidence lane (only if useful):** the repository documents municipal parcel-card observations for Irqah plan 3164, parcel 193, block 47, parcel code 318872, including recorded residential classification and a guide-family label in [PR #28](../../pull/28). This does **not** prove authorized parcel geometry, frontage, controlling guide edition or enforceable numeric limits. Keep it separate from the synthetic scenario.
+**Secondary real-evidence lane (only if useful):** the repository documents municipal parcel-card observations for Irqah plan 3164, parcel 193, block 47, parcel code 318872, including recorded residential classification and a guide-family label in [PR #28](https://github.com/KhaledWaleedAlkamel/urban-compass/pull/28). This does **not** prove authorized parcel geometry, frontage, controlling guide edition or enforceable numeric limits. Keep it separate from the synthetic scenario.
 
 **Illustrative video/images:** generated visual storytelling may show colorful zones over Riyadh, but its boundaries **must never be used as GIS evidence**.
 
@@ -111,15 +111,15 @@ Keep the existing **five tracks**, not a sixth one:
 
 | Responsibility | GitHub |
 | --- | --- |
-| Track 1 — Map, point or plan+parcel search, UI | [#11](../../issues/11) |
-| Track 2 — Parcel evidence, coverage-area data, legal applicability provenance | [#20](../../issues/20) |
-| **P0 CRITICAL Spatial Identity research spike** (within Track 2) — AI-assisted example, data audit, unknowns | [#43](../../issues/43) |
-| Track 3 — Source-checked clauses, editions, relationships, geometry handoff | [#14](../../issues/14) |
-| Track 4 — Contracts, deterministic matching, grounded agent | [#16](../../issues/16) |
-| Track 5 — Interactive 3D massing, with constraints labeled | [#18](../../issues/18) |
-| Shared integration acceptance | [#19](../../issues/19) |
+| Track 1 — Map, point or plan+parcel search, UI | [#11](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/11) |
+| Track 2 — Parcel evidence, coverage-area data, legal applicability provenance | [#20](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/20) |
+| **P0 CRITICAL Spatial Identity research spike** (within Track 2) — AI-assisted example, data audit, unknowns | [#43](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/43) |
+| Track 3 — Source-checked clauses, editions, relationships, geometry handoff | [#14](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/14) |
+| Track 4 — Contracts, deterministic matching, grounded agent | [#16](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/16) |
+| Track 5 — Interactive 3D massing, with constraints labeled | [#18](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/18) |
+| Shared integration acceptance | [#19](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/19) |
 
-**Track 3 status note (checked 21 Nov):** #14 was reopened because T3.1–T3.7 are checked complete but [PR #24](../../pull/24) and [PR #37](../../pull/37) were still **draft/unmerged** when inspected. T3.8 requires review, contract reconciliation, tests and visibility on `main`. Do not equate checked tasks with integrated functionality.
+**Track 3 status note (checked 21 Nov):** #14 was reopened because T3.1–T3.7 are checked complete but [PR #24](https://github.com/KhaledWaleedAlkamel/urban-compass/pull/24) and [PR #37](https://github.com/KhaledWaleedAlkamel/urban-compass/pull/37) were still **draft/unmerged** when inspected. T3.8 requires review, contract reconciliation, tests and visibility on `main`. Do not equate checked tasks with integrated functionality.
 
 ## 10. Next action / decision gate
 
