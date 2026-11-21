@@ -1,14 +1,21 @@
 /**
- * Public demo scenario: "spatial identity" of one synthetic parcel.
+ * Public demo scenario: "spatial identity" across several Riyadh demo areas.
  *
- * Three fictional authorities publish three overlapping DEMO coverage areas.
- * The parcel DEMO-P001 sits inside two of them and partially intersects the
- * third, so one site carries evidence from several guides at once.
+ * Geometry layer (all DEMO): six illustrative coverage scopes drawn by the
+ * team as simple shapes, plus one synthetic parcel DEMO-P001. Three scopes
+ * belong to fictional authorities and carry demo clauses; three city-wide
+ * scopes are "inspired by" the published textual scope of REAL documents.
+ * Drawn boundaries are NEVER official jurisdictions, so every geometry-backed
+ * record stays `demo`.
  *
- * EVERYTHING here is synthetic and labelled `demo`. Geometries are simple
- * shapes drawn by the team; clause texts and values are illustrative and are
- * NOT quotes from any official Saudi document. Spatial relationships are the
- * only computed facts (JSTS polygon tests via `checkApplicability`).
+ * Document layer (REAL): `documents.ts` registers official documents with
+ * publisher links and observed editions (status `partial`). A scope lists
+ * them only as CANDIDATES for human review — the relational graph is
+ *   scope --(candidate-of)--> document,  parcel/point --(inside)--> scope,
+ * per the 2026-11-21 team decision (§5: relational tables, no graph DB yet).
+ *
+ * Spatial relationships are the only computed facts (JSTS via
+ * `checkApplicability` for the parcel; ray-casting for free points).
  *
  * Decision record: docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md
  */
@@ -30,9 +37,21 @@ import {
 } from "../contracts";
 import { checkApplicability } from "../lib/applicability";
 import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
+import { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
+import { documentById, documentRegister, type RegisteredDocument } from "./documents";
 import fixture from "./fixtures/spatial-identity-demo.json";
 
-const scopeIds = ["demo-scope-a", "demo-scope-b", "demo-scope-c"] as const;
+export { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
+export { documentRegister, type RegisteredDocument } from "./documents";
+
+type ScopeId =
+  | "demo-scope-a"
+  | "demo-scope-b"
+  | "demo-scope-c"
+  | "demo-scope-d"
+  | "demo-scope-e"
+  | "demo-scope-f";
+
 const geometries = z
   .object({
     status: z.literal("demo"),
@@ -41,6 +60,9 @@ const geometries = z
       "demo-scope-a": polygonSchema,
       "demo-scope-b": polygonSchema,
       "demo-scope-c": polygonSchema,
+      "demo-scope-d": polygonSchema,
+      "demo-scope-e": polygonSchema,
+      "demo-scope-f": polygonSchema,
     }),
   })
   .parse(fixture);
@@ -51,44 +73,9 @@ export const demoProvenance: Provenance = {
   disclosure: "public",
 };
 
-export { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
-import { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
-
-export type DemoAuthority = {
-  id: string;
-  nameAr: string;
-  roleAr: string;
-  /** Map colour for this authority's coverage area. */
-  color: string;
-  documentId: string;
-};
-
-export const demoAuthorities: DemoAuthority[] = [
-  {
-    id: "authority-a",
-    nameAr: "جهة التخطيط التوضيحية (أ)",
-    roleAr: "اشتراطات البناء العامة",
-    color: "#2f6b55",
-    documentId: "demo-doc-a",
-  },
-  {
-    id: "authority-b",
-    nameAr: "جهة التصميم العمراني التوضيحية (ب)",
-    roleAr: "كثافة ونسب البناء في المركز",
-    color: "#8a5a00",
-    documentId: "demo-doc-b",
-  },
-  {
-    id: "authority-c",
-    nameAr: "جهة الأودية والبيئة التوضيحية (ج)",
-    roleAr: "حماية المناطق المجاورة للأودية",
-    color: "#7c3aed",
-    documentId: "demo-doc-c",
-  },
-];
-
 const editionFor = (documentId: string) => ({ documentId, editionId: `${documentId}-ed-1` });
 
+/** Fictional demo documents that carry the demo clauses of area-1 scopes. */
 export const demoDocuments: SourceDocument[] = [
   {
     id: "demo-doc-a",
@@ -121,18 +108,92 @@ export const demoDocuments: SourceDocument[] = [
 );
 
 export type DemoScope = {
-  authority: DemoAuthority;
+  id: ScopeId;
+  nameAr: string;
+  roleAr: string;
+  /** Map colour for this scope's DEMO boundary. */
+  color: string;
+  /** Fictional demo document whose demo clauses hang off this scope, if any. */
+  demoDocumentId: string | null;
+  /** REAL register documents that are candidates for this illustrative scope. */
+  candidateDocumentIds: string[];
   area: CoverageArea;
 };
 
-export const demoScopes: DemoScope[] = scopeIds.map((scopeId, index) => {
-  const authority = demoAuthorities[index];
+type ScopeMeta = Omit<DemoScope, "area"> & { sourceDocumentId: string };
+
+const scopeMeta: ScopeMeta[] = [
+  {
+    id: "demo-scope-a",
+    nameAr: "جهة التخطيط التوضيحية (أ)",
+    roleAr: "اشتراطات البناء العامة",
+    color: "#2f6b55",
+    demoDocumentId: "demo-doc-a",
+    sourceDocumentId: "demo-doc-a",
+    candidateDocumentIds: ["SRC-06", "SRC-09"],
+  },
+  {
+    id: "demo-scope-b",
+    nameAr: "جهة التصميم العمراني التوضيحية (ب)",
+    roleAr: "كثافة ونسب البناء في المركز",
+    color: "#8a5a00",
+    demoDocumentId: "demo-doc-b",
+    sourceDocumentId: "demo-doc-b",
+    candidateDocumentIds: ["SRC-05"],
+  },
+  {
+    id: "demo-scope-c",
+    nameAr: "جهة الأودية والبيئة التوضيحية (ج)",
+    roleAr: "حماية المناطق المجاورة للأودية",
+    color: "#7c3aed",
+    demoDocumentId: "demo-doc-c",
+    sourceDocumentId: "demo-doc-c",
+    candidateDocumentIds: ["SRC-03", "SRC-04"],
+  },
+  {
+    id: "demo-scope-d",
+    nameAr: "نطاق توضيحي مستوحى من وصف المحور التجاري المركزي",
+    roleAr: "تصميم عمراني للمحور (من طريق العروبة إلى الدائري الشمالي كما وصفه الناشر)",
+    color: "#0e7490",
+    demoDocumentId: null,
+    sourceDocumentId: "SRC-01",
+    candidateDocumentIds: ["SRC-01", "SRC-02"],
+  },
+  {
+    id: "demo-scope-e",
+    nameAr: "نطاق عام توضيحي — وسط الرياض",
+    roleAr: "أدلة عامة: تقسيمات الأراضي، كود البناء، خدمة الاشتراطات",
+    color: "#64748b",
+    demoDocumentId: null,
+    sourceDocumentId: "SRC-05",
+    candidateDocumentIds: ["SRC-05", "SRC-09", "SRC-06", "SRC-08"],
+  },
+  {
+    id: "demo-scope-f",
+    nameAr: "نطاق توضيحي مستوحى من كود وادي حنيفة",
+    roleAr: "أكواد قطاعات الوادي (T2.2 وT4.2 وغيرها)",
+    color: "#be185d",
+    demoDocumentId: null,
+    sourceDocumentId: "SRC-03",
+    candidateDocumentIds: ["SRC-03", "SRC-04"],
+  },
+];
+
+export const demoScopes: DemoScope[] = scopeMeta.map(({ sourceDocumentId, ...meta }) => {
+  for (const candidate of meta.candidateDocumentIds) {
+    if (!documentById.has(candidate)) throw new Error(`Unknown register document: ${candidate}`);
+  }
+  const source = meta.demoDocumentId
+    ? editionFor(meta.demoDocumentId)
+    : { documentId: sourceDocumentId, editionId: `${sourceDocumentId}-observed` };
   return {
-    authority,
+    ...meta,
     area: coverageAreaSchema.parse({
-      id: scopeId,
-      source: editionFor(authority.documentId),
-      geometry: geometries.scopes[scopeId],
+      id: meta.id,
+      source,
+      geometry: geometries.scopes[meta.id],
+      // The polygon is drawn by the team, so the AREA record stays demo even
+      // when its candidate documents are real.
       status: "demo",
       provenance: demoProvenance,
     }),
@@ -164,12 +225,7 @@ export type DemoClause = {
   noteAr: string | null;
 };
 
-const clause = (
-  id: string,
-  documentId: string,
-  printedPage: number,
-  summary: string,
-): Clause =>
+const clause = (id: string, documentId: string, printedPage: number, summary: string): Clause =>
   clauseSchema.parse({
     id,
     source: editionFor(documentId),
@@ -291,6 +347,17 @@ export function clausesForActivity(activity: DemoActivityId): DemoClause[] {
   return demoClauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
 }
 
+const scopeRing = (scope: DemoScope): Ring | null =>
+  scope.area.geometry?.type === "Polygon" ? (scope.area.geometry.coordinates[0] as Ring) : null;
+
+/** Demo scopes whose ILLUSTRATIVE boundary contains the point. Geometry only. */
+export function identifyPoint(lon: number, lat: number): DemoScope[] {
+  return demoScopes.filter((scope) => {
+    const ring = scopeRing(scope);
+    return ring !== null && ringContains(ring, lon, lat);
+  });
+}
+
 export type DemoSelection = { kind: "parcel" } | { kind: "outside" };
 
 /** A map click resolves to the synthetic parcel or to "not covered by demo data". */
@@ -328,9 +395,23 @@ export function buildingEnvelope(): BuildingEnvelope | null {
   };
 }
 
-/** Where the demo parcel lives on the basemap. MapLibre order: [lng, lat]. */
+/** Where the demo features live on the basemap. MapLibre order: [lng, lat]. */
 export const DEMO_PARCEL_VIEW = { center: [46.61505, 24.635] as [number, number], zoom: 16.8 };
-export const DEMO_SCOPES_VIEW = { center: [46.6145, 24.635] as [number, number], zoom: 13.2 };
+export const DEMO_SCOPES_VIEW = { center: [46.655, 24.67] as [number, number], zoom: 10.4 };
+
+const registeredSummary = ({ document, officialUrl, scopeAsPublishedAr, missingEvidenceAr }: RegisteredDocument) => ({
+  id: document.id,
+  titleAr: document.title,
+  issuerAr: document.issuer,
+  editionLabel: document.edition.label,
+  status: document.edition.status,
+  officialUrl,
+  scopeAsPublishedAr,
+  missingEvidenceAr,
+});
+
+const candidatesOf = (scope: DemoScope) =>
+  scope.candidateDocumentIds.map((id) => registeredSummary(documentById.get(id)!));
 
 /**
  * Serializable snapshot for the client UI. Built on the SERVER (page.tsx) so
@@ -338,7 +419,7 @@ export const DEMO_SCOPES_VIEW = { center: [46.6145, 24.635] as [number, number],
  * only needs the tiny ray-casting test in `demoGeometry`.
  */
 export function demoViewModel() {
-  const documentById = new Map(demoDocuments.map((document) => [document.id, document]));
+  const demoDocumentTitle = new Map(demoDocuments.map(({ id, title }) => [id, title]));
   return {
     parcel: {
       id: demoParcel.id,
@@ -347,23 +428,26 @@ export function demoViewModel() {
       approxAreaM2: demoParcelApproxAreaM2,
     },
     scopes: assessSpatialIdentity().map(({ scope, result }) => ({
-      id: scope.area.id,
-      nameAr: scope.authority.nameAr,
-      roleAr: scope.authority.roleAr,
-      color: scope.authority.color,
-      documentTitle: documentById.get(scope.authority.documentId)?.title ?? "",
+      id: scope.id,
+      nameAr: scope.nameAr,
+      roleAr: scope.roleAr,
+      color: scope.color,
+      documentTitle: scope.demoDocumentId ? demoDocumentTitle.get(scope.demoDocumentId) ?? null : null,
       geometry: scope.area.geometry as { type: "Polygon"; coordinates: Ring[] },
+      ring: scopeRing(scope)!,
       spatial: result.spatial,
       status: result.status,
+      candidateDocuments: candidatesOf(scope),
     })),
+    documents: documentRegister.map(registeredSummary),
     activities: demoActivities,
-    clauses: demoClauses.map(({ clause, appliesTo, noteAr }) => ({
-      id: clause.id,
-      summary: clause.summary,
-      page: clause.locator.printedPage,
-      documentTitle: documentById.get(clause.source.documentId)?.title ?? "",
-      issuer: documentById.get(clause.source.documentId)?.issuer ?? null,
-      status: clause.status,
+    clauses: demoClauses.map(({ clause: c, appliesTo, noteAr }) => ({
+      id: c.id,
+      summary: c.summary,
+      page: c.locator.printedPage,
+      documentTitle: demoDocuments.find((doc) => doc.id === c.source.documentId)?.title ?? "",
+      issuer: demoDocuments.find((doc) => doc.id === c.source.documentId)?.issuer ?? null,
+      status: c.status,
       appliesTo,
       noteAr,
     })),
@@ -373,14 +457,34 @@ export function demoViewModel() {
 }
 export type DemoViewModel = ReturnType<typeof demoViewModel>;
 
+const SHARED_GAPS = [
+  "الحدود المرسومة على الخريطة توضيحية من إعداد الفريق، وليست النطاقات الرسمية للمستندات.",
+  "المستندات الحقيقية مرشحة للمراجعة فقط؛ لا يوجد إثبات انطباق على موقع بعينه، والإصدار النافذ غير مؤكد.",
+  "لا توجد أولوية معتمدة بين الجهات أو المستندات عند التعارض.",
+];
+
+const candidateContext = (scope: DemoScope) =>
+  candidatesOf(scope).map(({ id, titleAr, issuerAr, editionLabel, officialUrl, scopeAsPublishedAr, missingEvidenceAr }) => ({
+    id,
+    title: titleAr,
+    issuer: issuerAr,
+    editionObserved: editionLabel,
+    officialUrl,
+    publisherScope: scopeAsPublishedAr,
+    missingEvidence: missingEvidenceAr,
+    status: "partial-source-only",
+  }));
+
 /**
- * Compact, fully synthetic snapshot handed to the explanation agent. It is the
- * ONLY project data the model sees; the model never decides geometry or rules.
+ * Compact snapshot handed to the explanation agent for the PARCEL flow.
+ * Demo facts plus real candidate-document metadata; the model never decides
+ * geometry or rules.
  */
 export function demoAgentContext(activity: DemoActivityId) {
   const activityLabel = demoActivities.find(({ id }) => id === activity)?.labelAr ?? activity;
   return {
-    disclaimer: "جميع البيانات اصطناعية لأغراض العرض وليست بيانات تنظيمية رسمية.",
+    disclaimer:
+      "الأشكال والبنود والقيم توضيحية؛ المستندات الحقيقية المذكورة روابط رسمية مرشحة للمراجعة فقط وليست إثبات انطباق.",
     parcel: {
       id: demoParcel.id,
       identityStatus: demoParcel.identityStatus,
@@ -389,24 +493,50 @@ export function demoAgentContext(activity: DemoActivityId) {
     },
     activity: activityLabel,
     scopes: assessSpatialIdentity().map(({ scope, result }) => ({
-      authority: scope.authority.nameAr,
-      role: scope.authority.roleAr,
-      document: demoDocuments.find(({ id }) => id === scope.authority.documentId)?.title,
+      scope: scope.nameAr,
+      role: scope.roleAr,
       spatial: result.spatial,
       status: result.status,
+      candidateDocuments: candidateContext(scope),
     })),
-    clauses: clausesForActivity(activity).map(({ clause: { id, summary, locator, source }, noteAr }) => ({
-      id,
-      summary,
-      page: locator.printedPage,
-      document: demoDocuments.find((doc) => doc.id === source.documentId)?.title,
+    clauses: clausesForActivity(activity).map(({ clause: c, noteAr }) => ({
+      id: c.id,
+      summary: c.summary,
+      page: c.locator.printedPage,
+      document: demoDocuments.find((doc) => doc.id === c.source.documentId)?.title,
       note: noteAr,
     })),
     constraints: demoConstraints.map(({ kind, value, unit }) => ({ kind, value, unit, status: "demo" })),
     gaps: [
       "استخدام الأرض الفعلي للقطعة غير معروف.",
       "انطباق نطاق الأودية غير محسوم (تقاطع جزئي).",
-      "لا توجد أولوية معتمدة بين الجهات الثلاث عند التعارض.",
+      ...SHARED_GAPS,
     ],
+  };
+}
+
+/**
+ * Snapshot for the POINT flow: which demo scopes contain the clicked point,
+ * and which real documents are candidates there.
+ */
+export function pointAgentContext(activity: DemoActivityId, lat: number, lon: number) {
+  const containing = identifyPoint(lon, lat);
+  const activityLabel = demoActivities.find(({ id }) => id === activity)?.labelAr ?? activity;
+  return {
+    disclaimer:
+      "النقطة المختارة إحداثيات على الخريطة وليست قطعة أرض مُعرَّفة؛ الحدود المعروضة توضيحية والمستندات مرشحة للمراجعة فقط.",
+    point: { lat, lon },
+    covered: containing.length > 0,
+    activity: activityLabel,
+    scopes: containing.map((scope) => ({
+      scope: scope.nameAr,
+      role: scope.roleAr,
+      boundary: "توضيحية (demo)",
+      candidateDocuments: candidateContext(scope),
+    })),
+    gaps:
+      containing.length > 0
+        ? ["النقطة ليست قطعة مُعرَّفة ولا يوجد سجل ملكية أو استخدام أرض.", ...SHARED_GAPS]
+        : ["النقطة خارج تغطية البيانات التوضيحية؛ هذا لا يعني عدم وجود اشتراطات عليها.", ...SHARED_GAPS],
   };
 }

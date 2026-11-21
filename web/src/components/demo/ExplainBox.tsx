@@ -5,12 +5,14 @@ import { ar } from "@/content/ar";
 
 type ActivityId = "residential" | "restaurant";
 type ExplainAnswer = { answer: string; source: "model" | "deterministic" };
+type ExplainLocation = { latitude: number; longitude: number };
 
 /**
  * Question box for the explanation agent. The browser only ever talks to our
- * own `/api/explain` route; the model key stays on the server.
+ * own `/api/explain` route; the model key stays on the server. With a
+ * `location`, the server itself re-derives the point's containing scopes.
  */
-export function ExplainBox({ activity }: { activity: ActivityId }) {
+export function ExplainBox({ activity, location }: { activity: ActivityId; location?: ExplainLocation }) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<ExplainAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +28,11 @@ export function ExplainBox({ activity }: { activity: ActivityId }) {
       const response = await fetch("/api/explain", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ activity, question: trimmed }),
+        body: JSON.stringify({
+          activity,
+          question: trimmed,
+          ...(location ? { location: { lat: location.latitude, lon: location.longitude } } : {}),
+        }),
       });
       const payload = await response.json();
       if (!response.ok) {

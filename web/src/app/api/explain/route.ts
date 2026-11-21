@@ -3,17 +3,26 @@
  *
  * Runs ONLY on the server: the DeepSeek key lives in the deployment's
  * environment (e.g. Vercel project settings) and is never sent to the browser.
- * The model receives nothing but the synthetic demo snapshot and the visitor's
- * short question; it explains results and never decides geometry or rules.
+ * Two flows share one endpoint:
+ *  - parcel flow (no location): the DEMO-P001 analysis snapshot;
+ *  - point flow (location given): the server re-derives which demo scopes
+ *    contain the point and which REAL register documents are candidates there.
+ * The model only explains those snapshots; it never decides geometry or rules.
  * Without a key (or on any upstream failure) the route falls back to a
  * deterministic Arabic summary, so the demo works offline too.
  */
 import { z } from "zod";
-import { demoAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, pointAgentContext } from "@/data/spatialIdentityDemo";
 
 const requestSchema = z.strictObject({
   activity: z.enum(["residential", "restaurant"]),
   question: z.string().trim().min(1).max(300),
+  location: z
+    .strictObject({
+      lat: z.number().min(-90).max(90),
+      lon: z.number().min(-180).max(180),
+    })
+    .optional(),
 });
 
 // Best-effort abuse guards. State is per server instance, which is enough to
@@ -62,18 +71,47 @@ function allowRequest(ip: string, now: number): boolean {
 
 const SYSTEM_PROMPT = [
   "أنت مساعد شرح داخل عرض توضيحي لمنتج «بوصلة العمران».",
-  "لديك JSON يصف نتيجة تحليل اصطناعية بالكامل (demo) لقطعة أرض افتراضية في الرياض.",
-  "أجب بالعربية في 120 كلمة أو أقل، وبنبرة محايدة.",
-  "التزم حرفيًا بما في JSON: لا تخترع أرقامًا أو بنودًا أو جهات أو أحكامًا غير موجودة فيه،",
-  "ولا تقرر أولوية أو أسبقية بين الجهات، ولا تجزم بالسماح بأي نشاط.",
-  "عند ذكر بند استشهد بمعرّفه واسم وثيقته ورقم الصفحة إن وُجد.",
-  "اختم دائمًا بتذكير بأن جميع النتائج توضيحية وليست رأيًا نظاميًا ولا موافقة رسمية.",
+  "لديك JSON يصف إما تحليلًا توضيحيًا لقطعة افتراضية، وإما نقطة على الخريطة مع النطاقات التوضيحية التي تحتويها والمستندات الرسمية المرشحة لها.",
+  "أجب بالعربية في 150 كلمة أو أقل، وبنبرة محايدة.",
+  "التزم حرفيًا بما في JSON: لا تخترع أرقامًا أو بنودًا أو جهات أو نطاقات أو أحكامًا غير موجودة فيه،",
+  "ولا تقرر أولوية بين الجهات أو المستندات، ولا تجزم بالسماح بأي نشاط أو بانطباق أي مستند على الموقع.",
+  "عند ذكر بند توضيحي استشهد بمعرّفه ووثيقته وصفحته إن وُجدت؛ وعند ذكر مستند حقيقي اذكر عنوانه وجهة إصداره ورابطه الرسمي كما وردت.",
+  "الحدود المرسومة توضيحية من إعداد الفريق وليست النطاقات الرسمية، فذكّر بذلك عند الحديث عن الاحتواء.",
+  "اختم دائمًا بتذكير بأن النتائج توضيحية وليست رأيًا نظاميًا ولا موافقة رسمية.",
   "إن سُئلت عن شيء لا يغطيه JSON فقل صراحةً إن البيانات التوضيحية لا تجيب عنه.",
 ].join(" ");
 
-type AgentContext = ReturnType<typeof demoAgentContext>;
+type ParcelContext = ReturnType<typeof demoAgentContext>;
+type PointContext = ReturnType<typeof pointAgentContext>;
 
-function deterministicAnswer(context: AgentContext): string {
+const candidateLines = (documents: { title: string; issuer: string | null; editionObserved: string | null; officialUrl: string }[]) =>
+  documents
+    .map(
+      ({ title, issuer, editionObserved, officialUrl }) =>
+        `  - ${title}${issuer ? ` (${issuer}${editionObserved ? `، ${editionObserved}` : ""})` : ""}\n    ${officialUrl}`,
+    )
+    .join("\n");
+
+function deterministicAnswer(context: ParcelContext | PointContext): string {
+  if ("point" in context) {
+    if (!context.covered) {
+      return [
+        `النقطة المختارة خارج تغطية البيانات التوضيحية الحالية.`,
+        context.gaps.join(" "),
+        context.disclaimer,
+      ].join("\n\n");
+    }
+    const scopeLines = context.scopes
+      .map(({ scope, role, candidateDocuments }) => `• ${scope} — ${role}\n${candidateLines(candidateDocuments)}`)
+      .join("\n");
+    return [
+      `تقع النقطة داخل ${context.scopes.length} من النطاقات التوضيحية. المستندات المرشحة للمراجعة في هذه المنطقة:`,
+      scopeLines,
+      `فجوات معلنة: ${context.gaps.join(" ")}`,
+      context.disclaimer,
+    ].join("\n\n");
+  }
+
   const inside = context.scopes.filter(({ spatial }) => spatial === "inside");
   const partial = context.scopes.filter(({ spatial }) => spatial === "partial");
   const clauseLines = context.clauses
@@ -81,12 +119,12 @@ function deterministicAnswer(context: AgentContext): string {
     .join("\n");
   return [
     `القطعة ${context.parcel.id} تقع بالكامل داخل ${inside.length} من النطاقات التوضيحية (${inside
-      .map(({ authority }) => authority)
+      .map(({ scope }) => scope)
       .join("، ")})` +
       (partial.length
-        ? `، وتتقاطع جزئيًا مع ${partial.map(({ authority }) => authority).join("، ")}، لذلك يبقى انطباق اشتراطاته غير محسوم.`
+        ? `، وتتقاطع جزئيًا مع ${partial.map(({ scope }) => scope).join("، ")}، لذلك يبقى انطباق اشتراطاته غير محسوم.`
         : "."),
-    `لنشاط «${context.activity}» تظهر ${context.clauses.length} اشتراطات مرشّحة:`,
+    `لنشاط «${context.activity}» تظهر ${context.clauses.length} اشتراطات توضيحية مرشّحة:`,
     clauseLines,
     `فجوات معلنة: ${context.gaps.join(" ")}`,
     context.disclaimer,
@@ -99,10 +137,11 @@ export async function POST(request: Request) {
     parsed = requestSchema.parse(await request.json());
   } catch {
     return Response.json(
-      { error: "سؤال غير صالح: أرسل نشاطًا معروفًا وسؤالًا نصيًا لا يتجاوز 300 حرف." },
+      { error: "طلب غير صالح: أرسل نشاطًا معروفًا وسؤالًا نصيًا لا يتجاوز 300 حرف، وإحداثيات صحيحة إن وُجدت." },
       { status: 400 },
     );
   }
+
   // Use the LAST x-forwarded-for entry: proxies append the address they saw,
   // so the last value is the one our own proxy wrote, while the first can be
   // prepended freely by the client to dodge a per-address limit.
@@ -115,7 +154,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const context = demoAgentContext(parsed.activity);
+  // The server derives the spatial facts itself; the client's claim about
+  // which scopes contain the point is never trusted.
+  const context = parsed.location
+    ? pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon)
+    : demoAgentContext(parsed.activity);
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
     return Response.json({ answer: deterministicAnswer(context), source: "deterministic" });
@@ -131,12 +174,12 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model: "deepseek-chat",
         temperature: 0.3,
-        max_tokens: 500,
+        max_tokens: 600,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `البيانات التوضيحية (JSON):\n${JSON.stringify(context)}\n\nسؤال الزائر: ${parsed.question}`,
+            content: `البيانات (JSON):\n${JSON.stringify(context)}\n\nسؤال الزائر: ${parsed.question}`,
           },
         ],
       }),

@@ -33,8 +33,19 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
 
   const handleSelect = (next: SelectedLocation) => {
     setLocation(next);
-    const inParcel = ringContains(model.parcel.ring as Ring, next.longitude, next.latitude);
-    setSelection(inParcel ? { kind: "parcel" } : { kind: "outside", location: next });
+    if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
+      setSelection({ kind: "parcel" });
+      return;
+    }
+    // Spatial identity of a free point: which DEMO scope boundaries contain it.
+    const scopeIds = model.scopes
+      .filter(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude))
+      .map(({ id }) => id);
+    setSelection(
+      scopeIds.length > 0
+        ? { kind: "point", location: next, scopeIds }
+        : { kind: "outside", location: next },
+    );
   };
 
   const goToParcel = () => setView({ ...model.views.parcel, pitch: show3D ? 55 : 0 });
