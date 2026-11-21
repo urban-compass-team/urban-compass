@@ -19,6 +19,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [location, setLocation] = useState<SelectedLocation | null>(null);
   const [activity, setActivity] = useState<DemoActivityId>("residential");
   const [show3D, setShow3D] = useState(false);
+  const [showVilla, setShowVilla] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
 
   const overlay: DemoOverlay = useMemo(
@@ -27,8 +28,9 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
       parcel: { id: model.parcel.id, geometry: model.parcel.geometry },
       parcelSelected: selection?.kind === "parcel",
       envelope: show3D ? model.envelope : null,
+      villaVisible: show3D && showVilla,
     }),
-    [model, selection, show3D],
+    [model, selection, show3D, showVilla],
   );
 
   const handleSelect = (next: SelectedLocation) => {
@@ -53,8 +55,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const toggle3D = () => {
     const next = !show3D;
     setShow3D(next);
+    if (!next) setShowVilla(false);
     setView({ ...model.views.parcel, pitch: next ? 55 : 0 });
   };
+  const toggleVilla = () => setShowVilla((value) => !value);
 
   return (
     // `fixed inset-0`: the demo owns the whole viewport and its panels scroll
@@ -69,6 +73,8 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           onActivityChange={setActivity}
           show3D={show3D}
           onToggle3D={toggle3D}
+          showVilla={showVilla}
+          onToggleVilla={toggleVilla}
           onGoToParcel={goToParcel}
           onViewScopes={viewScopes}
         />

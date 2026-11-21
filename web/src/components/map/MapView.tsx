@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
 import { BASEMAP_STYLE_URL, INITIAL_ZOOM, RIYADH_CENTER } from "@/lib/map-config";
+import { createVillaLayer, VILLA_LAYER_ID } from "./villaModelLayer";
 
 type Polygon = { type: "Polygon"; coordinates: number[][][] };
 
@@ -16,7 +17,16 @@ export type DemoOverlay = {
   parcelSelected: boolean;
   /** Illustrative buildable volume; null hides the 3D layer. */
   envelope: { geometry: Polygon; heightM: number } | null;
+  /** Track 5's DEMO villa model, rendered inside the envelope. */
+  villaVisible: boolean;
 };
+
+/** Mean of a ring's distinct vertices; good enough to centre a demo model. */
+function ringCentroid(geometry: Polygon): [number, number] {
+  const ring = geometry.coordinates[0].slice(0, -1);
+  const [sumX, sumY] = ring.reduce(([x, y], [lng, lat]) => [x + lng, y + lat], [0, 0]);
+  return [sumX / ring.length, sumY / ring.length];
+}
 
 /** Imperative camera command; a new object reference triggers one easeTo. */
 export type ViewCommand = { center: [number, number]; zoom: number; pitch?: number };
@@ -52,6 +62,7 @@ export default function MapView({ selected, onSelect, overlay, view }: MapViewPr
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
   const onSelectRef = useRef(onSelect);
+  const villaVisibleRef = useRef(false);
   const [status, setStatus] = useState<MapStatus>("loading");
   const [tileWarning, setTileWarning] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -173,6 +184,19 @@ export default function MapView({ selected, onSelect, overlay, view }: MapViewPr
     }
     map.setPaintProperty("demo-parcel-fill", "fill-opacity", overlay.parcelSelected ? 0.45 : 0.3);
     map.setPaintProperty("demo-parcel-outline", "line-width", overlay.parcelSelected ? 4 : 2.5);
+
+    // Track 5 villa: added once; its render loop reads the visibility ref, and
+    // the envelope goes translucent so the model shows inside the legal volume.
+    villaVisibleRef.current = overlay.villaVisible;
+    if (!map.getLayer(VILLA_LAYER_ID)) {
+      map.addLayer(createVillaLayer(ringCentroid(overlay.parcel.geometry), () => villaVisibleRef.current));
+    }
+    map.setPaintProperty(
+      "demo-envelope-extrusion",
+      "fill-extrusion-opacity",
+      overlay.villaVisible ? 0.18 : 0.65,
+    );
+    map.triggerRepaint();
   }, [overlay, status, attempt]);
 
   // Camera commands from the demo UI (fly to the parcel, tilt for 3D, …).

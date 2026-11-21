@@ -172,6 +172,26 @@ describe("DemoExplorer", () => {
     expect(captured.view?.pitch).toBe(0);
   });
 
+  it("offers the Track 5 villa only inside 3D mode and resets it when 3D closes", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    expect(screen.queryByRole("button", { name: /نموذج الفيلا/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ }));
+    expect(captured.overlay?.villaVisible).toBe(false);
+
+    await user.click(screen.getByRole("button", { name: "إظهار نموذج الفيلا التوضيحي" }));
+    expect(captured.overlay?.villaVisible).toBe(true);
+    expect(screen.getByText(/ليس إثبات مطابقة/)).toBeTruthy();
+
+    // Closing 3D hides and resets the villa.
+    await user.click(screen.getByRole("button", { name: /إخفاء الكتلة/ }));
+    expect(captured.overlay?.villaVisible).toBe(false);
+    await user.click(screen.getByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ }));
+    expect(captured.overlay?.villaVisible).toBe(false);
+  });
+
   it("flies to the parcel and to the scopes overview on demand", async () => {
     const user = userEvent.setup();
     renderExplorer();
