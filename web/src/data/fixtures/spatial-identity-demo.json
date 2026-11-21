@@ -1,0 +1,22 @@
+{
+  "status": "demo",
+  "comment": "Synthetic geometries drawn by the team for the public demo. They are NOT official boundaries. Simple geometric shapes are used on purpose so nobody mistakes them for surveyed data. Decision record: docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md",
+  "parcel": {
+    "type": "Polygon",
+    "coordinates": [[[46.6148, 24.6348], [46.6153, 24.6348], [46.6153, 24.6352], [46.6148, 24.6352], [46.6148, 24.6348]]]
+  },
+  "scopes": {
+    "demo-scope-a": {
+      "type": "Polygon",
+      "coordinates": [[[46.605, 24.628], [46.625, 24.628], [46.625, 24.642], [46.605, 24.642], [46.605, 24.628]]]
+    },
+    "demo-scope-b": {
+      "type": "Polygon",
+      "coordinates": [[[46.61, 24.63], [46.62, 24.63], [46.62, 24.64], [46.61, 24.64], [46.61, 24.63]]]
+    },
+    "demo-scope-c": {
+      "type": "Polygon",
+      "coordinates": [[[46.6032, 24.626], [46.6102, 24.626], [46.6202, 24.644], [46.6132, 24.644], [46.6032, 24.626]]]
+    }
+  }
+}

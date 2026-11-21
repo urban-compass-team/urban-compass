@@ -1,11 +1,23 @@
-# Urban Compass — web prototype (TASK-001)
+# Urban Compass — web prototype (TASK-001 + public spatial-identity demo)
 
-Arabic, right-to-left web app with an interactive map of Riyadh. Clicking the map shows the
-selected latitude/longitude in a side panel, together with the notice
-«لم يتم التحقق من بيانات قطعة الأرض أو نظام البناء لهذا الموقع».
+Arabic, right-to-left web app with an interactive map of Riyadh, plus a fully **synthetic,
+clearly labelled public demo** of the "spatial identity" idea approved in
+`docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md` (Option B):
 
-This is Milestone A groundwork only. It contains **no** parcel boundaries, zoning, permitted
-uses, regulation citations, or numerical limits.
+- Three fictional authorities publish three overlapping DEMO coverage areas on the basemap.
+- One synthetic parcel `DEMO-P001` sits inside two of them and partially intersects the third
+  (computed with JSTS polygon topology, on the server).
+- Choosing an activity (residential / restaurant) narrows the candidate DEMO clauses without
+  ever treating the activity as permitted; land use stays «غير معروف».
+- A "Show 3D" toggle extrudes an illustrative buildable envelope (3 m front setback, 8 m max
+  height — both demo values) on the map itself.
+- An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
+  displayed results only, with a deterministic Arabic fallback when no key is configured.
+- Clicks outside the fixtures show "not covered by the demo dataset", never "no regulations".
+
+It contains **no** official parcel boundaries, zoning, permitted uses, regulation citations,
+or numerical limits. Every record carries `status: "demo"` and demo provenance, and the UI
+says so prominently.
 
 ## Data and evidence status
 
@@ -47,17 +59,40 @@ GitHub Actions runs the same four checks on every pull request and on pushes to 
 (`.github/workflows/ci.yml`, Node 22). Every check runs even when an earlier one fails, so a PR
 shows all problems at once.
 
+## Deploying the public demo (Vercel)
+
+1. In Vercel, **Add New → Project** and import the `urban-compass` GitHub repository
+   (a private repo works; the deployed site is still public).
+2. Set **Root Directory** to `web`. The Next.js preset needs no other build settings.
+3. Under **Settings → Environment Variables**, add `DEEPSEEK_API_KEY` (server-side only;
+   see `.env.example`). Skip it to run with the deterministic fallback.
+4. Under **Settings → Git**, pick the branch to deploy as Production (e.g. `main`, or the
+   demo branch while it is under review).
+
+The explain route is rate-limited per address and per instance, but the limits are
+best-effort; rotate the key if usage looks wrong.
+
 ## Structure
 
 ```
 src/
-  app/                    layout (lang="ar" dir="rtl", Arabic font), page, global theme tokens
+  app/                    layout (lang="ar" dir="rtl", Arabic font), page (server: demoViewModel), theme
+  app/api/explain/        DeepSeek-backed explanation agent (server-only key, rate limits, fallback)
   components/
-    LocationExplorer.tsx  page shell: holds the selected location; panel + map layout
-    LocationPanel.tsx     Arabic side panel: empty state, lat/lon, unverified notice, data source
+    demo/DemoExplorer.tsx public demo shell: click resolution, activity, 3D and camera state
+    demo/DemoPanel.tsx    Arabic sidebar: disclaimer, parcel card, spatial identity, clauses, 3D
+    demo/ExplainBox.tsx   question box calling /api/explain
+    demo/StatusChip.tsx   the five evidence statuses as Arabic pills
+    LocationExplorer.tsx  TASK-001 coordinate explorer (kept for reference; no longer the home page)
+    LocationPanel.tsx     TASK-001 Arabic side panel
     map/LazyMapView.tsx   client-only (ssr: false) wrapper for the map
-    map/MapView.tsx       MapLibre map: loading / error / retry states, click → selection, marker
+    map/MapView.tsx       MapLibre map: states, click → selection, demo overlay + 3D extrusion, camera
   content/ar.ts           Arabic UI copy in one place
+  contracts/              shared Track 4 zod contracts (statuses, provenance, geometry, analysis)
+  data/spatialIdentityDemo.ts  synthetic scenario: 3 scopes, parcel, clauses, envelope, agent context
+  data/fixtures/          versioned synthetic geometries (NOT official boundaries)
+  lib/applicability.ts    JSTS polygon applicability (server-side in the demo)
+  lib/demoGeometry.ts     local-metres helpers: area, point-in-ring, convex inset (illustration only)
   lib/coordinates.ts      validation, 6-decimal formatting, {lng, lat} → {latitude, longitude}
   lib/map-config.ts       basemap style URL, approximate Riyadh viewport centre
 ```
