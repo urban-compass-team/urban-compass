@@ -6,9 +6,12 @@ import { ExplainBox } from "./ExplainBox";
 import { StatusChip } from "./StatusChip";
 
 type ActivityId = DemoActivityId;
+type ScopeView = DemoViewModel["scopes"][number];
+type CandidateDocument = ScopeView["candidateDocuments"][number];
 
 export type DemoSelectionState =
   | { kind: "parcel" }
+  | { kind: "point"; location: SelectedLocation; scopeIds: string[] }
   | { kind: "outside"; location: SelectedLocation }
   | null;
 
@@ -25,6 +28,62 @@ export type DemoPanelProps = {
 
 const spatialLabel = (spatial: "inside" | "partial" | "outside" | "unknown") =>
   ar.demo.spatial[spatial];
+
+const spatialOrder = { inside: 0, partial: 1, unknown: 2, outside: 3 } as const;
+
+function CandidateDocuments({ documents }: { documents: CandidateDocument[] }) {
+  if (documents.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-1.5 border-s-2 border-line ps-2">
+      <p className="text-[11px] font-bold text-ink-muted">{ar.demo.candidateDocsTitle}</p>
+      <ul className="flex flex-col gap-1.5">
+        {documents.map((doc) => (
+          <li key={doc.id} className="flex flex-col gap-0.5 text-xs leading-5">
+            <span className="font-medium text-ink">
+              {doc.titleAr}
+              {doc.issuerAr ? ` — ${doc.issuerAr}` : ""}
+            </span>
+            {doc.editionLabel && (
+              <span className="text-ink-muted">
+                {ar.demo.editionObservedLabel}: {doc.editionLabel}
+              </span>
+            )}
+            <span className="flex items-center gap-2">
+              <a
+                href={doc.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand-800 underline underline-offset-2 hover:text-brand-700"
+              >
+                {ar.demo.openOfficialSource}
+              </a>
+              <StatusChip status={doc.status} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CoordinateCards({ location }: { location: SelectedLocation }) {
+  return (
+    <dl className="grid grid-cols-2 gap-3">
+      <div className="rounded-lg bg-white p-3 ring-1 ring-line">
+        <dt className="text-xs text-ink-muted">{ar.latitudeLabel}</dt>
+        <dd dir="ltr" className="mt-1 text-end font-mono text-base font-semibold tabular-nums text-ink">
+          {formatCoordinate(location.latitude)}
+        </dd>
+      </div>
+      <div className="rounded-lg bg-white p-3 ring-1 ring-line">
+        <dt className="text-xs text-ink-muted">{ar.longitudeLabel}</dt>
+        <dd dir="ltr" className="mt-1 text-end font-mono text-base font-semibold tabular-nums text-ink">
+          {formatCoordinate(location.longitude)}
+        </dd>
+      </div>
+    </dl>
+  );
+}
 
 function ScopeLegend({ model }: { model: DemoViewModel }) {
   return (
@@ -48,6 +107,45 @@ function ScopeLegend({ model }: { model: DemoViewModel }) {
   );
 }
 
+function DocumentRegister({ model }: { model: DemoViewModel }) {
+  return (
+    <details className="rounded-lg bg-white p-3 ring-1 ring-line">
+      <summary className="cursor-pointer text-sm font-bold text-ink">
+        {ar.demo.documentsTitle} ({model.documents.length.toLocaleString("ar-SA")})
+      </summary>
+      <p className="mt-2 text-xs leading-5 text-ink-muted">{ar.demo.documentsBody}</p>
+      <ul className="mt-2 flex flex-col gap-3">
+        {model.documents.map((doc) => (
+          <li key={doc.id} className="flex flex-col gap-1 border-t border-line pt-2 text-xs leading-5">
+            <span className="flex items-start justify-between gap-2">
+              <span className="font-bold text-ink">{doc.titleAr}</span>
+              <StatusChip status={doc.status} />
+            </span>
+            <span className="text-ink-muted">
+              {doc.issuerAr}
+              {doc.editionLabel ? ` — ${doc.editionLabel}` : ""}
+            </span>
+            <span className="text-ink-muted">
+              {ar.demo.publisherScopeLabel}: {doc.scopeAsPublishedAr}
+            </span>
+            <span className="text-warning-900">
+              {ar.demo.missingEvidenceLabel}: {doc.missingEvidenceAr}
+            </span>
+            <a
+              href={doc.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-fit font-medium text-brand-800 underline underline-offset-2 hover:text-brand-700"
+            >
+              {ar.demo.openOfficialSource}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 /** Arabic sidebar for the public demo journey. Purely presentational. */
 export function DemoPanel({
   model,
@@ -60,6 +158,13 @@ export function DemoPanel({
   onViewScopes,
 }: DemoPanelProps) {
   const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
+  const sortedScopes = [...model.scopes].sort(
+    (a, b) => spatialOrder[a.spatial] - spatialOrder[b.spatial],
+  );
+  const pointScopes =
+    selection?.kind === "point"
+      ? model.scopes.filter(({ id }) => selection.scopeIds.includes(id))
+      : [];
 
   return (
     <aside
@@ -116,21 +221,45 @@ export function DemoPanel({
             <h2 className="text-base font-bold text-warning-900">{ar.demo.outsideTitle}</h2>
             <p className="mt-1 text-sm leading-6 text-warning-900">{ar.demo.outsideBody}</p>
           </div>
-          <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg bg-white p-3 ring-1 ring-line">
-              <dt className="text-xs text-ink-muted">{ar.latitudeLabel}</dt>
-              <dd dir="ltr" className="mt-1 text-end font-mono text-base font-semibold tabular-nums text-ink">
-                {formatCoordinate(selection.location.latitude)}
-              </dd>
-            </div>
-            <div className="rounded-lg bg-white p-3 ring-1 ring-line">
-              <dt className="text-xs text-ink-muted">{ar.longitudeLabel}</dt>
-              <dd dir="ltr" className="mt-1 text-end font-mono text-base font-semibold tabular-nums text-ink">
-                {formatCoordinate(selection.location.longitude)}
-              </dd>
-            </div>
-          </dl>
+          <CoordinateCards location={selection.location} />
           <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
+          <ExplainBox activity={activity} location={selection.location} />
+        </section>
+      )}
+
+      {selection?.kind === "point" && (
+        <section aria-live="polite" aria-labelledby="point-card-title" className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="point-card-title" className="text-base font-bold text-ink">
+              {ar.demo.pointCardTitle}
+            </h2>
+            <StatusChip status="demo" />
+          </div>
+          <p className="text-xs leading-5 text-ink-muted">{ar.demo.pointCardBody}</p>
+          <CoordinateCards location={selection.location} />
+          <ul className="flex flex-col gap-2">
+            {pointScopes.map((scope) => (
+              <li
+                key={scope.id}
+                data-testid={`point-scope-${scope.id}`}
+                className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line"
+              >
+                <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="size-3 shrink-0 rounded-sm"
+                    style={{ backgroundColor: scope.color }}
+                  />
+                  <span className="text-sm font-bold text-ink">{scope.nameAr}</span>
+                </div>
+                <p className="text-xs leading-5 text-ink-muted">{scope.roleAr}</p>
+                <p className="text-xs leading-5 text-warning-900">{ar.demo.boundaryDemoNote}</p>
+                <CandidateDocuments documents={scope.candidateDocuments} />
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
+          <ExplainBox activity={activity} location={selection.location} />
         </section>
       )}
 
@@ -171,8 +300,8 @@ export function DemoPanel({
             </h2>
             <p className="text-xs leading-5 text-ink-muted">{ar.demo.identityBody}</p>
             <ul className="flex flex-col gap-2">
-              {model.scopes.map((scope) => (
-                <li key={scope.id} className="flex flex-col gap-1 rounded-lg bg-white p-3 ring-1 ring-line">
+              {sortedScopes.map((scope) => (
+                <li key={scope.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
@@ -182,7 +311,8 @@ export function DemoPanel({
                     <span className="text-sm font-bold text-ink">{scope.nameAr}</span>
                   </div>
                   <p className="text-xs leading-5 text-ink-muted">
-                    {scope.roleAr} — {scope.documentTitle}
+                    {scope.roleAr}
+                    {scope.documentTitle ? ` — ${scope.documentTitle}` : ""}
                   </p>
                   <div className="flex items-center gap-2">
                     <span
@@ -193,6 +323,9 @@ export function DemoPanel({
                     </span>
                     <StatusChip status={scope.status} />
                   </div>
+                  {scope.spatial !== "outside" && (
+                    <CandidateDocuments documents={scope.candidateDocuments} />
+                  )}
                 </li>
               ))}
             </ul>
@@ -234,20 +367,20 @@ export function DemoPanel({
               {ar.demo.clausesTitle} ({clauses.length.toLocaleString("ar-SA")})
             </h2>
             <ul className="flex flex-col gap-2">
-              {clauses.map((clause) => (
-                <li key={clause.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
-                  <p className="text-sm font-medium leading-6 text-ink">{clause.summary}</p>
+              {clauses.map((clauseItem) => (
+                <li key={clauseItem.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
+                  <p className="text-sm font-medium leading-6 text-ink">{clauseItem.summary}</p>
                   <p className="text-xs leading-5 text-ink-muted">
-                    {clause.documentTitle}
-                    {clause.issuer ? ` — ${clause.issuer}` : ""} — {ar.demo.editionLabel}
-                    {clause.page !== null ? ` — ${ar.demo.pageAbbrev}${clause.page}` : ""}
+                    {clauseItem.documentTitle}
+                    {clauseItem.issuer ? ` — ${clauseItem.issuer}` : ""} — {ar.demo.editionLabel}
+                    {clauseItem.page !== null ? ` — ${ar.demo.pageAbbrev}${clauseItem.page}` : ""}
                   </p>
-                  {clause.noteAr && (
+                  {clauseItem.noteAr && (
                     <p className="rounded-md bg-warning-50 p-2 text-xs font-medium leading-5 text-warning-900">
-                      {clause.noteAr}
+                      {clauseItem.noteAr}
                     </p>
                   )}
-                  <StatusChip status={clause.status} />
+                  <StatusChip status={clauseItem.status} />
                 </li>
               ))}
             </ul>
@@ -278,6 +411,8 @@ export function DemoPanel({
           <ExplainBox activity={activity} />
         </div>
       )}
+
+      <DocumentRegister model={model} />
 
       <footer className="mt-auto flex flex-col gap-1.5 border-t border-line pt-4 text-xs leading-5 text-ink-muted">
         <h2 className="font-bold text-ink">{ar.dataSourceTitle}</h2>

@@ -3,6 +3,8 @@ import { applicabilityResultSchema } from "../contracts";
 import { approximateAreaM2, insetConvexRing, type Ring } from "../lib/demoGeometry";
 import {
   assessSpatialIdentity,
+  documentRegister,
+  identifyPoint,
   buildingEnvelope,
   clausesForActivity,
   demoAgentContext,
@@ -74,6 +76,26 @@ describe("spatial identity demo data", () => {
     expect(resolveDemoSelection(46.612, 24.634)).toEqual({ kind: "outside" });
   });
 
+  it("identifies a free point's containing demo scopes across the city", () => {
+    expect(identifyPoint(46.6753, 24.7136).map(({ id }) => id)).toEqual([
+      "demo-scope-d",
+      "demo-scope-e",
+    ]);
+    expect(identifyPoint(46.55, 24.53).map(({ id }) => id)).toEqual(["demo-scope-f"]);
+    expect(identifyPoint(46.85, 24.71)).toEqual([]);
+    // The parcel's neighbourhood also sits inside the city-wide general scope.
+    expect(identifyPoint(46.61505, 24.635).map(({ id }) => id)).toContain("demo-scope-e");
+  });
+
+  it("registers real documents as partial with official links only", () => {
+    expect(documentRegister.length).toBeGreaterThanOrEqual(8);
+    for (const { document, officialUrl } of documentRegister) {
+      expect(document.edition.status).toBe("partial");
+      expect(document.edition.provenance?.kind).toBe("official");
+      expect(officialUrl).toMatch(/^https:\/\/(www\.|apps\.|hanifaurbancode\.)?(rcrc\.gov\.sa|alriyadh\.gov\.sa|balady\.gov\.sa|sbc\.gov\.sa)\//);
+    }
+  });
+
   it("builds an illustrative envelope inset 3 m on the front edge, capped at 8 m", () => {
     const envelope = buildingEnvelope();
     expect(envelope).not.toBeNull();
@@ -102,13 +124,21 @@ describe("spatial identity demo data", () => {
     expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
   });
 
-  it("hands the agent only synthetic, labelled context", () => {
+  it("hands the agent only demo facts plus candidate-document metadata", () => {
     const context = demoAgentContext("residential");
-    expect(context.disclaimer).toMatch(/اصطناعية/);
-    expect(context.scopes).toHaveLength(3);
+    expect(context.disclaimer).toMatch(/توضيحية/);
+    expect(context.scopes).toHaveLength(6);
     expect(context.scopes.every(({ status }) => status === "demo")).toBe(true);
     expect(context.clauses).toHaveLength(5);
     expect(context.gaps.length).toBeGreaterThan(0);
+    const wadiScope = context.scopes.find(({ scope }) => scope.includes("وادي حنيفة"));
+    expect(wadiScope?.candidateDocuments.map(({ id }) => id)).toEqual(["SRC-03", "SRC-04"]);
+    for (const { candidateDocuments } of context.scopes) {
+      for (const candidate of candidateDocuments) {
+        expect(candidate.officialUrl).toMatch(/^https:\/\//);
+        expect(candidate.status).toBe("partial-source-only");
+      }
+    }
   });
 });
 

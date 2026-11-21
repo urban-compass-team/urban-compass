@@ -60,7 +60,7 @@ describe("POST /api/explain", () => {
     expect(init.headers.Authorization).toBe("Bearer sk-test-123");
     const body = JSON.parse(init.body);
     expect(body.model).toBe("deepseek-chat");
-    expect(body.max_tokens).toBeLessThanOrEqual(500);
+    expect(body.max_tokens).toBeLessThanOrEqual(600);
     expect(body.messages[1].content).toContain("سؤال الزائر");
     expect(body.messages[1].content).toContain("DEMO-P001");
     expect(body.messages[0].content).toContain("توضيح");
@@ -82,6 +82,24 @@ describe("POST /api/explain", () => {
     expect((await post(question)).status).toBe(429);
     // A different address is still served.
     expect((await post(question, "198.51.100.9")).status).toBe(200);
+  });
+
+  it("re-derives the point's scopes server-side and cites candidate documents", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    const covered = await (
+      await post({ ...question, location: { lat: 24.7136, lon: 46.6753 } })
+    ).json();
+    expect(covered.source).toBe("deterministic");
+    expect(covered.answer).toContain("المحور التجاري المركزي");
+    expect(covered.answer).toContain("https://www.rcrc.gov.sa");
+    expect(covered.answer).toContain("توضيحية");
+
+    const uncovered = await (
+      await post({ ...question, location: { lat: 24.71, lon: 46.85 } }, "198.51.100.77")
+    ).json();
+    expect(uncovered.answer).toContain("خارج تغطية");
+
+    expect((await post({ ...question, location: { lat: 999, lon: 0 } })).status).toBe(400);
   });
 
   it("keys the limit on the last forwarded address, ignoring spoofable prefixes", async () => {

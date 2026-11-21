@@ -27,6 +27,12 @@ vi.mock("../map/LazyMapView", () => ({
         >
           simulate-click-city-centre
         </button>
+        <button
+          type="button"
+          onClick={() => onSelect({ latitude: 24.71, longitude: 46.85, verification: "unverified" })}
+        >
+          simulate-click-desert
+        </button>
       </div>
     );
   },
@@ -55,18 +61,57 @@ describe("DemoExplorer", () => {
     for (const scope of model.scopes) {
       expect(screen.getByText(scope.nameAr, { exact: false })).toBeTruthy();
     }
-    expect(captured.overlay?.scopes).toHaveLength(3);
+    expect(captured.overlay?.scopes).toHaveLength(6);
     expect(captured.overlay?.envelope).toBeNull();
   });
 
-  it("treats a click outside the fixtures as not covered, never as 'no regulations'", async () => {
+  it("treats a click outside every fixture as not covered, never as 'no regulations'", async () => {
     const user = userEvent.setup();
     renderExplorer();
-    await user.click(screen.getByText("simulate-click-city-centre"));
+    await user.click(screen.getByText("simulate-click-desert"));
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toContain("خارج تغطية البيانات التوضيحية");
     expect(alert.textContent).toContain("لا يعني عدم وجود اشتراطات");
+    expect(screen.getByText("24.710000")).toBeTruthy();
+  });
+
+  it("shows the point's spatial identity with candidate official documents", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-city-centre"));
+
+    expect(screen.getByText("الهوية المكانية للنقطة")).toBeTruthy();
     expect(screen.getByText("24.713600")).toBeTruthy();
+    // The city-centre point sits in the corridor-inspired scope and the general scope.
+    expect(screen.getByTestId("point-scope-demo-scope-d")).toBeTruthy();
+    expect(screen.getByTestId("point-scope-demo-scope-e")).toBeTruthy();
+    expect(screen.queryByTestId("point-scope-demo-scope-a")).toBeNull();
+    // Real candidate documents link to the official publisher, labelled partial.
+    const corridor = screen.getByTestId("point-scope-demo-scope-d");
+    expect(corridor.textContent).toContain("المحور التجاري المركزي");
+    const link = within(corridor).getAllByRole("link", { name: "المصدر الرسمي ↗" })[0];
+    expect(link.getAttribute("href")).toContain("rcrc.gov.sa");
+    expect(within(corridor).getAllByTestId("status-partial").length).toBeGreaterThan(0);
+    expect(corridor.textContent).toContain("الحد المرسوم توضيحي");
+  });
+
+  it("sends the point's coordinates with explain questions so the server re-derives scopes", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "شرح", source: "deterministic" }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-city-centre"));
+    await user.type(screen.getByRole("textbox", { name: "اسأل مساعد الشرح" }), "ما المستندات هنا؟");
+    await user.click(screen.getByRole("button", { name: "اشرح النتائج" }));
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(JSON.parse(init.body)).toEqual({
+      activity: "residential",
+      question: "ما المستندات هنا؟",
+      location: { lat: 24.7136, lon: 46.6753 },
+    });
   });
 
   it("shows the spatial identity card when the parcel is clicked", async () => {
@@ -134,7 +179,7 @@ describe("DemoExplorer", () => {
     expect(captured.view?.center).toEqual(model.views.parcel.center);
     expect(captured.view?.zoom).toBe(model.views.parcel.zoom);
 
-    await user.click(screen.getByRole("button", { name: "عرض النطاقات الثلاثة" }));
+    await user.click(screen.getByRole("button", { name: "عرض نطاقات المدينة" }));
     expect(captured.view?.center).toEqual(model.views.scopes.center);
   });
 
