@@ -4,14 +4,11 @@ Arabic, right-to-left web app with an interactive map of Riyadh. Clicking the ma
 selected latitude/longitude in a side panel, together with the notice
 «لم يتم التحقق من بيانات قطعة الأرض أو نظام البناء لهذا الموقع».
 
-This is Milestone A groundwork only. It contains **no** parcel boundaries, zoning, permitted
-uses, regulation citations, or numerical limits.
+The Irqah case below adds a municipal parcel card to the initial map prototype.
 
 ## Data and evidence status
 
-- **A map click is a coordinate, not an identified cadastral parcel.** Every selection is
-  modelled as `verification: "unverified"` (`src/lib/coordinates.ts`) and stays unverified
-  until it is linked to a trusted parcel and zone record (future work).
+- An arbitrary map click is an unverified coordinate. A case-study marker or an exact plan/parcel lookup can select a sourced parcel.
 - **The basemap is visual context only.** It is not an authoritative source for parcel
   boundaries, zoning, or building regulations.
 - No government Geoportal or GIS service is called. External data rights are not yet verified.
@@ -80,4 +77,14 @@ because jsdom has no WebGL.
 
 - The initial viewport centre is approximate and only positions the map.
 - Depends on the public OpenFreeMap service being reachable; there is no offline fallback.
-- No parcel, zoning, regulation, AI, 3D, authentication, or deployment features (out of scope).
+- The integrated demo covers one municipal record and a cited T3.1 reference. Authorized parcel geometry, the controlling edition, 3D, and reviewer authentication are pending.
+
+## Irqah parcel explorer
+
+Search for plan `3164` and parcel `193`, or select marker 193. Both routes use
+`resolveSite` and show the same municipal record. The other two polygons are
+synthetic UI samples in demo plan `0001`. The verified parcel has an interior
+navigation point and no published perimeter in this dataset.
+See [Track 2 evidence and demo](../docs/evidence/applicability-matrix.md).
+
+Select **تحليل الاشتراطات** below the evidence card to run the Urban Compliance Agent. The answer links published T3.1 edition 3.0 (2024) reference clauses and marks applicability as uncertain. The server accepts only the documented parcel and the question; governance has no public route.

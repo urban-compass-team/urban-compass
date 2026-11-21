@@ -30,6 +30,20 @@ vi.mock("./map/LazyMapView", () => ({
 }));
 
 describe("LocationExplorer", () => {
+  it("opens the municipal evidence card by an Arabic-digit plan and parcel search", async () => {
+    const user = userEvent.setup();
+    render(<LocationExplorer />);
+    await user.type(screen.getByLabelText("رقم المخطط"), "٣١٦٤");
+    await user.type(screen.getByLabelText("رقم القطعة"), "١٩٣");
+    await user.click(screen.getByRole("button", { name: "بحث" }));
+    expect(screen.getByText("318872")).toBeTruthy();
+    expect(screen.getByText(/T3.1 · المقطع/)).toBeTruthy();
+    await user.click(screen.getByText("ما مصدر كل دليل؟"));
+    expect(screen.getByRole("link", { name: /كود وادي حنيفة/ })).toBeTruthy();
+    await user.click(screen.getByText("ماذا نحتاج لتقييم التصميم؟"));
+    expect(screen.getByText("الواجهة الرئيسية وعرض الشارع")).toBeTruthy();
+  });
+
   it("starts with no selected location", () => {
     render(<LocationExplorer />);
 
