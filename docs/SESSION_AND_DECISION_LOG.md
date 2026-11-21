@@ -66,3 +66,19 @@ A prior discussion mentioned a test parcel in Irqah (plan 3164, parcel 193, bloc
 ### Next discussion entry
 
 Append new decisions with the date, what was actually tested, and links to code/evidence. Separate *decision*, *hypothesis*, and *verified result*.
+
+
+## 2026-11-21 — Spatial identity, layers, activity filtering and architecture decisions (team brief)
+
+**Canonical team-facing summary:** [Spatial Identity & Regulation Discovery](decisions/2026-11-21-spatial-identity-regulation-discovery.md).
+
+- **Spatial identity is evidence-backed:** a map click yields coordinates; official parcel ID, legal boundary, land-use and geographic applicability require authoritative source records or authorized geometry.
+- **Multiple geographic layers may overlap one parcel.** Do not infer one planning system per district. General/non-spatial regulations remain candidates even without polygon coverage.
+- **Two-stage discovery:** resolve site / spatial layers first, then ask for intended activity and filter candidate clauses. Activity is user intent, **not** proof of permission. Check conditions, exceptions, source edition and effective date separately.
+- **Proposed enrichment:** road/wadi proximity and frontage only if data and rule definitions support it; a user answer does not become verified evidence.
+- **MVP data approach:** combine an explicitly synthetic parcel and 2+ synthetic coverage polygons with properly identified demo/real clause references, **never conflating verified document text with verified site applicability**.
+- **Knowledge Graph:** optional and deferred. Use typed records / relational links with GIS geometry operations and deterministic rule checks first. PDFs remain original reference sources.
+- **Future change handling:** officials may publish newer guide editions, but automatic ingestion depends on licensed APIs/feeds and human verification. Not part of the demonstrated MVP.
+- **Team priorities:** P0 Spatial Identity [#43](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/43) under Track 2 [#20](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/20); Track 3 [#14](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/14) reopened for T3.8 integration verification; full end-to-end acceptance remains [#19](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/19).
+
+**Status of this entry:** conversation decisions recorded in GitHub; feature integration and official data access remain unverified until tested. See team brief for detailed data-flow diagram, ownership, constraints and acceptance checks.
