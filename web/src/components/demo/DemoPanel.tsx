@@ -22,6 +22,8 @@ export type DemoPanelProps = {
   onActivityChange: (activity: ActivityId) => void;
   show3D: boolean;
   onToggle3D: () => void;
+  showVilla: boolean;
+  onToggleVilla: () => void;
   onGoToParcel: () => void;
   onViewScopes: () => void;
 };
@@ -154,6 +156,8 @@ export function DemoPanel({
   onActivityChange,
   show3D,
   onToggle3D,
+  showVilla,
+  onToggleVilla,
   onGoToParcel,
   onViewScopes,
 }: DemoPanelProps) {
@@ -404,6 +408,23 @@ export function DemoPanel({
                 <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
                   {ar.demo.massingNote(model.envelope.setbackM, model.envelope.heightM)}
                 </p>
+              )}
+              {show3D && (
+                <>
+                  <button
+                    type="button"
+                    aria-pressed={showVilla}
+                    onClick={onToggleVilla}
+                    className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                  >
+                    {showVilla ? ar.demo.hideVilla : ar.demo.showVilla}
+                  </button>
+                  {showVilla && (
+                    <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
+                      {ar.demo.villaNote}
+                    </p>
+                  )}
+                </>
               )}
             </section>
           )}

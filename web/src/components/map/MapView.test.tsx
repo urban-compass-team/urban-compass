@@ -55,6 +55,7 @@ const fakes = vi.hoisted(() => {
     easeTo(options: Record<string, unknown>) {
       this.easeToCalls.push(options);
     }
+    triggerRepaint() {}
     remove() {
       this.removed = true;
     }
@@ -93,6 +94,9 @@ vi.mock("maplibre-gl", () => ({
   Marker: fakes.FakeMarker,
   NavigationControl: fakes.FakeControl,
   setWorkerUrl: () => {},
+  MercatorCoordinate: {
+    fromLngLat: () => ({ x: 0.63, y: 0.43, z: 0, meterInMercatorCoordinateUnits: () => 1e-8 }),
+  },
 }));
 
 const latestMap = () => fakes.FakeMap.instances.at(-1)!;
@@ -226,9 +230,10 @@ describe("MapView demo overlay", () => {
     parcel: { id: "DEMO-P001", geometry: square(0.1) },
     parcelSelected: false,
     envelope: null,
+    villaVisible: false,
   };
 
-  it("adds scope, parcel and envelope layers only after the style has loaded", () => {
+  it("adds scope, parcel, envelope and villa layers only after the style has loaded", () => {
     render(<MapView selected={null} onSelect={() => {}} overlay={overlay} />);
     expect(Object.keys(latestMap().sources)).toHaveLength(0);
 
@@ -242,31 +247,40 @@ describe("MapView demo overlay", () => {
       "demo-parcel-fill",
       "demo-parcel-outline",
       "demo-envelope-extrusion",
+      "demo-villa-model",
     ]);
     const scopeData = map.sources["demo-scopes"].data as { features: { properties: { color: string } }[] };
     expect(scopeData.features).toHaveLength(2);
     expect(scopeData.features[0].properties.color).toBe("#2f6b55");
   });
 
-  it("updates the envelope and the selected-parcel emphasis without re-adding layers", () => {
+  it("updates the envelope, selection emphasis and villa visibility without re-adding layers", () => {
     const { rerender } = render(<MapView selected={null} onSelect={() => {}} overlay={overlay} />);
     act(() => latestMap().emit("load"));
     const map = latestMap();
     expect((map.sources["demo-envelope"].data as { type: string }).type).toBe("FeatureCollection");
+    expect(map.paint["demo-envelope-extrusion"]["fill-extrusion-opacity"]).toBe(0.65);
 
     rerender(
       <MapView
         selected={null}
         onSelect={() => {}}
-        overlay={{ ...overlay, parcelSelected: true, envelope: { geometry: square(0.05), heightM: 8 } }}
+        overlay={{
+          ...overlay,
+          parcelSelected: true,
+          envelope: { geometry: square(0.05), heightM: 8 },
+          villaVisible: true,
+        }}
       />,
     );
 
-    expect(map.layers.map(({ id }) => id)).toHaveLength(5);
+    expect(map.layers.map(({ id }) => id)).toHaveLength(6);
     const envelope = map.sources["demo-envelope"].data as { properties: { heightM: number } };
     expect(envelope.properties.heightM).toBe(8);
     expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toBe(0.45);
     expect(map.paint["demo-parcel-outline"]["line-width"]).toBe(4);
+    // The envelope goes translucent so the villa shows inside the legal volume.
+    expect(map.paint["demo-envelope-extrusion"]["fill-extrusion-opacity"]).toBe(0.18);
   });
 
   it("eases the camera when a view command arrives, and only after load", () => {
