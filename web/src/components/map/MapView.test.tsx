@@ -14,6 +14,10 @@ const fakes = vi.hoisted(() => {
     options: Record<string, unknown>;
     handlers: Record<string, Handler[]> = {};
     removed = false;
+    sources: Record<string, { data: unknown; setData: (data: unknown) => void }> = {};
+    layers: { id: string }[] = [];
+    paint: Record<string, Record<string, unknown>> = {};
+    easeToCalls: Record<string, unknown>[] = [];
 
     constructor(options: Record<string, unknown>) {
       if (FakeMap.failOnCreate) throw new Error("Failed to initialize WebGL");
@@ -26,6 +30,30 @@ const fakes = vi.hoisted(() => {
     }
     addControl() {
       return this;
+    }
+    addSource(id: string, spec: { data: unknown }) {
+      const source = {
+        data: spec.data,
+        setData: (data: unknown) => {
+          source.data = data;
+        },
+      };
+      this.sources[id] = source;
+    }
+    getSource(id: string) {
+      return this.sources[id];
+    }
+    addLayer(layer: { id: string }) {
+      this.layers.push(layer);
+    }
+    getLayer(id: string) {
+      return this.layers.find((layer) => layer.id === id);
+    }
+    setPaintProperty(layerId: string, name: string, value: unknown) {
+      (this.paint[layerId] ??= {})[name] = value;
+    }
+    easeTo(options: Record<string, unknown>) {
+      this.easeToCalls.push(options);
     }
     remove() {
       this.removed = true;
@@ -175,5 +203,86 @@ describe("MapView", () => {
     unmount();
 
     expect(map.removed).toBe(true);
+  });
+});
+
+describe("MapView demo overlay", () => {
+  beforeEach(() => {
+    fakes.FakeMap.instances = [];
+    fakes.FakeMap.failOnCreate = false;
+    fakes.FakeMarker.instances = [];
+  });
+
+  const square = (size: number): { type: "Polygon"; coordinates: number[][][] } => ({
+    type: "Polygon",
+    coordinates: [[[0, 0], [size, 0], [size, size], [0, size], [0, 0]]],
+  });
+
+  const overlay = {
+    scopes: [
+      { id: "demo-scope-a", color: "#2f6b55", geometry: square(2) },
+      { id: "demo-scope-b", color: "#8a5a00", geometry: square(1) },
+    ],
+    parcel: { id: "DEMO-P001", geometry: square(0.1) },
+    parcelSelected: false,
+    envelope: null,
+  };
+
+  it("adds scope, parcel and envelope layers only after the style has loaded", () => {
+    render(<MapView selected={null} onSelect={() => {}} overlay={overlay} />);
+    expect(Object.keys(latestMap().sources)).toHaveLength(0);
+
+    act(() => latestMap().emit("load"));
+
+    const map = latestMap();
+    expect(Object.keys(map.sources).sort()).toEqual(["demo-envelope", "demo-parcel", "demo-scopes"]);
+    expect(map.layers.map(({ id }) => id)).toEqual([
+      "demo-scopes-fill",
+      "demo-scopes-outline",
+      "demo-parcel-fill",
+      "demo-parcel-outline",
+      "demo-envelope-extrusion",
+    ]);
+    const scopeData = map.sources["demo-scopes"].data as { features: { properties: { color: string } }[] };
+    expect(scopeData.features).toHaveLength(2);
+    expect(scopeData.features[0].properties.color).toBe("#2f6b55");
+  });
+
+  it("updates the envelope and the selected-parcel emphasis without re-adding layers", () => {
+    const { rerender } = render(<MapView selected={null} onSelect={() => {}} overlay={overlay} />);
+    act(() => latestMap().emit("load"));
+    const map = latestMap();
+    expect((map.sources["demo-envelope"].data as { type: string }).type).toBe("FeatureCollection");
+
+    rerender(
+      <MapView
+        selected={null}
+        onSelect={() => {}}
+        overlay={{ ...overlay, parcelSelected: true, envelope: { geometry: square(0.05), heightM: 8 } }}
+      />,
+    );
+
+    expect(map.layers.map(({ id }) => id)).toHaveLength(5);
+    const envelope = map.sources["demo-envelope"].data as { properties: { heightM: number } };
+    expect(envelope.properties.heightM).toBe(8);
+    expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toBe(0.45);
+    expect(map.paint["demo-parcel-outline"]["line-width"]).toBe(4);
+  });
+
+  it("eases the camera when a view command arrives, and only after load", () => {
+    const view = { center: [46.615, 24.635] as [number, number], zoom: 16.8, pitch: 55 };
+    const { rerender } = render(<MapView selected={null} onSelect={() => {}} view={view} />);
+    expect(latestMap().easeToCalls).toHaveLength(0);
+
+    act(() => latestMap().emit("load"));
+    expect(latestMap().easeToCalls).toEqual([
+      { center: [46.615, 24.635], zoom: 16.8, pitch: 55, duration: 900 },
+    ]);
+
+    rerender(
+      <MapView selected={null} onSelect={() => {}} view={{ center: [46.6, 24.6], zoom: 13, pitch: 0 }} />,
+    );
+    expect(latestMap().easeToCalls).toHaveLength(2);
+    expect(latestMap().easeToCalls[1]).toMatchObject({ pitch: 0, zoom: 13 });
   });
 });

@@ -1,30 +1,53 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
 import { BASEMAP_STYLE_URL, INITIAL_ZOOM, RIYADH_CENTER } from "@/lib/map-config";
 
+type Polygon = { type: "Polygon"; coordinates: number[][][] };
+
+/** Synthetic layers for the public demo. Everything here is labelled DEMO upstream. */
+export type DemoOverlay = {
+  scopes: { id: string; color: string; geometry: Polygon }[];
+  parcel: { id: string; geometry: Polygon };
+  parcelSelected: boolean;
+  /** Illustrative buildable volume; null hides the 3D layer. */
+  envelope: { geometry: Polygon; heightM: number } | null;
+};
+
+/** Imperative camera command; a new object reference triggers one easeTo. */
+export type ViewCommand = { center: [number, number]; zoom: number; pitch?: number };
+
 export type MapViewProps = {
   selected: SelectedLocation | null;
   onSelect: (location: SelectedLocation) => void;
+  overlay?: DemoOverlay;
+  view?: ViewCommand | null;
 };
 
 type MapStatus = "loading" | "ready" | "error";
 
 const MARKER_COLOR = "#2f6b55";
+const PARCEL_COLOR = "#1d4ed8";
 
 // MapLibre 6 derives its worker URL from its own module URL, which does not
 // survive bundling. Let the bundler emit the (self-contained) worker as an asset.
 setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href);
 
+const emptyCollection = { type: "FeatureCollection", features: [] } as const;
+
+function polygonFeature(geometry: Polygon, properties: Record<string, unknown> = {}) {
+  return { type: "Feature", geometry, properties } as const;
+}
+
 /**
  * Interactive MapLibre basemap. Browser-only: load it through `LazyMapView`.
  * A click reports a coordinate only, never a parcel or zoning record.
  */
-export default function MapView({ selected, onSelect }: MapViewProps) {
+export default function MapView({ selected, onSelect, overlay, view }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -88,6 +111,76 @@ export default function MapView({ selected, onSelect }: MapViewProps) {
       map.remove();
     };
   }, [attempt]);
+
+  // Demo overlay: synthetic scopes, parcel, and the illustrative 3D envelope.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || !overlay) return;
+
+    const scopeData = {
+      type: "FeatureCollection",
+      features: overlay.scopes.map(({ id, color, geometry }) =>
+        polygonFeature(geometry, { id, color }),
+      ),
+    };
+    const parcelData = polygonFeature(overlay.parcel.geometry, { id: overlay.parcel.id });
+    const envelopeData = overlay.envelope
+      ? polygonFeature(overlay.envelope.geometry, { heightM: overlay.envelope.heightM })
+      : emptyCollection;
+
+    if (!map.getSource("demo-scopes")) {
+      map.addSource("demo-scopes", { type: "geojson", data: scopeData } as never);
+      map.addSource("demo-parcel", { type: "geojson", data: parcelData } as never);
+      map.addSource("demo-envelope", { type: "geojson", data: envelopeData } as never);
+      map.addLayer({
+        id: "demo-scopes-fill",
+        type: "fill",
+        source: "demo-scopes",
+        paint: { "fill-color": ["get", "color"], "fill-opacity": 0.16 },
+      } as never);
+      map.addLayer({
+        id: "demo-scopes-outline",
+        type: "line",
+        source: "demo-scopes",
+        paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [2, 2] },
+      } as never);
+      map.addLayer({
+        id: "demo-parcel-fill",
+        type: "fill",
+        source: "demo-parcel",
+        paint: { "fill-color": PARCEL_COLOR, "fill-opacity": 0.3 },
+      } as never);
+      map.addLayer({
+        id: "demo-parcel-outline",
+        type: "line",
+        source: "demo-parcel",
+        paint: { "line-color": PARCEL_COLOR, "line-width": 2.5 },
+      } as never);
+      map.addLayer({
+        id: "demo-envelope-extrusion",
+        type: "fill-extrusion",
+        source: "demo-envelope",
+        paint: {
+          "fill-extrusion-color": PARCEL_COLOR,
+          "fill-extrusion-height": ["get", "heightM"],
+          "fill-extrusion-opacity": 0.65,
+        },
+      } as never);
+    } else {
+      (map.getSource("demo-scopes") as GeoJSONSource).setData(scopeData as never);
+      (map.getSource("demo-parcel") as GeoJSONSource).setData(parcelData as never);
+      (map.getSource("demo-envelope") as GeoJSONSource).setData(envelopeData as never);
+    }
+    map.setPaintProperty("demo-parcel-fill", "fill-opacity", overlay.parcelSelected ? 0.45 : 0.3);
+    map.setPaintProperty("demo-parcel-outline", "line-width", overlay.parcelSelected ? 4 : 2.5);
+  }, [overlay, status, attempt]);
+
+  // Camera commands from the demo UI (fly to the parcel, tilt for 3D, …).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || !view) return;
+    map.easeTo({ center: view.center, zoom: view.zoom, pitch: view.pitch ?? 0, duration: 900 });
+  }, [view, status]);
 
   // Keep a single marker at the selected coordinate. MapLibre order is [lng, lat].
   useEffect(() => {

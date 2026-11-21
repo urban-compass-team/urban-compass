@@ -21,8 +21,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ar" dir="rtl" className={`${plexArabic.variable} h-full antialiased`}>
-      <body className="h-full">{children}</body>
+    <html lang="ar" dir="rtl" className={`${plexArabic.variable} h-full overflow-hidden antialiased`}>
+      {/* overflow-hidden: the app fills the viewport and panels scroll internally,
+          so the page itself must never scroll (e.g. via wheel scroll-chaining). */}
+      <body className="h-full overflow-hidden">{children}</body>
     </html>
   );
 }

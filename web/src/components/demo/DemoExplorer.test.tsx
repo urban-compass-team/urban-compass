@@ -1,0 +1,174 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { demoViewModel } from "@/data/spatialIdentityDemo";
+import type { MapViewProps } from "../map/MapView";
+import { DemoExplorer } from "./DemoExplorer";
+
+// WebGL is unavailable in jsdom: replace the map with a stub that reports
+// clicks through the same onSelect contract and records the demo props.
+const captured = vi.hoisted(() => ({ overlay: undefined as MapViewProps["overlay"], view: undefined as MapViewProps["view"] }));
+
+vi.mock("../map/LazyMapView", () => ({
+  LazyMapView: ({ onSelect, overlay, view }: MapViewProps) => {
+    captured.overlay = overlay;
+    captured.view = view;
+    return (
+      <div>
+        <button
+          type="button"
+          onClick={() => onSelect({ latitude: 24.635, longitude: 46.61505, verification: "unverified" })}
+        >
+          simulate-click-inside-parcel
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelect({ latitude: 24.7136, longitude: 46.6753, verification: "unverified" })}
+        >
+          simulate-click-city-centre
+        </button>
+      </div>
+    );
+  },
+}));
+
+const model = demoViewModel();
+
+function renderExplorer() {
+  return render(<DemoExplorer model={model} />);
+}
+
+beforeEach(() => {
+  captured.overlay = undefined;
+  captured.view = undefined;
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("DemoExplorer", () => {
+  it("opens on the demo disclaimer, the journey hint, and the three-scope legend", () => {
+    renderExplorer();
+    expect(screen.getByRole("note").textContent).toContain("اصطناعية");
+    expect(screen.getByText("جرّب السيناريو التوضيحي")).toBeTruthy();
+    for (const scope of model.scopes) {
+      expect(screen.getByText(scope.nameAr, { exact: false })).toBeTruthy();
+    }
+    expect(captured.overlay?.scopes).toHaveLength(3);
+    expect(captured.overlay?.envelope).toBeNull();
+  });
+
+  it("treats a click outside the fixtures as not covered, never as 'no regulations'", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-city-centre"));
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toContain("خارج تغطية البيانات التوضيحية");
+    expect(alert.textContent).toContain("لا يعني عدم وجود اشتراطات");
+    expect(screen.getByText("24.713600")).toBeTruthy();
+  });
+
+  it("shows the spatial identity card when the parcel is clicked", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    expect(screen.getByText("DEMO-P001")).toBeTruthy();
+    expect(screen.getByText("بطاقة القطعة التوضيحية")).toBeTruthy();
+    expect(screen.getByTestId("spatial-demo-scope-a").textContent).toBe("داخل النطاق بالكامل");
+    expect(screen.getByTestId("spatial-demo-scope-b").textContent).toBe("داخل النطاق بالكامل");
+    expect(screen.getByTestId("spatial-demo-scope-c").textContent).toBe("تقاطع جزئي");
+    expect(screen.getAllByTestId("status-demo").length).toBeGreaterThan(3);
+    expect(screen.getByText(/لا توجد أولوية معتمدة/)).toBeTruthy();
+    expect(captured.overlay?.parcelSelected).toBe(true);
+  });
+
+  it("narrows the candidate clauses when the activity changes", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    const residentialHeading = screen.getByText(
+      `الاشتراطات المرشّحة (${(5).toLocaleString("ar-SA")})`,
+    );
+    expect(residentialHeading).toBeTruthy();
+    expect(screen.getByText(/ارتداد أمامي لا يقل عن 3 أمتار/)).toBeTruthy();
+    expect(screen.getByText(/انطباق الاشتراط غير محسوم/)).toBeTruthy();
+
+    await user.click(screen.getByRole("radio", { name: "مطعم" }));
+    expect(screen.getByText(`الاشتراطات المرشّحة (${(3).toLocaleString("ar-SA")})`)).toBeTruthy();
+    expect(screen.queryByText(/ارتداد أمامي/)).toBeNull();
+    expect(screen.getByText(/اختيار النشاط لا يعني السماح به/)).toBeTruthy();
+  });
+
+  it("toggles the illustrative 3D envelope with a tilted camera and a massing disclaimer", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    const toggle = screen.getByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ });
+    await user.click(toggle);
+    expect(captured.overlay?.envelope?.heightM).toBe(8);
+    expect(captured.view?.pitch).toBe(55);
+    expect(screen.getByText(/ليست نتيجة امتثال/)).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: /إخفاء الكتلة/ }));
+    expect(captured.overlay?.envelope).toBeNull();
+    expect(captured.view?.pitch).toBe(0);
+  });
+
+  it("flies to the parcel and to the scopes overview on demand", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByRole("button", { name: "الانتقال إلى القطعة التوضيحية" }));
+    expect(captured.view?.center).toEqual(model.views.parcel.center);
+    expect(captured.view?.zoom).toBe(model.views.parcel.zoom);
+
+    await user.click(screen.getByRole("button", { name: "عرض النطاقات الثلاثة" }));
+    expect(captured.view?.center).toEqual(model.views.scopes.center);
+  });
+
+  it("sends explain questions to our own API route and shows the labelled answer", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "شرح تجريبي للنتائج", source: "model" }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+
+    await user.type(screen.getByRole("textbox", { name: "اسأل مساعد الشرح" }), "لماذا يظهر اشتراط الوادي؟");
+    await user.click(screen.getByRole("button", { name: "اشرح النتائج" }));
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe("/api/explain");
+    expect(JSON.parse(init.body)).toEqual({
+      activity: "residential",
+      question: "لماذا يظهر اشتراط الوادي؟",
+    });
+    const answer = await screen.findByTestId("explain-answer");
+    expect(answer.textContent).toBe("شرح تجريبي للنتائج");
+    expect(screen.getByText(/للشرح فقط/)).toBeTruthy();
+  });
+
+  it("shows the server's Arabic error when the explain API refuses", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: "تم تجاوز حد الطلبات المسموح به في هذا العرض التوضيحي. حاول لاحقًا." }), {
+          status: 429,
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderExplorer();
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    await user.type(screen.getByRole("textbox", { name: "اسأل مساعد الشرح" }), "سؤال");
+    await user.click(screen.getByRole("button", { name: "اشرح النتائج" }));
+
+    const section = screen.getByText("اسأل مساعد الشرح").closest("section")!;
+    expect((await within(section).findByRole("alert")).textContent).toContain("تجاوز حد الطلبات");
+  });
+});
