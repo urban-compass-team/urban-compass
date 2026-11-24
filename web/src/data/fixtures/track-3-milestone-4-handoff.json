@@ -1,0 +1,63 @@
+{
+  "source": {
+    "documentId": "SRC-01",
+    "edition": "2026",
+    "printedPage": 17,
+    "pdfPage": 9,
+    "section": "1.1",
+    "table": "Setbacks",
+    "url": "https://www.rcrc.gov.sa/static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf#page=9"
+  },
+  "relationships": [
+    {
+      "clauseIds": [
+        "SRC-01-SETBACK-KING-FAHD",
+        "SRC-01-SETBACK-OLAYA"
+      ],
+      "kind": "complementary",
+      "precedenceRuleId": null,
+      "status": "verified"
+    }
+  ],
+  "relationshipExplanation": "The guide's setback diagram illustrates King Fahd Road and Olaya Street on distinct parcel edges. Each setback is measured from its corresponding frontage where both frontages and guide applicability are established. The distances describe separate offsets.",
+  "geometryConstraints": [
+    {
+      "clauseId": "SRC-01-SETBACK-KING-FAHD",
+      "value": 8,
+      "unit": "m",
+      "edgeRole": "front",
+      "streetNameAr": "طريق الملك فهد",
+      "conditions": [
+        "King Fahd Road frontage",
+        "The selected parcel is covered by SRC-01, and this street frontage is confirmed for the specific parcel edge."
+      ],
+      "status": "verified"
+    },
+    {
+      "clauseId": "SRC-01-SETBACK-OLAYA",
+      "value": 6,
+      "unit": "m",
+      "edgeRole": "front",
+      "streetNameAr": "شارع العليا",
+      "conditions": [
+        "Olaya Street frontage",
+        "The selected parcel is covered by SRC-01, and this street frontage is confirmed for the specific parcel edge."
+      ],
+      "status": "verified"
+    }
+  ],
+  "parcelApplicability": {
+    "status": "unknown",
+    "requiredEvidence": [
+      "Track 2 parcel-to-guide coverage evidence",
+      "Track 2 confirmed street frontage and polygon edge index",
+      "Track 4 applicability result for the parcel and guide"
+    ]
+  },
+  "integrationNotes": [
+    "Verified status describes the source-backed relationship and the printed setback values.",
+    "After applicability and frontage are confirmed, Track 5 can map value to metres on the matching polygon edge and cite the clause ID. Until then, use a visibly labeled demo or user input.",
+    "An unresolved overlap requiring precedence is referred to a specialist unless an approved precedence rule is available. Document date alone does not establish precedence.",
+    "ClauseRelationship uses the proposed shape in issue #19. GeometryConstraint uses the fields specified in issue #14. Final application schema validation is pending."
+  ]
+}
