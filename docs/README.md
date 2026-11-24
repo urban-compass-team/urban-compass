@@ -7,7 +7,7 @@ The project documentation is organised as follows:
 | `docs/tasks/` | Scoped engineering tasks and acceptance criteria |
 | `docs/references/` | Source references and searchable text extracts |
 | `docs/screenshots/` | Screenshots from engineering PRs (currently in TASK-001 branch until merged) |
-| `docs/preparing-for-final-stage/` | Final-stage readiness, integration quality gates, demo rehearsal, and submission packaging |
+| `docs/preparing-for-final-stage/` | Final-stage readiness, integration quality gates, demo rehearsal, submission packaging, and confidential-feedback questionnaire templates |
 
 **Project requirements are distinct from regulatory authority.** The official challenge brief defines the hackathon problem; the project discovery dossier records research and unresolved decisions. Neither proves parcel zoning or that a regulatory document applies to a specific plot.
 
@@ -17,6 +17,7 @@ Source-of-truth priority for **project requirements** is defined in the reposito
 ## Current team decisions
 
 - [**Preparing for the Next Stage — Readiness Plan (24 Nov 2026)**](preparing-for-final-stage/NEXT_STAGE_READINESS.md): integration checkpoints, five-track handoffs, judge-ready demo and submission checklist.
+- [**Confidential Team Feedback Kit**](preparing-for-final-stage/team-feedback/README.md): questionnaire, private Google Forms creation script, facilitation guide, and blank non-attributed summary/priority templates.
 - [**Spatial Identity & Regulation Discovery — 21 Nov 2026**](decisions/2026-11-21-spatial-identity-regulation-discovery.md): the shared architectural direction, layered regulation discovery, activity filtering, evidence boundaries, optional Knowledge Graph, and next work by track.
 - [Session & Decision Log](SESSION_AND_DECISION_LOG.md): chronological discussion and decision record.
 - [Spatial Identity P0 research spike (GitHub #43)](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/43): AI-assisted proof and permitted spatial-data availability audit.
