@@ -1,45 +1,38 @@
-# Confidential Team Feedback — Final-Stage Preparation
+# Private Team Feedback — Final-Stage Preparation
 
-**Project:** Urban Compass (بوصلة العمران)
-**Purpose:** Gather honest, independent team input before final-stage scope and responsibilities are agreed.
+**Project:** Urban Compass
 **Language:** English
-**Current state:** Questionnaire and creation script prepared; **the live Google Form has not yet been created or distributed**.
+**Current collection method:** Team members send individual feedback **by private WhatsApp message to the project lead**, not through a Google Form.
 
-## Privacy model — read this first
+## Privacy and purpose
 
-**Feedback is confidential from other teammates, not necessarily anonymous to the project lead.**
+This process encourages candid, independent observations about the current project, possible improvements, risks, and personal final-stage priorities.
 
-- The **Google Form owner / designated project lead** is the only person who should be able to see raw responses. Do **not** grant teammates Form editor permissions or access to a linked response spreadsheet.
-- Share the **responder URL only**. Avoid "View results summary": that option may expose full-text answers to other respondents.
-- **Email collection should be off** and the optional name/role field should stay optional. However, identifying details inside answers can still reveal a respondent's identity, especially in a small team.
-- Do **not** publish, export, upload or commit any original responses to this shared repository, a PR, issue, branch, workflow artifact, or commit history. A private branch of the same repo is **not** private from collaborators.
-- Share only a **reviewed, non-attributed synthesis** of recurring themes and decisions. Paraphrase or seek permission before sharing a distinctive quote that could identify a teammate.
-- Responses are for constructive project planning, not individual performance evaluation.
-- If team members want follow-up, arrange a private conversation rather than opening a public comment thread.
+- Ask each member to reply **privately**, not in the team group.
+- Explain that responses are **confidential to the reviewer**, not anonymous to them. In a small team, the author of a distinctive idea may be inferred even after paraphrasing.
+- Do not forward, screenshot, quote or commit individual responses to GitHub.
+- Do not paste raw private messages into shared AI chats, GitHub issues, pull requests or documents.
+- Share only a **reviewed, non-attributed synthesis** after everyone has had a chance to respond.
+- Use the team meeting to turn themes into proposed priorities and agreed work. Criticism is welcome and does not constitute a performance review.
 
-## Included files
+## Files kept for the next stage
 
-| File | Use |
+| File | Purpose |
 | --- | --- |
-| [QUESTIONNAIRE.md](QUESTIONNAIRE.md) | Form introduction and exact questions, types and settings |
-| [create_google_form.gs](create_google_form.gs) | Optional Google Apps Script to create the form in the project lead's own Google account |
-| [FACILITATION_GUIDE.md](FACILITATION_GUIDE.md) | Review and synthesis workflow, team-message template and privacy checks |
-| [SYNTHESIS_TEMPLATE.md](SYNTHESIS_TEMPLATE.md) | Blank **public-to-team** aggregated summary, never raw responses |
-| [FINAL_STAGE_PRIORITIES_TEMPLATE.md](FINAL_STAGE_PRIORITIES_TEMPLATE.md) | Blank prioritized decisions and ownership record |
+| [FACILITATION_GUIDE.md](FACILITATION_GUIDE.md) | WhatsApp private-feedback process, team invitation, and safeguards |
+| [SYNTHESIS_TEMPLATE.md](SYNTHESIS_TEMPLATE.md) | Blank shared summary of recurring ideas and concerns — **not raw messages** |
+| [FINAL_STAGE_PRIORITIES_TEMPLATE.md](FINAL_STAGE_PRIORITIES_TEMPLATE.md) | Blank team-approved action and ownership plan |
 
-## Quick setup
+The previous Google Forms questionnaire and creation script are **removed from the current branch** because the collection method changed to private WhatsApp messages. Git commit history can retain prior file contents; removal from `main` does not erase that history.
 
-1. The designated project lead opens [Google Apps Script](https://script.google.com/) and creates a new project, pastes `create_google_form.gs`, then runs `createUrbanCompassFeedbackForm` once and grants their Google account the requested form permissions. **Alternatively** manually create a form using `QUESTIONNAIRE.md`.
-2. Open the resulting **editor URL** (in script execution logs) in Google Forms. Confirm settings: email collection **off**, **View results summary off**, no team editor access, and the appropriate responder-access settings. Do not rely on script settings alone; manually inspect.
-3. Publish the form as necessary and share only the **responder link**, not the editor URL. Test with another account that cannot see any results.
-4. Allow everyone to respond **independently before the group meeting**; do not share early summaries.
-5. Project lead privately reviews answers, removes identifying details and aggregates ideas using `SYNTHESIS_TEMPLATE.md`.
-6. Team discusses the non-attributed summary, agrees priorities and commits only final decisions to `FINAL_STAGE_PRIORITIES_TEMPLATE.md` and relevant existing issues.
+## Next steps
 
-**No team feedback has been collected or stored in this repository by this setup.**
+1. Post the invitation from [FACILITATION_GUIDE.md](FACILITATION_GUIDE.md) in the team WhatsApp group.
+2. Ask each teammate to send personal thoughts **directly** to the project lead before the planning meeting. Do not invent a deadline.
+3. Review the private responses and write only recurring, carefully de-identified themes in [SYNTHESIS_TEMPLATE.md](SYNTHESIS_TEMPLATE.md).
+4. Discuss the summary, agree priorities, and record approved decisions in [FINAL_STAGE_PRIORITIES_TEMPLATE.md](FINAL_STAGE_PRIORITIES_TEMPLATE.md) and the five existing GitHub tracks.
 
-## Related project documentation
+## Related documents
 
-- [Preparing for the Next Stage](../NEXT_STAGE_READINESS.md)
-- [Shared end-to-end acceptance gate #19](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/19)
-- [P0 Spatial Identity spike #43](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/43)
+- [Next Stage Readiness](../NEXT_STAGE_READINESS.md)
+- [Shared Integration Gate #19](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/19)
