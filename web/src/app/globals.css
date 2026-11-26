@@ -1,27 +1,38 @@
 @import "tailwindcss";
 
-/* Palette inspired by the challenge brief: muted green with a warm accent. */
+/* Quiet architectural palette: warm paper, charcoal text, and restrained sage. */
 @theme {
-  --color-brand-50: #eef5f1;
-  --color-brand-200: #b9d4c5;
+  --color-brand-50: #edf3ee;
+  --color-brand-200: #c6d8cc;
   --color-brand-700: #2f6b55;
   --color-brand-800: #255645;
-  --color-brand-900: #1b3f33;
+  --color-brand-900: #183c32;
 
-  --color-surface: #f7f6f2;
-  --color-line: #dedbd2;
-  --color-ink: #1f2522;
-  --color-ink-muted: #4f5a54;
+  --color-surface: #f7f7f3;
+  --color-line: #e2e3dc;
+  --color-ink: #23332a;
+  --color-ink-muted: #69736b;
 
-  --color-warning-50: #fff6e0;
-  --color-warning-600: #b7791f;
-  --color-warning-900: #5a3a06;
+  --color-warning-50: #fff7e7;
+  --color-warning-600: #a97922;
+  --color-warning-900: #714f16;
 
   --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
+html,
 body {
-  background: var(--color-surface);
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f0f1eb;
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: #d6e4d9;
+  color: #183c32;
 }

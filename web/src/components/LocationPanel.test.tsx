@@ -51,4 +51,24 @@ describe("LocationPanel", () => {
 
     expect(screen.getByText(/للسياق البصري فقط/)).toBeTruthy();
   });
+
+  it("shows planning features as unavailable placeholders without invented results", () => {
+    render(<LocationPanel location={null} />);
+
+    expect(screen.getByRole("heading", { name: "بيانات قطعة الأرض" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "الاستخدام المقترح" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "الاشتراطات والمراجع" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "التداخلات والتعارضات" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "تصور ثلاثي الأبعاد" })).toBeTruthy();
+    expect(screen.getAllByText("غير متاح بعد").length).toBeGreaterThanOrEqual(5);
+    expect(screen.getByText(/لم يتم تشغيل مساعد/)).toBeTruthy();
+  });
+
+  it("distinguishes an unverified coordinate from missing data and permission", () => {
+    render(<LocationPanel location={toSelectedLocation({ lng: 46.6753, lat: 24.7136 })} />);
+
+    expect(screen.getByRole("alert").textContent).toContain(UNVERIFIED_NOTICE);
+    expect(screen.getByText(/بيانات موثقة لتحديد القطعة/)).toBeTruthy();
+    expect(screen.getByText("غياب البيانات هنا لا يعني أن استخدامًا ما مسموح أو ممنوع.")).toBeTruthy();
+  });
 });
