@@ -9,6 +9,10 @@ This folder contains **searchable text extracts** of source materials supplied f
 | `Urban_Compass_Hackathon_Stakeholder_Questions_AR_v2.docx` | Concise Arabic guide for stakeholder discovery conversations | [Arabic stakeholder questions](stakeholder-hackathon-questions-ar-v2-text-extract.md) |
 | `Urban_Compass_Stakeholder_Interview_Questions_EN.docx` | Longer English stakeholder interview questions | [English interview questions](stakeholder-interview-questions-en-text-extract.md) |
 
+## Official online references
+
+- [تحول الرياض البلدي](https://alriyadh.gov.sa/ar/content/RTM) — Riyadh Municipality’s overview of its municipal transformation program, including service delivery and community participation. Use as background on municipal priorities. Parcel-level requirements need their own regulatory and spatial evidence.
+
 ## Important qualifications
 
 - These files are **automated text extractions**. PDF tables, Arabic shaping, bidirectional text, figures, page layout and Word tables may not be represented reliably. **Always verify exact claims in the original PDF/DOCX.**
