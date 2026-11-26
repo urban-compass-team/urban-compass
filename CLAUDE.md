@@ -23,6 +23,7 @@ The official 13-page challenge brief explicitly asks for a 3D representation of 
 Use the following hierarchy **for project requirements**, not as a legal precedence rule between regulations:
 
 1. **Official challenge brief:** `docs/references/بوصلة العمران.pdf` (user-supplied original; if absent from repository, request it — do not invent content). Relevant pages: 2–3 (problem), 4–6 (workflow and document scope), 7–8 (solution elements and conflict handling), 9–12 (users, deliverables, success criteria).
+1b. **Round 2 evaluation criteria and agenda:** `docs/references/competition/AGXR-R2-evaluation-criteria.md` (8 equally weighted criteria; no weights published) and `docs/references/competition/AgentX-Al-Riyadh-R2-agenda.md`. They decide **priorities during the in-person round**, not technical design or regulatory truth. Working map: `docs/preparing-for-final-stage/R2_CRITERIA_ALIGNMENT.md`. Key dates: presentation submission **30 Nov 2026, 12:00**; judging **14:00–17:00** the same day.
 2. **Project discovery dossier:** latest team-approved `Urban_Compass_Project_Discovery_v*.docx` (currently v1.3 EN), including evidence IDs, gap register, and decisions. If unavailable in the repository, ask for the file before claiming to quote it.
 3. **Stakeholder meeting notes:** useful for intent and candidate scenarios, but not evidence that a rule is legally binding or an API is accessible.
 4. **Primary regulation documents and official parcel/zone records:** authoritative *only within their verified edition, effective date, geographic scope, legal status, and usage permissions*.
@@ -158,6 +159,7 @@ Keep replies compact and actionable. For each implementation task use:
 - **Changes:** files touched and reason.
 - **Verification:** commands actually run and results.
 - **Next issue:** smallest unblocked follow-up.
+- **Criteria served:** which Round 2 criteria (1–8) the change advances. Until 30 Nov 2026, a task that serves none waits.
 
 If the repository is empty, start with **Milestone A only**. Do not autonomously proceed through all milestones in one large generation.
 
