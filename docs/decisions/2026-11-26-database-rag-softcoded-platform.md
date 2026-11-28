@@ -125,6 +125,59 @@ site (point or parcel)
 - **Embeddings:** a multilingual model with strong Arabic support, chosen by measurement, not reputation. DeepSeek's embedding availability is **unverified**, so the embedding provider is an open decision. Sending regulation text to any external provider is subject to D4.
 - **Evaluation before exposure:** a golden set of at least 30 Arabic questions (Track 3) with expected citations. Gates: citation precision; zero citations outside the candidate set; "unknown" returned when evidence is missing.
 
+### 5.1 Inputs inventory — who supplies what
+Added 28 Nov 2026 from a reading of the official brief (`docs/references/بوصلة العمران.pdf`; page numbers below refer to it). The agent's quality depends less on **how many** inputs exist than on **who owns each one**. Everything the user cannot reasonably know must come from us or from the authorities, never from a guess.
+
+**Design rule:** never ask the user for something the system can look up. The user gives two inputs; anything else is asked **only when a rule's condition needs it**.
+
+#### Group U — from the user, at runtime
+| ID | Input | Required? | Why |
+|---|---|---|---|
+| U1 | **Site**: parcel number (plan + parcel, from the deed or a permit), or a map click | Required | Brief p4 «تحديد الموقع». A click gives coordinates, not a parcel identity (CLAUDE.md §5) |
+| U2 | **Intended activity or activities** (several for a mixed-use building) | Required | Brief p5: requirements depend on the activity inside the building |
+| U3 | **Project facts**: floors, units, floor area, … | Only when asked | Needed only when an evaluated condition (§4.4) references them |
+| U4 | Role: designer or reviewer (brief p9) | Optional | Changes the view, not the logic |
+
+#### Group K — from us: curated knowledge, once per guide
+The brief defines a new guide as two inputs, «دليل الاشتراطات + نطاق تطبيقه جغرافيًا» (p10, p12). In practice they expand into:
+
+| ID | Input | Prepared by | Effort |
+|---|---|---|---|
+| K1 | Guide metadata: issuer, title, edition, effective date, status, the edition it supersedes, official URL, `reuse_permission` (D4) | Track 2 | Low |
+| K2 | **Geographic scope**: polygon or "citywide", with CRS, source and method | Track 2 | Medium. Official boundaries are often not published as GIS data |
+| K3 | Clauses: text, page, clause number (chunk unit, §5) | Ingestion (PDF, Arabic OCR where scanned) | Medium |
+| K4 | **Structured requirements**: topic, applicable uses, condition (§4.4), value, unit, citation | LLM drafts, **a human verifies** (Track 3) before leaving `partial` | **High. Most of the effort is here** |
+| K5 | **Activity crosswalk**: user activity → land-use classes → each guide's own use names | Track 3 | Medium. Without it, applicability cannot be evaluated |
+| K6 | **Topic vocabulary** (setback, height, coverage, parking, …) | Track 3 | Low. Without it, requirements from different guides cannot be compared (brief p8) |
+
+#### Group A — only the authorities can supply these (blockers)
+| ID | Input | Status on 28 Nov |
+|---|---|---|
+| A1 | **Parcel geometry + ID** | Not available: Geoportal API access and export rights not established |
+| A2 | **Regulatory land use / zoning of the parcel** (brief p5) | Not available |
+| A3 | **Parcel attributes used by conditions**: area, frontage, adjacent street widths, corner parcel | Not available |
+| A4 | **Approved precedence rules** between guides (brief p8, p10 «عند توفرها») | None known. Conflicts are flagged, never resolved by date |
+| A5 | Interpretation of ambiguous cases | Human specialist (brief p10: refer unresolved cases) |
+
+Configuration (model, retrieval settings, thresholds, rate limits) is **not** a domain input; it is Tier B (§4.2).
+
+#### What the agent does when an input is missing
+Conditions evaluate to `true`, `false` or `unknown` (§4.4). On `unknown`, the action depends on who owns the missing value:
+
+| Missing value belongs to | Agent action |
+|---|---|
+| The user (U3) | Asks one specific question, then re-evaluates |
+| Data (A1–A3, K2) | Shows "unknown / needs verification" with the reason; never guesses |
+| A rule decision (A4) | Shows both requirements as a potential conflict and refers to a specialist |
+
+"Working perfectly" therefore means: **complete over the ingested guides, correct for the inputs present, and explicit about everything else**. It is measured with the golden set above, not by impression.
+
+#### Minimum input set for one honest end-to-end parcel
+- 1 parcel with verified A1–A3. This is the hardest item, because it depends on the authorities.
+- 1–2 activities with their K5 crosswalk.
+- 1–2 guides with K1–K2 and 5–10 verified K4 requirements tagged with K6 topics.
+- 0 precedence rules is acceptable: conflicts are flagged, not resolved.
+
 ## 6. D4 — Document content and rights
 
 - Reuse and indexing permission for the official PDFs is **not confirmed** (PR #39 is still unmerged for this reason).
@@ -171,6 +224,7 @@ CLAUDE.md and TASK-002 are **not edited by this record**. A follow-up PR updates
 No spike exposes ingested text publicly (D4).
 
 ## 11. Risks and open questions
+- **Parcel data (A1–A3 in §5.1)** is the input the whole project depends on and the one no engineering can produce: owner Track 2 / organisers. Ask the municipality for at least one parcel with its land use and street widths.
 - **Reuse permission** for document text: owner Rahaf (Track 2) / organisers.
 - **Embedding provider and data residency:** owner Layan (Track 4).
 - **Who reviews ingested clauses** before they can leave `partial`: owner Track 3.
