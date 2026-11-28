@@ -20,6 +20,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T5.2_requirements.json` | T5.2 — Central section T5.2, multi-use up to 2.5 floors / المقطع المركزي | 2.3 / 2024 (cover) | 65 (38 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.2_DriveThrough_v1.0_requirements.json` | T5.2 supplement — restaurants/cafés with drive-through (منشآت خدمة طلبات السيارات) | 1.0 / 2022 (cover) | 22 (10 numeric, 4 `renderable3d`) | all `partial` |
 | `ExistingBuildings_v1.0_requirements.json` | All sections — existing buildings harmonization guide (دليل مواءمة المباني القائمة), applied when a renovation licence is issued | 1.0 / 2023 (cover; file name v2.4) | 82 (44 numeric, 25 `renderable3d`) | all `partial` |
+| `index.json` | Folder index built from every file's `metadata` block (`build_index.py`) | — | 11 files, 908 records | regenerate after any change |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
@@ -66,6 +67,10 @@ One development type (mixed commercial/residential/office building). `T51-USES-B
 ### Existing buildings harmonization guide
 
 `ExistingBuildings_v1.0_requirements.json` is not tied to one T section: it applies to **existing** buildings anywhere inside the Wadi Hanifah code boundary, and only when a **renovation licence** (رخصة ترميم) is issued. It does not replace the section guide for new buildings. Three building types via `appliesTo`: `existing_villa` (pp. 8–12), `existing_residential_apartment` (pp. 16–20), `existing_commercial_apartment` (pp. 24–29). Ids use the prefix `WHEB-` with `V-`, `RA-`, `CA-` sub-prefixes; the two apartment sections share suffixes so they can be compared id by id. Main rules: remove projections and metal screens, hide or relocate roof and facade services (roof services ≥ 4 m from the street parapet), parapets 1.8 m / 0.2–0.4 m, windows ≥ 20% per floor, sidewalks 0.15 m high with planters ≥ 20% of frontage, the 16-colour palette, and for commercial buildings shopfront glazing ≥ 40%. Villa sidewalk width follows a street-width table (1.2–2.2 m) while both apartment sections fix it at 2.2 m (see `metadata.knownIssues`).
+
+### index.json
+
+One entry per file: `fileName`, `reviewChecklist`, `fileSha256`, `documentId`, `code`, `variant`, `role`, `documentVersion`, `editionYear`, `geographicScope`, `applicabilityNote`, `relatedDocument`, `derivedFrom`, `idPrefix`, `developmentTypes`, `stats`, `knownIssuesCount`, `humanReviewed`. `byCode` maps each section code to its files (T5.1 and T5.2 have two each). `role` is one of `section_guide`, `district_edition` (Al-Mahdiyah), `supplement` (drive-through, apply together with T5.2) and `existing_buildings` (code `ALL`, renovation licences only). The index does not prove which section a parcel is in, and it does not pick between editions.
 
 ## File shape
 
@@ -119,7 +124,7 @@ Every file has the same three top-level keys:
 
 ## Rules for this folder
 
-- **Every JSON file must carry the `metadata` block above.** `index.json` (to be added) lists the files and is built from these blocks.
+- **Every JSON file must carry the `metadata` block above.** `index.json` lists the files and is built from these blocks: run `python3 build_index.py` in this folder after adding or changing a file. It refuses to write the index if a file has no metadata, two files share an id prefix, or a record id repeats.
 - **Applicability is not proven by these files.** A record applies to a parcel only after official evidence that the parcel is in that T-code section and that this edition is the controlling one (see `CLAUDE.md` §2 and §5).
 - **Never mix editions.** Add a new file per edition (e.g. `T3.1_v3.0_requirements.json`) instead of editing values in place. Differences between editions are flagged `conflicting`, not resolved silently.
 - **Status stays `partial` until a teammate checks each value against the original page** using the checklist CSV; only then change it to `verified` and set `metadata.extraction.humanReviewed`.
