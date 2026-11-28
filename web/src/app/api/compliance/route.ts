@@ -5,8 +5,9 @@ import sourceDocument from "@/data/fixtures/irqah-source-document.json";
 import card from "@/data/fixtures/parcel-001.json";
 import { irqahTrack3Reader } from "@/data/track3Reader";
 import { createSiteAnalyzer } from "@/lib/analyzeSite";
-import { urbanComplianceAgent } from "@/server/agents/compliance";
+import { createUrbanComplianceAgent, urbanComplianceAgent } from "@/server/agents/compliance";
 import { adaptMunicipalParcelCard } from "@/server/agents/municipal-parcel";
+import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
 
 const inputSchema = z.strictObject({
   planNumber: z.string().trim().min(1).max(32),
@@ -20,6 +21,17 @@ const analyzeSite = createSiteAnalyzer({
   track3: irqahTrack3Reader,
 });
 const parcel = adaptMunicipalParcelCard(card, coverageAreas, "public");
+
+// Model calls cost money on a public URL. Over the budget this route does NOT
+// answer 429: it answers deterministically (same evidence, no model), so a
+// shared venue address cannot break the live demo. `mode` shows which ran.
+const modelBudget = createRateLimiter(DEMO_MODEL_BUDGET);
+const deterministicAgent = createUrbanComplianceAgent(async () => undefined);
+
+/** Test hook: clears the in-memory model budget. */
+export function resetComplianceGuardsForTests() {
+  modelBudget.reset();
+}
 
 export async function POST(request: Request) {
   const input = inputSchema.safeParse(await request.json().catch(() => null));
@@ -36,5 +48,6 @@ export async function POST(request: Request) {
     outcome: "match",
     matches: [parcel],
   }, "سكني");
-  return Response.json(await urbanComplianceAgent({ analysis, question }));
+  const agent = modelBudget.allow(clientAddress(request), Date.now()) ? urbanComplianceAgent : deterministicAgent;
+  return Response.json(await agent({ analysis, question }));
 }
