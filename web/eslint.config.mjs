@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static site (vanilla ES5, no build); checked by scripts/check-site.mjs.
+    "public/site/**",
   ]),
 ]);
 
