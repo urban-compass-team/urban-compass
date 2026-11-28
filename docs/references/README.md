@@ -11,7 +11,21 @@ This folder contains **searchable text extracts** of source materials supplied f
 
 ## Official online references
 
-- [تحول الرياض البلدي](https://alriyadh.gov.sa/ar/content/RTM) — Riyadh Municipality’s overview of its municipal transformation program, including service delivery and community participation. Use as background on municipal priorities. Parcel-level requirements need their own regulatory and spatial evidence.
+Use this index to find project and regulatory sources during implementation. For parcel-level decisions, cite the specific document and clause and verify the edition, effective date, and geographic scope.
+
+| Use | Source | Publisher or portal |
+| --- | --- | --- |
+| Municipal context | [تحول الرياض البلدي](https://alriyadh.gov.sa/ar/content/RTM) | Riyadh Municipality |
+| Project context | [برنامج تطوير محاور الطرق الدائرية والرئيسية](https://www.rcrc.gov.sa/projects/riyadh-main-ring-roads-development-program/) | Royal Commission for Riyadh City |
+| Project context | [مشروع المسار الرياضي](https://sportsboulevard.sa/ar) | Sports Boulevard |
+| Area-specific planning | [الكود العمراني لوادي حنيفة](https://hanifaurbancode.rcrc.gov.sa) | Royal Commission for Riyadh City |
+| Area-specific planning | [أدلة الكود العمراني لوادي حنيفة عبر الأمانة](https://eservices.alriyadh.gov.sa/Pages/BLS/Common/BuildingCodes.aspx) | Riyadh Municipality portal |
+| Regulatory reference | [اشتراطات أمانة الرياض](https://alriyadh.gov.sa/ar/new/regulations) | Riyadh Municipality |
+| Regulatory reference | [لوائح الهيئة الملكية لمدينة الرياض](https://www.rcrc.gov.sa/en/types/regulations/) | Royal Commission for Riyadh City |
+| Regulatory reference | [وزارة البلديات والإسكان – صفحة التصنيف](https://momah.gov.sa/ar/taxonomy/term/220) | Ministry of Municipalities and Housing |
+| Regulatory reference | [الأنظمة واللوائح](https://momah.gov.sa/ar/regulations) | Ministry of Municipalities and Housing |
+| Regulatory reference | [لوائح واشتراطات منصة بلدي](https://www.balady.gov.sa/ar/about-balady/rules) | Balady |
+| Building code | [كود البناء السعودي](https://www.sbc.gov.sa/ar/Pages/default.aspx) | Saudi Building Code |
 
 ## Important qualifications
 
