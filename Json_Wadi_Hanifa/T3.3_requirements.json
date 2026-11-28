@@ -1,0 +1,934 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T3.3_requirements.json",
+    "language": "ar",
+    "idPrefix": "T33-",
+    "document": {
+      "id": "WH-T3.3-v3.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع السكني T3.3",
+      "code": "T3.3",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "3.0",
+      "editionYear": 2025,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار 3.0 والسنة 2025 كما على الغلاف (تاريخ إنشاء الملف نوفمبر 2025). الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
+      "fileSha256": "9cf5264680bdcc445b19b0653305218c2b30d068f0d8aab9f80815792ddab304",
+      "pages": 17,
+      "geographicScope": "المقطع السكني T3.3 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T3.3 وبالإصدار المعتمد. ما لم يذكره الدليل يرجع للنظام الحالي (T33-TERMS-03).",
+      "notExtracted": "ص 15–16 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "قراءة بصرية لصفحات PDF المعروضة كصور (طبقة النص في هذا الملف غير قابلة للاستخراج)؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 44,
+      "withNumericConstraint": 25,
+      "renderable3d": 6,
+      "byCategory": {
+        "architecture": 9,
+        "document_terms": 3,
+        "environment": 1,
+        "fence": 3,
+        "height": 4,
+        "landscape": 1,
+        "lot": 4,
+        "parking": 2,
+        "sidewalk": 11,
+        "site": 3,
+        "use": 3
+      },
+      "pagesCovered": [
+        2,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "evidenceStatus": {
+        "partial": 44
+      }
+    },
+    "knownIssues": [
+      "الدليل لا يحدد نسبة التغطية ولا عدد الأدوار ولا ارتفاع الأدوار ولا الارتدادات ولا الفناء؛ وفق الشرط 3 في ص 2 ترجع هذه للنظام الحالي، فلا تُفترض قيم T3.1 لها.",
+      "رقم الإصدار: الغلاف يقول 3.0 / 2025، وعنوان ملف PDF الداخلي «T3.3 V12»، واسم الملف المرفوع ينتهي بـ «1.3-print»؛ اعتُمد ما على الغلاف.",
+      "طبقة النص في ملف PDF غير قابلة للاستخراج (ترميز خطوط تالف)، فكل القراءة كانت بصرية.",
+      "ص 11: نفس لوحة ألوان T3.1، والمربع المكتوب عليه FFF5C7 يظهر بلون أصفر مشبع لا يطابق الرمز (انظر T33-COLORS)."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "villa",
+      "nameAr": "فلة (وحدة سكنية واحدة)",
+      "kind": "development_type",
+      "page": 5
+    },
+    {
+      "id": "duplex",
+      "nameAr": "دوبلكس (وحدتان متلاصقتان من جانب واحد)",
+      "kind": "development_type",
+      "page": 5
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T33-TERMS-01",
+      "title": "مرجعية وثائق الكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 2,
+      "section": "الشروط والأحكام",
+      "conditionText": "وثائق الكود العمراني لوادي حنيفة هي المرجع الأساسي وتلغي الضوابط السابقة المتعارضة معها، مع الالتزام باشتراطات الأمن والسلامة وكود البناء السعودي والاشتراطات البلدية. الوثائق تخضع للمراجعة والتحديث الدوري.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-TERMS-02",
+      "title": "عدم إنشاء حق رجوع على الهيئة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 2,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالضوابط لا ينشئ أي حق للرجوع على الهيئة الملكية لمدينة الرياض بمطالبات أو تعويضات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-TERMS-03",
+      "title": "ما لم يُذكر يرجع للنظام الحالي",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 2,
+      "section": "الشروط والأحكام",
+      "conditionText": "أي اشتراط أو تفصيل لنظام البناء لم يُذكر في هذا الدليل يكون مرجعه النظام الحالي.",
+      "constraint": null,
+      "documentNote": "الدليل لا يحدد نسبة التغطية ولا عدد الأدوار ولا ارتفاع الأدوار ولا الارتدادات ولا الفناء؛ هذه ترجع للنظام الحالي وليست في هذا الملف.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-VILLA-DEF",
+      "title": "الفلل",
+      "category": "use",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "مبنى سكني مستقل من وحدة سكنية واحدة فقط ولا يمكن فرزه أو تجزئته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-VILLA-AREA",
+      "title": "الحد الأدنى لمساحة أرض الفلة",
+      "category": "lot",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "مساحة الأرض لا تقل عن 300 م².",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 300,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-VILLA-FRONT",
+      "title": "الحد الأدنى لعرض أرض الفلة على الشارع الرئيسي",
+      "category": "lot",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "الحد الأدنى لعرض القطعة على الشارع الرئيسي 12 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 12,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-DUPLEX-DEF",
+      "title": "الدوبلكس",
+      "category": "use",
+      "appliesTo": [
+        "duplex"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "مبنى سكني مستقل يحتوي على وحدتين سكنيتين فقط متلاصقتين من جانب واحد.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-DUPLEX-AREA",
+      "title": "الحد الأدنى لمساحة أرض الدوبلكس",
+      "category": "lot",
+      "appliesTo": [
+        "duplex"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "مساحة الأرض لا تقل عن 400 م² (200 م² للوحدة).",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 400,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "200 م² لكل وحدة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-DUPLEX-FRONT",
+      "title": "الحد الأدنى لعرض أرض الدوبلكس على الشارع الرئيسي",
+      "category": "lot",
+      "appliesTo": [
+        "duplex"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "الحد الأدنى لعرض القطعة على الشارع الرئيسي 20 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-NO-SUBDIV",
+      "title": "ممارسات ممنوعة",
+      "category": "use",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 5,
+      "section": "ضوابط التجزئة — ضوابط تجزئة الأراضي في المقطع السكني T3.3",
+      "conditionText": "يُمنع بناء أكثر من فلتين متلاصقتين، ويُمنع فرز الدورين في الفلة الواحدة، ويُمنع فرز الفلة إلى عدة وحدات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-H-YARD",
+      "title": "ارتفاع الحوش عن الرصيف",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 7,
+      "section": "الضوابط والاشتراطات — الارتفاعات",
+      "conditionText": "ارتفاع الحوش عن منسوب الرصيف الخارجي 0.15 م كحد أقصى.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.15,
+        "unit": "m",
+        "appliesWhen": "الحوش"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-H-BLDG",
+      "title": "ارتفاع منسوب المبنى عن الرصيف",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 7,
+      "section": "الضوابط والاشتراطات — الارتفاعات",
+      "conditionText": "ارتفاع منسوب المبنى عن الرصيف الخارجي 0.45 م كحد أقصى.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.45,
+        "unit": "m",
+        "appliesWhen": "منسوب المبنى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-H-ROOF-PARAPET",
+      "title": "ارتفاع دروة السطح",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 7,
+      "section": "الضوابط والاشتراطات — الارتفاعات",
+      "conditionText": "ارتفاع ستارة السطح (الدروة) 1.8 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-H-ANNEX-PARAPET",
+      "title": "ارتفاع دروة أسطح الملاحق",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 7,
+      "section": "الضوابط والاشتراطات — الارتفاعات",
+      "conditionText": "بين 0.2 م و0.4 م للملاحق العلوية والأرضية.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 0.2,
+        "valueMax": 0.4,
+        "unit": "m",
+        "appliesWhen": "أسطح الملاحق العلوية والأرضية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-PROJECTION",
+      "title": "البروز خارج حد الملكية",
+      "category": "site",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع بروز أي عنصر من المبنى أو السور أو الدرج أو منحدرات مداخل السيارات عن حد الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-PARKING-SMALL",
+      "title": "مواقف السيارات — أرض حتى 550 م²",
+      "category": "parking",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "موقف واحد على الأقل داخل حد الملكية للفلل بمساحة 550 م² أو أقل.",
+      "constraint": {
+        "kind": "parking_spaces",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "مساحة الأرض ≤ 550 م²"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-PARKING-LARGE",
+      "title": "مواقف السيارات — أرض أكبر من 550 م²",
+      "category": "parking",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "موقفان على الأقل داخل حد الملكية للفلل بمساحة أكبر من 550 م².",
+      "constraint": {
+        "kind": "parking_spaces",
+        "comparator": "min",
+        "value": 2,
+        "unit": "spaces",
+        "appliesWhen": "مساحة الأرض > 550 م²"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SCREENS",
+      "title": "السواتر",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع تركيب السواتر المعدنية وغيرها على الأسوار وأسطح المباني.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-STRUCT",
+      "title": "العناصر الإنشائية",
+      "category": "site",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "لا تتعدى الأساسات والقواعد والهياكل على الأراضي المجاورة، وتكون بالكامل داخل القطعة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-STYLE",
+      "title": "الأسقف المائلة والأنماط الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 8,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع استخدام الأنماط والتشكيلات الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (مثل القرميد) بجميع أشكالها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SOLID-VOID",
+      "title": "الكتلة المصمتة والمفرغة",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "نسبة الكتلة المصمتة في الفلل السكنية بين 50% و55%، والباقي مفرغ بعمق لا يقل عن 1 م على الواجهات المطلة على الشوارع.",
+      "constraint": {
+        "kind": "solid_facade_share",
+        "comparator": "range",
+        "value": 50,
+        "valueMax": 55,
+        "unit": "percent",
+        "appliesWhen": "الواجهات المطلة على الشوارع"
+      },
+      "exceptions": [
+        "عمق التفريغ ≥ 1 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-FENCE-MAT",
+      "title": "إضافات ممنوعة للأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع استخدام الزجاج المهشم والأسلاك الشائكة والمواد المشابهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-FENCE-COVER",
+      "title": "تغطية الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع تغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة ونحوها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-ELEC-DOORS",
+      "title": "أبواب غرف الكهرباء",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "تُطلى أبواب غرف الكهرباء بنفس لون الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-ROOF-USE",
+      "title": "الاستفادة من الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يجب الاستفادة من الأسطح بالتشجير والجلسات الخارجية، مع فصل سطح الخدمات وإخفاء الخدمات بحواجز بصرية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-ROOF-SERVICES",
+      "title": "عناصر الخدمات على الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يجب إخفاء عناصر الخدمات (التكييف والخزانات واللواقط)، ويُمنع رفع خزان المياه فوق مستوى الدروة، وترتد عناصر الخدمات 4 م كحد أدنى من دروة السطح المطلة على الشارع، ويُمنع وضعها على سطح الملحق العلوي، ويُفضّل تخصيص سطح خلفي لها.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "عناصر الخدمات من دروة السطح المطلة على الشارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-LIGHTING",
+      "title": "الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 9,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يجب اتباع درجات ألوان الإنارة المعتمدة من 2700 إلى 3000 كلفن.",
+      "constraint": {
+        "kind": "light_color_temperature",
+        "comparator": "range",
+        "value": 2700,
+        "valueMax": 3000,
+        "unit": "K"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-GARAGE",
+      "title": "مدخل السيارة",
+      "category": "site",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 10,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "لا تشغل مداخل السيارات أكثر من 30% من عرض الواجهات المطلة على الشارع، ولا يزيد عرض المدخل الواحد عن 3 م، ويُمنع بروز المنحدر على الرصيف أو الشارع.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "مداخل السيارات من عرض الواجهة"
+      },
+      "exceptions": [
+        "عرض المدخل الواحد ≤ 3 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-FENCE-HEIGHT",
+      "title": "ارتفاع الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 10,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "أقصى ارتفاع مسموح للأسوار 3 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-ANNEX-DOORS",
+      "title": "أبواب الملاحق",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 10,
+      "section": "الضوابط والاشتراطات — أحكام عامة",
+      "conditionText": "يُمنع أن تُفتح أبواب الملاحق خارج حدود الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-COLORS",
+      "title": "الألوان المسموحة للواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 11,
+      "section": "الضوابط والاشتراطات — أحكام الألوان ومواد التكسية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة (36 لوناً)، ويُحظر استخدام الألوان الأساسية والزاهية التي لا تتوافق مع الألوان الطبيعية أو الصحراوية للوادي.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "FBDC71",
+        "FBE797",
+        "F5DFB3",
+        "FFF5C7",
+        "C18049",
+        "BE8861",
+        "ECD798",
+        "DBB52D",
+        "DAAB6A",
+        "D4B56C",
+        "D29156",
+        "C09060",
+        "D9C199",
+        "D3BF8C",
+        "E0D0AE",
+        "EFC390",
+        "D9B293",
+        "D8BEA5",
+        "AEA071",
+        "C9BDA7",
+        "EFE6D4",
+        "E2D9D0",
+        "836844",
+        "99824B",
+        "D88E51",
+        "BE8961",
+        "BF8F63",
+        "B9925E",
+        "BE996A",
+        "C6A577",
+        "D1AD85",
+        "D4B99A",
+        "9B8F78",
+        "A18458",
+        "DDA88C",
+        "94665B"
+      ],
+      "documentNote": "نفس لوحة T3.1؛ المربع المكتوب عليه FFF5C7 يظهر بلون أصفر مشبع لا يطابق الرمز.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 11,
+      "section": "الضوابط والاشتراطات — أحكام الألوان ومواد التكسية",
+      "conditionText": "يُمنع المواد العاكسة (رخام وجرانيت عاكس وألواح ألمنيوم/كلادينج)، والزجاج الملون (يكون شفافاً أو بدرجات من اللوحة)، وترك بلوكات الأسمنت دون تشطيب، وبناء الملحق العلوي بمواد مختلفة عن باقي المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-LEVEL",
+      "title": "منسوب الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "ارتفاع منسوب الرصيف عن الشارع ثابت 0.15 م.",
+      "constraint": {
+        "kind": "sidewalk_height",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-WIDTH-1",
+      "title": "عرض الرصيف — عرض الشارع أقل من 15 م",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض الرصيف 1.2 م (لا يُسمح بأحواض نباتات).",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "عرض الشارع أقل من 15 م"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-WIDTH-2",
+      "title": "عرض الرصيف — عرض الشارع 15–17 م",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض الرصيف 1.8 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "عرض الشارع 15–17 م"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-WIDTH-3",
+      "title": "عرض الرصيف — عرض الشارع 18–20 م",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض الرصيف 2 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "عرض الشارع 18–20 م"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-WIDTH-4",
+      "title": "عرض الرصيف — عرض الشارع أكبر من 20 م",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض الرصيف 2.2 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2.2,
+        "unit": "m",
+        "appliesWhen": "عرض الشارع أكبر من 20 م"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-PAVING",
+      "title": "تفاصيل الأرصفة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "التقيد بطريقة تصميم الأرصفة والمواد والأبعاد الموضحة بالرسم؛ نمط ترصيف الإنترلوك كما في الرسم وبألوان متدرجة من البيج الفاتح أو الرمادي الفاتح فقط.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-PLANTERS",
+      "title": "أحواض النباتات",
+      "category": "landscape",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 12,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "أحواض نباتات بطول لا يقل عن 20% من طول الواجهات المطلة على الشارع، لا توضع أمام المداخل ولا يزيد ارتفاعها عن الرصيف، وشجرة واحدة على الأقل لكل 10 م من الواجهة، دون إعاقة حركة المشاة، ووفق دليل نباتات الرياض.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 10 م من طول الواجهة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-RAMP-PED",
+      "title": "منحدر المشاة عند مداخل السيارات",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 13,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض منحدر المشاة لا يقل عن 1 م وزاوية ميله لا تزيد عن 8.5 درجة.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "min",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "منحدر المشاة"
+      },
+      "exceptions": [
+        "زاوية الميل ≤ 8.5°."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-RAMP-CAR",
+      "title": "منحدر السيارات",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 13,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "عرض منحدر السيارات لا يزيد عن 3.5 م.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "max",
+        "value": 3.5,
+        "unit": "m",
+        "appliesWhen": "منحدر السيارات"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-RAMP-NEIGH",
+      "title": "منحدرات عند حدود الجار",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 13,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "إذا كان مدخل السيارة على نهاية الأرض يُوفّر منحدر مشاة من جهة واحدة ويستكمل الجار الثاني من جهته؛ ويمكن للجار استكمال منحدر السيارة إن كان مدخله ملاصقاً ثم يوفر منحدر المشاة من جهته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-CONNECT",
+      "title": "ربط الأرصفة الجديدة بالقديمة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 13,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "يُعالج اختلاف المنسوب عند نقطة الالتقاء، ويتدرج عرض الرصيف حتى العرض المطلوب بزاوية 45 درجة.",
+      "constraint": {
+        "kind": "transition_angle",
+        "comparator": "eq",
+        "value": 45,
+        "unit": "degrees"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T33-SW-END",
+      "title": "نهاية الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "villa",
+        "duplex"
+      ],
+      "page": 13,
+      "section": "الضوابط والاشتراطات — ضوابط واشتراطات الأرصفة",
+      "conditionText": "يُقفل الرصيف ببلوكة أسمنتية أو بردورة بعرض 10 سم عند نهايته، ويمكن للجار الجديد إزالتها واستكمال الترصيف.",
+      "constraint": {
+        "kind": "end_curb_width",
+        "comparator": "eq",
+        "value": 10,
+        "unit": "cm"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
