@@ -11,6 +11,21 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 |---|---|---|---|---|
 | `T2.1_requirements.json` | T2.1 — Farms section (rural area) / مقطع المزارع | 4.0 / 2025 (as printed on cover) | 105 (67 numeric, 37 flagged `renderable3d`) | all `partial` — not yet human-reviewed |
 | `T2.1_review_checklist.csv` | Review sheet for the same records (opens in Excel) | — | 105 rows | to be filled by reviewer |
+| `T2.2_requirements.json` | T2.2 — Farms section (urban area per cover; p.7 says rural) / مقطع المزارع | 4.0 / 2025 (as printed on cover) | 105 (67 numeric, 37 flagged `renderable3d`) | all `partial` — not yet human-reviewed |
+| `T2.2_review_checklist.csv` | Review sheet for T2.2 | — | 105 rows | to be filled by reviewer |
+
+### T2.1 vs T2.2 (edition 4.0) — values that differ
+
+Everything else in the two guides is the same wording and values.
+
+| Control | T2.1 | T2.2 | Page |
+|---|---|---|---|
+| Minimum land area (all three development types) | 25,000 m² | 10,000 m² | 7 |
+| Minimum frontage on main street | 60 m | 40 m | 7 |
+| Density — one main building per | 12,500 m² | 5,000 m² | 9 |
+| Livestock — max head per hectare | 10 | 5 | 10 |
+
+Record ids use the prefix `T21-` / `T22-` with the same suffix, so the two files can be compared id by id.
 
 ## Record shape
 
