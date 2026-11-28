@@ -1,0 +1,453 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T5.2_DriveThrough_v1.0_requirements.json",
+    "language": "ar",
+    "idPrefix": "T52DT-",
+    "document": {
+      "id": "WH-T5.2-DT-v1.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمنشآت التي تقدم خدمة طلبات السيارات (Drive-through) في المقطع المركزي T5.2",
+      "code": "T5.2",
+      "variant": "Drive-through supplement",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "1.0",
+      "editionYear": 2022,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (أُنشئت يونيو 2022)؛ الإصدار 1.0 / 2022 كما على الغلاف. الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "5aa059b9b96916e848928ec3832c9c1b883cfdc3b5bd9221e61c0b0350d24ddb",
+      "pages": 16,
+      "geographicScope": "طرق وشوارع المقطع المركزي T5.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "دليل مكمّل: يُطبق مع T5.2_requirements.json (لا يغني عنه) وفقط لمنشآت المطاعم والمقاهي ذات خدمة طلبات السيارات في قطعة مصنفة T5.2.",
+      "relatedDocument": "WH-T5.2-v2.3",
+      "notExtracted": "ص 14 (نماذج توضيحية للموقع العام) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "استخراج نص PDF مع إعادة ترتيب الكلمات، ومطابقة صفحة آلية التطبيق بقراءة بصرية؛ النصوص مختصرة بإعادة صياغة",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 22,
+      "withNumericConstraint": 10,
+      "renderable3d": 4,
+      "byCategory": {
+        "architecture": 1,
+        "built_area": 1,
+        "document_terms": 1,
+        "environment": 1,
+        "landscape": 3,
+        "lot": 1,
+        "parking": 2,
+        "setback": 1,
+        "sidewalk": 1,
+        "site": 8,
+        "use": 2
+      },
+      "pagesCovered": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "evidenceStatus": {
+        "partial": 22
+      }
+    },
+    "knownIssues": [
+      "دليل مكمّل لدليل T5.2 (لا يغني عنه)، خاص بالمطاعم والمقاهي ذات خدمة طلبات السيارات فقط.",
+      "الإصدار 1.0 / 2022 أقدم من دليل T5.2 الإصدار 2.3 / 2024؛ دليل T5.2 (ص 22) يحيل إلى هذا الدليل الخاص دون ذكر إصداره.",
+      "عرض المدخل/المخرج هنا 3 م، بينما دليل T5.2 العام يذكر 3.5 م؛ وارتداد 6–8 م لـ 40% من الواجهة هنا، بينما T5.2 العام يحدد 6 م كحد أدنى.",
+      "عدد المواقف: موقف لكل 25 م² من مساحة المنشأة (لم يُحدد إن كانت المساحة المبنية أو مساحة الأرض)."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "drive_through_restaurant_cafe",
+      "nameAr": "مطعم أو مقهى مع خدمة طلبات السيارات (Drive-through)",
+      "kind": "development_type",
+      "page": 6
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T52DT-SCOPE",
+      "title": "نطاق الدليل وعلاقته بدليل T5.2",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 6,
+      "section": "آلية التطبيق",
+      "conditionText": "الدليل خاص بالمنشآت التي تقدم خدمة طلبات السيارات (Drive-through) المقتصرة على المطاعم والمقاهي فقط، ولا يُغني عن دليل المقطع المركزي T5.2 ولا يتعارض معه، وإنما يفصّل ويضيف أحكاماً خاصة لتنظيم هذه المنشآت والحد من أثرها على الطريق وحركة المشاة والبيئة المحيطة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-LOCATION",
+      "title": "موقع المنشأة",
+      "category": "use",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 6,
+      "section": "آلية التطبيق",
+      "conditionText": "يُسمح بإقامتها فقط على طرق وشوارع المقطع المركزي T5.2، وللمطاعم والمقاهي فقط.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-LOT-AREA",
+      "title": "الحد الأدنى لمساحة الأرض",
+      "category": "lot",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 6,
+      "section": "آلية التطبيق",
+      "conditionText": "مساحة الأرض 900 م² كحد أدنى لكل منشأة.",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 900,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-ENTR-SEPARATE",
+      "title": "فصل مداخل المواقف عن مسار الطلبات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 7,
+      "section": "المداخل والمخارج",
+      "conditionText": "يجب توفير مدخل/مخرج للمواقف الخلفية منفصل عن مداخل/مخارج مسار خدمة الطلبات، ويُمنع مخرج واحد مشترك للمواقف ولمسار الطلبات؛ ويُوفّر مدخل 3 م ومخرج 3 م إذا زادت المواقف عن 20 موقفاً.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-ENTR-WIDTH",
+      "title": "عرض المدخل أو المخرج",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 7,
+      "section": "المداخل والمخارج",
+      "conditionText": "لا يقل عرض مسار المدخل أو المخرج الواحد عن 3 م.",
+      "constraint": {
+        "kind": "driveway_width",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-ENTR-CORNER",
+      "title": "بعد المداخل عن التقاطعات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 7,
+      "section": "المداخل والمخارج",
+      "conditionText": "تبتعد المداخل والمخارج 12 م على الأقل عن زاوية تقاطع طريقين رئيسيين، و9 م على الأقل عن زوايا تقاطع الشوارع الفرعية مع الطرق الرئيسية.",
+      "constraint": {
+        "kind": "distance_from_corner",
+        "comparator": "min",
+        "value": 12,
+        "unit": "m",
+        "appliesWhen": "تقاطع طريقين رئيسيين"
+      },
+      "exceptions": [
+        "فرعي مع رئيسي: ≥ 9 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-ENTR-VIS",
+      "title": "وضوح المداخل والأرصفة",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 7,
+      "section": "المداخل والمخارج",
+      "conditionText": "تكون المداخل والمخارج واضحة ويُمنع وضع عناصر تؤثر على رؤيتها، ويجب الحفاظ على الأرصفة وممرات المشاة وعدم قطع استمراريتها بالمنحدرات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-BUFFER",
+      "title": "المنطقة العازلة على حدود الأرض",
+      "category": "landscape",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 8,
+      "section": "الضوابط العامة للأرصفة",
+      "conditionText": "يجب توفير منطقة عازلة على حدود قطعة الأرض لا يقل عرضها عن 1.6 م: رصيف لا يقل عن 1 م وأحواض نباتات لا تقل عن 0.60 م.",
+      "constraint": {
+        "kind": "buffer_width",
+        "comparator": "min",
+        "value": 1.6,
+        "unit": "m"
+      },
+      "exceptions": [
+        "رصيف ≥ 1 م.",
+        "أحواض نباتات ≥ 0.60 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-INTERNAL-PATHS",
+      "title": "الأرصفة الداخلية",
+      "category": "sidewalk",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 8,
+      "section": "الضوابط العامة للأرصفة",
+      "conditionText": "أرصفة مشاة داخلية لا يقل عرضها عن 2.2 م مع استمراريتها من المواقف إلى مدخل المبنى.",
+      "constraint": {
+        "kind": "path_width",
+        "comparator": "min",
+        "value": 2.2,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-BUILT-AREA",
+      "title": "الحد الأدنى لمسطح البناء",
+      "category": "built_area",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 9,
+      "section": "الضوابط العامة لكتلة المبنى",
+      "conditionText": "لا يقل مسطح البناء عن 150 م².",
+      "constraint": {
+        "kind": "built_area",
+        "comparator": "min",
+        "value": 150,
+        "unit": "m2"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-SB-MAIN",
+      "title": "ارتداد الواجهات الرئيسية",
+      "category": "setback",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 9,
+      "section": "الضوابط العامة لكتلة المبنى",
+      "conditionText": "ما لا يقل عن 40% من الواجهات الرئيسية (من عرض قطعة الأرض على الشارع) يكون ارتدادها بين 6 و8 م، ويُمنع الارتداد الأمامي أكثر من المسافة المسموح بها.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_6_to_8m",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent",
+        "appliesWhen": "الواجهات الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-TREES-BLIND",
+      "title": "التشجير أمام الواجهات المصمتة",
+      "category": "landscape",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 9,
+      "section": "الضوابط العامة لكتلة المبنى",
+      "conditionText": "يجب التشجير أمام الواجهات المصمتة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-DINE-IN",
+      "title": "الخدمة الداخلية إلزامية",
+      "category": "use",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 9,
+      "section": "الضوابط العامة لكتلة المبنى",
+      "conditionText": "يجب تقديم خدمة داخل المنشأة (Dine-in) مع جلسات داخلية، وتُمنع الأكشاك التي تقتصر على طلبات السيارات فقط؛ وتُسمح أكشاك طلبات السيارات فقط (بدون جلسات) داخل محطات الوقود فقط وفق اشتراطات أمانة منطقة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-PARK-LOC",
+      "title": "موقع المواقف",
+      "category": "parking",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 10,
+      "section": "الضوابط العامة للمواقف",
+      "conditionText": "تكون المواقف في الجزء الخلفي من الأرض، عدا المواقف الأمامية ضمن الارتداد الأمامي المسموح؛ ويُمنع وضع ساحة المواقف في الجهة الأمامية؛ وتُطبق أحكام سترة المواقف من دليل T5.2 (بما فيها الحد الخلفي المطل على الشارع الفرعي السكني).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-PARK-COUNT",
+      "title": "عدد المواقف",
+      "category": "parking",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 10,
+      "section": "الضوابط العامة للمواقف",
+      "conditionText": "موقف لكل 25 م² من مساحة المنشأة.",
+      "constraint": {
+        "kind": "floor_area_per_parking_space",
+        "comparator": "max",
+        "value": 25,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-LANE",
+      "title": "مسار خدمة الطلبات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 11,
+      "section": "مسار خدمة طلبات السيارات",
+      "conditionText": "مسار منفصل لكل منشأة بعرض لا يقل عن 3 م، يتسع لـ 8 سيارات على الأقل، ويُحدَّد بأرصفة مشجرة، ويُمنع أن يكون موازياً للطرق الرئيسية.",
+      "constraint": {
+        "kind": "lane_width",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m"
+      },
+      "exceptions": [
+        "سعة ≥ 8 سيارات."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-MENU-BOARD",
+      "title": "موقع لوحة قائمة الطلبات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 11,
+      "section": "مسار خدمة طلبات السيارات",
+      "conditionText": "توضع لوحة قائمة الطلبات (جهاز الطلبات) داخل المسار على بعد 20 م على الأقل من بدايته، ويُمنع وضعها في بداية المسار.",
+      "constraint": {
+        "kind": "distance_from_lane_start",
+        "comparator": "min",
+        "value": 20,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-WASTE",
+      "title": "منطقة جمع النفايات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 12,
+      "section": "منطقة جمع النفايات",
+      "conditionText": "مكان مخصص للحاويات داخل المبنى أو بناء منفصل متناسق معه، بعيد عن المساكن، في الجهة الخلفية أو الجانبية ومحجوب بعناصر معمارية، مع التحكم في حرارة فراغات النفايات العضوية وتطبيق الاشتراطات الصحية والبلدية؛ ولا يُكتفى بالحاويات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-ADS",
+      "title": "أعمدة اللوحات الإعلانية",
+      "category": "architecture",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 13,
+      "section": "الضوابط والأحكام العامة",
+      "conditionText": "تُمنع أعمدة اللوحات الإعلانية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-LIGHT",
+      "title": "توجيه الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 13,
+      "section": "الضوابط والأحكام العامة",
+      "conditionText": "يُمنع توجيه الإضاءة نحو المجاورين.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-CONTRAST",
+      "title": "التمييز بين المسارات",
+      "category": "site",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 13,
+      "section": "الضوابط والأحكام العامة",
+      "conditionText": "يجب خلق تباين بين مسارات المداخل والمخارج والخدمات المختلفة بالألوان أو التبليط ونحوها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T52DT-PLANTS",
+      "title": "النباتات",
+      "category": "landscape",
+      "appliesTo": [
+        "drive_through_restaurant_cafe"
+      ],
+      "page": 13,
+      "section": "الضوابط والأحكام العامة",
+      "conditionText": "اختيار نباتات تنسيق الموقع حسب دليل نباتات الرياض الصادر عن الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}

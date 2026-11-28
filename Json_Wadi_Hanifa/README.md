@@ -18,6 +18,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T5.1_requirements.json` | T5.1 — Central section, mixed-use (with regulatory setback) / المقطع المركزي | 2.3 / 2024 (cover) | 69 (40 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.1_v2.0_Mahdiyah_requirements.json` | T5.1 — Central section, **Al-Mahdiyah district only** (per cover) | 2.0 / 2024 (cover) | 68 (39 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.2_requirements.json` | T5.2 — Central section T5.2, multi-use up to 2.5 floors / المقطع المركزي | 2.3 / 2024 (cover) | 65 (38 numeric, 16 `renderable3d`) | all `partial` |
+| `T5.2_DriveThrough_v1.0_requirements.json` | T5.2 supplement — restaurants/cafés with drive-through (منشآت خدمة طلبات السيارات) | 1.0 / 2022 (cover) | 22 (10 numeric, 4 `renderable3d`) | all `partial` |
 | `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
@@ -56,6 +57,10 @@ One development type (mixed commercial/residential/office building). `T51-USES-B
 ### T5.1 — two editions
 
 `T5.1_requirements.json` is edition 2.3 (with the 6 m regulatory setback). `T5.1_v2.0_Mahdiyah_requirements.json` is edition 2.0, whose cover says it applies in **Al-Mahdiyah only**: no regulatory front setback, a 0–1 m band for ≥ 70% of the frontage, upper annex 50% of land area, 6 m rear setback on the top floor, and its own 16-colour palette. It was built by comparing every page with edition 2.3 (`derivedFrom`). Ids use the prefix `T51MH-`. Never mix the two editions.
+
+### T5.2 drive-through supplement
+
+`T5.2_DriveThrough_v1.0_requirements.json` adds rules for drive-through restaurants and cafés on T5.2 streets (lot ≥ 900 m², built area ≥ 150 m², dine-in required, separate 3 m lane for ≥ 8 cars, menu board ≥ 20 m from lane start, 1.6 m boundary buffer, 1 space per 25 m²). It **does not replace** `T5.2_requirements.json`; apply both. Ids use the prefix `T52DT-`.
 
 ## File shape
 
