@@ -17,6 +17,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T4.2_requirements.json` | T4.2 — Urban section with regulatory setback / المقطع الحضري (بالارتداد النظامي) | 3.0 / 2024 (cover) | 128 (94 numeric, 42 `renderable3d`) | all `partial` |
 | `T5.1_requirements.json` | T5.1 — Central section, mixed-use (with regulatory setback) / المقطع المركزي | 2.3 / 2024 (cover) | 69 (40 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.1_v2.0_Mahdiyah_requirements.json` | T5.1 — Central section, **Al-Mahdiyah district only** (per cover) | 2.0 / 2024 (cover) | 68 (39 numeric, 16 `renderable3d`) | all `partial` |
+| `T5.2_requirements.json` | T5.2 — Central section T5.2, multi-use up to 2.5 floors / المقطع المركزي | 2.3 / 2024 (cover) | 65 (38 numeric, 16 `renderable3d`) | all `partial` |
 | `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
