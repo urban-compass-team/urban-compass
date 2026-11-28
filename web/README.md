@@ -4,16 +4,16 @@ Arabic, right-to-left web app with an interactive map of Riyadh, plus a fully **
 clearly labelled public demo** of the "spatial identity" idea approved in
 `docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md` (Option B):
 
-- Three fictional authorities publish three overlapping DEMO coverage areas on the basemap.
-- One synthetic parcel `DEMO-P001` sits inside two of them and partially intersects the third
-  (computed with JSTS polygon topology, on the server).
-- Choosing an activity (residential / restaurant) narrows the candidate DEMO clauses without
-  ever treating the activity as permitted; land use stays «غير معروف».
-- A "Show 3D" toggle extrudes an illustrative buildable envelope (3 m front setback, 8 m max
-  height — both demo values) on the map itself.
+- **Map scopes are data, not code** (`src/data/scopes/scopes.json`, the `/editor` GeoJSON export format).
+  On 28 Nov 2026 the six hand-drawn illustrative scopes were **removed** because they did not match
+  actual boundaries, so the file is currently empty: the map shows no scopes, no demo clauses and no
+  3D envelope, and says so. Traced scopes are added by exporting from `/editor` and opening a PR.
+- One synthetic parcel `DEMO-P001` remains; land use stays «غير معروف».
 - An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
   displayed results only, with a deterministic Arabic fallback when no key is configured.
-- Clicks outside the fixtures show "not covered by the demo dataset", never "no regulations".
+- Clicks outside any scope show "not covered", never "no regulations".
+- The previous scenario (three fictional authorities, demo clauses, 3 m / 8 m envelope) now lives only
+  in `src/test/demoScenario.ts`, so UI, agent and 3D behaviour stay tested.
 
 It contains **no** official parcel boundaries, zoning, permitted uses, regulation citations,
 or numerical limits. Every record carries `status: "demo"` and demo provenance, and the UI

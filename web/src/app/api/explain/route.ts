@@ -58,11 +58,12 @@ const candidateLines = (documents: { title: string; issuer: string | null; editi
     )
     .join("\n");
 
-function deterministicAnswer(context: ParcelContext | PointContext): string {
+/** Scripted Arabic answer built only from the server context (exported for tests). */
+export function deterministicAnswer(context: ParcelContext | PointContext): string {
   if ("point" in context) {
     if (!context.covered) {
       return [
-        `النقطة المختارة خارج تغطية البيانات التوضيحية الحالية.`,
+        `النقطة المختارة خارج تغطية البيانات الحالية.`,
         context.gaps.join(" "),
         context.disclaimer,
       ].join("\n\n");
@@ -73,6 +74,14 @@ function deterministicAnswer(context: ParcelContext | PointContext): string {
     return [
       `تقع النقطة داخل ${context.scopes.length} من النطاقات التوضيحية. المستندات المرشحة للمراجعة في هذه المنطقة:`,
       scopeLines,
+      `فجوات معلنة: ${context.gaps.join(" ")}`,
+      context.disclaimer,
+    ].join("\n\n");
+  }
+
+  if (context.scopes.length === 0) {
+    return [
+      `لا توجد حاليًا نطاقات على الخريطة تشمل القطعة ${context.parcel.id}، لذلك لا تُعرض لها اشتراطات مرشّحة.`,
       `فجوات معلنة: ${context.gaps.join(" ")}`,
       context.disclaimer,
     ].join("\n\n");

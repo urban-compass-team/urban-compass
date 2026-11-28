@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { POST, resetExplainGuardsForTests } from "./route";
+import { demoAgentContext, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { TEST_SCENARIO } from "@/test/demoScenario";
+import { deterministicAnswer, POST, resetExplainGuardsForTests } from "./route";
 
 function post(body: unknown, ip = "203.0.113.7") {
   return POST(
@@ -40,6 +42,9 @@ describe("POST /api/explain", () => {
     expect(payload.source).toBe("deterministic");
     expect(payload.answer).toContain("DEMO-P001");
     expect(payload.answer).toContain("توضيحية");
+    // Production has no scopes since 28 Nov: say so instead of "inside 0 scopes".
+    expect(payload.answer).toContain("لا توجد حاليًا نطاقات");
+    expect(payload.answer).not.toContain("داخل 0");
   });
 
   it("calls DeepSeek server-side with the synthetic context only", async () => {
@@ -84,21 +89,14 @@ describe("POST /api/explain", () => {
     expect((await post(question, "198.51.100.9")).status).toBe(200);
   });
 
-  it("re-derives the point's scopes server-side and cites candidate documents", async () => {
+  it("re-derives the point server-side; with no scopes on the map every point is uncovered", async () => {
     vi.stubEnv("DEEPSEEK_API_KEY", "");
-    const covered = await (
+    const centre = await (
       await post({ ...question, location: { lat: 24.7136, lon: 46.6753 } })
     ).json();
-    expect(covered.source).toBe("deterministic");
-    expect(covered.answer).toContain("المحور التجاري المركزي");
-    expect(covered.answer).toContain("https://www.rcrc.gov.sa");
-    expect(covered.answer).toContain("توضيحية");
-
-    const uncovered = await (
-      await post({ ...question, location: { lat: 24.71, lon: 46.85 } }, "198.51.100.77")
-    ).json();
-    expect(uncovered.answer).toContain("خارج تغطية");
-
+    expect(centre.source).toBe("deterministic");
+    expect(centre.answer).toContain("خارج تغطية");
+    expect(centre.answer).toContain("أُزيلت الحدود التوضيحية السابقة");
     expect((await post({ ...question, location: { lat: 999, lon: 0 } })).status).toBe(400);
   });
 
@@ -109,5 +107,21 @@ describe("POST /api/explain", () => {
     }
     // A fresh random prefix must NOT buy a fresh rate-limit bucket.
     expect((await post(question, "10.1.2.3, 203.0.113.50")).status).toBe(429);
+  });
+});
+
+describe("deterministicAnswer on the TEST-ONLY legacy scenario", () => {
+  it("lists a covered point's scopes with their candidate official documents", () => {
+    const answer = deterministicAnswer(pointAgentContext("residential", 24.7136, 46.6753, TEST_SCENARIO));
+    expect(answer).toContain("المحور التجاري المركزي");
+    expect(answer).toContain("https://www.rcrc.gov.sa");
+    expect(answer).toContain("توضيحية");
+  });
+
+  it("states inside and partial scopes for the parcel and its candidate clauses", () => {
+    const answer = deterministicAnswer(demoAgentContext("residential", TEST_SCENARIO));
+    expect(answer).toContain("تقع بالكامل داخل");
+    expect(answer).toContain("تتقاطع جزئيًا");
+    expect(answer).toContain("ص12");
   });
 });
