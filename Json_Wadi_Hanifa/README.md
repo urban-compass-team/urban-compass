@@ -16,6 +16,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T4.1_requirements.json` | T4.1 — Urban section (apartments residential/mixed, townhouse, subdivided units, detached villa) / المقطع الحضري | 3.0 / 2024 (cover; file name v2.6) | 124 (92 numeric, 42 `renderable3d`) | all `partial` |
 | `T4.2_requirements.json` | T4.2 — Urban section with regulatory setback / المقطع الحضري (بالارتداد النظامي) | 3.0 / 2024 (cover) | 128 (94 numeric, 42 `renderable3d`) | all `partial` |
 | `T5.1_requirements.json` | T5.1 — Central section, mixed-use (with regulatory setback) / المقطع المركزي | 2.3 / 2024 (cover) | 69 (40 numeric, 16 `renderable3d`) | all `partial` |
+| `T5.1_v2.0_Mahdiyah_requirements.json` | T5.1 — Central section, **Al-Mahdiyah district only** (per cover) | 2.0 / 2024 (cover) | 68 (39 numeric, 16 `renderable3d`) | all `partial` |
 | `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
@@ -50,6 +51,10 @@ T4.2 uses the same layout and wording as T4.1, so it was built by comparing ever
 ### T5.1 — notes
 
 One development type (mixed commercial/residential/office building). `T51-USES-BY-FLOOR` carries `usesByFloor`; `T51-ACTIVITIES` carries `allowedActivities` grouped by category (general, entertainment, restaurants, health, hospitality). Front setback 6 m; ground-floor band 6–7 m for ≥ 70% of the main frontage; no front fences; ≥ 70% of main facades shaded.
+
+### T5.1 — two editions
+
+`T5.1_requirements.json` is edition 2.3 (with the 6 m regulatory setback). `T5.1_v2.0_Mahdiyah_requirements.json` is edition 2.0, whose cover says it applies in **Al-Mahdiyah only**: no regulatory front setback, a 0–1 m band for ≥ 70% of the frontage, upper annex 50% of land area, 6 m rear setback on the top floor, and its own 16-colour palette. It was built by comparing every page with edition 2.3 (`derivedFrom`). Ids use the prefix `T51MH-`. Never mix the two editions.
 
 ## File shape
 

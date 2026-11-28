@@ -1,0 +1,1460 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T5.1_v2.0_Mahdiyah_requirements.json",
+    "language": "ar",
+    "idPrefix": "T51MH-",
+    "document": {
+      "id": "WH-T5.1-v2.0-Mahdiyah",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع المركزي T5.1 (يطبق في حي المهدية فقط)",
+      "code": "T5.1",
+      "variant": "Al-Mahdiyah only",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "2.0",
+      "editionYear": 2024,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف T5.1_2، أُنشئت نوفمبر 2024)؛ الغلاف: الإصدار 2.0 / 2024 «يطبق في حي المهدية فقط». الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "91f854d069a22ddf0f257fa82292884ac9198f9adcc7a11beb26172f64c1a07d",
+      "pages": 40,
+      "geographicScope": "حي المهدية فقط، ضمن المقطع المركزي T5.1 في نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذا الإصدار مخصص لحي المهدية بحسب غلافه، ويختلف عن الإصدار 2.3 (بالارتداد النظامي). لا يُطبق على قطعة إلا بعد إثبات أنها T5.1 داخل حي المهدية وأن هذا الإصدار هو المعتمد لها.",
+      "notExtracted": "ص 10 (أمثلة مصورة) وص 34–38 (الموجهات التصميمية والشروط الخاصة الإرشادية) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "مقارنة نص كل صفحة مع الصفحة المقابلة في T5.1 الإصدار 2.3 (نفس التصميم)، ثم مطابقة كل صفحة فيها اختلاف بقراءة بصرية؛ البنود المطابقة نُقلت والمختلفة أُعيدت كتابتها",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية",
+      "derivedFrom": "WH-T5.1-v2.3"
+    },
+    "stats": {
+      "requirements": 68,
+      "withNumericConstraint": 39,
+      "renderable3d": 16,
+      "byCategory": {
+        "architecture": 15,
+        "built_area": 1,
+        "courtyard": 4,
+        "coverage": 1,
+        "document_terms": 2,
+        "environment": 1,
+        "fence": 5,
+        "height": 7,
+        "landscape": 1,
+        "lot": 2,
+        "parking": 1,
+        "privacy": 2,
+        "setback": 8,
+        "sidewalk": 7,
+        "site": 6,
+        "use": 5
+      },
+      "pagesCovered": [
+        3,
+        7,
+        9,
+        10,
+        13,
+        15,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        29,
+        31,
+        32
+      ],
+      "evidenceStatus": {
+        "partial": 68
+      }
+    },
+    "knownIssues": [
+      "هذا الإصدار (2.0 / 2024) يطبق في حي المهدية فقط بحسب الغلاف، ويوجد إصدار 2.3 / 2024 للمقطع نفسه (بالارتداد النظامي) في ملف T5.1_requirements.json؛ لا يُخلط بينهما.",
+      "الفرق الجوهري عن 2.3: لا يوجد ارتداد أمامي نظامي 6 م؛ نطاق الواجهة المتقدمة 0–1 م لـ 70% من الواجهة، والأدوار العلوية دون شروط؛ ملحق علوي 50% من مساحة الأرض؛ ارتداد خلفي 6 م للدور الأخير؛ لوحة ألوان من 16 لوناً؛ لا يوجد بند الكتلة المصمتة والمفرغة ولا اشتراطات منطقة الارتداد الأمامي.",
+      "صفحة الشروط والأحكام مكتوب فيها «الإصدار 2023» بينما الغلاف 2.0 / 2024.",
+      "عرض الرصيف: ص 31 تقول 2.2 م، وجدول الواجهة الثانوية (ص 26) متدرج 1.2–2.2 م.",
+      "الدور الثالث «الأخير» مقابل الحد الأقصى 4 أدوار (نفس ملاحظة الإصدار 2.3)."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "mixed_building",
+      "nameAr": "مبنى مختلط (تجاري - سكني - مكتبي)",
+      "kind": "development_type",
+      "page": 7
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T51MH-TERMS-01",
+      "title": "مرجعية وثائق الكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "وثائق الكود العمراني لوادي حنيفة هي المرجع الأساسي وتلغي الضوابط السابقة المتعارضة معها، مع الالتزام باشتراطات الأمن والسلامة وكود البناء السعودي والاشتراطات البلدية. الوثائق تخضع للمراجعة والتحديث الدوري.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-TERMS-02",
+      "title": "عدم إنشاء حق رجوع على الهيئة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالضوابط لا ينشئ أي حق للرجوع على الهيئة الملكية لمدينة الرياض بمطالبات أو تعويضات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PURPOSE",
+      "title": "وصف المقطع والنمط المسموح",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "النمط المسموح: المباني المختلطة (تجاري - سكني - مكتبي)؛ ويهدف المقطع إلى شوارع مؤنسنة حيوية تراعي حركة المشاة وتنوعاً كبيراً في الأنشطة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-LOT-AREA",
+      "title": "الحد الأدنى لمساحة الأرض",
+      "category": "lot",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "مساحة الأرض لا تقل عن 400 م².",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 400,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-LOT-FRONT",
+      "title": "الحد الأدنى لعرض القطعة على الشارع الرئيسي",
+      "category": "lot",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "الحد الأدنى لعرض القطعة على الشارع الرئيسي 20 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-USES-BY-FLOOR",
+      "title": "الاستعمالات المسموحة حسب الأدوار",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "الدور الأرضي: تجاري فقط أو تجاري مع (سكني أو ترفيهي أو مكتبي)؛ الدور الأول: سكني أو ترفيهي أو تجاري أو مكتبي؛ الدوران الثاني والثالث: سكني أو ترفيهي أو مكتبي.",
+      "constraint": null,
+      "usesByFloor": {
+        "ground": [
+          "commercial",
+          "commercial+residential",
+          "commercial+entertainment",
+          "commercial+office"
+        ],
+        "first": [
+          "residential",
+          "entertainment",
+          "commercial",
+          "office"
+        ],
+        "second": [
+          "residential",
+          "entertainment",
+          "office"
+        ],
+        "third": [
+          "residential",
+          "entertainment",
+          "office"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ACTIVITIES",
+      "title": "الأنشطة التجارية المتاحة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "قائمة محددة من الأنشطة المتاحة في المقطع موزعة على: عام، ترفيهي، مطاعم، صحي، فندقي؛ والاستعمال الترفيهي هو ما يقدم خدمة ترفيهية غير مخصصة لبيع وشراء المنتجات.",
+      "constraint": null,
+      "allowedActivities": {
+        "عام": [
+          "تموينات",
+          "مجمع تجاري",
+          "المخابز والمعجنات",
+          "صراف آلي ATM",
+          "صالونات الحلاقة",
+          "لوازم الفنون الجميلة",
+          "قرطاسية / خدمات الطالب",
+          "محلات التحف والهدايا والزهور",
+          "محلات التسجيلات الصوتية والمرئية",
+          "البنوك والخدمات المصرفية",
+          "محلات الدراجات الهوائية",
+          "معدات التخييم ولوازم الرحلات",
+          "ألعاب الأطفال",
+          "الملابس والإكسسوارات",
+          "صيانة الحاسب الآلي والجوالات",
+          "بيع التمور",
+          "مركز رعاية الأطفال",
+          "مواد النظافة والبلاستيك",
+          "أماكن تجمع (قصر أفراح ...الخ)",
+          "مركز تدريب",
+          "بيع منتجات الأسر المنتجة",
+          "محلات الحلويات",
+          "محلات الخضار والفواكه",
+          "مرسم",
+          "أسواق مركزية",
+          "معهد",
+          "بيع المجوهرات",
+          "المغاسل - غسل الملابس وكيها",
+          "المعدات واللوازم الطبية",
+          "المستلزمات الرجالية",
+          "تحويل وصرف عملات",
+          "الآلات الموسيقية",
+          "المكملات الغذائية",
+          "البصريات / النظارات",
+          "بيع الحيوانات الأليفة",
+          "الصيدليات",
+          "المكاتب",
+          "المطابع / خدمات الطباعة",
+          "محمصة",
+          "الشيشة ومستلزماتها",
+          "إصلاح الأحذية والجلود",
+          "مركز استجمام (سبا)",
+          "معرض",
+          "عطار",
+          "محلات الخياطة الرجالية",
+          "العبايات والشالات والأوشحة",
+          "وكالة سفر وسياحة",
+          "الصالونات النسائية",
+          "مكتبة",
+          "محلات الخياطة النسائية",
+          "مركز رياضي، ملعب رياضي",
+          "بيع البيض",
+          "محلات الأقمشة",
+          "اللحوم طازجة ومجمدة",
+          "الأسماك المجمدة",
+          "محلات تصميم الأثاث",
+          "بيع الأجهزة الرياضية"
+        ],
+        "ترفيهي": [
+          "البنادق الهوائية",
+          "البولينغ والبلياردو",
+          "صالة ألعاب أطفال",
+          "مسارح",
+          "متاحف",
+          "سينما",
+          "صالة ألعاب إلكترونية",
+          "مرسم ومعرض فنون"
+        ],
+        "مطاعم": [
+          "مقهى أو كافيه",
+          "محلات الإفطار (بوفيه)",
+          "كافتيريا",
+          "فوال ومخبز تميس",
+          "محل عصائر طازجة",
+          "محل ايس كريم",
+          "مطعم"
+        ],
+        "صحي": [
+          "مركز طبي متكامل",
+          "مختبرات طبية",
+          "مركز التأهيل",
+          "عيادات متخصصة",
+          "عيادات بيطرية"
+        ],
+        "فندقي": [
+          "فنادق",
+          "شقق فندقية",
+          "شقق مفروشة"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-BANNED",
+      "title": "الأنشطة الممنوعة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "يُمنع سكن العمالة، والأنشطة الصناعية، والورش، ومباسط مواد البناء، والمستودعات، والمباني ذات مسار طلبات السيارات (Drive-Through)، وجميع أنشطة خدمات السيارات (محطات الوقود، ورش الصيانة، غسيل السيارات...).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-TEMP-FENCE",
+      "title": "تسييج الأرض قبل تطويرها",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع المركزي T5.1",
+      "conditionText": "ارتفاع السياج 1.8 م، ونافذ بنسبة لا تقل عن 80%، وتُمنع الأسلاك الشائكة وتغطيته بالألواح المعدنية واللوح الدعائية والأقمشة، ويمكن استبداله بصبات جلوس مع تشجير (ص 24).",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m"
+      },
+      "exceptions": [
+        "نفاذية ≥ 80%."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-COV",
+      "title": "نسبة التغطية",
+      "category": "coverage",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "85% كحد أقصى للمبنى ذي الفناء الداخلي، و70% كحد أقصى للمبنى بدون فناء داخلي.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 85,
+        "unit": "percent",
+        "appliesWhen": "مبنى بفناء داخلي"
+      },
+      "exceptions": [
+        "بدون فناء: 70%."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-FLOORS",
+      "title": "عدد الأدوار",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "الحد الأقصى 4 أدوار، والحد الأدنى دوران + ملحق علوي بنسبة 50% من مساحة الأرض باتجاه الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "floors",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 4,
+        "unit": "floors",
+        "appliesWhen": "الحد الأدنى دوران + ملحق علوي 50% من مساحة الأرض"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SB-MAIN",
+      "title": "ارتداد الواجهة الرئيسية",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "الدور الأرضي: ما لا يقل عن 70% من طول الواجهة الرئيسية ارتدادها بين صفر و1 م؛ الأدوار العلوية: دون شروط. لا يوجد ارتداد أمامي نظامي في هذا الإصدار.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0_to_1m",
+        "comparator": "min",
+        "value": 70,
+        "unit": "percent",
+        "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SB-TOP",
+      "title": "ارتداد الدور الأخير",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "ارتداد الدور الثالث (الأخير) 10 م كحد أدنى من حد الملكية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "الدور الثالث (الأخير) — من حد الملكية"
+      },
+      "documentNote": "الرسم في ص 9 يسمي الدور الثالث «الأخير» بينما الحد الأقصى 4 أدوار؛ وص 20 تضيف ارتداداً خلفياً 6 م للدور نفسه.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SB-REAR-TOP",
+      "title": "الارتداد الخلفي للدور الأخير",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "يجب الارتداد من الخلف 6 م كحد أدنى من حدود قطعة الأرض في الدور الثالث (الأخير).",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "الدور الثالث (الأخير) — الواجهة الخلفية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SB-REAR",
+      "title": "ارتداد الواجهة الخلفية",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "2 م كحد أدنى للدور الأرضي والأدوار العلوية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهة الخلفية — كل الأدوار"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SB-SIDE",
+      "title": "الواجهات الجانبية (المجاورين)",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "دون شروط للدور الأرضي والأدوار العلوية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-CY",
+      "title": "الفناء الداخلي",
+      "category": "courtyard",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء",
+      "conditionText": "المبنى ذو الفناء: الفناء ≥ 6% من مساحة الأرض وأقل ضلع 5 م ولا تُحتسب الارتدادات ضمنه؛ والفناء فراغ مفتوح محاط من ثلاث جهات على الأقل ضلعان منها ضمن المبنى.",
+      "constraint": {
+        "kind": "courtyard_area_share",
+        "comparator": "min",
+        "value": 6,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "أقل ضلع ≥ 5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ADV-FACADE",
+      "title": "الواجهة المتقدمة",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 10,
+      "section": "أمثلة توضيحية لتموضع المباني والفراغات",
+      "conditionText": "الواجهة المتقدمة هي التي تشكل 70% من الواجهة الرئيسية بارتداد بين صفر و1 م، ويمكن احتساب الفناء الأمامي ضمن متطلبها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-CY-FRONT",
+      "title": "الفناء على الواجهة الرئيسية",
+      "category": "courtyard",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "أحكام وضوابط الفناء الداخلي",
+      "conditionText": "يمكن احتساب الفناء على الواجهة الرئيسية ضمن الواجهة المتقدمة بشرط ألا يتجاوز تبليطه 70% والباقي مسطحات خضراء، وزراعة شجرة لكل 6 م من طول واجهة الفناء.",
+      "constraint": {
+        "kind": "courtyard_paving_share",
+        "comparator": "max",
+        "value": 70,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 6 م من طول واجهة الفناء."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-CY-KIOSK",
+      "title": "منافذ البيع في الفناء",
+      "category": "courtyard",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "أحكام وضوابط الفناء الداخلي",
+      "conditionText": "تُمنع رخص تشغيل منافذ البيع (الأكشاك) مثل المطاعم والمقاهي ضمن الحد الأدنى للفناء، ويُسمح بها في المساحة الزائدة عن الحد الأدنى فقط مع احتسابها ضمن متطلبات المواقف.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-CY-BANS",
+      "title": "ممنوعات الفناء",
+      "category": "courtyard",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "أحكام وضوابط الفناء الداخلي",
+      "conditionText": "تُمنع المواقف داخل الفناء، واحتساب الارتدادات الدنيا ضمنه، وتسقيفه (مظلات خفيفة فقط)، وبروز الكتل أو الشرفات العلوية على مساحته الدنيا، والخدمات على واجهاته (التكييف، المولدات، تهوية المواقف، خزانات الغاز إلا تحت الأرض)، وتُغطى عدادات المياه بسواتر.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-H-GFLEVEL",
+      "title": "منسوب الدور الأرضي عن الرصيف",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الارتفاعات — العمائر ذات الاستعمال المختلط",
+      "conditionText": "0.15 م كحد أقصى (من جهة الشوارع الرئيسية).",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-H-GF",
+      "title": "ارتفاع الدور الأرضي",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الارتفاعات — العمائر ذات الاستعمال المختلط",
+      "conditionText": "3.25 م كحد أدنى و5 م كحد أقصى.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "range",
+        "value": 3.25,
+        "valueMax": 5,
+        "unit": "m",
+        "appliesWhen": "الدور الأرضي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-H-UP",
+      "title": "ارتفاع الأدوار العلوية وملحق الخدمات",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الارتفاعات — العمائر ذات الاستعمال المختلط",
+      "conditionText": "الأدوار العلوية 4 م كحد أقصى، وملحق الخدمات 4 م كحد أقصى (من سطح البلاطة إلى سطح البلاطة التي تليها).",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "max",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الأدوار العلوية وملحق الخدمات"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-H-PARAPET",
+      "title": "دروة السطح وبيت الدرج",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الارتفاعات — العمائر ذات الاستعمال المختلط",
+      "conditionText": "ارتفاع دروة السطح 1.8 م، ودروة بيت الدرج بين 0.20 و0.40 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "exceptions": [
+        "دروة بيت الدرج 0.20–0.40 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-H-SLOPE",
+      "title": "منسوب الدور الأرضي مع ميول الأرض",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الارتفاعات — العمائر ذات الاستعمال المختلط",
+      "conditionText": "عند وجود ميول فقط: حتى 0.6 م عن رصيف الشارع الرئيسي في أخفض نقطة، والدرج والمنحدرات داخل حدود الملكية ولا تمتد على الرصيف أو الشارع.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.6,
+        "unit": "m",
+        "appliesWhen": "أرض مائلة، عند أخفض نقطة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-FENCE-FRONT",
+      "title": "الأسوار الأمامية",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 17,
+      "section": "ضوابط الأسوار حسب أنواعها",
+      "conditionText": "يُمنع إقامة الأسوار الأمامية في الواجهات الرئيسية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-FENCE-SIDE-REAR",
+      "title": "سور الواجهة الجانبية والخلفية",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 17,
+      "section": "ضوابط الأسوار حسب أنواعها",
+      "conditionText": "سور الواجهة الجانبية على حدود الملكية من جهة المجاورين، وسور الواجهة الخلفية على الحد الخلفي، وارتفاع كل منهما 3 م؛ وتُحسب الارتفاعات من الرصيف أو من 0.15 م فوق الشارع عند عدم وجود رصيف.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "eq",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "جانبي وخلفي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SHOPS-ALONG",
+      "title": "المحلات على طول الواجهة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "يجب أن تكون المحلات التجارية على طول الواجهة، ويُمنع السور الأمامي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SHOP-DEPTH",
+      "title": "عمق المحل التجاري",
+      "category": "built_area",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "لا يقل عمق أي محل تجاري عن 4 م.",
+      "constraint": {
+        "kind": "shop_depth",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ENTR-DIST",
+      "title": "المسافة بين المداخل",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "لا تقل المسافة بين مدخل الاستخدام السكني ومداخل المحلات عن 4 م.",
+      "constraint": {
+        "kind": "distance_between_entrances",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-GLAZING",
+      "title": "زجاج واجهات المحلات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "زجاج شفاف غير عاكس بلا لافتات دعائية ولا تحجبه المعدات، ولا تقل نسبته عن 40% من واجهة المحل، وتلتزم واجهة المحل بتصميم المبنى دون تعديل.",
+      "constraint": {
+        "kind": "glazing_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent",
+        "appliesWhen": "من مساحة واجهة المحل"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ENTRANCE",
+      "title": "المدخل الرئيسي للعمارة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "يكون المدخل مميزاً وواضحاً، ويُسمح بالمظلات المتحركة والثابتة داخل حدود الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SHADE",
+      "title": "تظليل الواجهات الرئيسية",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "الأحكام العامة الخاصة بواجهة الدور الأرضي التجاري",
+      "conditionText": "يجب تظليل ≥ 70% من طول الواجهات الرئيسية بمظلات معلقة بلا أعمدة، يُسمح ببروزها عن حد الملكية مع ترك 0.8 م من حافة الرصيف، وعمقها ≥ 1.4 م، وارتفاعها الصافي 3.75 م إلى 4 أو 5 م حسب ارتفاع الدور الأرضي ولا تتجاوز سقفه، بلا إضاءة أو إعلانات، وتُمنع الألواح المعدنية (الشينكو) والبلاستيك.",
+      "constraint": {
+        "kind": "shaded_frontage_share",
+        "comparator": "min",
+        "value": 70,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "عمق المظلة ≥ 1.4 م.",
+        "تبعد 0.8 م عن حافة الرصيف."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-WINDOWS",
+      "title": "نسبة النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "نوافذ بنسبة 20% كحد أدنى من مساحة واجهة كل دور للواجهات المطلة على الشوارع، وزجاج المحل 40%.",
+      "constraint": {
+        "kind": "window_share",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-FACADES",
+      "title": "تصميم وتشطيب الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "تُصمم الواجهات المطلة على الشوارع بالمواد والألوان المسموحة، وتُشطب الواجهات الجانبية عند الارتداد، وكذلك المبنية على الصامت إذا لم تُطوّر الأرض المجاورة بعد.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-GRILLE",
+      "title": "شبك النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "شبك النوافذ لا يحجب أكثر من 20% من النافذة.",
+      "constraint": {
+        "kind": "window_grille_coverage",
+        "comparator": "max",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-STYLE",
+      "title": "الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "يُمنع استخدام الأنماط الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (القرميد)، والطرز والعناصر المنافية للهوية العمرانية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-REAR-WINDOWS",
+      "title": "فتح النوافذ على الواجهة الخلفية",
+      "category": "privacy",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "الأحكام العامة",
+      "conditionText": "عند فتح نوافذ خلفية للأدوار العلوية يلزم ارتداد 1.2 م إضافية ورفع سترة 1.8 م (صافٍ بعد البلاط) غير نافذة بصرياً.",
+      "constraint": {
+        "kind": "additional_setback",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m"
+      },
+      "exceptions": [
+        "سترة 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PARK-WIDTH",
+      "title": "عرض مداخل ومخارج المواقف",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "الأحكام العامة",
+      "conditionText": "أكثر من 20 موقفاً: مدخل 3.5 م ومخرج 3.5 م متجاوران؛ حتى 20 موقفاً: مدخل ومخرج مشترك لا يقل عن 3.5 م.",
+      "constraint": {
+        "kind": "driveway_width",
+        "comparator": "min",
+        "value": 3.5,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PARK-CORNER",
+      "title": "موقع مدخل المواقف",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "الأحكام العامة",
+      "conditionText": "على شارعين أحدهما رئيسي والآخر فرعي: المدخل على الفرعي ويرتد 9 م على الأقل من زاوية الأرض؛ على شارعين رئيسيين: 12 م على الأقل.",
+      "constraint": {
+        "kind": "distance_from_corner",
+        "comparator": "min",
+        "value": 9,
+        "unit": "m",
+        "appliesWhen": "شارعان أحدهما جانبي"
+      },
+      "exceptions": [
+        "شارعان رئيسيان: ≥ 12 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PARK-ENTR",
+      "title": "تفاصيل مدخل السيارات",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "الأحكام العامة",
+      "conditionText": "لا تشغل مداخل المواقف أكثر من 30% من طول الواجهات المطلة على الشارع، ويستمر الرصيف على منسوبه، ويبدأ منحدر القبو بعد حد الملكية.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "مداخل المواقف"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PARK-COUNT",
+      "title": "أعداد المواقف",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "الأحكام العامة",
+      "conditionText": "موقف لكل وحدة سكنية حتى 130 م² وموقفان لما يزيد؛ والاستعمالات الأخرى حسب الاشتراطات المعمول بها، ويُصمم وفق دليل تصميم المواقف لوزارة الشؤون البلدية والقروية والإسكان؛ والمواقف في الأرضي والقبو فقط وتُمنع أدوار علوية للمواقف.",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "وحدة ≤ 130 م²"
+      },
+      "exceptions": [
+        "وحدة > 130 م²: موقفان.",
+        "لا أدوار علوية للمواقف."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SIDE-FENCES",
+      "title": "الأسوار الجانبية",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "تُبنى الأسوار الجانبية داخل حد الملكية دون الاكتفاء بجدار الجار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ELEC-DOORS",
+      "title": "أبواب غرف الكهرباء",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "تُطلى أبواب غرف الكهرباء بنفس لون الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-BASEMENT",
+      "title": "ارتفاع القبو",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "إذا ارتفع القبو أكثر من 1.5 م عن أي واجهة يُحسب كدور أرضي.",
+      "constraint": {
+        "kind": "basement_exposure",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-LIGHTING",
+      "title": "الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "اتباع درجة اللون وشدة الإضاءة المعتمدة في كود الإضاءة الصادر من الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-STRUCT",
+      "title": "العناصر الإنشائية",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "لا تتعدى الأساسات والقواعد والهياكل على الأراضي المجاورة، وتكون بالكامل داخل قطعة الأرض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-ROOF-SERVICES",
+      "title": "عناصر الخدمات على الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "الأحكام العامة",
+      "conditionText": "إخفاء عناصر الخدمات، ويُمنع رفع الخزان فوق الدروة ووضع أي خدمات على سطح بيت الدرج، وترتد 4 م على الأقل من دروة السطح المطلة على الشارع، ويُفضّل سطح خلفي لها.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "عناصر الخدمات من دروة السطح المطلة على الشارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SCREENS",
+      "title": "السواتر",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يُمنع تركيب السواتر المعدنية وغيرها على الأسوار وأسطح المباني.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-FENCE-BANS",
+      "title": "إضافات وتغطية ممنوعة للأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يُمنع الزجاج المهشم والأسلاك الشائكة والمواد المشابهة، وتغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-LIGHTWELLS",
+      "title": "المناور",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يجب فصل المناور الخدمية (مطابخ ودورات مياه) عن مناور الفراغات الأخرى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-EQUIPMENT",
+      "title": "المعدات والخدمات على الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يُمنع وضع الأجهزة والمعدات وتمديدات التكييف والخدمات على أي واجهة، مطلة على شارع أو على مجاورين.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-PROJECTION",
+      "title": "البروز خارج حد الملكية",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يُمنع بروز أي عنصر من المبنى أو السور أو الدرج أو منحدرات السيارات ونحوها عن حد الملكية، عدا المظلات المعلقة على الواجهات الرئيسية وفق اشتراطاتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-WASTE",
+      "title": "غرفة جمع النفايات",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 23,
+      "section": "الأحكام العامة",
+      "conditionText": "يلزم فراغ لجمع النفايات في الدور الأرضي غير ظاهر، لا يقل عن 6 م² وأقصر ضلع 2 م، ولا تزيد المسافة بينه وبين مدخل الواجهة عن 10 م، والوصول إليه من خارج المبنى.",
+      "constraint": {
+        "kind": "waste_room_area",
+        "comparator": "min",
+        "value": 6,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "أقصر ضلع ≥ 2 م.",
+        "≤ 10 م من مدخل الواجهة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-MERGE-REAR",
+      "title": "دمج القطع السكنية المظاهرة",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 25,
+      "section": "أحكام دمج القطع السكنية المظاهرة",
+      "conditionText": "عند دمج قطعة T5.1 مع قطعة سكنية مظاهرة (T3) خلفها: داخل منطقة القطعة الخلفية يُمنع بناء الدور الرابع، ويلزم ارتداد 10 م في الدور الثاني للواجهة الخلفية، و2 م من الخلفية والجانبية، ويُمنع فتح نوافذ جانبية للأدوار العلوية إلا على الفناء أو مناور مغلقة.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "منطقة القطعة الخلفية بعد الدمج — الخلفية والجانبية"
+      },
+      "exceptions": [
+        "ارتداد 10 م في الدور الثاني للواجهة الخلفية."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SECONDARY",
+      "title": "الواجهة الثانوية",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 26,
+      "section": "أحكام الواجهة الثانوية",
+      "conditionText": "الواجهة الثانوية حسب الحالات: في الحالة الثالثة 35% من عرض الواجهة بارتداد بين صفر و1 م، وإلا تتبع الارتداد الخلفي (2 م)، مع ارتداد 10 م في الدور الثالث (الأخير)؛ نوافذ 20% من كل دور؛ مداخل السيارات على الشارع الفرعي؛ ومداخل المشاة ضمن العمق التجاري فقط حسب الحالة؛ وسور الواجهة الخلفية 2.2 م مصمت أو 2.6 م مزخرف؛ وشطفات الزاوية لا تنطبق.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0_to_1m",
+        "comparator": "min",
+        "value": 35,
+        "unit": "percent",
+        "appliesWhen": "الواجهة الثانوية — الحالة الثالثة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-COLORS",
+      "title": "الألوان المسموحة للواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 27,
+      "section": "أحكام الألوان ومواد التكسية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة لهذا الإصدار (16 لوناً)، ويُحظر الألوان الأساسية والزاهية غير المتوافقة مع الألوان الطبيعية أو الصحراوية للوادي.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "D88E51",
+        "BF8861",
+        "BF9064",
+        "B29471",
+        "D1A77D",
+        "D1AE86",
+        "DAB394",
+        "CABEA8",
+        "E3BE89",
+        "DAAA6C",
+        "BA925E",
+        "F5E0B5",
+        "D9C299",
+        "DEC4A3",
+        "EFE6D4",
+        "EFC491"
+      ],
+      "documentNote": "لوحة مختلفة وأصغر من لوحة الإصدار 2.3 وبقية المقاطع (36 لوناً).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 27,
+      "section": "أحكام الألوان ومواد التكسية",
+      "conditionText": "يُمنع المواد العاكسة (رخام وجرانيت عاكس وكلادينج)، والزجاج الملون (شفاف أو بدرجات من اللوحة)، وترك البلوك دون تشطيب، وبناء الملحق العلوي بمواد مختلفة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SPEC-NEIGH",
+      "title": "جار قائم على الاشتراطات السابقة",
+      "category": "privacy",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 29,
+      "section": "حالات خاصة",
+      "conditionText": "عند وجود مبنى مجاور قائم بارتفاع أكثر من دور مبني على الاشتراطات السابقة: يلزم ارتداد 2 م من الواجهة الجانبية المجاورة له، ولا مانع من فتح النوافذ عليها.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهة الجانبية المجاورة لمبنى قائم أعلى من دور"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SW-LEVEL",
+      "title": "منسوب وعرض الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 31,
+      "section": "تصميم الأرصفة",
+      "conditionText": "ارتفاع الرصيف عن الشارع 0.15 م، وعرضه 2.2 م، ويُراعى دليل الوصول الشامل.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2.2,
+        "unit": "m"
+      },
+      "exceptions": [
+        "منسوب الرصيف 0.15 م."
+      ],
+      "documentNote": "جدول الواجهة الثانوية (ص 26) يعرض عرض رصيف متدرج 1.2–2.2 م حسب عرض الشارع، بينما ص 31 تقول 2.2 م.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SW-PAVING",
+      "title": "نمط الترصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 31,
+      "section": "تصميم الأرصفة",
+      "conditionText": "نمط ترصيف الإنترلوك كما في الرسم، وبألوان متدرجة من البيج الفاتح أو الرمادي الفاتح فقط.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SW-PLANTERS",
+      "title": "أحواض النباتات",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 31,
+      "section": "تصميم الأرصفة",
+      "conditionText": "أحواض على ≥ 20% من طول الواجهات المطلة على الشارع، لا توضع أمام المداخل ولا تعلو الرصيف، وشجرة لكل 10 م من الواجهة، دون إعاقة المشاة، ووفق دليل نباتات الرياض.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 10 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-RAMP-PED",
+      "title": "منحدر المشاة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 32,
+      "section": "تصميم الأرصفة",
+      "conditionText": "عرض منحدر المشاة لا يقل عن 1 م وزاوية ميله لا تزيد عن 8.5 درجة.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "min",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "منحدر المشاة"
+      },
+      "exceptions": [
+        "الميل ≤ 8.5°."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-RAMP-CAR",
+      "title": "منحدر السيارات",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 32,
+      "section": "تصميم الأرصفة",
+      "conditionText": "عرض منحدر السيارات لا يزيد عن 3.5 م، أو 7 م إذا كان المدخل والمخرج متجاورين.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "max",
+        "value": 3.5,
+        "unit": "m",
+        "appliesWhen": "منحدر السيارات"
+      },
+      "exceptions": [
+        "مدخل ومخرج متجاوران: 7 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-RAMP-NEIGH",
+      "title": "منحدرات عند حدود الجار",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 32,
+      "section": "تصميم الأرصفة",
+      "conditionText": "إذا كان مدخل السيارة على نهاية الأرض يُوفّر منحدر مشاة من جهة واحدة ويستكمل الجار الثاني من جهته؛ ويمكن للجار استكمال منحدر السيارة إن كان مدخله ملاصقاً ثم يوفر منحدر المشاة من جهته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SW-END",
+      "title": "نهاية الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 32,
+      "section": "تصميم الأرصفة",
+      "conditionText": "يُقفل الرصيف ببلوكة أسمنتية أو بردورة بعرض 0.10 م عند نهايته، ويمكن للجار الجديد إزالتها واستكمال الترصيف.",
+      "constraint": {
+        "kind": "end_curb_width",
+        "comparator": "eq",
+        "value": 10,
+        "unit": "cm"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T51MH-SW-CONNECT",
+      "title": "ربط الأرصفة بالقديمة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 32,
+      "section": "تصميم الأرصفة",
+      "conditionText": "تُعالج فروق منسوب الرصيف عند نقطة الالتقاء، ويتدرج العرض حتى العرض المطلوب.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
