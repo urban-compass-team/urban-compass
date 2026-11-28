@@ -15,6 +15,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T3.3_requirements.json` | T3.3 — Residential section (villa, duplex) / المقطع السكني | 3.0 / 2025 (cover; file created Nov 2025) | 44 (25 numeric, 6 `renderable3d`) | all `partial` |
 | `T4.1_requirements.json` | T4.1 — Urban section (apartments residential/mixed, townhouse, subdivided units, detached villa) / المقطع الحضري | 3.0 / 2024 (cover; file name v2.6) | 124 (92 numeric, 42 `renderable3d`) | all `partial` |
 | `T4.2_requirements.json` | T4.2 — Urban section with regulatory setback / المقطع الحضري (بالارتداد النظامي) | 3.0 / 2024 (cover) | 128 (94 numeric, 42 `renderable3d`) | all `partial` |
+| `T5.1_requirements.json` | T5.1 — Central section, mixed-use (with regulatory setback) / المقطع المركزي | 2.3 / 2024 (cover) | 69 (40 numeric, 16 `renderable3d`) | all `partial` |
 | `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
@@ -45,6 +46,10 @@ Five development types share one file; use `appliesTo` (`apartment_residential`,
 ### T4.2 vs T4.1
 
 T4.2 uses the same layout and wording as T4.1, so it was built by comparing every page with its T4.1 counterpart and rewriting only the records that differ (`metadata.extraction.derivedFrom`). Main differences: a **6 m regulatory front setback**; the ground-floor frontage band is **6–8 m** instead of 0–2 m; remaining frontage and upper floors ≥ 6 m for townhouses, subdivided units and villas; front parking allowed for apartments/subdivided units and inside the 6 m zone for townhouses; secondary-facade setback ≥ 20% of street width (min 3 m); car ramp ≤ 3.5 m (7 m if entry and exit adjoin); 1.25 m path from rear parking. Record ids keep the same suffix (`T41-…` ↔ `T42-…`).
+
+### T5.1 — notes
+
+One development type (mixed commercial/residential/office building). `T51-USES-BY-FLOOR` carries `usesByFloor`; `T51-ACTIVITIES` carries `allowedActivities` grouped by category (general, entertainment, restaurants, health, hospitality). Front setback 6 m; ground-floor band 6–7 m for ≥ 70% of the main frontage; no front fences; ≥ 70% of main facades shaded.
 
 ## File shape
 
