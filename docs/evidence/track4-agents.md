@@ -15,7 +15,7 @@ const answer = await urbanComplianceAgent({
 
 The deterministic answer is «الاستخدام المسجل: سكني. هذا التصنيف لا يثبت السماح بالنشاط المقترح.» Without verified geographic and condition evidence, the result has no verified applicable clauses. The municipal parcel record in PR #28 does not establish boundaries, frontage or the controlling edition. The commercial 3D model in PR #29 is illustrative. The Central Commercial Spine guide is never inferred from the district name.
 
-With both `OPENAI_API_KEY` and `OPENAI_MODEL` configured, ambiguous or multi-part questions can make one server-side call to select approved public fragments. See the upgrade section below for validation, fallback, and response modes.
+With `DEEPSEEK_API_KEY` configured (optional `DEEPSEEK_MODEL`, default `deepseek-chat`; provider decision in #54), ambiguous or multi-part questions can make one server-side call to select approved public fragments. See the upgrade section below for validation, fallback, and response modes.
 
 ## Regulatory Governance & Impact Agent
 
@@ -76,7 +76,7 @@ IDs are `answer:setbacks` and `answer:design`. No inference of compliance or abs
 | Unknown and DEMO | Incomplete Irqah, genuine potential conflict, separate design findings, and an explicitly DEMO conflict are exercised in the backend tests. |
 | Fallback and latency | Fake timers verify the five-second deadline and abort on a stalled provider response. Tests also cover missing credentials and provider error. This is a bound, not measured production latency. |
 
-The optional live provider evaluation is opt-in: `RUN_ARABIC_PROVIDER_EVAL=1 npx vitest run src/server/agents/arabic-evaluation.test.ts` with server-local `OPENAI_API_KEY` and `OPENAI_MODEL`. It sends three synthetic multi-intent requests, and checks the accepted intent plan, no citations for unavailable evidence, and elapsed time. The default suite uses deterministic evidence and mocked provider plans. No general claim about live dialect understanding follows. The local parser is heuristic, and arbitrary pronoun reference, negation and long dialogue remain limited. The application still needs a trusted conversation scope and reviewed Irqah evidence for any site-specific numerical answer.
+The optional live provider evaluation is opt-in: `RUN_ARABIC_PROVIDER_EVAL=1 npx vitest run src/server/agents/arabic-evaluation.test.ts` with a server-local `DEEPSEEK_API_KEY` (and optionally `DEEPSEEK_MODEL`). It sends three synthetic multi-intent requests, and checks the accepted intent plan, no citations for unavailable evidence, and elapsed time. The default suite uses deterministic evidence and mocked provider plans. No general claim about live dialect understanding follows. The local parser is heuristic, and arbitrary pronoun reference, negation and long dialogue remain limited. The application still needs a trusted conversation scope and reviewed Irqah evidence for any site-specific numerical answer.
 
 ## Irqah municipal card handoff
 

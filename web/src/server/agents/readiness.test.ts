@@ -68,15 +68,14 @@ describe("Track 4 backend readiness", () => {
   });
 
   it("returns an Arabic fallback when credentials are missing, the provider fails, or the body stalls", async () => {
-    vi.stubEnv("OPENAI_API_KEY", "");
-    vi.stubEnv("OPENAI_MODEL", "");
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    vi.stubEnv("DEEPSEEK_MODEL", "");
     expect(configuredFragmentModel()).toBeUndefined();
     const input = { analysis, question: "وش وضعها؟" };
     const fallback = await createUrbanComplianceAgent()(input);
     expect(fallback.mode).toBe("deterministic");
 
-    vi.stubEnv("OPENAI_API_KEY", "TEST_ONLY");
-    vi.stubEnv("OPENAI_MODEL", "test-model");
+    vi.stubEnv("DEEPSEEK_API_KEY", "TEST_ONLY");
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503 }));
     vi.stubGlobal("fetch", fetchMock);
     expect(await createUrbanComplianceAgent()(input)).toEqual(fallback);
@@ -89,7 +88,8 @@ describe("Track 4 backend readiness", () => {
     await vi.advanceTimersByTimeAsync(5_000);
     expect(await pending).toEqual(fallback);
     expect(fetchMock.mock.lastCall?.[1]?.signal?.aborted).toBe(true);
-    expect(JSON.parse(JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body)).input).question).toBe(input.question);
+    const sent = JSON.parse(String(fetchMock.mock.lastCall?.[1]?.body));
+    expect(JSON.parse(sent.messages.at(-1).content).question).toBe(input.question);
   });
 
   it("compares DEMO editions, deduplicates concurrent case creation and rechecks reviewer access", async () => {
