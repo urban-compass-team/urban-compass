@@ -1,0 +1,513 @@
+{
+  "asset": "Urban Compass Asset 02 \u2014 Modern Minimalist Detached Residential Villa",
+  "status": "DEMO; not a compliance-certified building",
+  "schema_version": 1,
+  "units": "m",
+  "coordinates": {
+    "blender": "X width, Y depth, Z up; front -Y; footprint centered on origin",
+    "gltf": "X width, Y up, Z=-BlenderY; loader already performs export axis conversion"
+  },
+  "demo_parameters": {
+    "footprint_m": [
+      12,
+      14
+    ],
+    "floor_count": 2,
+    "floor_height_m": 3.2,
+    "courtyard": {
+      "enabled": true,
+      "dimensions_m": [
+        3,
+        4
+      ],
+      "center_xy_m": [
+        1.5,
+        2
+      ]
+    },
+    "annex": {
+      "enabled": true,
+      "footprint_m": [
+        4,
+        4
+      ],
+      "base_xyz_m": [
+        -3,
+        3,
+        6.62
+      ]
+    }
+  },
+  "root": "ASSET_02_ROOT",
+  "components": [
+    {
+      "name": "GROUND_SLAB",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        12.0,
+        14.0,
+        0.2199999988079071
+      ],
+      "local_bounds": {
+        "min": [
+          -6.0,
+          -7.0,
+          0.0
+        ],
+        "max": [
+          6.0,
+          7.0,
+          0.2199999988079071
+        ],
+        "dimensions": [
+          12.0,
+          14.0,
+          0.2199999988079071
+        ]
+      },
+      "material_roles": [
+        "A02_Chalk_concrete"
+      ],
+      "runtime": "Regenerate footprint plate with optional courtyard hole; retain z=0 datum."
+    },
+    {
+      "name": "GROUND_FLOOR_ENVELOPE",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        12.005000114440918,
+        14.574999809265137,
+        3.200000047683716
+      ],
+      "local_bounds": {
+        "min": [
+          -6.0,
+          -7.574999809265137,
+          0.0
+        ],
+        "max": [
+          6.005000114440918,
+          7.0,
+          3.200000047683716
+        ],
+        "dimensions": [
+          12.005000114440918,
+          14.574999809265137,
+          3.200000047683716
+        ]
+      },
+      "material_roles": [
+        "A02_Chalk_concrete",
+        "A02_Charcoal_aluminum",
+        "A02_Courtyard_paving",
+        "A02_Entry_oak",
+        "A02_Residential_glass",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Regenerate exterior and courtyard walls with explicit window/entry/garage apertures; owns ground details."
+    },
+    {
+      "name": "UPPER_FLOOR_MODULE",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        0.0,
+        0.0,
+        3.200000047683716
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        12.005000114440918,
+        14.360000133514404,
+        3.200000047683716
+      ],
+      "local_bounds": {
+        "min": [
+          -6.0,
+          -7.360000133514404,
+          0.0
+        ],
+        "max": [
+          6.005000114440918,
+          7.0,
+          3.200000047683716
+        ],
+        "dimensions": [
+          12.005000114440918,
+          14.360000133514404,
+          3.200000047683716
+        ]
+      },
+      "material_roles": [
+        "A02_Chalk_concrete",
+        "A02_Charcoal_aluminum",
+        "A02_Residential_glass",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Duplicate parent at n*3.2 only for same footprint and openings. For resized or different floor plates rebuild wall/plate geometry and place detail instances."
+    },
+    {
+      "name": "ROOF_MODULE",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        0.0,
+        0.0,
+        6.400000095367432
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        12.030000686645508,
+        14.030000686645508,
+        0.9250001907348633
+      ],
+      "local_bounds": {
+        "min": [
+          -6.015000343322754,
+          -7.015000343322754,
+          0.0
+        ],
+        "max": [
+          6.015000343322754,
+          7.015000343322754,
+          0.9250001907348633
+        ],
+        "dimensions": [
+          12.030000686645508,
+          14.030000686645508,
+          0.9250001907348633
+        ]
+      },
+      "material_roles": [
+        "A02_Chalk_concrete",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Place at floorCount*3.2. Rebuild ring plate/parapets for footprint or courtyard changes. Annex is separate."
+    },
+    {
+      "name": "ANNEX_MODULE",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        -3.0,
+        3.0,
+        6.619999885559082
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        4.0,
+        4.005000114440918,
+        2.880000114440918
+      ],
+      "local_bounds": {
+        "min": [
+          -2.0,
+          -2.005000114440918,
+          0.0
+        ],
+        "max": [
+          2.0,
+          2.0,
+          2.880000114440918
+        ],
+        "dimensions": [
+          4.0,
+          4.005000114440918,
+          2.880000114440918
+        ]
+      },
+      "material_roles": [
+        "A02_Chalk_concrete",
+        "A02_Charcoal_aluminum",
+        "A02_Residential_glass",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Toggle whole subtree; move on roof top (z=roof datum+0.22). Resize requires rebuilding pavilion walls/roof and glazing, not whole-GLB scale."
+    },
+    {
+      "name": "COURTYARD_MODULE",
+      "node_type": "EMPTY",
+      "parent": "ASSET_02_ROOT",
+      "units": "m",
+      "local_origin": [
+        1.5,
+        2.0,
+        0.0
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        3.0,
+        4.0,
+        0.6800000071525574
+      ],
+      "local_bounds": {
+        "min": [
+          -1.5,
+          -2.0,
+          0.0
+        ],
+        "max": [
+          1.5,
+          2.0,
+          0.6800000071525574
+        ],
+        "dimensions": [
+          3.0,
+          4.0,
+          0.6800000071525574
+        ]
+      },
+      "material_roles": [
+        "A02_Courtyard_paving",
+        "A02_Sage_planting",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Toggle paving/planters only. Disabling or resizing the void ALSO requires rebuilding every plate, inner enclosure and roof upstand. Void x=[0,3], y=[0,4]."
+    },
+    {
+      "name": "ENTRANCE_MODULE",
+      "node_type": "EMPTY",
+      "parent": "GROUND_FLOOR_ENVELOPE",
+      "units": "m",
+      "local_origin": [
+        0.550000011920929,
+        -6.349999904632568,
+        0.2199999988079071
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        2.0999999046325684,
+        1.5749998092651367,
+        3.099999874830246
+      ],
+      "local_bounds": {
+        "min": [
+          -1.0499999523162842,
+          -1.2249999046325684,
+          -0.2199999988079071
+        ],
+        "max": [
+          1.0499999523162842,
+          0.34999990463256836,
+          2.879999876022339
+        ],
+        "dimensions": [
+          2.0999999046325684,
+          1.5749998092651367,
+          3.099999874830246
+        ]
+      },
+      "material_roles": [
+        "A02_Charcoal_aluminum",
+        "A02_Courtyard_paving",
+        "A02_Entry_oak",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Reuse at aperture base; threshold/door/reveals/canopy move together."
+    },
+    {
+      "name": "WINDOW_MODULE",
+      "node_type": "EMPTY",
+      "parent": "GROUND_FLOOR_ENVELOPE",
+      "units": "m",
+      "local_origin": [
+        3.9000000953674316,
+        -6.880000114440918,
+        1.0
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        2.5799999237060547,
+        0.19999980926513672,
+        1.6950000524520874
+      ],
+      "local_bounds": {
+        "min": [
+          -1.2899999618530273,
+          -0.125,
+          -0.04499995708465576
+        ],
+        "max": [
+          1.2899999618530273,
+          0.07499980926513672,
+          1.6500000953674316
+        ],
+        "dimensions": [
+          2.5799999237060547,
+          0.19999980926513672,
+          1.6950000524520874
+        ]
+      },
+      "material_roles": [
+        "A02_Charcoal_aluminum",
+        "A02_Residential_glass",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Reuse framed fixed-size window subtree. Window arrangements require regenerating wall apertures. Keep mesh/material resources shared."
+    },
+    {
+      "name": "FACADE_PANEL",
+      "node_type": "EMPTY",
+      "parent": "UPPER_FLOOR_MODULE",
+      "units": "m",
+      "local_origin": [
+        5.480000019073486,
+        -7.025000095367432,
+        0.30000001192092896
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        0.5500001907348633,
+        0.06999969482421875,
+        2.6499998569488525
+      ],
+      "local_bounds": {
+        "min": [
+          -0.27500009536743164,
+          -0.034999847412109375,
+          -2.384185791015625e-07
+        ],
+        "max": [
+          0.27500009536743164,
+          0.034999847412109375,
+          2.6499996185302734
+        ],
+        "dimensions": [
+          0.5500001907348633,
+          0.06999969482421875,
+          2.6499998569488525
+        ]
+      },
+      "material_roles": [
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Reusable limestone accent; position independently within owning floor."
+    },
+    {
+      "name": "PRIVACY_SCREEN",
+      "node_type": "EMPTY",
+      "parent": "UPPER_FLOOR_MODULE",
+      "units": "m",
+      "local_origin": [
+        -3.5,
+        -7.25,
+        0.8500000238418579
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        2.950000047683716,
+        0.2200002670288086,
+        1.880000114440918
+      ],
+      "local_bounds": {
+        "min": [
+          -1.4749999046325684,
+          -0.1100001335144043,
+          0.0
+        ],
+        "max": [
+          1.4750001430511475,
+          0.1100001335144043,
+          1.880000114440918
+        ],
+        "dimensions": [
+          2.950000047683716,
+          0.2200002670288086,
+          1.880000114440918
+        ]
+      },
+      "material_roles": [
+        "A02_Charcoal_aluminum"
+      ],
+      "runtime": "Reuse 17-fin screen subtree; rebuild fin count/profile for a new opening size."
+    },
+    {
+      "name": "GARAGE_MODULE",
+      "node_type": "EMPTY",
+      "parent": "GROUND_FLOOR_ENVELOPE",
+      "units": "m",
+      "local_origin": [
+        -3.299999952316284,
+        -6.869999885559082,
+        0.2199999988079071
+      ],
+      "origin_policy": "assembly base datum; leaf meshes centered",
+      "dimensions_m": [
+        3.879999876022339,
+        0.11750030517578125,
+        2.3699998557567596
+      ],
+      "local_bounds": {
+        "min": [
+          -1.9399998188018799,
+          -0.06750011444091797,
+          2.9802322387695312e-08
+        ],
+        "max": [
+          1.940000057220459,
+          0.05000019073486328,
+          2.369999885559082
+        ],
+        "dimensions": [
+          3.879999876022339,
+          0.11750030517578125,
+          2.3699998557567596
+        ]
+      },
+      "material_roles": [
+        "A02_Charcoal_aluminum",
+        "A02_Sand_limestone"
+      ],
+      "runtime": "Reuse sectional door subtree; regenerate corresponding wall aperture for dimensions/position changes."
+    }
+  ],
+  "asset01_conventions": "Metres, unit scale, neutral PBR materials, named independent parts, glTF Y-up; Asset 02 adds explicit assembly parents.",
+  "procedural_rebuild": [
+    "footprint slabs",
+    "floor-specific walls and apertures",
+    "courtyard void through every plate and roof",
+    "courtyard walls and upstands",
+    "annex resized envelope",
+    "roof perimeter",
+    "window layouts"
+  ],
+  "instance_operations": [
+    "toggle annex subtree",
+    "duplicate unchanged upper-floor subtree",
+    "reposition roof",
+    "place fixed-size windows/screens/doors",
+    "rotate ASSET_02_ROOT about Z in Blender or Y in Three.js"
+  ],
+  "limitations": [
+    "Exterior visualization shell only: no room layout, stairs, structure, MEP or construction documents.",
+    "Reflective opaque PBR glazing is intentional for stable lightweight web rendering; no interior transparency.",
+    "Courtyard opening uses four rectangular plate pieces; all intersecting floor/roof/wall geometry must be rebuilt together.",
+    "Assembly toggles alone cannot close the courtyard hole. Builder supports courtyard on/off and annex on/off; arbitrary dimensions require runtime implementation.",
+    "Cloning an upper floor requires moving roof and optional annex by the same storey interval. Independent movement is supported but arbitrary offsets can create deliberate gaps.",
+    "Annex has no separate floor: it sits on the main roof plate. Do not place over courtyard or outside roof.",
+    "Keep shared buffers/materials and consider instancing repeated windows/fins to reduce draw calls."
+  ],
+  "evidence": {
+    "track5": "https://github.com/KhaledWaleedAlkamel/urban-compass/issues/18",
+    "track2": "https://github.com/KhaledWaleedAlkamel/urban-compass/pull/28",
+    "note": "PR28 documents residential use/T3.1 assignment for plot 193, plan3164, parcel318872. Boundary/frontage, controlling edition and project-specific conditions remain unverified. No code-derived dimensions applied."
+  }
+}

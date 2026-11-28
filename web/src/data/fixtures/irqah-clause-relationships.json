@@ -1,0 +1,13 @@
+[
+  {
+    "clauseIds": [
+      "wadi-hanifa-t31-2024-v3.0-setback-left-upper-general",
+      "wadi-hanifa-t31-2024-v3.0-setback-left-upper-existing-neighbour"
+    ],
+    "kind": "complementary",
+    "status": "verified",
+    "explanationAr": "تحيل الضوابط العامة في الصفحة 9 إلى فصل الحالات الخاصة. يحدد القسم 2 في الصفحة 33 ارتداداً قدره متران للأدوار العلوية المواجهة لجار قائم على الجانب الأيسر أكمل البناء وفق الضوابط السابقة. هذه العلاقة موثقة في الإصدار 3.0 (2024)، ويظل انطباق الحالة على القطعة 193 غير مؤكد.",
+    "precedenceRuleId": null,
+    "precedenceEvidence": null
+  }
+]

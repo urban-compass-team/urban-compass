@@ -1,17 +1,30 @@
-# Urban Compass — web prototype (TASK-001)
+# Urban Compass — web prototype (TASK-001 + public spatial-identity demo)
 
-Arabic, right-to-left web app with an interactive map of Riyadh. Clicking the map shows the
-selected latitude/longitude in a side panel, together with the notice
-«لم يتم التحقق من بيانات قطعة الأرض أو نظام البناء لهذا الموقع».
+Arabic, right-to-left web app with an interactive map of Riyadh, plus a fully **synthetic,
+clearly labelled public demo** of the "spatial identity" idea approved in
+`docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md` (Option B):
 
-This is Milestone A groundwork only. It contains **no** parcel boundaries, zoning, permitted
-uses, regulation citations, or numerical limits.
+- Three fictional authorities publish three overlapping DEMO coverage areas on the basemap.
+- One synthetic parcel `DEMO-P001` sits inside two of them and partially intersects the third
+  (computed with JSTS polygon topology, on the server).
+- Choosing an activity (residential / restaurant) narrows the candidate DEMO clauses without
+  ever treating the activity as permitted; land use stays «غير معروف».
+- A "Show 3D" toggle extrudes an illustrative buildable envelope (3 m front setback, 8 m max
+  height — both demo values) on the map itself.
+- An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
+  displayed results only, with a deterministic Arabic fallback when no key is configured.
+- Clicks outside the fixtures show "not covered by the demo dataset", never "no regulations".
+
+It contains **no** official parcel boundaries, zoning, permitted uses, regulation citations,
+or numerical limits. Every record carries `status: "demo"` and demo provenance, and the UI
+says so prominently.
+
+The Irqah case further below (Track 4, integrated in AG-1) adds a municipal parcel card and the
+Urban Compliance Agent on its own page, `/irqah`.
 
 ## Data and evidence status
 
-- **A map click is a coordinate, not an identified cadastral parcel.** Every selection is
-  modelled as `verification: "unverified"` (`src/lib/coordinates.ts`) and stays unverified
-  until it is linked to a trusted parcel and zone record (future work).
+- An arbitrary map click is an unverified coordinate. A case-study marker or an exact plan/parcel lookup can select a sourced parcel.
 - **The basemap is visual context only.** It is not an authoritative source for parcel
   boundaries, zoning, or building regulations.
 - No government Geoportal or GIS service is called. External data rights are not yet verified.
@@ -43,17 +56,44 @@ npm test           # Vitest + React Testing Library (jsdom)
 npm run build      # production build
 ```
 
+GitHub Actions runs the same four checks on every pull request and on pushes to `main`
+(`.github/workflows/ci.yml`, Node 22). Every check runs even when an earlier one fails, so a PR
+shows all problems at once.
+
+## Deploying the public demo (Vercel)
+
+1. In Vercel, **Add New → Project** and import the `urban-compass` GitHub repository
+   (a private repo works; the deployed site is still public).
+2. Set **Root Directory** to `web`. The Next.js preset needs no other build settings.
+3. Under **Settings → Environment Variables**, add `DEEPSEEK_API_KEY` (server-side only;
+   see `.env.example`). Skip it to run with the deterministic fallback.
+4. Under **Settings → Git**, pick the branch to deploy as Production (e.g. `main`, or the
+   demo branch while it is under review).
+
+The explain route is rate-limited per address and per instance, but the limits are
+best-effort; rotate the key if usage looks wrong.
+
 ## Structure
 
 ```
 src/
-  app/                    layout (lang="ar" dir="rtl", Arabic font), page, global theme tokens
+  app/                    layout (lang="ar" dir="rtl", Arabic font), page (server: demoViewModel), theme
+  app/api/explain/        DeepSeek-backed explanation agent (server-only key, rate limits, fallback)
   components/
-    LocationExplorer.tsx  page shell: holds the selected location; panel + map layout
-    LocationPanel.tsx     Arabic side panel: empty state, lat/lon, unverified notice, data source
+    demo/DemoExplorer.tsx public demo shell: click resolution, activity, 3D and camera state
+    demo/DemoPanel.tsx    Arabic sidebar: disclaimer, parcel card, spatial identity, clauses, 3D
+    demo/ExplainBox.tsx   question box calling /api/explain
+    demo/StatusChip.tsx   the five evidence statuses as Arabic pills
+    LocationExplorer.tsx  TASK-001 coordinate explorer (kept for reference; no longer the home page)
+    LocationPanel.tsx     TASK-001 Arabic side panel
     map/LazyMapView.tsx   client-only (ssr: false) wrapper for the map
-    map/MapView.tsx       MapLibre map: loading / error / retry states, click → selection, marker
+    map/MapView.tsx       MapLibre map: states, click → selection, demo overlay + 3D extrusion, camera
   content/ar.ts           Arabic UI copy in one place
+  contracts/              shared Track 4 zod contracts (statuses, provenance, geometry, analysis)
+  data/spatialIdentityDemo.ts  synthetic scenario: 3 scopes, parcel, clauses, envelope, agent context
+  data/fixtures/          versioned synthetic geometries (NOT official boundaries)
+  lib/applicability.ts    JSTS polygon applicability (server-side in the demo)
+  lib/demoGeometry.ts     local-metres helpers: area, point-in-ring, convex inset (illustration only)
   lib/coordinates.ts      validation, 6-decimal formatting, {lng, lat} → {latitude, longitude}
   lib/map-config.ts       basemap style URL, approximate Riyadh viewport centre
 ```
@@ -76,4 +116,14 @@ because jsdom has no WebGL.
 
 - The initial viewport centre is approximate and only positions the map.
 - Depends on the public OpenFreeMap service being reachable; there is no offline fallback.
-- No parcel, zoning, regulation, AI, 3D, authentication, or deployment features (out of scope).
+- The integrated demo covers one municipal record and a cited T3.1 reference. Authorized parcel geometry, the controlling edition, 3D, and reviewer authentication are pending.
+
+## Irqah parcel explorer
+
+Search for plan `3164` and parcel `193`, or select marker 193. Both routes use
+`resolveSite` and show the same municipal record. The other two polygons are
+synthetic UI samples in demo plan `0001`. The verified parcel has an interior
+navigation point and no published perimeter in this dataset.
+See [Track 2 evidence and demo](../docs/evidence/applicability-matrix.md).
+
+Select **تحليل الاشتراطات** below the evidence card to run the Urban Compliance Agent. The answer links published T3.1 edition 3.0 (2024) reference clauses and marks applicability as uncertain. The server accepts only the documented parcel and the question; governance has no public route.

@@ -1,0 +1,91 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { DemoActivityId } from "@/data/activity";
+import type { DemoViewModel } from "@/data/spatialIdentityDemo";
+import type { SelectedLocation } from "@/lib/coordinates";
+import { ringContains, type Ring } from "@/lib/demoGeometry";
+import type { DemoOverlay, ViewCommand } from "../map/MapView";
+import { LazyMapView } from "../map/LazyMapView";
+import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
+import { VillaModal } from "./VillaModal";
+
+/**
+ * Public demo shell: synthetic overlapping scopes + one DEMO parcel.
+ * The heavy topology work happened on the server (see `demoViewModel`);
+ * the client only resolves clicks with a tiny point-in-ring test.
+ */
+export function DemoExplorer({ model }: { model: DemoViewModel }) {
+  const [selection, setSelection] = useState<DemoSelectionState>(null);
+  const [location, setLocation] = useState<SelectedLocation | null>(null);
+  const [activity, setActivity] = useState<DemoActivityId>("residential");
+  const [show3D, setShow3D] = useState(false);
+  const [showVilla, setShowVilla] = useState(false);
+  const [villaModalOpen, setVillaModalOpen] = useState(false);
+  const [view, setView] = useState<ViewCommand | null>(null);
+
+  const overlay: DemoOverlay = useMemo(
+    () => ({
+      scopes: model.scopes.map(({ id, color, geometry }) => ({ id, color, geometry })),
+      parcel: { id: model.parcel.id, geometry: model.parcel.geometry },
+      parcelSelected: selection?.kind === "parcel",
+      envelope: show3D ? model.envelope : null,
+      villaVisible: show3D && showVilla,
+    }),
+    [model, selection, show3D, showVilla],
+  );
+
+  const handleSelect = (next: SelectedLocation) => {
+    setLocation(next);
+    if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
+      setSelection({ kind: "parcel" });
+      return;
+    }
+    // Spatial identity of a free point: which DEMO scope boundaries contain it.
+    const scopeIds = model.scopes
+      .filter(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude))
+      .map(({ id }) => id);
+    setSelection(
+      scopeIds.length > 0
+        ? { kind: "point", location: next, scopeIds }
+        : { kind: "outside", location: next },
+    );
+  };
+
+  const goToParcel = () => setView({ ...model.views.parcel, pitch: show3D ? 55 : 0 });
+  const viewScopes = () => setView({ ...model.views.scopes, pitch: 0 });
+  const toggle3D = () => {
+    const next = !show3D;
+    setShow3D(next);
+    if (!next) setShowVilla(false);
+    setView({ ...model.views.parcel, pitch: next ? 55 : 0 });
+  };
+  const toggleVilla = () => setShowVilla((value) => !value);
+
+  return (
+    // `fixed inset-0`: the demo owns the whole viewport and its panels scroll
+    // internally, so none of its (clipped) content can ever create page-level
+    // scroll via wheel chaining — without locking scrolling for other routes.
+    <div className="fixed inset-0 flex flex-col-reverse md:flex-row">
+      <div className="h-[48dvh] shrink-0 border-t border-line md:h-full md:w-[26rem] md:border-t-0 md:border-e">
+        <DemoPanel
+          model={model}
+          selection={selection}
+          activity={activity}
+          onActivityChange={setActivity}
+          show3D={show3D}
+          onToggle3D={toggle3D}
+          showVilla={showVilla}
+          onToggleVilla={toggleVilla}
+          onOpenVillaModal={() => setVillaModalOpen(true)}
+          onGoToParcel={goToParcel}
+          onViewScopes={viewScopes}
+        />
+      </div>
+      <main className="min-h-0 flex-1">
+        <LazyMapView selected={location} onSelect={handleSelect} overlay={overlay} view={view} />
+      </main>
+      {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
+    </div>
+  );
+}

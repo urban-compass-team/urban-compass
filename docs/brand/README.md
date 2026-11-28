@@ -1,56 +1,28 @@
-# Tiktech · Urban Compass | بوصلة العمران
+# بوصلة العمران | Urban Compass
 
-## Brand identity — v1.0 (team proposal)
+**فريق Tiktech · حين تجيب الخريطة**
 
-**Team:** Tiktech  
-**Product:** بوصلة العمران | Urban Compass  
-**Visual concept:** A minimal compass surrounding a teal location pin. Avoid maps or bar charts within the symbol.  
-**Tone:** Modern, clear, credible, accessible, Arabic-first, urban technology.
+تساعدك بوصلة العمران على تتبّع اشتراطات البناء من موقع القطعة إلى مصدرها.
 
-![Tiktech and Urban Compass visual identity board](./brand-board.png)
+![تركيبات الشعار الأصلي لبوصلة العمران](brand-board.png)
 
-## Color palette
+| المادة | الاستخدام |
+| --- | --- |
+| [دليل الهوية](brand-guide.pdf) | الألوان والخطوط ورسالة العرض وخطة التسويق |
+| [الشعارات](logos/) | خمس تركيبات بصيغتي PNG وSVG، وأربع نسخ شفافة من رمز البوصلة وحده |
+| [خلفيات العرض](backgrounds/) | خلفية فاتحة وأخرى داكنة بنسبة 16:9، بصيغتي PNG وSVG |
+| [المطبوعات](print/) | بطاقة بوجهين، ومطوية A4 بطيّة واحدة، وورقة ملصقات. يتوفر PDF وSVG |
+| [صفحة المشروع](web/index.html) | معاينة عربية تفاعلية لمسار النموذج على قطعة في عرقة. نزّل الملف وافتحه في المتصفح |
 
-| Role | Color | Hex | Usage |
-| --- | --- | --- | --- |
-| Primary navy | Deep navy | `#101B2C` | Main backgrounds, headings, dark hero areas |
-| Secondary blue | Deep blue | `#173C58` | Navigation, panels, supporting UI |
-| Accent teal | Teal | `#22B8A8` | Location pin, important actions, active states |
-| Light background | Mist | `#E9EFF5` | Page backgrounds, light sections |
-| Surface | White | `#FFFFFF` | Cards and light surfaces |
+## استخدام الشعار
 
-Do not rely on color alone to convey regulatory evidence status. Use explicit Arabic labels such as **موثق** / **محتمل** / **غير محسوم** / **توضيحي** and check sufficient text contrast.
+- قدّم **بوصلة العمران** كاسم المنتج، واستخدم **Tiktech** لتوقيع الفريق. يناسب التركيب العمودي أغلفة العروض، والأفقي صفحة المنتج والبطاقة، والرمز الأحادي الملصقات.
+- استُخرج الرمز من لوحة الفريق الأصلية مع الحفاظ على اتجاهه ونسبه. الكتابة في ملفات SVG للشعار محوّلة إلى مسارات، والرمز داخلها صورة مضمّنة. استخدم الملف المتجهي الأصلي للرمز عند توفره للطباعة الكبيرة.
+- الكحلي الأساسي `#101B2C`، والأزرق الثانوي `#173C58`، والتركوازي `#22B8A8`، والخلفية الفاتحة `#E9EFF5`، والأبيض `#FFFFFF`. استخدم الكحلي للنص على الخلفيات الفاتحة، ودرجة تركوازية داكنة للروابط.
+- تستخدم المواد الحالية **Noto Sans Arabic**. رخصة الخط المضمّن في صفحة المشروع [مرفقة](web/Noto-LICENSE.txt).
 
-## Typography
+## الطباعة وصفحة المشروع
 
-- **Arabic display:** Thmanyah (ثمانية), **only if the team verifies the font's licensing and has an authorized web/presentation-use copy**.
-- **Arabic fallback:** `Noto Sans Arabic`, `sans-serif` (or another approved, licensed Arabic UI font).
-- **English and numeric UI:** `Inter`, `sans-serif` (subject to normal font licensing).
-- Right-to-left Arabic first; preserve English brand spellings exactly: **Tiktech** and **Urban Compass**.
+البطاقة 85 × 55 مم، والمطوية 297 × 210 مم بعد القص. يحمل كل منهما هامش نزف 3 مم. تحتوي المطبوعات على مساحة مخصصة لرمز QR تُستبدل بعد نشر الصفحة على رابط عام ثابت واختبار مسح الرمز من بروفة مطبوعة.
 
-**Do not commit proprietary font files unless redistribution rights explicitly permit it.** This folder does not include fonts.
-
-## Logo system
-
-- **Primary emblem:** A clean four-direction compass enclosing a single teal location pin, with no map silhouette and no bar-chart shapes.
-- **Dark version:** White compass + teal pin on primary navy.
-- **Light version:** Navy compass + teal pin on white or light background.
-- **Team lockup:** Emblem with `Tiktech` and optional small descriptor `URBAN INTELLIGENCE`.
-- **Product lockup:** Emblem with `بوصلة العمران` and `Urban Compass`.
-- Leave breathing room around the emblem; avoid distorting, shadows, excessive gradients, and overlaid patterns.
-
-## Icons and UI
-
-- Simple outlined map pin, layers, document search, and 3D cube iconography.
-- Light interfaces should use white cards on mist with navy body text and restrained teal accents.
-- Dark hero sections may use navy backgrounds and white type. Keep source links, uncertainty labels, and evidence details readable on mobile.
-
-## Asset status and next step
-
-`brand-board.png` is a **visual concept/reference**, not an editable vector master. Before production, create independently editable **SVG logos** for light/dark, emblem-only, team and product lockups and have the team approve spelling, geometry and spacing. Do not trace tiny image text directly into production assets.
-
-## Shared usage
-
-Apply this identity consistently to the Next.js app, PowerPoint deck, walkthrough video, social posts, and screenshots. Keep **Tiktech** as the team brand and **بوصلة العمران | Urban Compass** as the product identity.
-
-Team owners should review the brand board and approve the final logo and font licensing before calling this the official final identity.
+تعرض الصفحة شرحًا تفاعليًا لحالة عرقة. تُعرض بيانات القطعة والفئة المسجّلة، ويظل تحديد الإصدار الحاكم وانطباق كل بند بحاجة إلى تحقق إضافي. القرار النهائي من اختصاص المراجع المختص.

@@ -1,0 +1,49 @@
+{
+  "id": "318872",
+  "planNumber": "3164",
+  "parcelNumber": "193",
+  "blockNumber": "47",
+  "districtAr": "عرقة",
+  "areaM2": 1050.005053,
+  "identityStatus": "verified",
+  "landUse": {
+    "valueAr": "سكني",
+    "status": "verified",
+    "provenance": {
+      "url": "https://mapservice.alriyadh.gov.sa/geoportal/geomap",
+      "fieldAr": "الاستخدام الرئيسي",
+      "sourceId": "riyadh-portal-card"
+    }
+  },
+  "classification": {
+    "value": "T3.1",
+    "labelAr": "المقطع السكني (فلل كبيرة)",
+    "status": "verified",
+    "sourceId": "riyadh-portal-card"
+  },
+  "source": {
+    "id": "riyadh-portal-card",
+    "label": "بطاقة القطعة في بوابة أمانة الرياض",
+    "url": "https://mapservice.alriyadh.gov.sa/geoportal/geomap",
+    "loggedAt": "2026-11-20T13:53:00+03:00",
+    "lookupAr": "ابحث عن المخطط 3164، ثم تفاصيل، ثم الأراضي، ثم القطعة 193."
+  },
+  "geometry": null,
+  "geometryStatus": "unknown",
+  "referencePoint": {
+    "longitude": 46.5741,
+    "latitude": 24.6899,
+    "crs": "EPSG:4326",
+    "method": "Interior point from the team report, checked against the municipal map label 193. For navigation only."
+  },
+  "edges": [],
+  "frontage": null,
+  "streetWidthM": null,
+  "neighborPermitRegime": null,
+  "permitHistory": null,
+  "missingEvidence": [
+    "الواجهة الرئيسية وعرض الشارع",
+    "النظام الذي بُني عليه العقار المجاور",
+    "الإصدار الساري على نوع الطلب وتاريخ الرخصة"
+  ]
+}
