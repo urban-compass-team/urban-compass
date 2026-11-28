@@ -19,7 +19,8 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T5.1_v2.0_Mahdiyah_requirements.json` | T5.1 — Central section, **Al-Mahdiyah district only** (per cover) | 2.0 / 2024 (cover) | 68 (39 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.2_requirements.json` | T5.2 — Central section T5.2, multi-use up to 2.5 floors / المقطع المركزي | 2.3 / 2024 (cover) | 65 (38 numeric, 16 `renderable3d`) | all `partial` |
 | `T5.2_DriveThrough_v1.0_requirements.json` | T5.2 supplement — restaurants/cafés with drive-through (منشآت خدمة طلبات السيارات) | 1.0 / 2022 (cover) | 22 (10 numeric, 4 `renderable3d`) | all `partial` |
-| `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
+| `ExistingBuildings_v1.0_requirements.json` | All sections — existing buildings harmonization guide (دليل مواءمة المباني القائمة), applied when a renovation licence is issued | 1.0 / 2023 (cover; file name v2.4) | 82 (44 numeric, 25 `renderable3d`) | all `partial` |
+| `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
 
@@ -61,6 +62,10 @@ One development type (mixed commercial/residential/office building). `T51-USES-B
 ### T5.2 drive-through supplement
 
 `T5.2_DriveThrough_v1.0_requirements.json` adds rules for drive-through restaurants and cafés on T5.2 streets (lot ≥ 900 m², built area ≥ 150 m², dine-in required, separate 3 m lane for ≥ 8 cars, menu board ≥ 20 m from lane start, 1.6 m boundary buffer, 1 space per 25 m²). It **does not replace** `T5.2_requirements.json`; apply both. Ids use the prefix `T52DT-`.
+
+### Existing buildings harmonization guide
+
+`ExistingBuildings_v1.0_requirements.json` is not tied to one T section: it applies to **existing** buildings anywhere inside the Wadi Hanifah code boundary, and only when a **renovation licence** (رخصة ترميم) is issued. It does not replace the section guide for new buildings. Three building types via `appliesTo`: `existing_villa` (pp. 8–12), `existing_residential_apartment` (pp. 16–20), `existing_commercial_apartment` (pp. 24–29). Ids use the prefix `WHEB-` with `V-`, `RA-`, `CA-` sub-prefixes; the two apartment sections share suffixes so they can be compared id by id. Main rules: remove projections and metal screens, hide or relocate roof and facade services (roof services ≥ 4 m from the street parapet), parapets 1.8 m / 0.2–0.4 m, windows ≥ 20% per floor, sidewalks 0.15 m high with planters ≥ 20% of frontage, the 16-colour palette, and for commercial buildings shopfront glazing ≥ 40%. Villa sidewalk width follows a street-width table (1.2–2.2 m) while both apartment sections fix it at 2.2 m (see `metadata.knownIssues`).
 
 ## File shape
 

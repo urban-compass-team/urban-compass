@@ -1,0 +1,1629 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "ExistingBuildings_v1.0_requirements.json",
+    "language": "ar",
+    "idPrefix": "WHEB-",
+    "document": {
+      "id": "WH-EB-v1.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — دليل مواءمة المباني القائمة (معالجات يتم تطبيقها في حال إصدار رخصة ترميم)",
+      "code": "ALL",
+      "variant": "Existing buildings harmonization",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "1.0",
+      "editionYear": 2023,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف ينتهي بـ v2.4_compressed، أُنشئت أكتوبر 2023)؛ الغلاف: الإصدار 1.0 / 2023. الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "73c0f12bb9ae775d3b2aca89e4c63c655da2e331146e6118718d08367a93391c",
+      "pages": 30,
+      "geographicScope": "المباني القائمة ضمن حدود الكود العمراني لمنطقة وادي حنيفة (كل المقاطع)",
+      "applicabilityNote": "يُطبق على المباني القائمة فقط عند إصدار رخصة ترميم، ولا يحل محل دليل المقطع للمباني الجديدة. نوع المبنى (فيلا / عمارة سكنية / عمارة تجارية) يحدد القسم المطبق؛ والأنشطة المسموحة تُؤخذ من دليل المقطع.",
+      "notExtracted": "صفحات الغلاف والفهرس والفواصل (1–7، 13–15، 21–23، 30) وصور الأمثلة التوضيحية لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "استخراج نص PDF مع إعادة ترتيب الكلمات، ومقارنة نص صفحات الأقسام الثلاثة سطراً بسطر، وقراءة بصرية للصفحات ذات الجداول والرسوم؛ النصوص مختصرة بإعادة صياغة",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 82,
+      "withNumericConstraint": 44,
+      "renderable3d": 25,
+      "byCategory": {
+        "architecture": 20,
+        "document_terms": 1,
+        "environment": 2,
+        "fence": 4,
+        "height": 6,
+        "landscape": 3,
+        "materials": 6,
+        "privacy": 4,
+        "projection": 3,
+        "services": 17,
+        "sidewalk": 12,
+        "storefront": 3,
+        "use": 1
+      },
+      "pagesCovered": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "evidenceStatus": {
+        "partial": 82
+      }
+    },
+    "knownIssues": [
+      "دليل للمباني القائمة فقط عند إصدار رخصة ترميم؛ لا يحل محل دليل المقطع (T*) للمباني الجديدة، ولا يحدد الأنشطة المسموحة (يحيل لأدلة المقاطع).",
+      "عرض الرصيف: قسم الفلل (ص 11) جدول متدرج 1.2–2.2 م حسب عرض الشارع، بينما قسما العمائر السكنية (ص 19) والتجارية (ص 28) يحددان 2.2 م ثابتاً.",
+      "جلسة نوافذ الملاحق الأرضية للفلل: حد أقصى 1.6 م من منسوب الرصيف (ص 9)، بينما T4.1 يذكر جلسة النوافذ الأرضية ≥ 1.8 م.",
+      "لوحة الألوان (ص 12، 20، 29) من 16 لوناً — نفس لوحة T5.1 المهدية — وتختلف عن لوحات أدلة المقاطع الأخرى (36 لوناً).",
+      "السواتر المعدنية: تُزال لأول 4 م من الواجهات الجانبية في الفلل (ص 8)، ولأول 2 م في العمائر (ص 16 وص 24).",
+      "البروز في الأدوار العليا ≤ 1 م: «عند حد الارتداد الأمامي» في العمائر السكنية (ص 16) و«في الارتداد الأمامي» في التجارية (ص 24).",
+      "الإصدار: الغلاف 1.0 / 2023، واسم الملف المرفوع ينتهي بـ v2.4؛ اعتُمد ما على الغلاف.",
+      "أبعاد البردورة (WHEB-V-SW-CURB) مقروءة من رسم تفصيلي وتحتاج مراجعة."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "existing_villa",
+      "nameAr": "فيلا قائمة (رخصة ترميم)",
+      "kind": "existing_building_type",
+      "page": 8
+    },
+    {
+      "id": "existing_residential_apartment",
+      "nameAr": "عمارة سكنية قائمة (رخصة ترميم)",
+      "kind": "existing_building_type",
+      "page": 16
+    },
+    {
+      "id": "existing_commercial_apartment",
+      "nameAr": "عمارة تجارية قائمة (رخصة ترميم)",
+      "kind": "existing_building_type",
+      "page": 24
+    }
+  ],
+  "requirements": [
+    {
+      "id": "WHEB-SCOPE",
+      "title": "نطاق الدليل ومتى يُطبق",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "مواءمة الفلل",
+      "conditionText": "دليل مواءمة المباني القائمة ضمن حدود الكود العمراني لمنطقة وادي حنيفة: معالجات يتم تطبيقها في حال إصدار رخصة ترميم، مقسمة إلى ثلاثة أقسام: الفلل، والعمائر السكنية، والعمائر التجارية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-PROJ",
+      "title": "البروز خارج حد الملكية",
+      "category": "projection",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "إزالة جميع البروزات خارج حد الملكية (كالمشربيات ونحوها).",
+      "constraint": null,
+      "exceptions": [
+        "الدرج.",
+        "منحدر دخول السيارات."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SCREENS",
+      "title": "إزالة السواتر المعدنية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "إزالة السواتر المعدنية وغيرها على الأسوار والأسطح للواجهة الرئيسية المطلة على الشوارع وأول 4 م من الواجهات الجانبية.",
+      "constraint": {
+        "kind": "screen_removal_side_facade_depth",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-FACADE-SERVICES",
+      "title": "عناصر الخدمات على الواجهات المطلة على الشوارع",
+      "category": "services",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "إزالة عناصر الخدمات (اللواقط الهوائية، مكيفات السبليت والشباك، تمديدات الأسلاك…) من الواجهات المطلة على الشوارع في الملاحق الأرضية والأدوار العلوية في المناطق الظاهرة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-ROOF-HIDE",
+      "title": "إخفاء خدمات السطح",
+      "category": "services",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "يجب إخفاء عناصر الخدمات فوق السطح (أجهزة التكييف والخزانات واللواقط) بعناصر معمارية ملائمة وبمواد أصيلة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-TANK",
+      "title": "خزان المياه العلوي",
+      "category": "services",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "يُفضل نقل خزان المياه العلوي وأجهزة التكييف واللواقط إلى مستوى أقل من دروة السطح؛ وإن تعذر لأسباب إنشائية تُعالج معمارياً برفع سترة السطح أو إخفائها بعناصر معمارية أصيلة وبنفس لون المبنى (يُمنع الشينكو والسواتر المعدنية).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-STAIR-ROOF",
+      "title": "سطح بيت الدرج",
+      "category": "services",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "يُمنع وضع أي عناصر إضافية للخدمات على سطح بيت الدرج.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-ROOF-SB",
+      "title": "ارتداد خدمات السطح عن دروة الشارع",
+      "category": "services",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "ارتداد 4 م كحد أدنى من دروة السطح المطلة على الشارع عند وضع عناصر الخدمات على السطح.",
+      "constraint": {
+        "kind": "roof_services_setback_from_street_parapet",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-PARAPET-ROOF",
+      "title": "ارتفاع سترة السطح",
+      "category": "height",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "ارتفاع سترة السطح (الدروة) 1.8 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-PARAPET-ANNEX",
+      "title": "ارتفاع دروة الملاحق",
+      "category": "height",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "ارتفاع دروة الملاحق الأرضية والعلوية 0.2 م كحد أدنى و0.4 م كحد أقصى.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 0.2,
+        "valueMax": 0.4,
+        "unit": "m",
+        "appliesWhen": "الملاحق الأرضية والعلوية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-ANNEX-DOORS",
+      "title": "أبواب الملاحق الأرضية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 8,
+      "section": "مواءمة الفلل",
+      "conditionText": "يُمنع فتح أبواب إضافية للملاحق الأرضية إلى خارج حد الملكية، والأبواب القائمة تُعالج بتشطيب الواجهة وإخفاؤها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-ANNEX-WINDOWS",
+      "title": "نوافذ الملاحق الأرضية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 9,
+      "section": "مواءمة الفلل — الواجهات والنوافذ",
+      "conditionText": "عند تصميم الواجهة يجب أن يحتوي كل ملحق أرضي على نوافذ لا تقل مساحتها عن 2 م² في جميع الواجهات المطلة على الشوارع.",
+      "constraint": {
+        "kind": "window_area_per_ground_annex",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m2",
+        "appliesWhen": "كل واجهة مطلة على شارع"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-ANNEX-SILL",
+      "title": "جلسة نوافذ الملاحق الأرضية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 9,
+      "section": "مواءمة الفلل — الواجهات والنوافذ",
+      "conditionText": "ارتفاع جلسة نوافذ الملاحق الأرضية لا يزيد عن 1.6 م من منسوب الرصيف.",
+      "constraint": {
+        "kind": "window_sill_height",
+        "comparator": "max",
+        "value": 1.6,
+        "unit": "m",
+        "appliesWhen": "الملاحق الأرضية، من منسوب الرصيف"
+      },
+      "documentNote": "حد أقصى هنا، بينما أدلة المقاطع (مثل T4.1) تذكر جلسة النوافذ الأرضية ≥ 1.8 م؛ تحقق من الصفحة الأصلية.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-FACADE-MAT",
+      "title": "تصميم الواجهات المطلة على الشوارع",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 9,
+      "section": "مواءمة الفلل — الواجهات والنوافذ",
+      "conditionText": "يجب أن تصمم جميع الواجهات المطلة على الشوارع مع الالتزام بالمواد والألوان المسموحة وفقاً للهوية العمرانية المحلية، وتشطيب الواجهات الجانبية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-WINDOWS",
+      "title": "نسبة النوافذ في الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 9,
+      "section": "مواءمة الفلل — الواجهات والنوافذ",
+      "conditionText": "عند إعادة تصميم الواجهة بالكامل يجب فتح نوافذ بنسبة 20% كحد أدنى من مساحة واجهة كل دور للواجهات المطلة على الشوارع.",
+      "constraint": {
+        "kind": "window_share",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent",
+        "appliesWhen": "إعادة تصميم الواجهة بالكامل"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-CAR-GATE",
+      "title": "لون باب دخول السيارات",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 10,
+      "section": "مواءمة الفلل — عناصر أخرى",
+      "conditionText": "يكون لون باب دخول السيارات من لوحة الألوان المعتمدة في الكود.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-FOREIGN",
+      "title": "إزالة الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 10,
+      "section": "مواءمة الفلل — عناصر أخرى",
+      "conditionText": "يجب إزالة الأنماط والتشكيلات المعمارية الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (كالقرميد) بجميع أشكالها، ومعالجتها بعناصر معمارية ملائمة وبمواد أصيلة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-TREE",
+      "title": "التشجير داخل الملكية",
+      "category": "landscape",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 10,
+      "section": "مواءمة الفلل — عناصر أخرى",
+      "conditionText": "يجب زراعة شجرة واحدة على الأقل داخل حد الملكية.",
+      "constraint": {
+        "kind": "trees",
+        "comparator": "min",
+        "value": 1,
+        "unit": "trees",
+        "appliesWhen": "داخل حد الملكية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-LEVEL",
+      "title": "منسوب الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "ارتفاع منسوب الرصيف عن الشارع ثابت 0.15 م.",
+      "constraint": {
+        "kind": "sidewalk_height",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-WIDTH",
+      "title": "عرض الرصيف حسب عرض الشارع",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "يُحدد عرض الرصيف حسب عرض الشارع: أقل من 15 م → 1.2 م (لا يُسمح بأحواض نباتات)؛ 15–17 م → 1.8 م؛ 18–20 م → 2 م؛ أكبر من 20 م → 2.2 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "عرض الشارع أقل من 15 م"
+      },
+      "exceptions": [
+        "15–17 م: 1.8 م.",
+        "18–20 م: 2 م.",
+        "أكبر من 20 م: 2.2 م."
+      ],
+      "sidewalkWidthByStreetWidth": [
+        {
+          "streetWidthMax": 15,
+          "streetWidthMaxExclusive": true,
+          "sidewalkWidth": 1.2,
+          "plantersAllowed": false
+        },
+        {
+          "streetWidthMin": 15,
+          "streetWidthMax": 17,
+          "sidewalkWidth": 1.8
+        },
+        {
+          "streetWidthMin": 18,
+          "streetWidthMax": 20,
+          "sidewalkWidth": 2.0
+        },
+        {
+          "streetWidthMin": 20,
+          "streetWidthMinExclusive": true,
+          "sidewalkWidth": 2.2
+        }
+      ],
+      "documentNote": "جدول متدرج للفلل، بينما قسما العمائر (ص 19 وص 28) يحددان 2.2 م ثابتاً.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-PLANTERS",
+      "title": "أحواض النباتات",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "توفير أحواض نباتات على ما لا يقل عن 20% من طول الواجهات المطلة على الشارع (يمكن توزيعها على أكثر من حوض)؛ تُمنع أمام المداخل، ولا يزيد ارتفاعها عن مستوى الرصيف، ويجب زراعتها والاهتمام بها.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-TREES",
+      "title": "أشجار الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "زراعة شجرة واحدة على الأقل لكل 10 م من طول الواجهة لتوفير الظل، دون إعاقة حركة المشاة، وبأنواع حسب دليل نباتات الرياض.",
+      "constraint": {
+        "kind": "tree_spacing",
+        "comparator": "max",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "طول الواجهة لكل شجرة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-PAVING",
+      "title": "نمط الترصيف وألوانه",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "نمط ترصيف الانترلوك كما في الرسم، ويُسمح فقط بالألوان المتدرجة من البيج الفاتح أو الرمادي الفاتح.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-SW-CURB",
+      "title": "أبعاد البردورة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 11,
+      "section": "مواءمة الفلل — الأرصفة",
+      "conditionText": "أبعاد البردورة في الرسم (بالسنتيمتر): عرض 15 سم وارتفاع كلي 30 سم، وترتفع 15 سم عن منسوب الشارع.",
+      "constraint": {
+        "kind": "curb_width",
+        "comparator": "eq",
+        "value": 15,
+        "unit": "cm"
+      },
+      "documentNote": "قيم مقروءة من رسم تفصيلي؛ تحتاج مراجعة على الصفحة الأصلية.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-COLORS",
+      "title": "الألوان المسموحة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 12,
+      "section": "مواءمة الفلل — الألوان ومواد التكسية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة في الدليل (16 لوناً)، ويُحظر استخدام الألوان الأساسية والزاهية غير المتوافقة مع الألوان الطبيعية أو الصحراوية لوادي حنيفة.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "D88E51",
+        "BF8861",
+        "BF9064",
+        "B29471",
+        "D1A77D",
+        "D1AE86",
+        "DAB394",
+        "CABEA8",
+        "E3BE89",
+        "DAAA6C",
+        "BA925E",
+        "F5E0B5",
+        "D9C299",
+        "DEC4A3",
+        "EFE6D4",
+        "EFC491"
+      ],
+      "documentNote": "نفس لوحة الـ 16 لوناً في T5.1 الإصدار 2.0 (المهدية)، وتختلف عن لوحات أدلة المقاطع الأخرى (36 لوناً).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-V-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_villa"
+      ],
+      "page": 12,
+      "section": "مواءمة الفلل — الألوان ومواد التكسية",
+      "conditionText": "يُمنع: المواد ذات الأسطح العاكسة (الرخام والجرانيت العاكس وألواح الألمنيوم/الكلادينج)، والزجاج الملون الزاهي (يكون شفافاً أو بدرجات من اللوحة المعتمدة)، وترك البلوك دون تشطيب، وبناء الملحق العلوي بمواد مختلفة عن باقي المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-PROJ",
+      "title": "البروز خارج حد الارتداد الأمامي",
+      "category": "projection",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "إزالة جميع البروزات عن حد الارتداد الأمامي باستثناء الدرج ومنحدر دخول السيارات في الدور الأرضي؛ ويُسمح بالبروز في الأدوار العليا بما لا يزيد عن متر واحد فقط عند حد الارتداد الأمامي.",
+      "constraint": {
+        "kind": "balcony_projection",
+        "comparator": "max",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "الأدوار العليا"
+      },
+      "exceptions": [
+        "الدرج.",
+        "منحدر دخول السيارات في الدور الأرضي."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-FENCE-REMOVE",
+      "title": "إزالة الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إزالة الأسوار في الواجهة الأمامية وفي الارتداد الأمامي (6 م).",
+      "constraint": {
+        "kind": "front_setback_fence_free_depth",
+        "comparator": "eq",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "الارتداد الأمامي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-ROOF-HIDE",
+      "title": "إخفاء خدمات السطح",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إخفاء عناصر الخدمات فوق السطح (أجهزة التكييف والخزانات واللواقط) بعناصر معمارية ملائمة وبمواد أصيلة؛ ويُفضل نقل الخزان والأجهزة إلى مستوى أقل من الدروة، وإن تعذر إنشائياً تُعالج برفع سترة السطح أو إخفائها بعناصر أصيلة بنفس لون المبنى (يُمنع الشينكو والسواتر المعدنية).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-STAIR-ROOF",
+      "title": "سطح بيت الدرج",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يُمنع وضع أي عناصر إضافية للخدمات على سطح بيت الدرج.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-ROOF-SB",
+      "title": "ارتداد خدمات السطح عن دروة الشارع",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "ارتداد 4 م كحد أدنى من دروة السطح المطلة على الشارع عند وضع عناصر الخدمات على السطح.",
+      "constraint": {
+        "kind": "roof_services_setback_from_street_parapet",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SCREENS",
+      "title": "إزالة السواتر المعدنية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إزالة السواتر المعدنية وغيرها على الأسوار وأسطح المباني للواجهة الرئيسية وأول 2 م من الواجهات الجانبية.",
+      "constraint": {
+        "kind": "screen_removal_side_facade_depth",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-LIGHT",
+      "title": "الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "اتباع درجة اللون وشدة الإضاءة المعتمدة في الكود الخاص بالإضاءة الصادر من الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-TREE",
+      "title": "التشجير في الارتداد الأمامي",
+      "category": "landscape",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 16,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب زراعة شجرة واحدة على الأقل في الارتداد الأمامي داخل حد الملكية.",
+      "constraint": {
+        "kind": "trees",
+        "comparator": "min",
+        "value": 1,
+        "unit": "trees",
+        "appliesWhen": "الارتداد الأمامي داخل الملكية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-FACADE-SERVICES",
+      "title": "عناصر الخدمات على الواجهة الرئيسية",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 17,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إزالة جميع عناصر الخدمات من الواجهة الرئيسية (اللواقط الهوائية ومكيفات السبليت وتمديدات الأسلاك وغيرها).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-DUCTS",
+      "title": "إخفاء دكتات المعدات",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 17,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إخفاء دكتات المعدات من الواجهة الرئيسية وأول 4 م من الواجهات الجانبية بعد حد الارتداد النظامي.",
+      "constraint": {
+        "kind": "duct_hiding_side_facade_depth",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية بعد حد الارتداد النظامي"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-AC-ROOF",
+      "title": "نقل أجهزة التبريد إلى السطح",
+      "category": "services",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 17,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب نقل أجهزة التبريد والمعدات الكبيرة الأخرى من كافة واجهات المبنى إلى السطح في مناطق غير ظاهرة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-FENCE-BANS",
+      "title": "إضافات ممنوعة للأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 17,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يُمنع استخدام الزجاج المهشم والأسلاك الشائكة وأي مواد مشابهة في الأسوار، ويُمنع تغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة ونحوها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-FOREIGN",
+      "title": "إزالة الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إزالة الأنماط والتشكيلات المعمارية الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (كالقرميد) بجميع أشكالها، ومعالجتها بعناصر معمارية ملائمة وبمواد أصيلة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-PARAPET-ROOF",
+      "title": "ارتفاع سترة السطح",
+      "category": "height",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "ارتفاع سترة السطح (الدروة) 1.8 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-PARAPET-ANNEX",
+      "title": "ارتفاع دروة الملاحق",
+      "category": "height",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "ارتفاع دروة الملاحق الأرضية والعلوية 0.2 م كحد أدنى و0.4 م كحد أقصى.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 0.2,
+        "valueMax": 0.4,
+        "unit": "m",
+        "appliesWhen": "الملاحق الأرضية والعلوية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-FACADE-MAT",
+      "title": "تصميم الواجهات المطلة على الشوارع",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب أن تصمم جميع الواجهات المطلة على الشوارع مع الالتزام بالمواد والألوان المسموحة وفقاً للهوية العمرانية المحلية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-WINDOWS",
+      "title": "نسبة النوافذ في الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب فتح نوافذ بنسبة 20% كحد أدنى من مساحة واجهة كل دور للواجهات المطلة على الشوارع لكامل واجهات المبنى، مع الحفاظ على خصوصية المجاورين في الأدوار العلوية.",
+      "constraint": {
+        "kind": "window_share",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SHUTTERS",
+      "title": "إزالة الدرف (الشترات)",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يجب إزالة الدرف (الشترات) من نوافذ الواجهات المطلة على الشوارع عند تصميم الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-GRILLE",
+      "title": "شبك النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "شبك النوافذ يجب ألا يحجب أكثر من 20% من النافذة.",
+      "constraint": {
+        "kind": "window_grille_coverage",
+        "comparator": "max",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-REAR-WINDOWS",
+      "title": "نوافذ الواجهة الخلفية للأدوار العلوية",
+      "category": "privacy",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "في حال فتح نوافذ في الواجهة الخلفية للمبنى للأدوار العلوية يجب الارتداد 1.2 م إضافية ورفع سترة 1.8 م.",
+      "constraint": {
+        "kind": "additional_setback_for_windows",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "نوافذ الواجهة الخلفية للأدوار العلوية"
+      },
+      "exceptions": [
+        "سترة بارتفاع 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SIDE-WINDOWS-MERGED",
+      "title": "نوافذ الواجهة الجانبية في مبنى مدموج مع القطعة الخلفية",
+      "category": "privacy",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 18,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "في حال فتح نوافذ في الواجهة الجانبية للأدوار العلوية في المبنى المدموج مع القطعة الخلفية يجب الارتداد 1.2 م إضافية ورفع سترة 1.8 م.",
+      "constraint": {
+        "kind": "additional_setback_for_windows",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "نوافذ جانبية، أدوار علوية، مبنى مدموج مع القطعة الخلفية"
+      },
+      "exceptions": [
+        "سترة بارتفاع 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SW-LEVEL",
+      "title": "منسوب الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 19,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "ارتفاع منسوب الرصيف عن مستوى الشارع 0.15 م.",
+      "constraint": {
+        "kind": "sidewalk_height",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SW-WIDTH",
+      "title": "عرض الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 19,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "عرض الرصيف 2.2 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2.2,
+        "unit": "m"
+      },
+      "documentNote": "قيمة ثابتة هنا، بينما قسم الفلل (ص 11) يستخدم جدولاً متدرجاً 1.2–2.2 م حسب عرض الشارع.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-SW-PLANTERS",
+      "title": "أحواض النباتات وأشجار الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 19,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "أحواض نباتات على ما لا يقل عن 20% من طول الواجهات المطلة على الشارع، وتُمنع أمام المداخل ولا يزيد ارتفاعها عن الرصيف؛ وشجرة واحدة على الأقل لكل 10 م من طول الواجهة؛ وترصيف انترلوك بالبيج الفاتح أو الرمادي الفاتح فقط.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 10 م من الواجهة كحد أدنى."
+      ],
+      "documentNote": "نص الأحواض والأشجار والترصيف مطابق لصفحة أرصفة الفلل (ص 11).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-COLORS",
+      "title": "الألوان المسموحة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 20,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة في الدليل (16 لوناً)، ويُحظر الألوان الأساسية والزاهية غير المتوافقة مع الألوان الطبيعية أو الصحراوية لوادي حنيفة.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "D88E51",
+        "BF8861",
+        "BF9064",
+        "B29471",
+        "D1A77D",
+        "D1AE86",
+        "DAB394",
+        "CABEA8",
+        "E3BE89",
+        "DAAA6C",
+        "BA925E",
+        "F5E0B5",
+        "D9C299",
+        "DEC4A3",
+        "EFE6D4",
+        "EFC491"
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-RA-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_residential_apartment"
+      ],
+      "page": 20,
+      "section": "مواءمة العمائر السكنية",
+      "conditionText": "يُمنع: المواد ذات الأسطح العاكسة (الرخام والجرانيت العاكس والكلادينج)، والزجاج الملون الزاهي، وترك البلوك دون تشطيب، وبناء الملحق العلوي بمواد مختلفة عن باقي المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-PROJ",
+      "title": "البروز خارج حد الارتداد الأمامي",
+      "category": "projection",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "إزالة جميع البروزات عن حد الارتداد الأمامي باستثناء الدرج ومنحدر دخول السيارات في الدور الأرضي؛ ويُسمح بالبروز في الأدوار العليا بما لا يزيد عن متر واحد فقط في الارتداد الأمامي.",
+      "constraint": {
+        "kind": "balcony_projection",
+        "comparator": "max",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "الأدوار العليا"
+      },
+      "exceptions": [
+        "الدرج.",
+        "منحدر دخول السيارات في الدور الأرضي."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-FENCE-REMOVE",
+      "title": "إزالة الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إزالة الأسوار في الواجهة الأمامية وفي الارتداد الأمامي (6 م).",
+      "constraint": {
+        "kind": "front_setback_fence_free_depth",
+        "comparator": "eq",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "الارتداد الأمامي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-ROOF-HIDE",
+      "title": "إخفاء خدمات السطح",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إخفاء عناصر الخدمات فوق السطح (أجهزة التكييف والخزانات واللواقط) بعناصر معمارية ملائمة وبمواد أصيلة؛ ويُفضل نقل الخزان والأجهزة إلى مستوى أقل من الدروة، وإن تعذر إنشائياً تُعالج برفع سترة السطح أو إخفائها بعناصر أصيلة بنفس لون المبنى (يُمنع الشينكو والسواتر المعدنية).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-STAIR-ROOF",
+      "title": "سطح بيت الدرج",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يُمنع وضع أي عناصر إضافية للخدمات على سطح بيت الدرج.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-ROOF-SB",
+      "title": "ارتداد خدمات السطح عن دروة الشارع",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "ارتداد 4 م كحد أدنى من دروة السطح المطلة على الشارع عند وضع عناصر الخدمات على السطح.",
+      "constraint": {
+        "kind": "roof_services_setback_from_street_parapet",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SCREENS",
+      "title": "إزالة السواتر المعدنية",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إزالة السواتر المعدنية وغيرها على الأسوار وأسطح المباني للواجهة الرئيسية وأول 2 م من الواجهات الجانبية.",
+      "constraint": {
+        "kind": "screen_removal_side_facade_depth",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-LIGHT",
+      "title": "الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "اتباع درجة اللون وشدة الإضاءة المعتمدة في الكود الخاص بالإضاءة الصادر من الهيئة الملكية لمدينة الرياض على كامل المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-TREE",
+      "title": "التشجير في الارتداد الأمامي",
+      "category": "landscape",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 24,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب زراعة شجرة واحدة على الأقل في الارتداد الأمامي داخل حد الملكية.",
+      "constraint": {
+        "kind": "trees",
+        "comparator": "min",
+        "value": 1,
+        "unit": "trees",
+        "appliesWhen": "الارتداد الأمامي داخل الملكية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-FACADE-SERVICES",
+      "title": "عناصر الخدمات على الواجهة الرئيسية",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إزالة جميع عناصر الخدمات من الواجهة الرئيسية (اللواقط الهوائية ومكيفات السبليت وتمديدات الأسلاك وغيرها).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-DUCTS",
+      "title": "إخفاء دكتات المعدات",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إخفاء دكتات المعدات من الواجهة الرئيسية وأول 4 م من الواجهات الجانبية بعد حد الارتداد النظامي.",
+      "constraint": {
+        "kind": "duct_hiding_side_facade_depth",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية بعد حد الارتداد النظامي"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-AC-ROOF",
+      "title": "نقل أجهزة التبريد إلى السطح",
+      "category": "services",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب نقل أجهزة التبريد والمعدات الكبيرة الأخرى من كافة واجهات المبنى إلى السطح في مناطق غير ظاهرة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-FENCE-BANS",
+      "title": "إضافات ممنوعة للأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 27,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يُمنع استخدام الزجاج المهشم والأسلاك الشائكة وأي مواد مشابهة في الأسوار، ويُمنع تغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة ونحوها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-FOREIGN",
+      "title": "إزالة الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 27,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إزالة الأنماط والتشكيلات المعمارية الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (كالقرميد) بجميع أشكالها، ومعالجتها بعناصر معمارية ملائمة وبمواد أصيلة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-PARAPET-ROOF",
+      "title": "ارتفاع سترة السطح",
+      "category": "height",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "ارتفاع سترة السطح (الدروة) 1.8 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-PARAPET-ANNEX",
+      "title": "ارتفاع دروة الملاحق",
+      "category": "height",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "ارتفاع دروة الملاحق الأرضية والعلوية 0.2 م كحد أدنى و0.4 م كحد أقصى.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 0.2,
+        "valueMax": 0.4,
+        "unit": "m",
+        "appliesWhen": "الملاحق الأرضية والعلوية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-FACADE-MAT",
+      "title": "تصميم الواجهات المطلة على الشوارع",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب أن تصمم جميع الواجهات المطلة على الشوارع مع الالتزام بالمواد والألوان المسموحة وفقاً للهوية العمرانية المحلية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-WINDOWS",
+      "title": "نسبة النوافذ في الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب فتح نوافذ بنسبة 20% كحد أدنى من مساحة واجهة كل دور للواجهات المطلة على الشوارع لكامل واجهات المبنى، مع الحفاظ على خصوصية المجاورين في الأدوار العلوية.",
+      "constraint": {
+        "kind": "window_share",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SHUTTERS",
+      "title": "إزالة الدرف (الشترات)",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يجب إزالة الدرف (الشترات) من نوافذ الواجهات المطلة على الشوارع عند تصميم الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-GRILLE",
+      "title": "شبك النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "شبك النوافذ يجب ألا يحجب أكثر من 20% من النافذة.",
+      "constraint": {
+        "kind": "window_grille_coverage",
+        "comparator": "max",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-REAR-WINDOWS",
+      "title": "نوافذ الواجهة الخلفية للأدوار العلوية",
+      "category": "privacy",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "في حال فتح نوافذ في الواجهة الخلفية للمبنى للأدوار العلوية يجب الارتداد 1.2 م إضافية ورفع سترة 1.8 م.",
+      "constraint": {
+        "kind": "additional_setback_for_windows",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "نوافذ الواجهة الخلفية للأدوار العلوية"
+      },
+      "exceptions": [
+        "سترة بارتفاع 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SIDE-WINDOWS-MERGED",
+      "title": "نوافذ الواجهة الجانبية في مبنى مدموج مع القطعة الخلفية",
+      "category": "privacy",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 26,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "في حال فتح نوافذ في الواجهة الجانبية للأدوار العلوية في المبنى المدموج مع القطعة الخلفية يجب الارتداد 1.2 م إضافية ورفع سترة 1.8 م.",
+      "constraint": {
+        "kind": "additional_setback_for_windows",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "نوافذ جانبية، أدوار علوية، مبنى مدموج مع القطعة الخلفية"
+      },
+      "exceptions": [
+        "سترة بارتفاع 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SW-LEVEL",
+      "title": "منسوب الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 28,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "ارتفاع منسوب الرصيف عن مستوى الشارع 0.15 م.",
+      "constraint": {
+        "kind": "sidewalk_height",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SW-WIDTH",
+      "title": "عرض الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 28,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "عرض الرصيف 2.2 م.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2.2,
+        "unit": "m"
+      },
+      "documentNote": "قيمة ثابتة هنا، بينما قسم الفلل (ص 11) يستخدم جدولاً متدرجاً 1.2–2.2 م حسب عرض الشارع.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SW-PLANTERS",
+      "title": "أحواض النباتات وأشجار الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 28,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "أحواض نباتات على ما لا يقل عن 20% من طول الواجهات المطلة على الشارع، وتُمنع أمام المداخل ولا يزيد ارتفاعها عن الرصيف؛ وشجرة واحدة على الأقل لكل 10 م من طول الواجهة؛ وترصيف انترلوك بالبيج الفاتح أو الرمادي الفاتح فقط.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 10 م من الواجهة كحد أدنى."
+      ],
+      "documentNote": "نص الأحواض والأشجار والترصيف مطابق لصفحة أرصفة الفلل (ص 11).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-COLORS",
+      "title": "الألوان المسموحة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 29,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة في الدليل (16 لوناً)، ويُحظر الألوان الأساسية والزاهية غير المتوافقة مع الألوان الطبيعية أو الصحراوية لوادي حنيفة.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "D88E51",
+        "BF8861",
+        "BF9064",
+        "B29471",
+        "D1A77D",
+        "D1AE86",
+        "DAB394",
+        "CABEA8",
+        "E3BE89",
+        "DAAA6C",
+        "BA925E",
+        "F5E0B5",
+        "D9C299",
+        "DEC4A3",
+        "EFE6D4",
+        "EFC491"
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "materials",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 29,
+      "section": "مواءمة العمائر التجارية",
+      "conditionText": "يُمنع: المواد ذات الأسطح العاكسة (الرخام والجرانيت العاكس والكلادينج)، والزجاج الملون الزاهي، وترك البلوك دون تشطيب، وبناء الملحق العلوي بمواد مختلفة عن باقي المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SHOP-GLASS",
+      "title": "نسبة زجاج واجهة المحل",
+      "category": "storefront",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية — واجهات المحلات",
+      "conditionText": "الحد الأدنى لنسبة الزجاج للمحل التجاري الواحد 40% من مساحة واجهة المحل.",
+      "constraint": {
+        "kind": "storefront_glazing_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent",
+        "appliesWhen": "واجهة المحل الواحد"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SHOP-DESIGN",
+      "title": "تصميم واجهة المحل",
+      "category": "storefront",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية — واجهات المحلات",
+      "conditionText": "يجب أن تكون واجهة المحل التجاري بتصميم وتشطيب واجهة المبنى، ويُمنع التعديل عليها أو إضافة تكسيات خارجة عن هوية المبنى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-SHOP-GLASS-RULES",
+      "title": "اشتراطات زجاج الواجهة",
+      "category": "storefront",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية — واجهات المحلات",
+      "conditionText": "زجاج واجهة المحل شفاف غير عاكس، ولا يحتوي على لافتات أو ملصقات دعائية، ولا تحجبه الأجهزة والمعدات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "WHEB-CA-ACTIVITIES",
+      "title": "الأنشطة التجارية المسموحة",
+      "category": "use",
+      "appliesTo": [
+        "existing_commercial_apartment"
+      ],
+      "page": 25,
+      "section": "مواءمة العمائر التجارية — واجهات المحلات",
+      "conditionText": "يجب التقيد بالأنشطة التجارية المسموحة لكل مقطع عمراني بالرجوع للأدلة التطبيقية، وأن تراعي الأنشطة المختارة عدد المواقف المتوفرة.",
+      "constraint": null,
+      "documentNote": "الدليل لا يسرد الأنشطة؛ تُؤخذ من ملف المقطع المعني (T*_requirements.json).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
