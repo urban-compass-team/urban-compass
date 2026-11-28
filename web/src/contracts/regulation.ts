@@ -29,6 +29,8 @@ export const clauseSchema = z.strictObject({
     section: identifierSchema.nullable(),
   }),
   summary: identifierSchema,
+  conditions: identifierSchema.optional(),
+  exceptions: identifierSchema.nullable().optional(),
   status: statusSchema,
   provenance: provenanceSchema.nullable(),
 }).refine(({ status, provenance, locator }) =>

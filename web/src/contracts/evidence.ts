@@ -24,6 +24,7 @@ export const verificationSchema = z.strictObject({
   documentEdition: statusSchema,
   clauseCitation: statusSchema,
   geographicApplicability: statusSchema,
+  clauseApplicability: statusSchema.optional(),
 });
 export type Verification = z.infer<typeof verificationSchema>;
 
