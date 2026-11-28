@@ -1,14 +1,14 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
+import type { MultiPolygon, Polygon } from "geojson";
 import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
 import { BASEMAP_STYLE_URL, INITIAL_ZOOM, RIYADH_CENTER } from "@/lib/map-config";
+import type { Parcel } from "@/lib/site-resolution";
 import { createVillaLayer, VILLA_LAYER_ID } from "./villaModelLayer";
-
-type Polygon = { type: "Polygon"; coordinates: number[][][] };
 
 /** Synthetic layers for the public demo. Everything here is labelled DEMO upstream. */
 export type DemoOverlay = {
@@ -34,8 +34,16 @@ export type ViewCommand = { center: [number, number]; zoom: number; pitch?: numb
 export type MapViewProps = {
   selected: SelectedLocation | null;
   onSelect: (location: SelectedLocation) => void;
+  /** Public demo (`/`): synthetic scopes, parcel and 3D envelope. */
   overlay?: DemoOverlay;
   view?: ViewCommand | null;
+  /** Irqah case (`/irqah`): municipal parcels and the district boundary. */
+  center?: [number, number];
+  zoom?: number;
+  parcels?: readonly Parcel[];
+  boundary?: Polygon | MultiPolygon | null;
+  activeParcel?: Parcel | null;
+  focusParcel?: boolean;
 };
 
 type MapStatus = "loading" | "ready" | "error";
@@ -57,7 +65,10 @@ function polygonFeature(geometry: Polygon, properties: Record<string, unknown> =
  * Interactive MapLibre basemap. Browser-only: load it through `LazyMapView`.
  * A click reports a coordinate only, never a parcel or zoning record.
  */
-export default function MapView({ selected, onSelect, overlay, view }: MapViewProps) {
+export default function MapView({
+  selected, onSelect, overlay, view, center = RIYADH_CENTER, zoom = INITIAL_ZOOM,
+  parcels, boundary, activeParcel, focusParcel,
+}: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
@@ -81,8 +92,8 @@ export default function MapView({ selected, onSelect, overlay, view }: MapViewPr
       map = new MapLibreMap({
         container,
         style: BASEMAP_STYLE_URL,
-        center: RIYADH_CENTER,
-        zoom: INITIAL_ZOOM,
+        center,
+        zoom,
         attributionControl: { compact: false },
       });
     } catch {
@@ -96,10 +107,44 @@ export default function MapView({ selected, onSelect, overlay, view }: MapViewPr
       };
     }
 
+    const siteMarkers: Marker[] = [];
     let loaded = false;
     map.addControl(new NavigationControl({ showCompass: false }), "top-left");
     map.on("load", () => {
       loaded = true;
+      if (boundary) {
+        map.addSource("irqah-boundary", { type: "geojson", data: boundary });
+        map.addLayer({ id: "irqah-boundary", type: "line", source: "irqah-boundary",
+          paint: { "line-color": "#255645", "line-width": 2, "line-dasharray": [3, 2] } });
+      }
+      if (parcels) {
+        map.addSource("land-parcels", { type: "geojson", data: {
+          type: "FeatureCollection",
+          features: parcels.flatMap(({ id, status, geometry }) => geometry ? [{
+            type: "Feature" as const, geometry, properties: { id, status },
+          }] : []),
+        } });
+        map.addLayer({ id: "land-parcels", type: "fill", source: "land-parcels",
+          paint: { "fill-color": ["case", ["==", ["get", "status"], "demo"], "#b7791f", "#2f6b55"],
+            "fill-opacity": 0.45, "fill-outline-color": "#255645" } });
+        map.addLayer({ id: "active-parcel", type: "line", source: "land-parcels",
+          filter: ["==", ["get", "id"], ""],
+          paint: { "line-color": "#1b3f33", "line-width": 4 } });
+      }
+      for (const parcel of parcels ?? []) {
+        if (parcel.geometry || !parcel.referencePoint) continue;
+        const { longitude, latitude } = parcel.referencePoint;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "rounded-full border-2 border-white bg-brand-700 px-3 py-1 font-bold text-white shadow";
+        button.textContent = parcel.parcelNumber;
+        button.setAttribute("aria-label", "اختيار القطعة " + parcel.parcelNumber);
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+          onSelectRef.current(toSelectedLocation({ lng: longitude, lat: latitude }));
+        });
+        siteMarkers.push(new Marker({ element: button }).setLngLat([longitude, latitude]).addTo(map));
+      }
       setStatus("ready");
     });
     map.on("error", () => {
@@ -119,9 +164,35 @@ export default function MapView({ selected, onSelect, overlay, view }: MapViewPr
     return () => {
       markerRef.current = null;
       mapRef.current = null;
+      for (const siteMarker of siteMarkers) siteMarker.remove();
       map.remove();
     };
-  }, [attempt]);
+  }, [attempt, boundary, center, parcels, zoom]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (status !== "ready" || !parcels || !map) return;
+    map.setFilter("active-parcel", ["==", ["get", "id"], activeParcel?.id ?? ""]);
+    if (!activeParcel || !focusParcel) return;
+
+    const geometry = activeParcel.geometry;
+    if (!geometry) {
+      const point = activeParcel.referencePoint;
+      if (point) map.easeTo({ center: [point.longitude, point.latitude], zoom: 17 });
+      return;
+    }
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    const bounds: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const polygon of polygons) {
+      for (const [lon, lat] of polygon[0] ?? []) {
+        bounds[0] = Math.min(bounds[0], lon);
+        bounds[1] = Math.min(bounds[1], lat);
+        bounds[2] = Math.max(bounds[2], lon);
+        bounds[3] = Math.max(bounds[3], lat);
+      }
+    }
+    if (bounds.every(Number.isFinite)) map.fitBounds(bounds, { padding: 36, maxZoom: 17 });
+  }, [activeParcel, focusParcel, parcels, status]);
 
   // Demo overlay: synthetic scopes, parcel, and the illustrative 3D envelope.
   useEffect(() => {

@@ -7,6 +7,21 @@ export const siteQuerySchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("plan-parcel"), planNumber: identifierSchema, parcelNumber: identifierSchema }),
 ]);
 
+const buildingCategorySchema = z.strictObject({
+  code: identifierSchema,
+  descriptionAr: identifierSchema,
+  status: statusSchema,
+  provenance: provenanceSchema,
+});
+
+const guideFamilyAssignmentSchema = z.strictObject({
+  familyId: identifierSchema,
+  code: identifierSchema,
+  method: z.literal("official-record"),
+  status: statusSchema,
+  provenance: provenanceSchema,
+});
+
 export const parcelEvidenceSchema = z.strictObject({
   id: identifierSchema,
   planNumber: identifierSchema.nullable(),
@@ -20,6 +35,8 @@ export const parcelEvidenceSchema = z.strictObject({
     status: statusSchema,
     provenance: provenanceSchema.nullable(),
   }),
+  buildingCategory: buildingCategorySchema.optional(),
+  guideFamilyAssignments: z.array(guideFamilyAssignmentSchema).optional(),
   edges: z.array(z.strictObject({
     index: edgeIndexSchema,
     polygonIndex: edgeIndexSchema.default(0),
@@ -30,6 +47,12 @@ export const parcelEvidenceSchema = z.strictObject({
   evidenceSupports(identityStatus, provenance) &&
   evidenceSupports(landUse.status, landUse.provenance) &&
   (landUse.status !== "verified" || landUse.valueAr !== null))
+  .refine(({ identityStatus, buildingCategory, guideFamilyAssignments = [] }) => {
+    const observations = buildingCategory ? [buildingCategory, ...guideFamilyAssignments] : guideFamilyAssignments;
+    return new Set(guideFamilyAssignments.map(({ familyId }) => familyId)).size === guideFamilyAssignments.length &&
+      observations.every(({ status, provenance }) => evidenceSupports(status, provenance) &&
+        (status !== "verified" || identityStatus === "verified"));
+  }, "Category and guide-family assignments must have consistent parcel identity and provenance")
   .refine(({ geometry, edges }) => {
     const polygons = !geometry ? [] : geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
     const edgeKeys = edges.map(({ polygonIndex, index }) => `${polygonIndex}:${index}`);
