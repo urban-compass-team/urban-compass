@@ -1,21 +1,75 @@
 {
-  "schemaVersion": "1.0",
-  "document": {
-    "id": "WH-T2.1-v4.0",
-    "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الريفية)",
-    "code": "T2.1",
-    "issuer": "الهيئة الملكية لمدينة الرياض",
-    "documentVersion": "4.0",
-    "editionYear": 2025,
-    "effectiveFrom": null,
-    "effectiveTo": null,
-    "sourceUrl": null,
-    "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف. الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
-    "fileSha256": "858ce718cd2154ad5b92d036882f96711be5ca4b4438e716a4986ac524d60873",
-    "pages": 28,
-    "geographicScope": "مقطع المزارع T2.1 ضمن نطاق الكود العمراني لوادي حنيفة",
-    "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.1 وبالإصدار المعتمد.",
-    "notExtracted": "الصفحات 17 (أمثلة أسوار مصورة) و22 (لوحة الألوان) و24–26 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T2.1_requirements.json",
+    "language": "ar",
+    "idPrefix": "T21-",
+    "document": {
+      "id": "WH-T2.1-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الريفية)",
+      "code": "T2.1",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف. الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
+      "fileSha256": "858ce718cd2154ad5b92d036882f96711be5ca4b4438e716a4986ac524d60873",
+      "pages": 28,
+      "geographicScope": "مقطع المزارع T2.1 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.1 وبالإصدار المعتمد.",
+      "notExtracted": "الصفحات 17 (أمثلة أسوار مصورة) و22 (لوحة الألوان) و24–26 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "قراءة بصرية لصفحات PDF المعروضة كصور؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 105,
+      "withNumericConstraint": 67,
+      "renderable3d": 37,
+      "byCategory": {
+        "architecture": 7,
+        "built_area": 5,
+        "coverage": 8,
+        "density": 1,
+        "document_terms": 2,
+        "environment": 7,
+        "fence": 13,
+        "height": 13,
+        "landscape": 4,
+        "lot": 6,
+        "parking": 3,
+        "procedure": 3,
+        "setback": 13,
+        "site": 8,
+        "use": 12
+      },
+      "pagesCovered": [
+        2,
+        7,
+        9,
+        10,
+        13,
+        15,
+        16,
+        19,
+        20,
+        21
+      ],
+      "evidenceStatus": {
+        "partial": 105
+      }
+    },
+    "knownIssues": [
+      "ص 7: بند الحد الأدنى لمساحة أرض المنتجع الريفي بدون علامة الاستثناء (*) خلافاً لبقية بنود المساحة والعرض."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
   },
   "developmentTypes": [
     {
@@ -79,13 +133,6 @@
       "page": 7
     }
   ],
-  "extraction": {
-    "method": "قراءة بصرية لصفحات PDF المعروضة كصور؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
-    "extractedBy": "Claude",
-    "extractedAt": "2026-11-28",
-    "humanReviewed": false,
-    "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
-  },
   "requirements": [
     {
       "id": "T21-TERMS-01",

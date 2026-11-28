@@ -1,22 +1,76 @@
 {
-  "schemaVersion": "1.0",
-  "document": {
-    "id": "WH-T2.2-v4.0",
-    "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الحضرية)",
-    "code": "T2.2",
-    "issuer": "الهيئة الملكية لمدينة الرياض",
-    "documentVersion": "4.0",
-    "editionYear": 2025,
-    "effectiveFrom": null,
-    "effectiveTo": null,
-    "sourceUrl": null,
-    "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف. سجل المصادر في الريبو (SRC-03) يذكر رابطاً مرشحاً https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/10/T2.2.pdf لم يُتحقق أنه نفس هذا الملف.",
-    "fileSha256": "7c4101d11061d3c38a6595a793b5e68876bbf3e1ab993b351a7440c5325f5906",
-    "pages": 28,
-    "geographicScope": "مقطع المزارع T2.2 ضمن نطاق الكود العمراني لوادي حنيفة",
-    "documentInconsistency": "الغلاف يصف المقطع بـ«المنطقة الحضرية» بينما ص 7 تقول «مقطع المزارع (المنطقة الريفية) T2.2».",
-    "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.2 وبالإصدار المعتمد.",
-    "notExtracted": "الصفحات 17 (أمثلة أسوار مصورة) و22 (لوحة الألوان) و24–26 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T2.2_requirements.json",
+    "language": "ar",
+    "idPrefix": "T22-",
+    "document": {
+      "id": "WH-T2.2-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الحضرية)",
+      "code": "T2.2",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف. سجل المصادر في الريبو (SRC-03) يذكر رابطاً مرشحاً https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/10/T2.2.pdf لم يُتحقق أنه نفس هذا الملف.",
+      "fileSha256": "7c4101d11061d3c38a6595a793b5e68876bbf3e1ab993b351a7440c5325f5906",
+      "pages": 28,
+      "geographicScope": "مقطع المزارع T2.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.2 وبالإصدار المعتمد.",
+      "notExtracted": "الصفحات 17 (أمثلة أسوار مصورة) و22 (لوحة الألوان) و24–26 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "قراءة بصرية لصفحات PDF المعروضة كصور؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 105,
+      "withNumericConstraint": 67,
+      "renderable3d": 37,
+      "byCategory": {
+        "architecture": 7,
+        "built_area": 5,
+        "coverage": 8,
+        "density": 1,
+        "document_terms": 2,
+        "environment": 7,
+        "fence": 13,
+        "height": 13,
+        "landscape": 4,
+        "lot": 6,
+        "parking": 3,
+        "procedure": 3,
+        "setback": 13,
+        "site": 8,
+        "use": 12
+      },
+      "pagesCovered": [
+        2,
+        7,
+        9,
+        10,
+        13,
+        15,
+        16,
+        19,
+        20,
+        21
+      ],
+      "evidenceStatus": {
+        "partial": 105
+      }
+    },
+    "knownIssues": [
+      "الغلاف يصف المقطع بـ«المنطقة الحضرية» بينما ص 7 تقول «مقطع المزارع (المنطقة الريفية) T2.2».",
+      "ص 7: بند الحد الأدنى لمساحة أرض المنتجع الريفي بدون علامة الاستثناء (*) خلافاً لبقية بنود المساحة والعرض."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
   },
   "developmentTypes": [
     {
@@ -80,13 +134,6 @@
       "page": 7
     }
   ],
-  "extraction": {
-    "method": "قراءة بصرية لصفحات PDF المعروضة كصور؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
-    "extractedBy": "Claude",
-    "extractedAt": "2026-11-28",
-    "humanReviewed": false,
-    "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
-  },
   "requirements": [
     {
       "id": "T22-TERMS-01",

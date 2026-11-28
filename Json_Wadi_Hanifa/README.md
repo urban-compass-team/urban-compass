@@ -9,10 +9,10 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 
 | File | Section | Edition | Records | Status |
 |---|---|---|---|---|
-| `T2.1_requirements.json` | T2.1 — Farms section (rural area) / مقطع المزارع | 4.0 / 2025 (as printed on cover) | 105 (67 numeric, 37 flagged `renderable3d`) | all `partial` — not yet human-reviewed |
-| `T2.1_review_checklist.csv` | Review sheet for the same records (opens in Excel) | — | 105 rows | to be filled by reviewer |
-| `T2.2_requirements.json` | T2.2 — Farms section (urban area per cover; p.7 says rural) / مقطع المزارع | 4.0 / 2025 (as printed on cover) | 105 (67 numeric, 37 flagged `renderable3d`) | all `partial` — not yet human-reviewed |
-| `T2.2_review_checklist.csv` | Review sheet for T2.2 | — | 105 rows | to be filled by reviewer |
+| `T2.1_requirements.json` | T2.1 — Farms section (rural area) / مقطع المزارع | 4.0 / 2025 (as printed on cover) | 105 (67 numeric, 37 `renderable3d`) | all `partial` — not yet human-reviewed |
+| `T2.2_requirements.json` | T2.2 — Farms section (urban area per cover; p.7 says rural) / مقطع المزارع | 4.0 / 2025 | 105 (67 numeric, 37 `renderable3d`) | all `partial` |
+| `T3.1_requirements.json` | T3.1 — Residential section, large villas / المقطع السكني (فلل كبيرة) | 4.0 / 2025 (file created Nov 2025) | 96 (57 numeric, 32 `renderable3d`) | all `partial` |
+| `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
 
@@ -27,32 +27,69 @@ Everything else in the two guides is the same wording and values.
 
 Record ids use the prefix `T21-` / `T22-` with the same suffix, so the two files can be compared id by id.
 
+### T3.1 v4.0 vs the repo's Irqah fixture (v3.0)
+
+`web/src/data/fixtures/irqah-clauses.json` cites T3.1 **edition 3.0 (2024)** at the same printed pages (p. 9, p. 33). Its five setback clauses match the v4.0 values in `T3.1_requirements.json` (`T31-SB-MAIN-GF`, `T31-SB-REAR-UP`, `T31-SB-SIDE2-UP`, `T31-SB-SIDE1`, `T31-SPEC-LEFT`). Other clauses have not been compared across editions.
+
+## File shape
+
+Every file has the same three top-level keys:
+
+```jsonc
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T3.1_requirements.json",
+    "language": "ar",
+    "idPrefix": "T31-",
+    "document": {            // the source guide
+      "id": "WH-T3.1-v4.0", "title": "...", "code": "T3.1", "issuer": "...",
+      "documentVersion": "4.0", "editionYear": 2025,
+      "effectiveFrom": null, "effectiveTo": null,
+      "sourceUrl": null, "sourceNote": "...", "fileSha256": "...", "pages": 38,
+      "geographicScope": "...", "applicabilityNote": "...", "notExtracted": "..."
+    },
+    "extraction": { "method": "...", "extractedBy": "Claude", "extractedAt": "2026-11-28", "humanReviewed": false, "statusRule": "..." },
+    "stats": { "requirements": 96, "withNumericConstraint": 57, "renderable3d": 32, "byCategory": {}, "pagesCovered": [], "evidenceStatus": {"partial": 96} },
+    "knownIssues": ["..."],  // inconsistencies found inside the source document or vs. other repo records
+    "rights": "..."
+  },
+  "developmentTypes": [ { "id": "villa", "nameAr": "...", "kind": "development_type", "page": 7 } ],
+  "requirements": [ /* records, see below */ ]
+}
+```
+
 ## Record shape
 
 ```jsonc
 {
   "id": "T21-DT1-SB-OTHER",
   "title": "...",
-  "category": "setback",          // lot | coverage | height | setback | density | built_area | use | fence | parking | site | architecture | environment | landscape | procedure | document_terms
+  "category": "setback",          // lot | coverage | height | setback | density | built_area | use | fence | parking | site | architecture | environment | landscape | procedure | document_terms | courtyard | privacy | sidewalk
   "appliesTo": ["farm_private_housing"],  // ids from `developmentTypes`, or "all"
   "page": 9,                      // printed page number in the guide
   "section": "...",
   "conditionText": "...",         // short paraphrase, NOT a verbatim copy
-  "constraint": { "kind": "setback", "comparator": "min", "value": 10, "unit": "m", "appliesWhen": "..." },  // or null
+  "constraint": { "kind": "setback", "comparator": "min", "value": 10, "unit": "m", "appliesWhen": "..." },  // or null; comparator: min | max | eq | range (+ valueMax)
   "exceptions": ["..."],          // optional
+  "documentNote": "...",          // optional — an issue with this clause in the source
   "renderable3d": true,
   "evidenceStatus": "partial"
 }
 ```
 
+`T31-COLORS` also carries `allowedColorsHex` (the 36 palette codes printed on p. 27).
+
 ## Rules for this folder
 
+- **Every JSON file must carry the `metadata` block above.** `index.json` (to be added) lists the files and is built from these blocks.
 - **Applicability is not proven by these files.** A record applies to a parcel only after official evidence that the parcel is in that T-code section and that this edition is the controlling one (see `CLAUDE.md` §2 and §5).
 - **Never mix editions.** Add a new file per edition (e.g. `T3.1_v3.0_requirements.json`) instead of editing values in place. Differences between editions are flagged `conflicting`, not resolved silently.
-- **Status stays `partial` until a teammate checks each value against the original page** using the checklist CSV; only then change it to `verified`.
+- **Status stays `partial` until a teammate checks each value against the original page** using the checklist CSV; only then change it to `verified` and set `metadata.extraction.humanReviewed`.
 - **No source PDFs here.** RCRC terms of use restrict copying/redistribution without written approval, so this folder holds short paraphrases, values and page references only. Each file records the source file's SHA-256 so the exact copy used can be identified.
 - `sourceUrl` is `null` where the official URL for that exact edition has not been confirmed.
 
-## Extraction method (T2.1)
+## Extraction method
 
-Pages were rendered as images and read visually (PDF text extraction garbles the Arabic tables). Not converted to records: p.17 (fence photo examples), p.22 (colour palette), pp.24–26 (design guidelines).
+Pages were rendered as images and read visually (PDF text extraction garbles the Arabic tables). Pages not converted to records are listed in each file's `metadata.document.notExtracted`.
