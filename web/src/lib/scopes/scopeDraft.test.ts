@@ -3,7 +3,11 @@ import {
   closeRing,
   defaultScopeProperties,
   fitImageCorners,
+  bearingDegrees,
   parseImport,
+  rotateCorners,
+  rotateTowards,
+  rotationHandle,
   toExportCollection,
   translateCorners,
   type ScopeDraft,
@@ -136,3 +140,53 @@ describe("image placement helpers", () => {
     expect(translateCorners(corners, 0.5, -1)).toEqual([[1.5, 1], [3.5, 1], [3.5, -1], [1.5, -1]]);
   });
 });
+
+describe("image rotation helpers", () => {
+  // A 0.02° × 0.01° image around Riyadh: [tl, tr, br, bl].
+  const corners: [number, number][] = [[46.66, 24.72], [46.68, 24.72], [46.68, 24.71], [46.66, 24.71]];
+  const centre: [number, number] = [46.67, 24.715];
+  const metres = ([lon, lat]: [number, number]) => [
+    (lon - centre[0]) * 111_320 * Math.cos((centre[1] * Math.PI) / 180),
+    (lat - centre[1]) * 110_574,
+  ];
+  const distance = (p: [number, number]) => Math.hypot(...metres(p));
+
+  it("rotates around the centre, keeping each corner's ground distance", () => {
+    const rotated = rotateCorners(corners, 30);
+    rotated.forEach((corner, i) => expect(distance(corner)).toBeCloseTo(distance(corners[i]), 3));
+    const [x, y] = metres(rotated[1]);
+    const [x0, y0] = metres(corners[1]);
+    // Positive angles turn clockwise on a north-up map.
+    expect(Math.atan2(y, x)).toBeCloseTo(Math.atan2(y0, x0) - Math.PI / 6, 6);
+  });
+
+  it("undoes itself and is the identity at 0° and 360°", () => {
+    const back = rotateCorners(rotateCorners(corners, 17), -17);
+    back.forEach((corner, i) => {
+      expect(corner[0]).toBeCloseTo(corners[i][0], 10);
+      expect(corner[1]).toBeCloseTo(corners[i][1], 10);
+    });
+    rotateCorners(corners, 360).forEach((corner, i) => expect(corner[0]).toBeCloseTo(corners[i][0], 10));
+    expect(rotateCorners(corners, 0)).toEqual(corners);
+  });
+
+  it("turns the image so its handle points at the pointer, whatever the drag's first step was", () => {
+    // Regression: MapLibre 6 moves a marker before firing dragstart, so the
+    // start angle must come from the corners, not from the marker.
+    const pointer: [number, number] = [46.69, 24.735]; // north-east of the centre
+    const rotated = rotateTowards(corners, pointer);
+    expect(bearingDegrees(centre, rotationHandle(rotated))).toBeCloseTo(bearingDegrees(centre, pointer), 6);
+    const tilted = rotateCorners(corners, 30);
+    expect(bearingDegrees(centre, rotationHandle(rotateTowards(tilted, pointer))))
+      .toBeCloseTo(bearingDegrees(centre, pointer), 6);
+  });
+
+  it("places the rotation handle beyond the top edge and reads its bearing", () => {
+    const handle = rotationHandle(corners);
+    expect(handle[0]).toBeCloseTo(46.67, 10);
+    expect(handle[1]).toBeGreaterThan(24.72);
+    expect(bearingDegrees(centre, handle)).toBeCloseTo(0, 6);
+    expect(bearingDegrees(centre, rotationHandle(rotateCorners(corners, 90)))).toBeCloseTo(90, 6);
+  });
+});
+
