@@ -13,6 +13,7 @@ Structured requirement records extracted from the **Wadi Hanifah Urban Code** ap
 | `T2.2_requirements.json` | T2.2 — Farms section (urban area per cover; p.7 says rural) / مقطع المزارع | 4.0 / 2025 | 105 (67 numeric, 37 `renderable3d`) | all `partial` |
 | `T3.1_requirements.json` | T3.1 — Residential section, large villas / المقطع السكني (فلل كبيرة) | 4.0 / 2025 (file created Nov 2025) | 96 (57 numeric, 32 `renderable3d`) | all `partial` |
 | `T3.3_requirements.json` | T3.3 — Residential section (villa, duplex) / المقطع السكني | 3.0 / 2025 (cover; file created Nov 2025) | 44 (25 numeric, 6 `renderable3d`) | all `partial` |
+| `T4.1_requirements.json` | T4.1 — Urban section (apartments residential/mixed, townhouse, subdivided units, detached villa) / المقطع الحضري | 3.0 / 2024 (cover; file name v2.6) | 124 (92 numeric, 42 `renderable3d`) | all `partial` |
 | `T*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 
 ### T2.1 vs T2.2 (edition 4.0) — values that differ
@@ -35,6 +36,10 @@ Record ids use the prefix `T21-` / `T22-` with the same suffix, so the two files
 ### T3.3 — what it does and does not cover
 
 T3.3 is a short guide (17 pages). It sets lot rules for **villas (min 300 m², 12 m frontage)** and **duplexes (min 400 m², 200 m² per unit, 20 m frontage)**, ground levels and parapets, general provisions, colours/materials and sidewalks. It does **not** set coverage, number of floors, floor heights, setbacks or courtyard rules; term 3 on p. 2 says anything not mentioned follows the *current system* (`T33-TERMS-03`). Do not borrow T3.1 values for those.
+
+### T4.1 — notes
+
+Five development types share one file; use `appliesTo` (`apartment_residential`, `apartment_mixed`, `townhouse`, `subdivided_units`, `detached_villa`, `all`). `T41-MIX-ACTIVITIES` carries `allowedActivities` (31 commercial activities for mixed-use ground floors). Page numbers are the **printed** ones (they run 2 ahead of the PDF page index after p. 28). Internal contradictions found in the guide are listed in `metadata.knownIssues`.
 
 ## File shape
 
