@@ -13,6 +13,7 @@
  */
 import { z } from "zod";
 import { demoAgentContext, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
 
 const requestSchema = z.strictObject({
   activity: z.enum(["residential", "restaurant"]),
@@ -25,48 +26,13 @@ const requestSchema = z.strictObject({
     .optional(),
 });
 
-// Best-effort abuse guards. State is per server instance, which is enough to
-// stop casual replay against a demo; it is not a billing-grade quota.
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 5;
-const MAX_PER_INSTANCE_PER_DAY = 300;
-// Cap the tracked addresses so a scanner cannot grow the Map without bound on
-// a long-lived server. When the cap is hit, expired entries are dropped first;
-// if the Map is still full the request is refused (fail closed under a flood).
-const MAX_TRACKED_IPS = 2_000;
-const recentByIp = new Map<string, number[]>();
-let dayStamp = "";
-let dayCount = 0;
+// Best-effort abuse guard (see @/server/rateLimit). Over the limit this route
+// answers 429.
+const guard = createRateLimiter(DEMO_MODEL_BUDGET);
 
 /** Test hook: clears the in-memory rate-limit state. */
 export function resetExplainGuardsForTests() {
-  recentByIp.clear();
-  dayStamp = "";
-  dayCount = 0;
-}
-
-function allowRequest(ip: string, now: number): boolean {
-  const today = new Date(now).toISOString().slice(0, 10);
-  if (today !== dayStamp) {
-    dayStamp = today;
-    dayCount = 0;
-  }
-  if (dayCount >= MAX_PER_INSTANCE_PER_DAY) return false;
-  if (!recentByIp.has(ip) && recentByIp.size >= MAX_TRACKED_IPS) {
-    for (const [key, stamps] of recentByIp) {
-      if (now - (stamps[stamps.length - 1] ?? 0) >= WINDOW_MS) recentByIp.delete(key);
-    }
-    if (recentByIp.size >= MAX_TRACKED_IPS) return false;
-  }
-  const recent = (recentByIp.get(ip) ?? []).filter((at) => now - at < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) {
-    recentByIp.set(ip, recent);
-    return false;
-  }
-  recent.push(now);
-  recentByIp.set(ip, recent);
-  dayCount += 1;
-  return true;
+  guard.reset();
 }
 
 const SYSTEM_PROMPT = [
@@ -142,12 +108,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // Use the LAST x-forwarded-for entry: proxies append the address they saw,
-  // so the last value is the one our own proxy wrote, while the first can be
-  // prepended freely by the client to dodge a per-address limit.
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",").map((part) => part.trim()).filter(Boolean);
-  const ip = forwarded?.[forwarded.length - 1] || "local";
-  if (!allowRequest(ip, Date.now())) {
+  if (!guard.allow(clientAddress(request), Date.now())) {
     return Response.json(
       { error: "تم تجاوز حد الطلبات المسموح به في هذا العرض التوضيحي. حاول لاحقًا." },
       { status: 429 },
