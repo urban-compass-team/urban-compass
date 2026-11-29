@@ -12,17 +12,25 @@ Two assumed extents inside the Hittin district (حي حطين), both `status: "d
 | Feature | What it stands for | How the shape was made |
 |---|---|---|
 | `hittin-wh-approx` | Wadi Hanifah urban code | 700 m in from the King Khalid Road edge, plus a 1.4 km radius at the King Khalid × Northern Ring corner. About 3.8 km². |
-| `hittin-sb-approx` | Sports Boulevard urban code | 400 m in from the Prince Mohammed bin Salman Road edge, 650 m for the first kilometre from King Khalid Road. About 2.1 km². |
+| `hittin-sb-approx` | Sports Boulevard urban code | 400 m on each side of Prince Mohammed bin Salman Road, which crosses the middle of the district. About 3.4 km². |
 
-They overlap at the north-west corner (about 0.46 km²).
+They overlap where that road meets King Khalid Road on the west edge (about 0.56 km²).
+
+**Correction, 30 Nov 2026.** The first version of this file (PR #74) drew the Sports Boulevard band
+along the district's *north* edge, on the assumption that the north edge was Prince Mohammed bin
+Salman Road. That was wrong. On OpenStreetMap the road runs through the middle of the district
+and crosses Prince Turki bin Abdulaziz I Road near 24.7621, 46.6007; the north edge is Imam Saud
+bin Faisal Road. Prince Turki I Road also runs through the district, so it is not the east edge.
+The band was redrawn on the road.
 
 What is and is not known:
 
 - **Sourced:** the Hittin outline the shapes are clipped to, from the open dataset
   [homaily/Saudi-Arabia-Regions-Cities-and-Districts](https://github.com/homaily/Saudi-Arabia-Regions-Cities-and-Districts).
-  The four edges were read as King Khalid Road (west), Prince Mohammed bin Salman Road (north),
-  Prince Turki bin Abdulaziz I Road (east) and the Northern Ring Road (south); the north edge name
-  was inferred from the road grid and not checked against a street map.
+- **Read off OpenStreetMap (one visual check, 30 Nov 2026):** King Khalid Road on the west edge,
+  the Northern Ring Road on the south edge, and two points on Prince Mohammed bin Salman Road
+  (its crossings with King Khalid Road and Prince Turki I Road). The road is drawn as a straight
+  line between them. The name of the east edge road was not checked.
 - **Assumed:** every depth above. No source for the depth of either code area was found.
 - **Unverified:** that the Wadi Hanifah code covers any part of Hittin at all. The shape follows a
   team description, not a document.

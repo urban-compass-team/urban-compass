@@ -8,7 +8,7 @@ clearly labelled public demo** of the "spatial identity" idea approved in
   On 28 Nov 2026 the six hand-drawn illustrative scopes were **removed** because they did not match
   actual boundaries, so the file is currently empty: the map shows no scopes, no demo clauses and no
   3D envelope, and says so. Traced scopes are added by exporting from `/editor` and opening a PR.
-- One synthetic parcel `DEMO-P001` remains; land use stays «غير معروف».
+- Synthetic parcels: `DEMO-P001` plus twenty neighbours `DEMO-P002`…`P021` in one block of the Hittin district (since 30 Nov). All are invented shapes, not real parcels; the neighbours also carry invented land use, building status and street width for variety, labelled demo. A parcel's card opens on the map under the clicked point. `DEMO-P001` keeps land use «غير معروف».
 - An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
   displayed results only, with a deterministic Arabic fallback when no key is configured.
 - Clicks outside any scope show "not covered", never "no regulations".
@@ -94,6 +94,11 @@ Setup (once):
 3. Apply the schema: put `DATABASE_URL` in `web/.env.local` and run
    `npm run db:migrate` (safe to repeat), or paste
    `db/migrations/0001_authority_layers.sql` into Supabase's SQL editor.
+
+Server functions run in Sydney (`web/vercel.json`, `"regions": ["syd1"]`), next to the
+Supabase database (ap-southeast-2). Running them in the default US region made every
+database request cross the Pacific several times (14–50 s per request on 29 Nov).
+If the database ever moves, move this region with it.
 
 Without `DATABASE_URL`, `npm run dev` uses an in-memory store (lost on restart);
 production shows no layers and refuses edits with a clear message. A

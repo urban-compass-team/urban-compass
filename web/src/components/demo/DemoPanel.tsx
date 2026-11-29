@@ -3,6 +3,7 @@ import { appliesToActivity, type DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatCoordinate, type SelectedLocation } from "@/lib/coordinates";
 import { ExplainBox } from "./ExplainBox";
+import { HomeProposalCard } from "../proposal/HomeProposalCard";
 import { StatusChip } from "./StatusChip";
 
 type ActivityId = DemoActivityId;
@@ -10,7 +11,7 @@ type ScopeView = DemoViewModel["scopes"][number];
 type CandidateDocument = ScopeView["candidateDocuments"][number];
 
 export type DemoSelectionState =
-  | { kind: "parcel" }
+  | { kind: "parcel"; parcelId: string }
   | { kind: "point"; location: SelectedLocation; scopeIds: string[] }
   | { kind: "outside"; location: SelectedLocation }
   | null;
@@ -172,13 +173,21 @@ export function DemoPanel({
   onViewScopes,
 }: DemoPanelProps) {
   const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
-  const sortedScopes = [...model.scopes].sort(
-    (a, b) => spatialOrder[a.spatial] - spatialOrder[b.spatial],
-  );
+  // The selected parcel (any of the synthetic ones); scope relations and the 3D envelope are its own.
+  const selectedParcel =
+    (selection?.kind === "parcel" && model.parcels.find(({ id }) => id === selection.parcelId)) || model.parcel;
+  const isPrimaryParcel = selectedParcel.id === model.parcel.id;
+  const envelope = selectedParcel.envelope;
+  const sortedScopes = model.scopes
+    .map((scope) => ({ ...scope, ...selectedParcel.identity[scope.id] }))
+    .sort((a, b) => spatialOrder[a.spatial] - spatialOrder[b.spatial]);
   const pointScopes =
     selection?.kind === "point"
       ? model.scopes.filter(({ id }) => selection.scopeIds.includes(id))
       : [];
+
+  const explainLocation =
+    selection?.kind === "point" || selection?.kind === "outside" ? selection.location : undefined;
 
   return (
     <aside
@@ -239,7 +248,6 @@ export function DemoPanel({
           </div>
           <CoordinateCards location={selection.location} />
           <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
-          <ExplainBox activity={activity} location={selection.location} />
         </section>
       )}
 
@@ -275,41 +283,11 @@ export function DemoPanel({
             ))}
           </ul>
           <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
-          <ExplainBox activity={activity} location={selection.location} />
         </section>
       )}
 
       {selection?.kind === "parcel" && (
         <div aria-live="polite" className="flex flex-col gap-4">
-          <section aria-labelledby="parcel-card-title" className="flex flex-col gap-2 rounded-lg bg-white p-3 ring-1 ring-line">
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="parcel-card-title" className="text-base font-bold text-ink">
-                {ar.demo.parcelCardTitle}
-              </h2>
-              <StatusChip status="demo" />
-            </div>
-            <dl className="flex flex-col gap-1.5 text-sm leading-6">
-              <div className="flex justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.parcelIdLabel}</dt>
-                <dd className="font-mono font-semibold text-ink" dir="ltr">
-                  {model.parcel.id}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.approxAreaLabel}</dt>
-                <dd className="font-semibold tabular-nums text-ink">
-                  {model.parcel.approxAreaM2.toLocaleString("ar-SA")} {ar.demo.areaUnit}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.landUseLabel}</dt>
-                <dd>
-                  <StatusChip status="unknown" />
-                </dd>
-              </div>
-            </dl>
-          </section>
-
           <section aria-labelledby="identity-title" className="flex flex-col gap-2">
             <h2 id="identity-title" className="text-base font-bold text-ink">
               {ar.demo.identityTitle}
@@ -403,7 +381,7 @@ export function DemoPanel({
           </section>
 
           {/* Offer the 3D view only when an envelope actually exists to draw. */}
-          {model.envelope && (
+          {envelope && (
             <section aria-labelledby="massing-title" className="flex flex-col gap-2">
               <h2 id="massing-title" className="sr-only">
                 3D
@@ -418,10 +396,10 @@ export function DemoPanel({
               </button>
               {show3D && (
                 <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
-                  {ar.demo.massingNote(model.envelope.setbackM, model.envelope.heightM)}
+                  {ar.demo.massingNote(envelope.setbackM, envelope.heightM)}
                 </p>
               )}
-              {show3D && (
+              {show3D && isPrimaryParcel && (
                 <>
                   <button
                     type="button"
@@ -454,9 +432,19 @@ export function DemoPanel({
             </button>
           </section>
 
-          <ExplainBox activity={activity} />
         </div>
       )}
+
+      <HomeProposalCard />
+
+      {/* The explanation agent sits below the applicant's inputs. A free point
+          sends its coordinates; otherwise the question is about the demo parcel. */}
+      <ExplainBox
+        key={explainLocation ? `${explainLocation.longitude},${explainLocation.latitude}` : selectedParcel.id}
+        activity={activity}
+        location={explainLocation}
+        parcelId={explainLocation || isPrimaryParcel ? undefined : selectedParcel.id}
+      />
 
       <DocumentRegister model={model} />
 

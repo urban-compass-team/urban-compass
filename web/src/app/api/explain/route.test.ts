@@ -43,6 +43,15 @@ describe("POST /api/explain", () => {
     expect((await post({ ...question, extra: true })).status).toBe(400);
   });
 
+  it("answers about the synthetic parcel named in the request, and rejects one that does not exist", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    const response = await post({ ...question, parcelId: "DEMO-P007" });
+    expect(response.status).toBe(200);
+    expect((await response.json()).answer).toContain("DEMO-P007");
+    expect((await post({ ...question, parcelId: "DEMO-P999" })).status).toBe(400);
+    expect((await post({ ...question, parcelId: "193" })).status).toBe(400);
+  });
+
   it("answers deterministically when no DeepSeek key is configured", async () => {
     vi.stubEnv("DEEPSEEK_API_KEY", "");
     const response = await post(question);

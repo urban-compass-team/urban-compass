@@ -4,7 +4,8 @@
  * Runs ONLY on the server: the DeepSeek key lives in the deployment's
  * environment (e.g. Vercel project settings) and is never sent to the browser.
  * Two flows share one endpoint:
- *  - parcel flow (no location): the DEMO-P001 analysis snapshot;
+ *  - parcel flow (no location): the analysis snapshot of one synthetic parcel
+ *    (`parcelId`, default DEMO-P001);
  *  - point flow (location given): the server re-derives which demo scopes
  *    contain the point and which REAL register documents are candidates there,
  *    plus the authority layers at the point (regions → documents → requirement
@@ -14,7 +15,7 @@
  * deterministic Arabic summary, so the demo works offline too.
  */
 import { z } from "zod";
-import { demoAgentContext, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, findDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { agentLayerContext, layerContextLinesAr, type AgentLayerContext } from "@/server/agents/layerContext";
 import { requirementsAtPoint } from "@/server/layers/requirementsAt";
 import { layersStore } from "@/server/layers/runtime";
@@ -29,6 +30,8 @@ const requestSchema = z.strictObject({
       lon: z.number().min(-180).max(180),
     })
     .optional(),
+  /** Parcel flow only: which synthetic parcel the question is about (default: the primary one). */
+  parcelId: z.string().regex(/^DEMO-P\d{3}$/).optional(),
 });
 
 // Best-effort abuse guard (see @/server/rateLimit). Over the limit this route
@@ -155,12 +158,16 @@ export async function POST(request: Request) {
 
   // The server derives the spatial facts itself; the client's claim about
   // which scopes contain the point is never trusted.
+  const parcel = parsed.parcelId && !parsed.location ? findDemoParcel(parsed.parcelId) : undefined;
+  if (parcel === null) {
+    return Response.json({ error: "طلب غير صالح: القطعة التوضيحية المطلوبة غير موجودة." }, { status: 400 });
+  }
   const context: ParcelContext | PointContext = parsed.location
     ? {
       ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon),
       authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat),
     }
-    : demoAgentContext(parsed.activity);
+    : demoAgentContext(parsed.activity, undefined, parcel);
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
     return Response.json({ answer: deterministicAnswer(context), source: "deterministic" });

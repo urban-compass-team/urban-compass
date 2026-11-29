@@ -48,13 +48,18 @@ describe("Hittin approximate scope drafts", () => {
     }
   });
 
-  it("overlaps only near the north-west corner, and covers neither shape at the district centre", () => {
-    const corner = [46.57695, 24.77343] as const;
-    const centre = [46.60068, 24.76213] as const;
-    for (const id of ids) {
-      expect(ringContains(ringOf(id), ...corner), id).toBe(true);
-      expect(ringContains(ringOf(id), ...centre), id).toBe(false);
-    }
+  it("puts the Sports Boulevard band on the road through the district's middle, not on its north edge", () => {
+    // Prince Mohammed bin Salman Road crosses Prince Turki I Road near the district's centre (read off OpenStreetMap).
+    const roadCrossing = [46.60068, 24.76213] as const;
+    const northEdge = [46.5927, 24.7779] as const;
+    expect(ringContains(ringOf("hittin-sb-approx"), ...roadCrossing)).toBe(true);
+    expect(ringContains(ringOf("hittin-sb-approx"), ...northEdge)).toBe(false);
+    expect(ringContains(ringOf("hittin-wh-approx"), ...roadCrossing)).toBe(false);
+  });
+
+  it("overlaps where that road meets King Khalid Road on the west edge", () => {
+    const crossing = [46.585325, 24.755284] as const;
+    for (const id of ids) expect(ringContains(ringOf(id), ...crossing), id).toBe(true);
   });
 
   it("stays off the public map: production scopes are still empty (owner decision, 28 Nov 2026)", () => {

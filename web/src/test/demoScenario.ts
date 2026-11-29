@@ -11,7 +11,7 @@ import {
   sourceDocumentSchema,
   type Clause,
 } from "@/contracts";
-import { demoProvenance, makeDemoScope, type DemoClause, type DemoData } from "@/data/spatialIdentityDemo";
+import { demoProvenance, makeDemoParcel, makeDemoScope, type DemoClause, type DemoData } from "@/data/spatialIdentityDemo";
 import legacy from "./fixtures/legacy-demo-scopes.json";
 
 const editionFor = (documentId: string) => ({ documentId, editionId: `${documentId}-ed-1` });
@@ -65,4 +65,5 @@ const constraints = [
   geometryConstraintSchema.parse({ ...constraint, streetNameAr: null, conditions: [], status: "demo", provenance: demoProvenance }),
 );
 
-export const TEST_SCENARIO: DemoData = { scopes, documents, clauses, constraints };
+/** The parcel sits where it did when these scopes were drawn around it (central Riyadh). */
+export const TEST_SCENARIO: DemoData = { parcel: makeDemoParcel(legacy.parcel), neighbours: [], facts: {}, scopes, documents, clauses, constraints };

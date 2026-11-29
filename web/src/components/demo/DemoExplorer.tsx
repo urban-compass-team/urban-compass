@@ -11,6 +11,7 @@ import { LazyMapView } from "../map/LazyMapView";
 import { RequirementsAtPointCard, useRequirementsAt } from "../map/RequirementsAtPoint";
 import { useAuthorityRegions } from "../map/useAuthorityRegions";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
+import { DemoParcelCard } from "./DemoParcelCard";
 import { VillaModal } from "./VillaModal";
 
 /**
@@ -29,26 +30,37 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const authorityRegions = useAuthorityRegions();
   // "What applies here": only asked when the map has authority regions at all.
   const [clicked, setClicked] = useState<{ lon: number; lat: number } | null>(null);
+  // Where the parcel card hangs on the map: the point clicked inside the parcel.
+  const [parcelCardAt, setParcelCardAt] = useState<[number, number] | null>(null);
   const requirements = useRequirementsAt(clicked, (authorityRegions.data?.features.length ?? 0) > 0);
+
+  const selectedParcel =
+    selection?.kind === "parcel" ? model.parcels.find(({ id }) => id === selection.parcelId) ?? model.parcel : null;
 
   const overlay: DemoOverlay = useMemo(
     () => ({
       scopes: model.scopes.map(({ id, color, geometry }) => ({ id, color, geometry })),
       parcel: { id: model.parcel.id, geometry: model.parcel.geometry },
-      parcelSelected: selection?.kind === "parcel",
-      envelope: show3D ? model.envelope : null,
-      villaVisible: show3D && showVilla,
+      parcels: model.parcels.map(({ id, geometry }) => ({ id, geometry })),
+      parcelSelected: selectedParcel !== null,
+      selectedParcelId: selectedParcel?.id ?? null,
+      envelope: show3D ? (selectedParcel ?? model.parcel).envelope : null,
+      // The villa model is anchored on the primary parcel only.
+      villaVisible: show3D && showVilla && (selectedParcel ?? model.parcel).id === model.parcel.id,
     }),
-    [model, selection, show3D, showVilla],
+    [model, selectedParcel, show3D, showVilla],
   );
 
   const handleSelect = (next: SelectedLocation) => {
     setLocation(next);
     setClicked({ lon: next.longitude, lat: next.latitude });
-    if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
-      setSelection({ kind: "parcel" });
+    const hit = model.parcels.find(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude));
+    if (hit) {
+      setSelection({ kind: "parcel", parcelId: hit.id });
+      setParcelCardAt([next.longitude, next.latitude]);
       return;
     }
+    setParcelCardAt(null);
     // Spatial identity of a free point: which DEMO scope boundaries contain it.
     const scopeIds = model.scopes
       .filter(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude))
@@ -97,6 +109,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           overlay={overlay}
           view={view}
           authorityRegions={authorityRegions.data}
+          card={parcelCardAt && selectedParcel && {
+            lngLat: parcelCardAt,
+            content: <DemoParcelCard parcel={selectedParcel} onClose={() => setParcelCardAt(null)} />,
+          }}
         />
         <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />
         <RequirementsAtPointCard state={requirements} onClose={() => setClicked(null)} />

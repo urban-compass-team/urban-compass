@@ -3,7 +3,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MultiPolygon, Polygon } from "geojson";
 import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
 import type { RegionFeatureCollection } from "@/lib/layers/spatial";
@@ -16,8 +17,13 @@ import { createVillaLayer, VILLA_LAYER_ID } from "./villaModelLayer";
 /** Synthetic layers for the public demo. Everything here is labelled DEMO upstream. */
 export type DemoOverlay = {
   scopes: { id: string; color: string; geometry: Polygon }[];
+  /** The primary parcel (anchor of the villa model). */
   parcel: { id: string; geometry: Polygon };
   parcelSelected: boolean;
+  /** Every parcel to draw (default: the primary one only). */
+  parcels?: { id: string; geometry: Polygon }[];
+  /** Which parcel is highlighted (default: the primary one when `parcelSelected`). */
+  selectedParcelId?: string | null;
   /** Illustrative buildable volume; null hides the 3D layer. */
   envelope: { geometry: Polygon; heightM: number } | null;
   /** Track 5's DEMO villa model, rendered inside the envelope. */
@@ -49,6 +55,8 @@ export type MapViewProps = {
   focusParcel?: boolean;
   /** Authority layers (hand-drawn, approximate). Hovering names the authorities under the cursor. */
   authorityRegions?: RegionFeatureCollection | null;
+  /** A card pinned to the map just below a coordinate (MapLibre order: [lng, lat]); it moves with the map. */
+  card?: { lngLat: [number, number]; content: ReactNode } | null;
 };
 
 type MapStatus = "loading" | "ready" | "error";
@@ -72,7 +80,7 @@ function polygonFeature(geometry: Polygon, properties: Record<string, unknown> =
  */
 export default function MapView({
   selected, onSelect, overlay, view, center = RIYADH_CENTER, zoom = INITIAL_ZOOM,
-  parcels, boundary, activeParcel, focusParcel, authorityRegions,
+  parcels, boundary, activeParcel, focusParcel, authorityRegions, card,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -83,6 +91,15 @@ export default function MapView({
   const [tileWarning, setTileWarning] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [hover, setHover] = useState<{ state: HoverState; width: number }>({ state: null, width: 0 });
+  // Host element for the pinned card. Events inside it must not reach the map,
+  // or a click on the card would select a new point underneath it.
+  const [cardHost] = useState(() => {
+    const host = document.createElement("div");
+    for (const type of ["click", "dblclick", "mousedown", "pointerdown", "touchstart", "wheel", "contextmenu"]) {
+      host.addEventListener(type, (event) => event.stopPropagation());
+    }
+    return host;
+  });
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -211,7 +228,12 @@ export default function MapView({
         polygonFeature(geometry, { id, color }),
       ),
     };
-    const parcelData = polygonFeature(overlay.parcel.geometry, { id: overlay.parcel.id });
+    const parcelData = {
+      type: "FeatureCollection",
+      features: (overlay.parcels ?? [overlay.parcel]).map(({ id, geometry }) => polygonFeature(geometry, { id })),
+    };
+    const selectedId = overlay.selectedParcelId ?? (overlay.parcelSelected ? overlay.parcel.id : null);
+    const whenSelected = (selected: number, other: number) => ["case", ["==", ["get", "id"], selectedId ?? ""], selected, other];
     const envelopeData = overlay.envelope
       ? polygonFeature(overlay.envelope.geometry, { heightM: overlay.envelope.heightM })
       : emptyCollection;
@@ -259,8 +281,8 @@ export default function MapView({
       (map.getSource("demo-parcel") as GeoJSONSource).setData(parcelData as never);
       (map.getSource("demo-envelope") as GeoJSONSource).setData(envelopeData as never);
     }
-    map.setPaintProperty("demo-parcel-fill", "fill-opacity", overlay.parcelSelected ? 0.45 : 0.3);
-    map.setPaintProperty("demo-parcel-outline", "line-width", overlay.parcelSelected ? 4 : 2.5);
+    map.setPaintProperty("demo-parcel-fill", "fill-opacity", whenSelected(0.45, 0.3) as never);
+    map.setPaintProperty("demo-parcel-outline", "line-width", whenSelected(4, 2.5) as never);
 
     // Track 5 villa: added once; its render loop reads the visibility ref, and
     // the envelope goes translucent so the model shows inside the legal volume.
@@ -339,6 +361,18 @@ export default function MapView({
     }
   }, [selected, attempt]);
 
+  // Pin the card below its coordinate; `anchor: "top"` hangs it under the point.
+  const cardLng = card?.lngLat[0];
+  const cardLat = card?.lngLat[1];
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || cardLng === undefined || cardLat === undefined) return;
+    const marker = new Marker({ element: cardHost, anchor: "top", offset: [0, 10] }).setLngLat([cardLng, cardLat]).addTo(map);
+    return () => {
+      marker.remove();
+    };
+  }, [cardHost, cardLng, cardLat, status, attempt]);
+
   const retry = () => {
     setStatus("loading");
     setTileWarning(false);
@@ -352,6 +386,7 @@ export default function MapView({
       <div ref={containerRef} dir="ltr" className="h-full w-full" />
 
       {status === "ready" && <AuthorityTooltip hover={hover.state} width={hover.width} />}
+      {card && createPortal(card.content, cardHost)}
 
       {status === "loading" && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center bg-surface/80">

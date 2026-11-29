@@ -12,7 +12,12 @@ type ExplainLocation = { latitude: number; longitude: number };
  * own `/api/explain` route; the model key stays on the server. With a
  * `location`, the server itself re-derives the point's containing scopes.
  */
-export function ExplainBox({ activity, location }: { activity: ActivityId; location?: ExplainLocation }) {
+export function ExplainBox({ activity, location, parcelId }: {
+  activity: ActivityId;
+  location?: ExplainLocation;
+  /** Parcel flow: a synthetic parcel other than the primary one. */
+  parcelId?: string;
+}) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<ExplainAnswer | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -32,6 +37,7 @@ export function ExplainBox({ activity, location }: { activity: ActivityId; locat
           activity,
           question: trimmed,
           ...(location ? { location: { lat: location.latitude, lon: location.longitude } } : {}),
+          ...(parcelId && !location ? { parcelId } : {}),
         }),
       });
       const payload = await response.json();

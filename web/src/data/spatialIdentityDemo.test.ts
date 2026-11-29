@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applicabilityResultSchema } from "../contracts";
-import { approximateAreaM2, insetConvexRing, type Ring } from "../lib/demoGeometry";
+import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
 import { TEST_SCENARIO } from "../test/demoScenario";
 import {
   assessSpatialIdentity,
@@ -10,7 +10,9 @@ import {
   demoAgentContext,
   demoParcel,
   demoParcelApproxAreaM2,
+  demoParcels,
   demoViewModel,
+  DEMO_PARCEL_VIEW,
   documentRegister,
   identifyPoint,
   NO_SCOPES_GAP,
@@ -47,9 +49,15 @@ describe("production demo data after the 28 Nov removal", () => {
     expect(demoParcel.identityStatus).toBe("demo");
     expect(demoParcel.provenance?.kind).toBe("demo");
     expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
-    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "parcel" });
-    expect(resolveDemoSelection(46.68, 24.71)).toEqual({ kind: "outside" });
-    expect(resolveDemoSelection(46.612, 24.634)).toEqual({ kind: "outside" });
+    // Production parcel: a synthetic shape inside the Hittin district.
+    expect(resolveDemoSelection(46.6007, 24.75371)).toEqual({ kind: "parcel", parcelId: "DEMO-P001" });
+    expect(resolveDemoSelection(46.6007, 24.7542)).toEqual({ kind: "outside" });
+    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "outside" });
+    expect(DEMO_PARCEL_VIEW.center).toEqual([46.6007, 24.75371]);
+    // The test scenario keeps its own parcel, where its scopes were drawn.
+    expect(resolveDemoSelection(46.61505, 24.635, TEST_SCENARIO)).toEqual({ kind: "parcel", parcelId: "DEMO-P001" });
+    expect(resolveDemoSelection(46.612, 24.634, TEST_SCENARIO)).toEqual({ kind: "outside" });
+    expect(demoViewModel(TEST_SCENARIO).views.parcel.center).toEqual([46.61505, 24.635]);
   });
 
   it("registers real documents as partial with official links only", () => {
@@ -59,6 +67,88 @@ describe("production demo data after the 28 Nov removal", () => {
       expect(document.edition.provenance?.kind).toBe("official");
       expect(officialUrl).toMatch(/^https:\/\/(www\.|apps\.|hanifaurbancode\.)?(rcrc\.gov\.sa|alriyadh\.gov\.sa|balady\.gov\.sa|sbc\.gov\.sa)\//);
     }
+  });
+});
+
+describe("the twenty synthetic neighbour parcels in Hittin", () => {
+  const model = demoViewModel();
+  const centre = (ring: readonly (readonly number[])[]) => {
+    const points = ring.slice(0, -1);
+    return [points.reduce((sum, [lon]) => sum + lon, 0) / points.length, points.reduce((sum, [, lat]) => sum + lat, 0) / points.length];
+  };
+
+  it("adds twenty parcels with unique ids next to DEMO-P001, every one labelled demo", () => {
+    expect(DEMO_DATA.neighbours).toHaveLength(20);
+    expect(model.parcels).toHaveLength(21);
+    expect(model.parcels[0]).toBe(model.parcel);
+    const ids = model.parcels.map(({ id }) => id);
+    expect(ids).toEqual(Array.from({ length: 21 }, (_, index) => `DEMO-P${String(index + 1).padStart(3, "0")}`));
+    for (const parcel of demoParcels()) {
+      expect(parcel.identityStatus, parcel.id).toBe("demo");
+      expect(parcel.provenance?.kind, parcel.id).toBe("demo");
+      expect(parcel.planNumber, parcel.id).toBeNull();
+      // An invented land use is stored as demo; a missing one stays unknown. Never verified.
+      expect(parcel.landUse.status, parcel.id).toBe(parcel.landUse.valueAr ? "demo" : "unknown");
+    }
+  });
+
+  it("keeps them inside the Hittin outline, close together, and not overlapping", () => {
+    const [originLon, originLat] = DEMO_PARCEL_VIEW.center;
+    for (const { id, ring } of model.parcels) {
+      for (const [lon, lat] of ring) {
+        expect(lon, id).toBeGreaterThan(46.5725);
+        expect(lon, id).toBeLessThan(46.6294);
+        expect(lat, id).toBeGreaterThan(24.7363);
+        expect(lat, id).toBeLessThan(24.7863);
+      }
+      const [lon, lat] = centre(ring);
+      const metres = Math.hypot((lon - originLon) * 101_085, (lat - originLat) * 110_574);
+      expect(metres, id).toBeLessThan(260);
+    }
+    // No corner of one parcel, pulled 10% towards its own centre, lies inside another parcel.
+    for (const a of model.parcels) {
+      const [centreLon, centreLat] = centre(a.ring);
+      for (const b of model.parcels) {
+        if (a.id === b.id) continue;
+        expect(ringContains(b.ring as Ring, centreLon, centreLat), `${a.id} centre in ${b.id}`).toBe(false);
+        for (const [lon, lat] of a.ring) {
+          const inside = ringContains(b.ring as Ring, lon + (centreLon - lon) * 0.1, lat + (centreLat - lat) * 0.1);
+          expect(inside, `${a.id} corner in ${b.id}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("varies their data: sizes, land uses, building status, street width", () => {
+    const neighbours = model.parcels.slice(1);
+    const areas = neighbours.map(({ approxAreaM2 }) => approxAreaM2);
+    expect(Math.min(...areas)).toBeGreaterThan(600);
+    expect(Math.max(...areas)).toBeLessThan(1500);
+    expect(new Set(areas).size).toBeGreaterThanOrEqual(5);
+    for (const { id, frontageM } of neighbours) expect(frontageM, id).toBeGreaterThan(15);
+    const uses = new Set(neighbours.map(({ landUse }) => landUse.valueAr));
+    expect(uses.size).toBeGreaterThanOrEqual(6);
+    expect(uses.has(null)).toBe(true);
+    expect(new Set(neighbours.map(({ facts }) => facts!.building))).toEqual(new Set(["vacant", "existing", "uncertain"]));
+    expect(new Set(neighbours.map(({ facts }) => facts!.streetWidthM)).size).toBe(2);
+    expect(neighbours.filter(({ facts }) => facts!.corner).length).toBe(4);
+    // Floors are given exactly for existing buildings.
+    for (const { id, facts } of neighbours) expect(facts!.existingFloors !== null, id).toBe(facts!.building === "existing");
+    // The primary parcel keeps no invented facts and an unknown land use.
+    expect(model.parcel.facts).toBeNull();
+    expect(model.parcel.landUse).toEqual({ valueAr: null, status: "unknown" });
+  });
+
+  it("resolves a click to the parcel under it and hands the agent that parcel, flagged as invented", () => {
+    const seventh = model.parcels[6];
+    const [lon, lat] = centre(seventh.ring);
+    expect(resolveDemoSelection(lon, lat)).toEqual({ kind: "parcel", parcelId: "DEMO-P007" });
+    const context = demoAgentContext("residential", DEMO_DATA, DEMO_DATA.neighbours[5]);
+    expect(context.parcel.id).toBe("DEMO-P007");
+    expect(context.parcel.landUse).toBe("سكني – تجاري (قيمة توضيحية مخترعة)");
+    expect(context.parcel).toHaveProperty("inventedDemoFacts.building", "existing");
+    expect(demoAgentContext("residential").parcel).not.toHaveProperty("inventedDemoFacts");
+    expect(demoAgentContext("residential").parcel.landUse).toBe("غير معروف");
   });
 });
 
@@ -100,7 +190,7 @@ describe("scopes from the scope editor's GeoJSON export", () => {
     // A hand-drawn boundary can never arrive as verified.
     expect(far.area.status).toBe("unknown");
 
-    const data = { ...DEMO_DATA, scopes };
+    const data = { ...TEST_SCENARIO, scopes };
     const spatial = Object.fromEntries(assessSpatialIdentity(data).map(({ scope, result }) => [scope.id, result.spatial]));
     expect(spatial).toEqual({ "sector-centre": "inside", "far-away": "outside" });
     expect(identifyPoint(46.61505, 24.635, data).map(({ id }) => id)).toEqual(["sector-centre"]);
@@ -171,7 +261,7 @@ describe("demo logic on the TEST-ONLY legacy scenario", () => {
     expect(envelope!.heightM).toBe(8);
     expect(envelope!.setbackM).toBe(3);
     const ring = envelope!.geometry.coordinates[0];
-    const parcelRing = (demoParcel.geometry as { coordinates: Ring[] }).coordinates[0];
+    const parcelRing = (TEST_SCENARIO.parcel.geometry as { coordinates: Ring[] }).coordinates[0];
     const envelopeArea = approximateAreaM2(ring);
     const parcelArea = approximateAreaM2(parcelRing);
     expect(envelopeArea).toBeGreaterThan(0);

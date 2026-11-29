@@ -1,31 +1,734 @@
 {
   "status": "demo",
-  "comment": "Synthetic parcel DEMO-P001 for the public demo. The illustrative scopes were removed on 28 Nov 2026; map scopes now come from src/data/scopes/scopes.json.",
+  "comment": "Synthetic parcel DEMO-P001 for the public demo: a 55 m x 44 m rectangle placed inside a residential block of the Hittin district (between Al Qoweiya and Kinana streets as drawn on OpenStreetMap) and aligned with its street grid. It is NOT a real parcel and matches no municipal record. Moved from central Riyadh on 30 Nov 2026 (team request).",
   "parcel": {
     "type": "Polygon",
     "coordinates": [
       [
         [
-          46.6148,
-          24.6348
+          46.600545,
+          24.753425
         ],
         [
-          46.6153,
-          24.6348
+          46.601039,
+          24.753635
         ],
         [
-          46.6153,
-          24.6352
+          46.600855,
+          24.753995
         ],
         [
-          46.6148,
-          24.6352
+          46.600361,
+          24.753785
         ],
         [
-          46.6148,
-          24.6348
+          46.600545,
+          24.753425
         ]
       ]
     ]
-  }
+  },
+  "neighboursComment": "Twenty synthetic neighbour parcels DEMO-P002..P021, added 30 Nov 2026 (team request). They fill the same Hittin block as DEMO-P001 in two back-to-back rows, in a local frame centred on DEMO-P001 and aligned with the street grid (bearing 65 deg). Row depth 38 m; lots run from -105 m west to 190 m east of the centre. Every value (land use, building status, floors, street width) is invented for variety and is demo-only; none describes a real parcel.",
+  "neighbours": [
+    {
+      "id": "DEMO-P002",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.599824,
+              24.753716
+            ],
+            [
+              46.5996,
+              24.75362
+            ],
+            [
+              46.599759,
+              24.753309
+            ],
+            [
+              46.599983,
+              24.753404
+            ],
+            [
+              46.599824,
+              24.753716
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 30,
+      "corner": true
+    },
+    {
+      "id": "DEMO-P003",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.60007,
+              24.753821
+            ],
+            [
+              46.599824,
+              24.753716
+            ],
+            [
+              46.599983,
+              24.753404
+            ],
+            [
+              46.600229,
+              24.753509
+            ],
+            [
+              46.60007,
+              24.753821
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P004",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.600295,
+              24.753916
+            ],
+            [
+              46.60007,
+              24.753821
+            ],
+            [
+              46.600229,
+              24.753509
+            ],
+            [
+              46.600453,
+              24.753605
+            ],
+            [
+              46.600295,
+              24.753916
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "تجاري",
+      "building": "existing",
+      "existingFloors": 1,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P005",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.599918,
+              24.752997
+            ],
+            [
+              46.600164,
+              24.753102
+            ],
+            [
+              46.600005,
+              24.753414
+            ],
+            [
+              46.599759,
+              24.753309
+            ],
+            [
+              46.599918,
+              24.752997
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 15,
+      "corner": true
+    },
+    {
+      "id": "DEMO-P006",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.600164,
+              24.753102
+            ],
+            [
+              46.600388,
+              24.753198
+            ],
+            [
+              46.600229,
+              24.753509
+            ],
+            [
+              46.600005,
+              24.753414
+            ],
+            [
+              46.600164,
+              24.753102
+            ]
+          ]
+        ]
+      },
+      "landUseAr": null,
+      "building": "uncertain",
+      "existingFloors": null,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P007",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.600388,
+              24.753198
+            ],
+            [
+              46.600612,
+              24.753293
+            ],
+            [
+              46.600453,
+              24.753605
+            ],
+            [
+              46.600229,
+              24.753509
+            ],
+            [
+              46.600388,
+              24.753198
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني – تجاري",
+      "building": "existing",
+      "existingFloors": 3,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P008",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.600989,
+              24.754213
+            ],
+            [
+              46.600788,
+              24.754127
+            ],
+            [
+              46.600947,
+              24.753815
+            ],
+            [
+              46.601148,
+              24.753901
+            ],
+            [
+              46.600989,
+              24.754213
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P009",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601214,
+              24.754308
+            ],
+            [
+              46.600989,
+              24.754213
+            ],
+            [
+              46.601148,
+              24.753901
+            ],
+            [
+              46.601372,
+              24.753997
+            ],
+            [
+              46.601214,
+              24.754308
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P010",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601393,
+              24.754385
+            ],
+            [
+              46.601214,
+              24.754308
+            ],
+            [
+              46.601372,
+              24.753997
+            ],
+            [
+              46.601552,
+              24.754073
+            ],
+            [
+              46.601393,
+              24.754385
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "مساجد",
+      "building": "existing",
+      "existingFloors": 1,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P011",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601617,
+              24.75448
+            ],
+            [
+              46.601393,
+              24.754385
+            ],
+            [
+              46.601552,
+              24.754073
+            ],
+            [
+              46.601776,
+              24.754169
+            ],
+            [
+              46.601617,
+              24.75448
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 1,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P012",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601819,
+              24.754566
+            ],
+            [
+              46.601617,
+              24.75448
+            ],
+            [
+              46.601776,
+              24.754169
+            ],
+            [
+              46.601978,
+              24.754255
+            ],
+            [
+              46.601819,
+              24.754566
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "خدمات تعليمية",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P013",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.602043,
+              24.754662
+            ],
+            [
+              46.601819,
+              24.754566
+            ],
+            [
+              46.601978,
+              24.754255
+            ],
+            [
+              46.602202,
+              24.75435
+            ],
+            [
+              46.602043,
+              24.754662
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 30,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P014",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.602245,
+              24.754748
+            ],
+            [
+              46.602043,
+              24.754662
+            ],
+            [
+              46.602202,
+              24.75435
+            ],
+            [
+              46.602403,
+              24.754436
+            ],
+            [
+              46.602245,
+              24.754748
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "تجاري",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 30,
+      "corner": true
+    },
+    {
+      "id": "DEMO-P015",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601105,
+              24.753504
+            ],
+            [
+              46.60133,
+              24.753599
+            ],
+            [
+              46.601171,
+              24.753911
+            ],
+            [
+              46.600947,
+              24.753815
+            ],
+            [
+              46.601105,
+              24.753504
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P016",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.60133,
+              24.753599
+            ],
+            [
+              46.601509,
+              24.753676
+            ],
+            [
+              46.60135,
+              24.753987
+            ],
+            [
+              46.601171,
+              24.753911
+            ],
+            [
+              46.60133,
+              24.753599
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "صحي",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P017",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601509,
+              24.753676
+            ],
+            [
+              46.601755,
+              24.753781
+            ],
+            [
+              46.601597,
+              24.754092
+            ],
+            [
+              46.60135,
+              24.753987
+            ],
+            [
+              46.601509,
+              24.753676
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "uncertain",
+      "existingFloors": null,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P018",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601755,
+              24.753781
+            ],
+            [
+              46.601957,
+              24.753867
+            ],
+            [
+              46.601798,
+              24.754178
+            ],
+            [
+              46.601597,
+              24.754092
+            ],
+            [
+              46.601755,
+              24.753781
+            ]
+          ]
+        ]
+      },
+      "landUseAr": null,
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P019",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.601957,
+              24.753867
+            ],
+            [
+              46.602181,
+              24.753962
+            ],
+            [
+              46.602022,
+              24.754274
+            ],
+            [
+              46.601798,
+              24.754178
+            ],
+            [
+              46.601957,
+              24.753867
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "existing",
+      "existingFloors": 3,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P020",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.602181,
+              24.753962
+            ],
+            [
+              46.602361,
+              24.754039
+            ],
+            [
+              46.602202,
+              24.75435
+            ],
+            [
+              46.602022,
+              24.754274
+            ],
+            [
+              46.602181,
+              24.753962
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "حكومي",
+      "building": "existing",
+      "existingFloors": 2,
+      "streetWidthM": 15,
+      "corner": false
+    },
+    {
+      "id": "DEMO-P021",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.602361,
+              24.754039
+            ],
+            [
+              46.602562,
+              24.754125
+            ],
+            [
+              46.602403,
+              24.754436
+            ],
+            [
+              46.602202,
+              24.75435
+            ],
+            [
+              46.602361,
+              24.754039
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني – تجاري",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 15,
+      "corner": true
+    }
+  ]
 }
