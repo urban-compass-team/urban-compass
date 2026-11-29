@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2 and T5.1). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1 and T5.1 TOD). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -11,6 +11,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T4.1_v1.3_requirements.json` | Sports Boulevard — T4.1: subdivided units, two attached units, residential building, townhouse, courtyard house | 1.3 (cover gives no year; file created Dec 2025) | 92 (61 numeric, 36 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T4.2_v1.3_requirements.json` | Sports Boulevard — T4.2: mixed-use building, subdivided units, residential building, townhouse, live-work building | 1.3 (cover gives no year; file created Dec 2025) | 89 (56 numeric, 30 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.1_v1.3_requirements.json` | Sports Boulevard — T5.1: mixed-use building, live-work building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 27 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T5.1TOD_v1.3_requirements.json` | Sports Boulevard — T5.1 TOD (within 400 m of a metro station): mixed-use tower | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 26 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -97,6 +98,32 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 - Parking: ground-floor parking 15 m back from the main street and **10 m from the side street**; hotels 1 per room; other rates as in T4.2.
 - New compared with T4.2: an arcade type (4 m deep, ≥ 60% of the building width, soffit ≥ 4.6 m) next to canopies (now 5.4 m high); no front garden; balconies may stack vertically on any facade; internal courtyards may also face south or south-east; a 6–10 m pedestrian passage for lots wider than 80 m (each facade part ≥ 30 m); and the fence is optional.
 - See `metadata.knownIssues`. Examples: "0 or 3 m" sides with no rule for choosing; 65% computed on the ground-floor facade in the general case but on the first-floor facade in the special case; and the 15% terrace basis.
+
+## Sports Boulevard T5.1 TOD — notes
+
+- The transit-oriented version of T5.1. It applies only within 400 m of a metro station, and only once the parcel is shown to be T5.1. Ids use the prefix `SBT51TOD-`, and `index.json` lists it under the code `T5.1-TOD`.
+- Location, development type, heights, upper-floor setbacks, tower size, the special case and parking rates (pp. 6–10) were read again from the page images. Everything else matches T5.1 line by line and was carried over (`derivedFrom` = T5.1). Architectural page numbers are the T5.1 ones + 2.
+- One development type: a mixed-use tower with underground parking, 4–8 floors, lot ≥ 30 × 30 m. Coverage, open space, uses and the ground- and first-floor setbacks are the same as T5.1.
+- Upper floors:
+  - Floors 2–5 use the T5.1 second-floor rule: 5.5–7.5 m for 65% of the frontage, sides 3 m, rear 7.5 m.
+  - Floors 6–7: front 5.5–7.5 m, sides **7.5 m**, rear **11.5 m**.
+  - Upper floor plates are at most **30 × 30 m** after setbacks.
+  - In the special case the front becomes 7.5–9.5 m.
+- Parking rates are lower than T5.1:
+
+| Use | T5.1 | T5.1 TOD |
+|---|---|---|
+| Multiple units | 1 per unit | **0.5** per unit |
+| Hotel | 1 per room | **0.5** per room |
+| Offices | 1 per 25 m² | 1 per **43** m² |
+| Medical | 1 per 100 m² | 1 per **300** m² |
+| Restaurants | 8 per 100 m² | 8 per 100 m² (unchanged) |
+| Assembly | 1 per 5 seats | 1 per **7** seats |
+| Supermarket | 5 per 100 m² | 5 per **300** m² |
+| Retail | 3 per 100 m² | 3 per **300** m² |
+| Other uses | 3 per 100 m² | **2** per 100 m² |
+
+- See `metadata.knownIssues`. Examples: the 400 m measuring point is not defined; the 30 × 30 m limit does not say which floors it covers; and the special-case side street for floors 2–5 is given as 7.5 m only.
 
 ## File and record shape
 

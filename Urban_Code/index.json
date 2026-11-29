@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 5,
-    "requirements": 431,
-    "withNumericConstraint": 274,
-    "renderable3d": 168,
+    "files": 6,
+    "requirements": 514,
+    "withNumericConstraint": 324,
+    "renderable3d": 194,
     "evidenceStatus": {
-      "partial": 431
+      "partial": 514
     },
     "humanReviewedFiles": 0
   },
@@ -35,6 +35,9 @@
       ],
       "T5.1": [
         "SportsBoulevard_T5.1_v1.3_requirements.json"
+      ],
+      "T5.1-TOD": [
+        "SportsBoulevard_T5.1TOD_v1.3_requirements.json"
       ]
     }
   },
@@ -53,6 +56,9 @@
     ],
     "T5.1": [
       "SportsBoulevard_T5.1_v1.3_requirements.json"
+    ],
+    "T5.1-TOD": [
+      "SportsBoulevard_T5.1TOD_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -212,6 +218,42 @@
         }
       },
       "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.1TOD_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.1TOD_v1.3_review_checklist.csv",
+      "fileSha256": "efc2cf45c77c62dc49137556ad19a80c89f37dc277bc7f511f6f77a803425cc0",
+      "documentId": "SB-T5.1TOD-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.1 TOD",
+      "code": "T5.1-TOD",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.1 ضمن نطاق تأثير المسار الرياضي في الرياض، في محيط 400 م من محطات المترو (التطوير الموجه نحو النقل TOD)",
+      "applicabilityNote": "نسخة TOD من دليل T5.1 وليست بديلاً عنه: لا تُطبق إلا بعد إثبات أن القطعة مصنفة T5.1 ضمن نطاق المسار الرياضي وتقع في محيط 400 م من محطة مترو، وأن هذا الإصدار هو المعتمد. الحالة الخاصة (ص 8–9) تتوقف على وجود رصيف عام جديد ومواقف تتعدى على القطعة.",
+      "relatedDocument": "SB-T5.1-v1.3",
+      "derivedFrom": "SB-T5.1-v1.3",
+      "sourcePdfSha256": "8156bd0f3240b86a4328f217df5eff90bb88973ff0ff92a94173a4bf0c263a2a",
+      "sourceUrl": null,
+      "idPrefix": "SBT51TOD-",
+      "developmentTypes": [
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 83,
+        "withNumericConstraint": 50,
+        "renderable3d": 26,
+        "evidenceStatus": {
+          "partial": 83
+        }
+      },
+      "knownIssuesCount": 9,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     },
