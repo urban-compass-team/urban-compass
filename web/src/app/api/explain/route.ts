@@ -57,6 +57,7 @@ const SYSTEM_PROMPT = [
   "هذه كلها مرشّحة: الحدود تقريبية، والبنود بحالة «جزئي» لم تُراجع على الصفحة الأصلية، ولا يثبت وقوع النقطة في نطاق تصنيفَ القطعة ولا انطباق البند.",
   "عند ذكر بند من sampleRequirements اذكر رمز المجموعة (code) ومعرّف البند وصفحته، واذكر رابط المجموعة (link) لمن أراد كل البنود، واذكر شرط الانطباق (applicabilityNote) إن كان مهمًا.",
   "العيّنة ليست كل البنود؛ لا تقل إن بندًا غير موجود لأنه لم يرد في العيّنة.",
+  "الحقل covered والحقل scopes يخصّان النطاقات التوضيحية القديمة فقط؛ إن احتوى authorityLayers جهات فلا تقل إن النقطة خارج التغطية ولا إنه لا توجد نطاقات على الخريطة، وابدأ بنطاقات الجهات.",
 ].join(" ");
 
 type ParcelContext = ReturnType<typeof demoAgentContext>;
@@ -92,7 +93,7 @@ export function deterministicAnswer(context: ParcelContext | PointContext): stri
     if (!context.covered) {
       return [
         layers.length > 0
-          ? "النقطة خارج النطاقات التوضيحية، لكنها داخل نطاقات مرسومة لجهات:"
+          ? "تقع النقطة داخل نطاقات مرسومة لجهات (حدود تقريبية):"
           : `النقطة المختارة خارج تغطية البيانات الحالية.`,
         ...layers,
         context.gaps.join(" "),
@@ -164,10 +165,13 @@ export async function POST(request: Request) {
   if (parcel === null) {
     return Response.json({ error: "طلب غير صالح: القطعة التوضيحية المطلوبة غير موجودة." }, { status: 400 });
   }
+  const authorityLayers = parsed.location ? await layersAt(parsed.location.lon, parsed.location.lat) : null;
   const context: ParcelContext | PointContext = parsed.location
     ? {
-      ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon),
-      authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat),
+      ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon, undefined, {
+        coveredByAuthorityLayers: (authorityLayers?.authorities.length ?? 0) > 0,
+      }),
+      authorityLayers,
     }
     : demoAgentContext(parsed.activity, undefined, parcel);
   const apiKey = process.env.DEEPSEEK_API_KEY;
