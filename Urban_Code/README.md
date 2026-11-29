@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1, T5.1 TOD, T5.2, T5.3 and T5.3 TOD). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1, T5.1 TOD, T5.2, T5.3, T5.3 TOD and T6). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -15,6 +15,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T5.2_v1.3_requirements.json` | Sports Boulevard — T5.2: live-work building, residential building, mixed-use building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 82 (49 numeric, 26 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.3_v1.3_requirements.json` | Sports Boulevard — T5.3: mixed-use building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 79 (47 numeric, 24 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.3TOD_v1.3_requirements.json` | Sports Boulevard — T5.3 TOD (within 400 m of a metro station): mixed-use tower | 1.3 (cover gives no year; file created Dec 2025) | 80 (48 numeric, 24 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T6_v1.3_requirements.json` | Sports Boulevard — T6: mixed-use building, mixed-use tower | 1.3 (cover gives no year; file created Dec 2025) | 80 (48 numeric, 25 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -172,6 +173,23 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 - One type: a mixed-use tower with underground parking, 4–8 floors, lot ≥ 30 × 30 m.
 - Setbacks: ground floor as T5.3; first and second floors "0 or 4 m" in front; floors 3–5 at 5.5–7.5 m for 65% of the frontage (computed on the second-floor facade); floors 6–7 at 5.5–7.5 m in front.
 - Uses are the same as T5.3 except that the sports club is permitted on all floors and open spaces are conditional on the ground floor.
+
+## Sports Boulevard T6 — notes
+
+- Ids use the prefix `SBT6-`. Development types, heights, uses, setbacks, tower limits, the main facade type, the building front and signage (pp. 6–8, 11, 16) were read again from the page images. Parking and every other page match T5.3 TOD line by line and were carried over (`derivedFrom` = T5.3 TOD). There is no metro-distance condition, but parking uses the lower TOD rates.
+- Two types, lot ≥ 40 × 40 m: mixed-use building (5 floors, parking on the ground floor or underground) and mixed-use tower (up to **12** floors, underground parking). The minimum height is 5 floors.
+- Setbacks:
+
+| Floor | Main street | Sides | Rear | Side street |
+|---|---|---|---|---|
+| Ground and first | 4 m | 0 or 3 m | 4 m | 4 m |
+| Second | **0 m** (over the two-storey arcade) | ≥ 3 m | 4 m | 0 m |
+| Third to seventh | 5.5–7.5 m for 65% (second-floor facade) | ≥ 3 m | ≥ 7.5 m | 5.5–7.5 m for 65% |
+| Eighth and above (tower) | 5.5–7.5 m | 7.5 m | 11.5 m | 5.5–7.5 m |
+
+- The tower above the seventh floor is at most 30 × 30 m.
+- Main facade: a single type, a two-storey arcade 4 m deep and ≥ 60% of the building width, with the soffit ≥ 8.6 m. There are no canopies. Signage adds a second sign behind the glass, ≥ 0.3 m high.
+- See `metadata.knownIssues`. Examples: the minimum height (5 floors) equals the mixed-use building's maximum; and the 0 m second floor sits over 4 m ground and first floors.
 
 ## File and record shape
 

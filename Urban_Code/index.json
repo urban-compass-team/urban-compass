@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 9,
-    "requirements": 755,
-    "withNumericConstraint": 468,
-    "renderable3d": 268,
+    "files": 10,
+    "requirements": 835,
+    "withNumericConstraint": 516,
+    "renderable3d": 293,
     "evidenceStatus": {
-      "partial": 755
+      "partial": 835
     },
     "humanReviewedFiles": 0
   },
@@ -47,6 +47,9 @@
       ],
       "T5.3-TOD": [
         "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
+      ],
+      "T6": [
+        "SportsBoulevard_T6_v1.3_requirements.json"
       ]
     }
   },
@@ -77,6 +80,9 @@
     ],
     "T5.3-TOD": [
       "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
+    ],
+    "T6": [
+      "SportsBoulevard_T6_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -422,6 +428,43 @@
         }
       },
       "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T6_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T6_v1.3_review_checklist.csv",
+      "fileSha256": "ebe09225045dc3c17e2e3d2179b5d2f31cc3aaeb12e6fc9198bd724e95c302a3",
+      "documentId": "SB-T6-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T6",
+      "code": "T6",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 38,
+      "geographicScope": "مقطع T6 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T6 وأن هذا الإصدار هو المعتمد. لا يشترط الدليل القرب من محطة مترو، لكنه يستخدم معدلات المواقف المخفضة نفسها في أدلة TOD.",
+      "relatedDocument": "SB-T5.3TOD-v1.3",
+      "derivedFrom": "SB-T5.3TOD-v1.3",
+      "sourcePdfSha256": "1ced0bfc75bd1898af7c62f69951f3014d0889225778df6813dfd202a844cff8",
+      "sourceUrl": null,
+      "idPrefix": "SBT6-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 80,
+        "withNumericConstraint": 48,
+        "renderable3d": 25,
+        "evidenceStatus": {
+          "partial": 80
+        }
+      },
+      "knownIssuesCount": 9,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     }
