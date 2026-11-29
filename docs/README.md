@@ -15,6 +15,8 @@ Source-of-truth priority for **project requirements** is defined in the reposito
 
 ## Current team decisions
 
+- [Final Demo Scenarios](preparing-for-final-stage/FINAL_DEMO_SCENARIOS.md) and [Final Demo Acceptance](preparing-for-final-stage/FINAL_DEMO_ACCEPTANCE.md) define the two canonical final-round journeys and their integration gate.
+
 - [**Preparing for the Next Stage — Readiness Plan (24 Nov 2026)**](preparing-for-final-stage/NEXT_STAGE_READINESS.md): integration checkpoints, five-track handoffs, judge-ready demo and submission checklist.
 - [**Private Team Feedback Process**](preparing-for-final-stage/team-feedback/README.md): private WhatsApp collection, facilitator guidance, and blank non-attributed summary/priority templates. No individual responses are stored in GitHub.
 - [**Spatial Identity & Regulation Discovery — 21 Nov 2026**](decisions/2026-11-21-spatial-identity-regulation-discovery.md): the shared architectural direction, layered regulation discovery, activity filtering, evidence boundaries, optional Knowledge Graph, and next work by track.

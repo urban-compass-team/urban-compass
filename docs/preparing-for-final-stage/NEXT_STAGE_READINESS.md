@@ -6,6 +6,8 @@
 **Status:** Preparation plan — **not** a certification that the demo is ready or that official regulatory coverage is implemented
 **Repository:** [KhaledWaleedAlkamel/urban-compass](https://github.com/KhaledWaleedAlkamel/urban-compass) (currently private)
 
+> **Canonical final-round target (29 November 2026).** Use the [two final demo scenarios](FINAL_DEMO_SCENARIOS.md) and [final demo acceptance](FINAL_DEMO_ACCEPTANCE.md). The earlier synthetic-first checklist and repository snapshot below are historical planning records.
+
 ## 1. Our objective
 
 Move from parallel feature work and architectural discussion to a **single, reliable, demonstrable and easily judged project**.
