@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "Urban Code — structured requirements (Urban_Code)",
+  "language": "ar",
+  "generatedBy": "Urban_Code/build_index.py (built from each file's metadata block)",
+  "howToUse": [
+    "اختر الملف حسب الكود الذي تقع فيه القطعة (variant) ثم المقطع (code) — هذا الفهرس لا يثبت موقع أي قطعة ولا تصنيفها.",
+    "رمز المقطع وحده لا يكفي: T3.1 في كود المسار الرياضي غير T3.1 في كود وادي حنيفة (المجلد Json_Wadi_Hanifa).",
+    "عند وجود أكثر من إصدار للمقطع نفسه لا تُرجّح بالأحدث تلقائياً؛ يُعرض التعارض للمراجعة (CLAUDE.md §2).",
+    "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
+  ],
+  "totals": {
+    "files": 3,
+    "requirements": 259,
+    "withNumericConstraint": 168,
+    "renderable3d": 111,
+    "evidenceStatus": {
+      "partial": 259
+    },
+    "humanReviewedFiles": 0
+  },
+  "byVariant": {
+    "Sports Boulevard": {
+      "T3.1": [
+        "SportsBoulevard_T3.1_v1.3_requirements.json"
+      ],
+      "T3.2": [
+        "SportsBoulevard_T3.2_v1.2_requirements.json"
+      ],
+      "T4.1": [
+        "SportsBoulevard_T4.1_v1.3_requirements.json"
+      ]
+    }
+  },
+  "byCode": {
+    "T3.1": [
+      "SportsBoulevard_T3.1_v1.3_requirements.json"
+    ],
+    "T3.2": [
+      "SportsBoulevard_T3.2_v1.2_requirements.json"
+    ],
+    "T4.1": [
+      "SportsBoulevard_T4.1_v1.3_requirements.json"
+    ]
+  },
+  "files": [
+    {
+      "fileName": "SportsBoulevard_T3.1_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T3.1_v1.3_review_checklist.csv",
+      "fileSha256": "252db0bee4913abea5478ced6a97769518b1c4485e42e390bd48d3f92c7099a2",
+      "documentId": "SB-T3.1-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.1",
+      "code": "T3.1",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 34,
+      "geographicScope": "مقطع T3.1 ضمن نطاق تأثير المسار الرياضي في الرياض (الرسم في ص 3 يبين مقاطع T3 وT4 وT5 على جانبي المسار)",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T3.1. لا يُطبق على قطعة إلا بعد إثبات أنها ضمن نطاق المسار الرياضي ومصنفة T3.1، وأن هذا الإصدار هو المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "f7979b909e4473af00456706e904db54beeaa81463e0f7ed42b5e798765e63dd",
+      "sourceUrl": null,
+      "idPrefix": "SBT31-",
+      "developmentTypes": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house",
+        "rest_house"
+      ],
+      "stats": {
+        "requirements": 81,
+        "withNumericConstraint": 51,
+        "renderable3d": 35,
+        "evidenceStatus": {
+          "partial": 81
+        }
+      },
+      "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T3.2_v1.2_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T3.2_v1.2_review_checklist.csv",
+      "fileSha256": "fa64100499c5cfd5373c252d20598b767582a95a72f45bf14402110dca073b2b",
+      "documentId": "SB-T3.2-v1.2",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.2",
+      "code": "T3.2",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.2",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 36,
+      "geographicScope": "مقطع T3.2 ضمن نطاق تأثير المسار الرياضي في الرياض",
+      "applicabilityNote": "لا يُطبق على قطعة إلا بعد إثبات أنها ضمن نطاق المسار الرياضي ومصنفة T3.2، وأن هذا الإصدار هو المعتمد. ارتدادات الجوانب تعتمد على اتجاه الواجهة (شمال/شرق أو جنوب/غرب)، فيلزم معرفة اتجاه حدود القطعة.",
+      "relatedDocument": "SB-T3.1-v1.3",
+      "derivedFrom": "SB-T3.1-v1.3",
+      "sourcePdfSha256": "4f5ea49da7291ff728e106454bc6f325ebcc64429bed14e98906cb710012b895",
+      "sourceUrl": null,
+      "idPrefix": "SBT32-",
+      "developmentTypes": [
+        "courtyard_house",
+        "attached_units",
+        "large_house",
+        "rest_house"
+      ],
+      "stats": {
+        "requirements": 86,
+        "withNumericConstraint": 56,
+        "renderable3d": 40,
+        "evidenceStatus": {
+          "partial": 86
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T4.1_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T4.1_v1.3_review_checklist.csv",
+      "fileSha256": "c30b740ba8da14db8a9431dbbfc3e03f63f1db9a9d17b9af00bc014875bbe584",
+      "documentId": "SB-T4.1-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T4.1",
+      "code": "T4.1",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 36,
+      "geographicScope": "مقطع T4.1 ضمن نطاق تأثير المسار الرياضي في الرياض",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T4.1. لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T4.1 وأن هذا الإصدار هو المعتمد. ارتدادات الجوانب تعتمد على اتجاه الواجهة.",
+      "relatedDocument": "SB-T3.1-v1.3",
+      "derivedFrom": "SB-T3.1-v1.3",
+      "sourcePdfSha256": "a3b8f4b553d1441c7ab71dea3f7d8a953d3cb5078d20dc1af295b96342562284",
+      "sourceUrl": null,
+      "idPrefix": "SBT41-",
+      "developmentTypes": [
+        "subdivided_units",
+        "attached_units",
+        "residential_building",
+        "townhouse",
+        "courtyard_house"
+      ],
+      "stats": {
+        "requirements": 92,
+        "withNumericConstraint": 61,
+        "renderable3d": 36,
+        "evidenceStatus": {
+          "partial": 92
+        }
+      },
+      "knownIssuesCount": 11,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    }
+  ],
+  "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملفات PDF الأصلية لا تُعاد نشرها."
+}
