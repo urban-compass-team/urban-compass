@@ -175,3 +175,30 @@ navigation point and no published perimeter in this dataset.
 See [Track 2 evidence and demo](../docs/evidence/applicability-matrix.md).
 
 Select **تحليل الاشتراطات** below the evidence card to run the Urban Compliance Agent. The answer links published T3.1 edition 3.0 (2024) reference clauses and marks applicability as uncertain. The server accepts only the documented parcel and the question; governance has no public route.
+
+## Project proposal check (`/irqah`)
+
+Below the parcel card, **فحص مشروع على هذه القطعة** lets the applicant pick an activity from a
+dropdown (فيلا، عمارة سكنية، هنجر). The inputs change with the activity, each input is compared with
+a requirement record as it is typed, and two indicators are shown: the **match ratio**
+(satisfied ÷ rules actually checked, always with counts) and **check completeness**.
+
+- `src/data/proposal/registry.ts`: activities, fields and rule bindings, all as data. Adding an
+  activity or a rule is a new entry there; the form and the evaluator have no activity branches.
+- `src/data/proposal/rule-records.json`: verbatim copies of 21 records from `Json_Wadi_Hanifa/`
+  (T3.1 edition 4.0 for the villa, T4.1 edition 3.0 for the apartment building).
+  `ruleRecords.parity.test.ts` fails if a copy drifts from its source file.
+- `src/lib/proposal/evaluate.ts`: the deterministic check (no model). Statuses follow D1 §7.
+
+Limits and assumptions:
+
+- Land use is not an input; it comes from the parcel card. Typed values are the applicant's
+  declaration, not verified evidence.
+- All records are `partial` (machine-extracted, not human-reviewed) and the controlling edition
+  for parcel 193 is unresolved. The agent below the form still cites edition 3.0. The result is
+  advisory and says so; an empty list of remarks is not a pass.
+- هنجر has no residential guide record, so it shows "no basis, refer to the reviewer" and no
+  ratio. An apartment building is not a T3.1 development type, so parcel 193 does not offer that
+  check. Demo parcel `0001/002` carries an **assumed** T4.1 system (labelled DEMO) to try it.
+- `T31-SB-SIDE1` is never auto-evaluated: the source records inconsistent wording on p. 9.
+- Not built yet: sending the request to a reviewer, saved design revisions, and 3D from these inputs.

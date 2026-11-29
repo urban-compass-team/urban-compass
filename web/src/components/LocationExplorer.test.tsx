@@ -44,6 +44,35 @@ describe("LocationExplorer", () => {
     expect(screen.getByText("الواجهة الرئيسية وعرض الشارع")).toBeTruthy();
   });
 
+  it("offers the project check on parcel 193 with its recorded area and land use", async () => {
+    const user = userEvent.setup();
+    render(<LocationExplorer />);
+    await user.type(screen.getByLabelText("رقم المخطط"), "3164");
+    await user.type(screen.getByLabelText("رقم القطعة"), "193");
+    await user.click(screen.getByRole("button", { name: "بحث" }));
+    expect(screen.getByText(/نوع الاستخدام: سكني/)).toBeTruthy();
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    expect((screen.getByLabelText(/مساحة الأرض/) as HTMLInputElement).value).toBe("1050.01");
+    expect(screen.getByTestId("finding-T31-COV-SMALL")).toBeTruthy();
+    // The compliance agent stays available below the check.
+    expect(screen.getByRole("button", { name: "تحليل الاشتراطات" })).toBeTruthy();
+  });
+
+  it("labels the assumed building system on the demo parcel and keeps the other demo parcel without rules", async () => {
+    const user = userEvent.setup();
+    render(<LocationExplorer />);
+    await user.type(screen.getByLabelText("رقم المخطط"), "0001");
+    await user.type(screen.getByLabelText("رقم القطعة"), "002");
+    await user.click(screen.getByRole("button", { name: "بحث" }));
+    expect(screen.getByText(/افتراض توضيحي \(DEMO\)/)).toBeTruthy();
+    expect(screen.getByText("نوع الاستخدام: غير متاح لهذه القطعة")).toBeTruthy();
+    await user.clear(screen.getByLabelText("رقم القطعة"));
+    await user.type(screen.getByLabelText("رقم القطعة"), "001");
+    await user.click(screen.getByRole("button", { name: "بحث" }));
+    expect(screen.getByText("الاشتراطات المنطبقة على هذه القطعة غير متوفرة بعد.")).toBeTruthy();
+    expect(screen.queryByLabelText("النشاط")).toBeNull();
+  });
+
   it("starts with no selected location", () => {
     render(<LocationExplorer />);
 
