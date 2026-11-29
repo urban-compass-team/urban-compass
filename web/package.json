@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.ts"
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/db-migrate.ts",
+    "requirements:build": "node scripts/build-requirements-catalog.mts"
   },
   "dependencies": {
     "jsts": "2.12.1",
