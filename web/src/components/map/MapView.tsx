@@ -17,8 +17,13 @@ import { createVillaLayer, VILLA_LAYER_ID } from "./villaModelLayer";
 /** Synthetic layers for the public demo. Everything here is labelled DEMO upstream. */
 export type DemoOverlay = {
   scopes: { id: string; color: string; geometry: Polygon }[];
+  /** The primary parcel (anchor of the villa model). */
   parcel: { id: string; geometry: Polygon };
   parcelSelected: boolean;
+  /** Every parcel to draw (default: the primary one only). */
+  parcels?: { id: string; geometry: Polygon }[];
+  /** Which parcel is highlighted (default: the primary one when `parcelSelected`). */
+  selectedParcelId?: string | null;
   /** Illustrative buildable volume; null hides the 3D layer. */
   envelope: { geometry: Polygon; heightM: number } | null;
   /** Track 5's DEMO villa model, rendered inside the envelope. */
@@ -223,7 +228,12 @@ export default function MapView({
         polygonFeature(geometry, { id, color }),
       ),
     };
-    const parcelData = polygonFeature(overlay.parcel.geometry, { id: overlay.parcel.id });
+    const parcelData = {
+      type: "FeatureCollection",
+      features: (overlay.parcels ?? [overlay.parcel]).map(({ id, geometry }) => polygonFeature(geometry, { id })),
+    };
+    const selectedId = overlay.selectedParcelId ?? (overlay.parcelSelected ? overlay.parcel.id : null);
+    const whenSelected = (selected: number, other: number) => ["case", ["==", ["get", "id"], selectedId ?? ""], selected, other];
     const envelopeData = overlay.envelope
       ? polygonFeature(overlay.envelope.geometry, { heightM: overlay.envelope.heightM })
       : emptyCollection;
@@ -271,8 +281,8 @@ export default function MapView({
       (map.getSource("demo-parcel") as GeoJSONSource).setData(parcelData as never);
       (map.getSource("demo-envelope") as GeoJSONSource).setData(envelopeData as never);
     }
-    map.setPaintProperty("demo-parcel-fill", "fill-opacity", overlay.parcelSelected ? 0.45 : 0.3);
-    map.setPaintProperty("demo-parcel-outline", "line-width", overlay.parcelSelected ? 4 : 2.5);
+    map.setPaintProperty("demo-parcel-fill", "fill-opacity", whenSelected(0.45, 0.3) as never);
+    map.setPaintProperty("demo-parcel-outline", "line-width", whenSelected(4, 2.5) as never);
 
     // Track 5 villa: added once; its render loop reads the visibility ref, and
     // the envelope goes translucent so the model shows inside the legal volume.

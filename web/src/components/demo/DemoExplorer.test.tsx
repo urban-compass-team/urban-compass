@@ -13,6 +13,8 @@ const captured = vi.hoisted(() => ({
   view: undefined as MapViewProps["view"],
   authorityRegions: undefined as MapViewProps["authorityRegions"],
   card: undefined as MapViewProps["card"],
+  /** Where "simulate-click-at" clicks; set by a test before clicking. */
+  clickAt: [0, 0] as [number, number],
 }));
 
 // Authority layers are loaded by their own hook (tested in useAuthorityRegions.test.ts);
@@ -29,6 +31,12 @@ vi.mock("../map/LazyMapView", () => ({
     return (
       <div>
         <div data-testid="map-card">{card?.content}</div>
+        <button
+          type="button"
+          onClick={() => onSelect({ longitude: captured.clickAt[0], latitude: captured.clickAt[1], verification: "unverified" })}
+        >
+          simulate-click-at
+        </button>
         <button
           type="button"
           onClick={() => onSelect({ latitude: 24.635, longitude: 46.61505, verification: "unverified" })}
@@ -203,7 +211,8 @@ describe("DemoExplorer", () => {
 
   it("offers no 3D view at all when the model has no envelope to draw", async () => {
     const user = userEvent.setup();
-    render(<DemoExplorer model={{ ...model, envelope: null }} />);
+    const flat = { ...model, envelope: null, parcels: model.parcels.map((parcel) => ({ ...parcel, envelope: null })) };
+    render(<DemoExplorer model={{ ...flat, parcel: flat.parcels[0] }} />);
     await user.click(screen.getByText("simulate-click-inside-parcel"));
 
     expect(screen.getByText("DEMO-P001")).toBeTruthy();
@@ -338,6 +347,67 @@ describe("DemoExplorer parcel card on the map", () => {
     expect(captured.card).not.toBeNull();
     await user.click(screen.getByText("simulate-click-desert"));
     expect(captured.card).toBeNull();
+  });
+});
+
+describe("DemoExplorer with the twenty neighbour parcels (production data)", () => {
+  const production = demoViewModel();
+  const centreOf = (ring: readonly (readonly number[])[]): [number, number] => {
+    const points = ring.slice(0, -1);
+    return [points.reduce((sum, [lon]) => sum + lon, 0) / points.length, points.reduce((sum, [, lat]) => sum + lat, 0) / points.length];
+  };
+
+  it("draws all 21 parcels and opens the card of whichever one is clicked", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={production} />);
+    expect(captured.overlay?.parcels).toHaveLength(21);
+    expect(captured.overlay?.selectedParcelId).toBeNull();
+
+    // DEMO-P005: residential, existing building of two floors.
+    captured.clickAt = centreOf(production.parcels[4].ring);
+    await user.click(screen.getByText("simulate-click-at"));
+    let card = within(screen.getByTestId("map-card"));
+    expect(card.getByText("DEMO-P005")).toBeTruthy();
+    expect(card.getByText("سكني")).toBeTruthy();
+    expect(card.getByText("مبنى قائم (دوران)")).toBeTruthy();
+    expect(card.getByText(/قيم مخترعة للعرض/)).toBeTruthy();
+    expect(card.getAllByTestId("status-demo").length).toBe(2);
+    expect(captured.overlay?.selectedParcelId).toBe("DEMO-P005");
+    expect(captured.card?.lngLat).toEqual(captured.clickAt);
+
+    // DEMO-P006: no land use given, so it stays unknown; building status uncertain.
+    captured.clickAt = centreOf(production.parcels[5].ring);
+    await user.click(screen.getByText("simulate-click-at"));
+    card = within(screen.getByTestId("map-card"));
+    expect(card.getByText("DEMO-P006")).toBeTruthy();
+    expect(card.getByTestId("status-unknown")).toBeTruthy();
+    expect(card.getByText("غير مؤكدة")).toBeTruthy();
+    expect(captured.overlay?.selectedParcelId).toBe("DEMO-P006");
+
+    // The primary parcel keeps its original card: no invented facts.
+    captured.clickAt = centreOf(production.parcel.ring);
+    await user.click(screen.getByText("simulate-click-at"));
+    card = within(screen.getByTestId("map-card"));
+    expect(card.getByText("DEMO-P001")).toBeTruthy();
+    expect(card.queryByText("حالة البناء")).toBeNull();
+  });
+
+  it("tells the explanation agent which neighbour the question is about", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ answer: "شرح", source: "deterministic" }), { status: 200 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    render(<DemoExplorer model={production} />);
+    captured.clickAt = centreOf(production.parcels[9].ring);
+    await user.click(screen.getByText("simulate-click-at"));
+    await user.type(screen.getByRole("textbox", { name: "اسأل مساعد الشرح" }), "ما هذه القطعة؟");
+    await user.click(screen.getByRole("button", { name: "اشرح النتائج" }));
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      activity: "residential",
+      question: "ما هذه القطعة؟",
+      parcelId: "DEMO-P010",
+    });
   });
 });
 

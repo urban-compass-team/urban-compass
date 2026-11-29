@@ -34,22 +34,29 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [parcelCardAt, setParcelCardAt] = useState<[number, number] | null>(null);
   const requirements = useRequirementsAt(clicked, (authorityRegions.data?.features.length ?? 0) > 0);
 
+  const selectedParcel =
+    selection?.kind === "parcel" ? model.parcels.find(({ id }) => id === selection.parcelId) ?? model.parcel : null;
+
   const overlay: DemoOverlay = useMemo(
     () => ({
       scopes: model.scopes.map(({ id, color, geometry }) => ({ id, color, geometry })),
       parcel: { id: model.parcel.id, geometry: model.parcel.geometry },
-      parcelSelected: selection?.kind === "parcel",
-      envelope: show3D ? model.envelope : null,
-      villaVisible: show3D && showVilla,
+      parcels: model.parcels.map(({ id, geometry }) => ({ id, geometry })),
+      parcelSelected: selectedParcel !== null,
+      selectedParcelId: selectedParcel?.id ?? null,
+      envelope: show3D ? (selectedParcel ?? model.parcel).envelope : null,
+      // The villa model is anchored on the primary parcel only.
+      villaVisible: show3D && showVilla && (selectedParcel ?? model.parcel).id === model.parcel.id,
     }),
-    [model, selection, show3D, showVilla],
+    [model, selectedParcel, show3D, showVilla],
   );
 
   const handleSelect = (next: SelectedLocation) => {
     setLocation(next);
     setClicked({ lon: next.longitude, lat: next.latitude });
-    if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
-      setSelection({ kind: "parcel" });
+    const hit = model.parcels.find(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude));
+    if (hit) {
+      setSelection({ kind: "parcel", parcelId: hit.id });
       setParcelCardAt([next.longitude, next.latitude]);
       return;
     }
@@ -102,9 +109,9 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           overlay={overlay}
           view={view}
           authorityRegions={authorityRegions.data}
-          card={parcelCardAt && {
+          card={parcelCardAt && selectedParcel && {
             lngLat: parcelCardAt,
-            content: <DemoParcelCard parcel={model.parcel} onClose={() => setParcelCardAt(null)} />,
+            content: <DemoParcelCard parcel={selectedParcel} onClose={() => setParcelCardAt(null)} />,
           }}
         />
         <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />

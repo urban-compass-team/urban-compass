@@ -6,7 +6,15 @@ import { StatusChip } from "./StatusChip";
  * The demo parcel's card. Shown on the map, just below the point the user
  * clicked inside the parcel (see `MapView`'s `card` prop).
  */
-export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["parcel"]; onClose: () => void }) {
+export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["parcels"][number]; onClose: () => void }) {
+  const { facts, landUse } = parcel;
+  const building = !facts
+    ? null
+    : facts.building === "vacant"
+      ? ar.demo.buildingVacant
+      : facts.building === "existing"
+        ? ar.demo.buildingExisting(facts.existingFloors)
+        : ar.demo.buildingUncertain;
   return (
     <section
       dir="rtl"
@@ -46,14 +54,38 @@ export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["par
             {parcel.approxAreaM2.toLocaleString("ar-SA")} {ar.demo.areaUnit}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <dt className="text-ink-muted">{ar.demo.landUseLabel}</dt>
-          <dd>
-            <StatusChip status="unknown" />
+        <div className="flex justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.frontageLabel}</dt>
+          <dd className="shrink-0 font-semibold tabular-nums text-ink">
+            {parcel.frontageM.toLocaleString("ar-SA")} {ar.demo.lengthUnit}
           </dd>
         </div>
+        <div className="flex items-center justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.landUseLabel}</dt>
+          <dd className="flex items-center gap-1.5">
+            {landUse.valueAr && <span className="font-semibold text-ink">{landUse.valueAr}</span>}
+            <StatusChip status={landUse.valueAr ? "demo" : "unknown"} />
+          </dd>
+        </div>
+        {facts && (
+          <>
+            <div className="flex justify-between gap-2">
+              <dt className="text-ink-muted">{ar.demo.buildingLabel}</dt>
+              <dd className="font-semibold text-ink">{building}</dd>
+            </div>
+            {facts.streetWidthM !== null && (
+              <div className="flex justify-between gap-2">
+                <dt className="text-ink-muted">{ar.demo.streetWidthLabel}</dt>
+                <dd className="shrink-0 font-semibold tabular-nums text-ink">
+                  {facts.streetWidthM.toLocaleString("ar-SA")} {ar.demo.lengthUnit}
+                  {facts.corner && ` · ${ar.demo.cornerParcel}`}
+                </dd>
+              </div>
+            )}
+          </>
+        )}
       </dl>
-      <p className="text-xs leading-5 text-ink-muted">{ar.demo.parcelCardNote}</p>
+      <p className="text-xs leading-5 text-ink-muted">{facts ? ar.demo.parcelFactsNote : ar.demo.parcelCardNote}</p>
     </section>
   );
 }

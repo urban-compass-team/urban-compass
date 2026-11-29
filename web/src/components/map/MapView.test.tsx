@@ -307,10 +307,28 @@ describe("MapView demo overlay", () => {
     expect(map.layers.map(({ id }) => id)).toHaveLength(6);
     const envelope = map.sources["demo-envelope"].data as { properties: { heightM: number } };
     expect(envelope.properties.heightM).toBe(8);
-    expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toBe(0.45);
-    expect(map.paint["demo-parcel-outline"]["line-width"]).toBe(4);
+    // Emphasis is per parcel id, so only the selected parcel stands out.
+    expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toEqual(["case", ["==", ["get", "id"], "DEMO-P001"], 0.45, 0.3]);
+    expect(map.paint["demo-parcel-outline"]["line-width"]).toEqual(["case", ["==", ["get", "id"], "DEMO-P001"], 4, 2.5]);
     // The envelope goes translucent so the villa shows inside the legal volume.
     expect(map.paint["demo-envelope-extrusion"]["fill-extrusion-opacity"]).toBe(0.18);
+  });
+
+  it("draws every parcel it is given and emphasises only the selected one", () => {
+    const parcels = [overlay.parcel, { id: "DEMO-P002", geometry: square(0.2) }, { id: "DEMO-P003", geometry: square(0.3) }];
+    const { rerender } = render(<MapView selected={null} onSelect={() => {}} overlay={{ ...overlay, parcels }} />);
+    const map = latestMap();
+    act(() => map.emit("load"));
+
+    const data = map.sources["demo-parcel"].data as { features: { properties: { id: string } }[] };
+    expect(data.features.map(({ properties }) => properties.id)).toEqual(["DEMO-P001", "DEMO-P002", "DEMO-P003"]);
+    // Nothing selected: the comparison id is empty, so no parcel matches.
+    expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toEqual(["case", ["==", ["get", "id"], ""], 0.45, 0.3]);
+
+    rerender(
+      <MapView selected={null} onSelect={() => {}} overlay={{ ...overlay, parcels, parcelSelected: true, selectedParcelId: "DEMO-P003" }} />,
+    );
+    expect(map.paint["demo-parcel-fill"]["fill-opacity"]).toEqual(["case", ["==", ["get", "id"], "DEMO-P003"], 0.45, 0.3]);
   });
 
   it("eases the camera when a view command arrives, and only after load", () => {
