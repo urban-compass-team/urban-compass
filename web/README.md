@@ -54,6 +54,7 @@ npm run lint       # ESLint (next/core-web-vitals + TypeScript)
 npm run typecheck  # next typegen (route types) + tsc --noEmit; works on a fresh clone
 npm test           # Vitest + React Testing Library (jsdom)
 npm run build      # production build
+node --test scripts/check-site.mjs   # static presentation site in public/site (no install needed)
 ```
 
 GitHub Actions runs the same four checks on every pull request and on pushes to `main`
@@ -117,6 +118,10 @@ because jsdom has no WebGL.
 - The initial viewport centre is approximate and only positions the map.
 - Depends on the public OpenFreeMap service being reachable; there is no offline fallback.
 - The integrated demo covers one municipal record and a cited T3.1 reference. Authorized parcel geometry, the controlling edition, 3D, and reviewer authentication are pending.
+
+## Presentation site
+
+`public/site/` holds the Arabic presentation page with the interactive Irqah demo (served at `/site/index.html`). It runs with no build and no network. See [its README](public/site/README.md) for the journey, what is real versus illustrative, and the cross-check against D1.
 
 ## Irqah parcel explorer
 
