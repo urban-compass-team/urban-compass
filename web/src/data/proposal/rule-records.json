@@ -1,0 +1,516 @@
+{
+  "note": "Verbatim copies of records from the team's structured requirement files (repo root). Guarded by ruleRecords.parity.test.ts; do not edit by hand. All records are `partial` (not human-reviewed).",
+  "guides": [
+    {
+      "sourceFile": "Json_Wadi_Hanifa/T3.1_requirements.json",
+      "document": {
+        "id": "WH-T3.1-v4.0",
+        "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع السكني (فلل كبيرة)",
+        "code": "T3.1",
+        "issuer": "الهيئة الملكية لمدينة الرياض",
+        "documentVersion": "4.0",
+        "editionYear": 2025,
+        "sourceUrl": null,
+        "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف (تاريخ إنشاء الملف نوفمبر 2025). الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
+        "fileSha256": "55e90ee70191f16581baa4b4bcab127426f6cb573ce8ee3cf6da405d8472c4d0"
+      },
+      "humanReviewed": false,
+      "developmentTypes": [
+        {
+          "id": "villa",
+          "nameAr": "فلة سكنية (وحدة سكنية واحدة)"
+        }
+      ],
+      "stats": {
+        "villa": {
+          "requirements": 96,
+          "withNumericConstraint": 57
+        }
+      },
+      "records": [
+        {
+          "id": "T31-LOT-AREA",
+          "title": "الحد الأدنى لمساحة الأرض",
+          "category": "lot",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 7,
+          "section": "أنماط التطوير المتاحة",
+          "conditionText": "الحد الأدنى لمساحة الأرض 1,000 م².",
+          "constraint": {
+            "kind": "min_lot_area",
+            "comparator": "min",
+            "value": 1000,
+            "unit": "m2"
+          },
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-LOT-FRONT",
+          "title": "الحد الأدنى لعرض القطعة على الشارع الرئيسي",
+          "category": "lot",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 7,
+          "section": "أنماط التطوير المتاحة",
+          "conditionText": "الحد الأدنى لعرض القطعة على الشارع الرئيسي 25 م.",
+          "constraint": {
+            "kind": "min_frontage",
+            "comparator": "min",
+            "value": 25,
+            "unit": "m"
+          },
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-COV-SMALL",
+          "title": "نسبة التغطية — أرض حتى 2,500 م²",
+          "category": "coverage",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "إذا كانت مساحة الأرض 2,500 م² أو أقل: التغطية 60% كحد أقصى شاملة الملاحق الأرضية.",
+          "constraint": {
+            "kind": "coverage",
+            "comparator": "max",
+            "value": 60,
+            "unit": "percent",
+            "appliesWhen": "مساحة الأرض ≤ 2,500 م² — شاملة الملاحق الأرضية"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-COV-LARGE",
+          "title": "نسبة التغطية — أرض أكبر من 2,500 م²",
+          "category": "coverage",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "إذا كانت مساحة الأرض أكبر من 2,500 م²: التغطية 40% كحد أقصى شاملة الملاحق الأرضية.",
+          "constraint": {
+            "kind": "coverage",
+            "comparator": "max",
+            "value": 40,
+            "unit": "percent",
+            "appliesWhen": "مساحة الأرض > 2,500 م² — شاملة الملاحق الأرضية"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-FLOORS",
+          "title": "عدد الأدوار",
+          "category": "height",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "دوران + ملحق علوي بنسبة 50%.",
+          "constraint": {
+            "kind": "max_floors",
+            "comparator": "max",
+            "value": 2,
+            "unit": "floors",
+            "appliesWhen": "إضافة إلى ملحق علوي"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-ANNEX-UPPER",
+          "title": "مساحة الملحق العلوي",
+          "category": "built_area",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "نسبة البناء في الملحق العلوي لا تتجاوز 50% من مساحة الدور الأرضي.",
+          "constraint": {
+            "kind": "upper_annex_share",
+            "comparator": "max",
+            "value": 50,
+            "unit": "percent",
+            "appliesWhen": "من مساحة الدور الأرضي"
+          },
+          "documentNote": "كتيب DGDA لتقديم المخططات (2021) المحفوظ في الريبو يذكر 50% من مساحة السطح؛ هذا الإصدار 4.0 يحددها من مساحة الدور الأرضي.",
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-SB-MAIN-GF",
+          "title": "ارتداد الواجهة الرئيسية — الدور الأرضي",
+          "category": "setback",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "ما لا يقل عن 30% من طول الواجهة الرئيسية يكون ارتدادها بين صفر و2 م، والـ70% الباقية بدون شروط.",
+          "constraint": {
+            "kind": "frontage_share_with_setback_0_to_2m",
+            "comparator": "min",
+            "value": 30,
+            "unit": "percent",
+            "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-SB-REAR-UP",
+          "title": "ارتداد الواجهة الخلفية — الأدوار العلوية",
+          "category": "setback",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "الارتداد 2 م كحد أدنى للأدوار العلوية.",
+          "constraint": {
+            "kind": "setback",
+            "comparator": "min",
+            "value": 2,
+            "unit": "m",
+            "appliesWhen": "الأدوار العلوية — الواجهة الخلفية"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-SB-SIDE1",
+          "title": "الواجهة الجانبية 1 (اليسرى)",
+          "category": "setback",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "بدون شروط ارتداد في الدور الأرضي والأدوار العلوية؛ والبناء فيها على الصامت (دون ارتداد) لكامل الأدوار، باستثناء الحالات الخاصة.",
+          "constraint": {
+            "kind": "setback",
+            "comparator": "eq",
+            "value": 0,
+            "unit": "m",
+            "appliesWhen": "كامل الأدوار — الواجهة الجانبية 1"
+          },
+          "documentNote": "تعارض صياغة داخل ص 9: مربع تعريف الواجهات يقول «يجب» البناء على الصامت، بينما شرح الرسم يقول «يسمح».",
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-SB-SIDE2-UP",
+          "title": "الواجهة الجانبية 2 (اليمنى) — الأدوار العلوية",
+          "category": "setback",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 9,
+          "section": "اشتراطات التطوير وضوابط البناء — الفلل",
+          "conditionText": "الارتداد 2 م كحد أدنى للأدوار العلوية.",
+          "constraint": {
+            "kind": "setback",
+            "comparator": "min",
+            "value": 2,
+            "unit": "m",
+            "appliesWhen": "الأدوار العلوية — الواجهة الجانبية 2"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T31-PARKING",
+          "title": "مواقف السيارات",
+          "category": "parking",
+          "appliesTo": [
+            "villa"
+          ],
+          "page": 23,
+          "section": "أحكام عامة",
+          "conditionText": "يجب توفير موقفين داخل حد الملكية كحد أدنى.",
+          "constraint": {
+            "kind": "parking_spaces",
+            "comparator": "min",
+            "value": 2,
+            "unit": "spaces"
+          },
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        }
+      ]
+    },
+    {
+      "sourceFile": "Json_Wadi_Hanifa/T4.1_requirements.json",
+      "document": {
+        "id": "WH-T4.1-v3.0",
+        "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع الحضري T4.1",
+        "code": "T4.1",
+        "issuer": "الهيئة الملكية لمدينة الرياض",
+        "documentVersion": "3.0",
+        "editionYear": 2024,
+        "sourceUrl": null,
+        "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف T4_1-v2_6_compressed، أُنشئ أكتوبر 2024)؛ الإصدار 3.0 / 2024 كما على الغلاف. الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
+        "fileSha256": "4ab401b2b5925eb9e16201401fae4e92c873d0188be2ad9b75bc042ddf43555c"
+      },
+      "humanReviewed": false,
+      "developmentTypes": [
+        {
+          "id": "apartment_residential",
+          "nameAr": "عمارة سكنية"
+        },
+        {
+          "id": "apartment_mixed",
+          "nameAr": "عمارة مختلطة (تجاري في الدور الأرضي)"
+        },
+        {
+          "id": "townhouse",
+          "nameAr": "فلل متلاصقة (تاون هاوس)"
+        },
+        {
+          "id": "subdivided_units",
+          "nameAr": "وحدات مفروزة"
+        },
+        {
+          "id": "detached_villa",
+          "nameAr": "فلة منفصلة"
+        }
+      ],
+      "stats": {
+        "apartment_residential": {
+          "requirements": 70,
+          "withNumericConstraint": 48
+        }
+      },
+      "records": [
+        {
+          "id": "T41-APT-RES-DEF",
+          "title": "العمائر السكنية",
+          "category": "use",
+          "appliesTo": [
+            "apartment_residential"
+          ],
+          "page": 7,
+          "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+          "conditionText": "تحتوي على 3 وحدات سكنية كحد أدنى، ولا تقل مساحة الوحدة عن 100 م²، مع فراغ مشترك لسكان العمارة.",
+          "constraint": {
+            "kind": "min_units",
+            "comparator": "min",
+            "value": 3,
+            "unit": "units"
+          },
+          "exceptions": [
+            "مساحة الوحدة ≥ 100 م²."
+          ],
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-LOT-A",
+          "title": "مساحة الأرض — العمائر",
+          "category": "lot",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 7,
+          "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+          "conditionText": "مساحة الأرض 400 م² كحد أدنى.",
+          "constraint": {
+            "kind": "min_lot_area",
+            "comparator": "min",
+            "value": 400,
+            "unit": "m2"
+          },
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-LOT-W",
+          "title": "عرض قطعة الأرض — العمائر",
+          "category": "lot",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 7,
+          "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+          "conditionText": "عرض القطعة 20 م كحد أدنى و65 م كحد أقصى، وتُستثنى القطع المدمجة.",
+          "constraint": {
+            "kind": "frontage",
+            "comparator": "range",
+            "value": 20,
+            "valueMax": 65,
+            "unit": "m"
+          },
+          "exceptions": [
+            "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7).",
+            "تُستثنى القطع المدمجة من الحد الأقصى."
+          ],
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-COV-CY",
+          "title": "نسبة التغطية — عمارة بفناء داخلي",
+          "category": "coverage",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "75% كحد أقصى في حال توفير فناء داخلي.",
+          "constraint": {
+            "kind": "coverage",
+            "comparator": "max",
+            "value": 75,
+            "unit": "percent",
+            "appliesWhen": "فناء داخلي"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-COV-HOSH",
+          "title": "نسبة التغطية — عمارة بحوش",
+          "category": "coverage",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "70% كحد أقصى في حال توفير حوش.",
+          "constraint": {
+            "kind": "coverage",
+            "comparator": "max",
+            "value": 70,
+            "unit": "percent",
+            "appliesWhen": "حوش"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-FLOORS",
+          "title": "عدد الأدوار — العمائر",
+          "category": "height",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "الحد الأقصى 3 أدوار + ملاحق علوية بنسبة 10% من مساحة الأرض (خدمات مشتركة لا تُستخدم كوحدة سكنية)، والحد الأدنى دوران (أرضي + أول).",
+          "constraint": {
+            "kind": "floors",
+            "comparator": "range",
+            "value": 2,
+            "valueMax": 3,
+            "unit": "floors",
+            "appliesWhen": "إضافة إلى ملاحق علوية 10% من مساحة الأرض"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-SB-MAIN",
+          "title": "ارتداد الواجهة الرئيسية — العمائر",
+          "category": "setback",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "الدور الأرضي: ما لا يقل عن 60% من الواجهة الرئيسية ارتدادها بين صفر و2 م والـ40% الباقية بدون شروط؛ الأدوار العلوية: بدون شروط.",
+          "constraint": {
+            "kind": "frontage_share_with_setback_0_to_2m",
+            "comparator": "min",
+            "value": 60,
+            "unit": "percent",
+            "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-SB-REAR",
+          "title": "ارتداد الواجهة الخلفية — العمائر",
+          "category": "setback",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "2 م كحد أدنى للدور الأرضي والأدوار العلوية.",
+          "constraint": {
+            "kind": "setback",
+            "comparator": "min",
+            "value": 2,
+            "unit": "m",
+            "appliesWhen": "الواجهة الخلفية — كل الأدوار"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-SB-SIDE",
+          "title": "ارتداد الواجهات الجانبية (المجاورين) — العمائر",
+          "category": "setback",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 11,
+          "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+          "conditionText": "2 م كحد أدنى للدور الأرضي والأدوار العلوية.",
+          "constraint": {
+            "kind": "setback",
+            "comparator": "min",
+            "value": 2,
+            "unit": "m",
+            "appliesWhen": "الواجهات الجانبية — كل الأدوار"
+          },
+          "renderable3d": true,
+          "evidenceStatus": "partial"
+        },
+        {
+          "id": "T41-APT-PARK-COUNT",
+          "title": "عدد المواقف — العمائر",
+          "category": "parking",
+          "appliesTo": [
+            "apartment_residential",
+            "apartment_mixed"
+          ],
+          "page": 26,
+          "section": "الأحكام العامة — العمائر",
+          "conditionText": "موقف واحد لكل شقة مساحتها 130 م² أو أقل، وموقفان لكل شقة أكبر من 130 م².",
+          "constraint": {
+            "kind": "parking_spaces_per_unit",
+            "comparator": "min",
+            "value": 1,
+            "unit": "spaces",
+            "appliesWhen": "شقة ≤ 130 م²"
+          },
+          "exceptions": [
+            "شقة > 130 م²: موقفان."
+          ],
+          "renderable3d": false,
+          "evidenceStatus": "partial"
+        }
+      ]
+    }
+  ]
+}

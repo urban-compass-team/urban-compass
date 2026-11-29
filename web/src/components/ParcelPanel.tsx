@@ -4,6 +4,7 @@ import { normalizeIdentifier, type Parcel, type SiteResolution } from "@/lib/sit
 import evidence from "@/data/fixtures/parcel-001.json";
 import coverageAreas from "@/data/fixtures/coverage-areas.json";
 import { ParcelCompliance } from "./ParcelCompliance";
+import { ProjectProposal } from "./proposal/ProjectProposal";
 
 const statusLabels = {
   demo: "تجريبي",
@@ -79,8 +80,13 @@ export function ParcelPanel({ result, parcel, hasDemo, onSearch, onChoose }: {
             <details><summary className="cursor-pointer font-semibold">ماذا نحتاج لتقييم التصميم؟</summary>
               <ul className="list-inside list-disc">{evidence.missingEvidence.map(gap => <li key={gap}>{gap}</li>)}</ul>
             </details>
+          </div> : !parcel.buildingSystem && <p className="text-sm text-ink-muted">الاشتراطات المنطبقة على هذه القطعة غير متوفرة بعد.</p>}
+          {/* Keyed by parcel so a new selection starts from that parcel's own facts. */}
+          {parcel.buildingSystem && <ProjectProposal key={parcel.id} systemCode={parcel.buildingSystem.code}
+            systemIsDemo={parcel.buildingSystem.status === "demo"} parcelAreaM2={parcel.areaM2} landUseAr={parcel.landUse} />}
+          {parcel.id === evidence.id && <div className="text-sm">
             <ParcelCompliance planNumber={evidence.planNumber} parcelNumber={evidence.parcelNumber} />
-          </div> : <p className="text-sm text-ink-muted">الاشتراطات المنطبقة على هذه القطعة غير متوفرة بعد.</p>}
+          </div>}
         </article>}
       </div>
     </section>

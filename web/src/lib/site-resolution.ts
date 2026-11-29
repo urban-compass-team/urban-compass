@@ -10,6 +10,8 @@ export type Parcel = {
   landUse: string | null;
   status: "demo" | "verified" | "partial" | "unknown" | "conflicting";
   source: { label: string; url?: string };
+  /** Building-system code on the parcel card, with how well it is supported. `demo`: an assumption for illustration. */
+  buildingSystem?: { code: string; status: "demo" | "verified" | "partial" | "unknown" | "conflicting" };
 };
 
 export type SiteQuery =
