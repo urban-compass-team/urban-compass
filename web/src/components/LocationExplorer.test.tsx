@@ -52,7 +52,7 @@ describe("LocationExplorer", () => {
     await user.click(screen.getByRole("button", { name: "بحث" }));
     expect(screen.getByText(/نوع الاستخدام: سكني/)).toBeTruthy();
     await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
-    expect((screen.getByLabelText(/مساحة الأرض/) as HTMLInputElement).value).toBe("1050.01");
+    expect(screen.getByTestId("parcel-fact-landAreaM2").textContent).toBe("1050.01 م²");
     expect(screen.getByTestId("finding-T31-COV-SMALL")).toBeTruthy();
     // The compliance agent stays available below the check.
     expect(screen.getByRole("button", { name: "تحليل الاشتراطات" })).toBeTruthy();

@@ -7,6 +7,7 @@ const irqah193 = { systemCode: "T3.1", parcelAreaM2: 1050.005053, landUseAr: "س
 const activity = () => screen.getByLabelText("النشاط") as HTMLSelectElement;
 const ratio = () => screen.getByTestId("match-ratio").textContent;
 const finding = (recordId: string) => within(screen.getByTestId(`finding-${recordId}`));
+const parcelFacts = () => screen.getByRole("region", { name: "بيانات القطعة" });
 
 describe("ProjectProposal", () => {
   it("offers the three activities and shows no inputs until one is chosen", () => {
@@ -18,42 +19,83 @@ describe("ProjectProposal", () => {
     expect(screen.queryByTestId("match-ratio")).toBeNull();
   });
 
-  it("prefills the land area from the parcel card and labels where it came from", async () => {
+  it("shows the parcel's facts read-only from its card, apart from the project inputs", async () => {
+    const user = userEvent.setup();
+    render(<ProjectProposal {...irqah193} parcelFrontageM={27.4} />);
+    await user.selectOptions(activity(), "villa");
+    const facts = within(parcelFacts());
+    expect(facts.getByTestId("parcel-fact-landAreaM2").textContent).toBe("1050.01 م²");
+    expect(facts.getByTestId("parcel-fact-frontageM").textContent).toBe("27.4 م");
+    expect(facts.getAllByText(/من بطاقة القطعة/)).toHaveLength(2);
+    expect(facts.getByText(/الحد الأدنى 1000 م² · ص 7/)).toBeTruthy();
+    expect(facts.getByText(/الحد الأدنى 25 م · ص 7/)).toBeTruthy();
+    // Nothing to type for them, and they are not among the project inputs.
+    expect(screen.queryByLabelText(/مساحة الأرض/)).toBeNull();
+    expect(screen.queryByLabelText(/عرض القطعة/)).toBeNull();
+    expect(screen.getByTestId("parcel-verdict").textContent).toContain("القطعة تستوفي");
+    expect(facts.getByTestId("finding-T31-LOT-AREA")).toBeTruthy();
+    const inputs = within(screen.getByRole("group", { name: "مدخلات المشروع" }));
+    expect(inputs.getByLabelText(/نسبة البناء/)).toBeTruthy();
+    expect(inputs.queryByTestId("parcel-fact-landAreaM2")).toBeNull();
+  });
+
+  it("asks for a parcel fact its card does not hold, inside the parcel block, as the applicant's statement", async () => {
     const user = userEvent.setup();
     render(<ProjectProposal {...irqah193} />);
     await user.selectOptions(activity(), "villa");
-    const area = screen.getByLabelText(/مساحة الأرض/) as HTMLInputElement;
-    expect(area.value).toBe("1050.01");
-    expect(screen.getByText("من بطاقة القطعة")).toBeTruthy();
-    await user.clear(area);
-    await user.type(area, "1200");
-    expect(screen.getByText(/تختلف عن بطاقة القطعة \(1050.01 م²\)/)).toBeTruthy();
+    const facts = within(parcelFacts());
+    expect(facts.getByTestId("parcel-fact-landAreaM2").textContent).toBe("1050.01 م²");
+    const frontage = facts.getByLabelText(/عرض القطعة على الشارع الرئيسي/);
+    expect(facts.getByText(/غير متاح في بطاقة القطعة/)).toBeTruthy();
+    expect(screen.getByTestId("parcel-verdict").textContent).toContain("لم يُحسم");
+    await user.type(frontage, "30");
+    expect(screen.getByTestId("parcel-verdict").textContent).toContain("القطعة تستوفي");
+    await user.clear(frontage);
+    await user.type(frontage, "20");
+    expect(screen.getByTestId("parcel-verdict").textContent).toContain("القطعة لا تستوفي");
+  });
+
+  it("says a parcel below the lot minimum does not meet it, without touching the match ratio", async () => {
+    const user = userEvent.setup();
+    render(<ProjectProposal systemCode="T3.1" parcelAreaM2={950} parcelFrontageM={25} landUseAr="سكني" />);
+    await user.selectOptions(activity(), "villa");
+    const verdict = screen.getByTestId("parcel-verdict").textContent;
+    expect(verdict).toContain("القطعة لا تستوفي");
+    expect(verdict).toContain("لا يعالجه تعديل التصميم");
+    expect(finding("T31-LOT-AREA").getByText("لا يستوفي الحد")).toBeTruthy();
+    expect(finding("T31-LOT-AREA").queryByText("يحتاج تعديلاً")).toBeNull();
+    expect(finding("T31-LOT-FRONT").getByText("مستوفى")).toBeTruthy();
+    // No design input yet: the parcel's shortfall alone gives no ratio.
+    expect(ratio()).toBe("غير متاحة");
+    await user.type(screen.getByLabelText(/عدد الأدوار الكاملة/), "2");
+    expect(ratio()).toBe("1 من 1 · 100٪");
+    expect(screen.getByText(/لا تدخل بيانات القطعة في هذه النسبة/)).toBeTruthy();
   });
 
   it("checks the team's example as it is typed: 3 floors and 75% on a villa", async () => {
     const user = userEvent.setup();
     render(<ProjectProposal {...irqah193} />);
     await user.selectOptions(activity(), "villa");
-    // Only the prefilled land area has been checked so far.
-    expect(ratio()).toBe("1 من 1 · 100٪");
-    expect(screen.getByTestId("match-completeness").textContent).toContain("فُحص 1 من 11");
+    // The land area is a fact of the parcel, so no design rule has been checked yet.
+    expect(ratio()).toBe("غير متاحة");
+    expect(screen.getByTestId("match-completeness").textContent).toContain("فُحص 0 من 9");
 
     await user.type(screen.getByLabelText(/عدد الأدوار الكاملة/), "٣");
     await user.type(screen.getByLabelText(/نسبة البناء/), "75");
-    expect(ratio()).toBe("1 من 3 · 33٪");
+    expect(ratio()).toBe("0 من 2 · 0٪");
     expect(finding("T31-COV-SMALL").getByText("يحتاج تعديلاً")).toBeTruthy();
     expect(finding("T31-COV-SMALL").getByText(/157.5 م²/)).toBeTruthy();
     expect(finding("T31-FLOORS").getByText("يحتاج تعديلاً")).toBeTruthy();
     expect(finding("T31-SB-REAR-UP").getByText("ينقصه بيان")).toBeTruthy();
     expect(finding("T31-COV-LARGE").getByText("غير منطبق")).toBeTruthy();
     expect(finding("T31-SB-SIDE1").getByText("يحتاج مراجعة مختص")).toBeTruthy();
-    expect(screen.getByTestId("match-counts").textContent).toContain("ينقصه بيان: 6");
+    expect(screen.getByTestId("match-counts").textContent).toContain("ينقصه بيان: 5");
 
     const coverage = screen.getByLabelText(/نسبة البناء/);
     await user.clear(coverage);
     await user.type(coverage, "60");
     expect(finding("T31-COV-SMALL").getByText("مستوفى")).toBeTruthy();
-    expect(ratio()).toBe("2 من 3 · 67٪");
+    expect(ratio()).toBe("1 من 2 · 50٪");
   });
 
   it("shows each field's limit and its page before anything is typed", async () => {

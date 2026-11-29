@@ -30,7 +30,9 @@ const order = (finding: Finding) =>
     : { "needs-change": 0, "needs-review": 1, "missing-input": 2, satisfied: 4 }[finding.outcome!];
 
 function Chip({ finding }: { finding: Finding }) {
-  const label = finding.outcome ? t.outcome[finding.outcome] : t.applicability[finding.applicability];
+  // A parcel below a lot limit is not something the applicant can "change".
+  const label = finding.scope === "parcel" && finding.outcome === "needs-change" ? t.factNotMet
+    : finding.outcome ? t.outcome[finding.outcome] : t.applicability[finding.applicability];
   return (
     <span className={`inline-flex w-fit shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-bold ring-1 ${tone[finding.outcome ?? "muted"]}`}>
       {label}
@@ -38,16 +40,24 @@ function Chip({ finding }: { finding: Finding }) {
   );
 }
 
-export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2, landUseAr }: {
+export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2, parcelFrontageM = null, landUseAr }: {
   /** Building-system code from the parcel card; null when unknown. */
   systemCode: string | null;
   systemIsDemo?: boolean;
   parcelAreaM2: number | null;
+  /** Width on the main street from the parcel card; null when the card does not hold it. */
+  parcelFrontageM?: number | null;
   landUseAr: string | null;
 }) {
-  const cardArea = parcelAreaM2 === null ? null : formatNumber(parcelAreaM2);
+  // Facts the parcel card holds. They are shown read-only and never typed.
+  const card = useMemo(() => {
+    const facts: Raw = {};
+    if (parcelAreaM2 !== null) facts.landAreaM2 = formatNumber(parcelAreaM2);
+    if (parcelFrontageM !== null) facts.frontageM = formatNumber(parcelFrontageM);
+    return facts;
+  }, [parcelAreaM2, parcelFrontageM]);
   const [activityId, setActivityId] = useState<ActivityId | "">("");
-  const [raw, setRaw] = useState<Raw>(cardArea === null ? {} : { landAreaM2: cardArea });
+  const [raw, setRaw] = useState<Raw>(card);
   const activity = activities.find(({ id }) => id === activityId);
 
   const { values, errors } = useMemo(() => {
@@ -78,6 +88,24 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
     const limits = result ? limitsForField(result, field.id) : [];
     const measures = result?.findings.flatMap((finding) => finding.measures.filter((measure) => measure.field === field.id)) ?? [];
     const state = errors[field.id] ? "error" : measures.some(({ ok }) => !ok) ? "needs-change" : measures.length ? "satisfied" : "idle";
+    const notMetLabel = field.parcelFact ? t.factNotMet : t.outcome["needs-change"];
+    if (field.parcelFact && card[field.id] !== undefined) {
+      return (
+        <div key={field.id} className="space-y-0.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <dt className="font-semibold">{field.labelAr}</dt>
+            <dd className="shrink-0 font-semibold tabular-nums" data-testid={`parcel-fact-${field.id}`}>
+              {card[field.id]} {field.unitAr}
+            </dd>
+          </div>
+          <dd className="space-y-0.5 text-xs text-ink-muted">
+            <p>{[t.factFromCard, ...limits.map((limit) => `${limit.limitAr} · ${t.page(limit.page)}`)].join(" · ")}</p>
+            {state === "needs-change" && <p className="font-semibold text-red-800">{notMetLabel}</p>}
+            {state === "satisfied" && <p className="font-semibold text-emerald-800">{t.outcome.satisfied}</p>}
+          </dd>
+        </div>
+      );
+    }
     const border = { error: "border-red-500", "needs-change": "border-red-500", satisfied: "border-emerald-600", idle: "border-line" }[state];
     const describedBy = `${id}-notes`;
     const value = raw[field.id] ?? "";
@@ -100,22 +128,60 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
         )}
         <div id={describedBy} className="space-y-0.5 text-xs text-ink-muted">
           {field.helpAr && <p>{field.helpAr}</p>}
-          {field.id === "landAreaM2" && values.landAreaM2 !== null && values.landAreaM2 !== undefined && (
-            <p>{cardArea === null ? t.areaDeclared : value.trim() === cardArea ? t.areaFromCard : t.areaDiffers(cardArea)}</p>
-          )}
+          {field.parcelFact && <p>{t.factNotOnCard}</p>}
           {limits.map((limit) => (
             <p key={limit.recordId}>{limit.limitAr} · {t.page(limit.page)}</p>
           ))}
           {errors[field.id] && <p role="alert" className="font-semibold text-red-800">{errors[field.id]}</p>}
-          {state === "needs-change" && <p className="font-semibold text-red-800">{t.outcome["needs-change"]}</p>}
+          {state === "needs-change" && <p className="font-semibold text-red-800">{notMetLabel}</p>}
           {state === "satisfied" && <p className="font-semibold text-emerald-800">{t.outcome.satisfied}</p>}
         </div>
       </div>
     );
   }
 
+  function renderFinding(finding: Finding) {
+    if (!source) return null;
+    const measured = finding.outcome === "satisfied" || finding.outcome === "needs-change";
+    return (
+      <li key={finding.recordId} data-testid={`finding-${finding.recordId}`}
+        className={`space-y-1 rounded-lg border border-line bg-white p-3 ${finding.applicability === "not-applicable" ? "opacity-70" : ""}`}>
+        <div className="flex items-start justify-between gap-2">
+          <p className="font-semibold">{finding.titleAr}</p>
+          <Chip finding={finding} />
+        </div>
+        {finding.measures.map((measure) => (
+          <p key={measure.field} className={measure.ok ? "text-emerald-900" : "text-red-900"}>
+            {measure.labelAr}: <bdi>{formatNumber(measure.value)}</bdi> {measure.unitAr} · {t.limit} {measure.limitAr}. {measure.detailAr}
+          </p>
+        ))}
+        {!measured && <p>{finding.reasonAr}</p>}
+        <details>
+          <summary className="cursor-pointer text-xs text-ink-muted">{t.detailsSummary}</summary>
+          <div className="space-y-1 pt-1 text-xs">
+            <p>{t.element} {finding.elementAr}</p>
+            <p>{finding.whyAr}</p>
+            {measured && <p>{finding.reasonAr}</p>}
+            <p className="rounded bg-surface p-2">{finding.textAr}</p>
+            {finding.exceptionsAr.length > 0 && <p>{t.exceptions} {finding.exceptionsAr.join(" ")}</p>}
+            <p className="text-ink-muted">
+              {t.recordSource(source.code, source.documentVersion, finding.page, finding.sectionAr, finding.recordId)}
+            </p>
+          </div>
+        </details>
+      </li>
+    );
+  }
+
   const summary = result?.summary;
   const source = result?.source;
+  const parcelFields = activity?.fields.filter(({ parcelFact }) => parcelFact) ?? [];
+  const designFields = activity?.fields.filter(({ parcelFact }) => !parcelFact) ?? [];
+  const parcelFindings = result?.findings.filter(({ scope }) => scope === "parcel") ?? [];
+  const designFindings = result?.findings.filter(({ scope }) => scope === "design") ?? [];
+  const missingFacts = parcelFields.filter(({ id }) => parcelFindings.some(({ missingFields }) => missingFields.includes(id)));
+  const verdictTone = { meets: "bg-emerald-50 text-emerald-900 ring-emerald-300", fails: "bg-red-50 text-red-900 ring-red-300",
+    incomplete: "bg-amber-50 text-amber-900 ring-amber-300" } as const;
 
   return (
     <section aria-label={t.title} className="space-y-3 border-t border-line pt-3 text-sm">
@@ -140,10 +206,25 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
 
       {activity && result?.coverage.kind === "ready" && summary && source && (
         <>
+          {parcelFields.length > 0 && (
+            <section aria-label={t.parcelFactsTitle} className="space-y-2 rounded-xl border border-line bg-surface p-3">
+              <h4 className="font-semibold">{t.parcelFactsTitle}</h4>
+              <p className="text-xs text-ink-muted">{t.parcelFactsNote}</p>
+              <dl className="space-y-2">{parcelFields.map(renderField)}</dl>
+              <p role="status" data-testid="parcel-verdict"
+                className={`rounded-lg p-2 text-xs font-semibold ring-1 ${verdictTone[summary.parcel.status]}`}>
+                {summary.parcel.status === "incomplete"
+                  ? t.parcelVerdict.incomplete(missingFacts.map(({ labelAr }) => labelAr))
+                  : t.parcelVerdict[summary.parcel.status]}
+              </p>
+              <ul className="space-y-2">{parcelFindings.map(renderFinding)}</ul>
+            </section>
+          )}
+
           <fieldset className="space-y-3">
             <legend className="font-semibold">{t.inputsTitle}</legend>
             <p className="text-xs text-ink-muted">{t.inputsNote}</p>
-            {activity.fields.map(renderField)}
+            {designFields.map(renderField)}
           </fieldset>
 
           <div role="status" aria-label={t.summaryTitle} className="space-y-2 rounded-xl border border-line bg-brand-50 p-3">
@@ -164,6 +245,7 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
               {t.completeness(summary.checked, summary.prepared)}
               {summary.numericInGuide !== null && ` ${t.guideSize(summary.numericInGuide)}`}
             </p>
+            {summary.parcel.total > 0 && <p className="text-xs text-ink-muted">{t.ratioExcludesParcel}</p>}
             <p className="text-xs font-semibold">{t.disclaimer}</p>
             <p className="text-xs text-ink-muted">
               {t.source(source.title, source.documentVersion, source.editionYear)}. {t.sourceCaveat}
@@ -173,34 +255,7 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
           <div className="space-y-2">
             <h4 className="font-semibold">{t.findingsTitle}</h4>
             <ul className="space-y-2">
-              {[...result.findings].sort((a, b) => order(a) - order(b)).map((finding) => (
-                <li key={finding.recordId} data-testid={`finding-${finding.recordId}`}
-                  className={`space-y-1 rounded-lg border border-line bg-white p-3 ${finding.applicability === "not-applicable" ? "opacity-70" : ""}`}>
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold">{finding.titleAr}</p>
-                    <Chip finding={finding} />
-                  </div>
-                  {finding.measures.map((measure) => (
-                    <p key={measure.field} className={measure.ok ? "text-emerald-900" : "text-red-900"}>
-                      {measure.labelAr}: <bdi>{formatNumber(measure.value)}</bdi> {measure.unitAr} · {t.limit} {measure.limitAr}. {measure.detailAr}
-                    </p>
-                  ))}
-                  {(finding.outcome !== "satisfied" && finding.outcome !== "needs-change") && <p>{finding.reasonAr}</p>}
-                  <details>
-                    <summary className="cursor-pointer text-xs text-ink-muted">{t.detailsSummary}</summary>
-                    <div className="space-y-1 pt-1 text-xs">
-                      <p>{t.element} {finding.elementAr}</p>
-                      <p>{finding.whyAr}</p>
-                      {(finding.outcome === "satisfied" || finding.outcome === "needs-change") && <p>{finding.reasonAr}</p>}
-                      <p className="rounded bg-surface p-2">{finding.textAr}</p>
-                      {finding.exceptionsAr.length > 0 && <p>{t.exceptions} {finding.exceptionsAr.join(" ")}</p>}
-                      <p className="text-ink-muted">
-                        {t.recordSource(source.code, source.documentVersion, finding.page, finding.sectionAr, finding.recordId)}
-                      </p>
-                    </div>
-                  </details>
-                </li>
-              ))}
+              {[...designFindings].sort((a, b) => order(a) - order(b)).map(renderFinding)}
             </ul>
           </div>
         </>
