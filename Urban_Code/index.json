@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 8,
-    "requirements": 675,
-    "withNumericConstraint": 420,
-    "renderable3d": 244,
+    "files": 9,
+    "requirements": 755,
+    "withNumericConstraint": 468,
+    "renderable3d": 268,
     "evidenceStatus": {
-      "partial": 675
+      "partial": 755
     },
     "humanReviewedFiles": 0
   },
@@ -44,6 +44,9 @@
       ],
       "T5.3": [
         "SportsBoulevard_T5.3_v1.3_requirements.json"
+      ],
+      "T5.3-TOD": [
+        "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
       ]
     }
   },
@@ -71,6 +74,9 @@
     ],
     "T5.3": [
       "SportsBoulevard_T5.3_v1.3_requirements.json"
+    ],
+    "T5.3-TOD": [
+      "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -343,6 +349,42 @@
         }
       },
       "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.3TOD_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.3TOD_v1.3_review_checklist.csv",
+      "fileSha256": "d98ac1cba64e0b09d4616a47dc19144cc44dc52cfe67f551ceae057b8277b45c",
+      "documentId": "SB-T5.3TOD-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.3 TOD",
+      "code": "T5.3-TOD",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 38,
+      "geographicScope": "مقطع T5.3 ضمن نطاق تأثير المسار الرياضي في الرياض، في محيط 400 م من محطات المترو (التطوير الموجه نحو النقل TOD)",
+      "applicabilityNote": "نسخة TOD من دليل T5.3 وليست بديلاً عنه: لا تُطبق إلا بعد إثبات أن القطعة مصنفة T5.3 ضمن نطاق المسار الرياضي وتقع في محيط 400 م من محطة مترو، وأن هذا الإصدار هو المعتمد. لا توجد حالة خاصة للرصيف العام الجديد.",
+      "relatedDocument": "SB-T5.3-v1.3",
+      "derivedFrom": "SB-T5.3-v1.3",
+      "sourcePdfSha256": "341704986a63769aa7a7a1a96dbf8e2c5ff693e213fc10f8998a4850693539a1",
+      "sourceUrl": null,
+      "idPrefix": "SBT53TOD-",
+      "developmentTypes": [
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 80,
+        "withNumericConstraint": 48,
+        "renderable3d": 24,
+        "evidenceStatus": {
+          "partial": 80
+        }
+      },
+      "knownIssuesCount": 9,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     },
