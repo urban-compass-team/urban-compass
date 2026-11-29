@@ -1,0 +1,2034 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T2.2_requirements.json",
+    "language": "ar",
+    "idPrefix": "T22-",
+    "document": {
+      "id": "WH-T2.2-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الحضرية)",
+      "code": "T2.2",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق؛ الإصدار والسنة كما على الغلاف. سجل المصادر في الريبو (SRC-03) يذكر رابطاً مرشحاً https://hanifaurbancode.rcrc.gov.sa/wp-content/uploads/2024/10/T2.2.pdf لم يُتحقق أنه نفس هذا الملف.",
+      "fileSha256": "7c4101d11061d3c38a6595a793b5e68876bbf3e1ab993b351a7440c5325f5906",
+      "pages": 28,
+      "geographicScope": "مقطع المزارع T2.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.2 وبالإصدار المعتمد.",
+      "notExtracted": "الصفحات 17 (أمثلة أسوار مصورة) و22 (لوحة الألوان) و24–26 (الموجهات التصميمية) لم تُحوَّل إلى بنود."
+    },
+    "extraction": {
+      "method": "قراءة بصرية لصفحات PDF المعروضة كصور؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 105,
+      "withNumericConstraint": 67,
+      "renderable3d": 37,
+      "byCategory": {
+        "architecture": 7,
+        "built_area": 5,
+        "coverage": 8,
+        "density": 1,
+        "document_terms": 2,
+        "environment": 7,
+        "fence": 13,
+        "height": 13,
+        "landscape": 4,
+        "lot": 6,
+        "parking": 3,
+        "procedure": 3,
+        "setback": 13,
+        "site": 8,
+        "use": 12
+      },
+      "pagesCovered": [
+        2,
+        7,
+        9,
+        10,
+        13,
+        15,
+        16,
+        19,
+        20,
+        21
+      ],
+      "evidenceStatus": {
+        "partial": 105
+      }
+    },
+    "knownIssues": [
+      "الغلاف يصف المقطع بـ«المنطقة الحضرية» بينما ص 7 تقول «مقطع المزارع (المنطقة الريفية) T2.2».",
+      "ص 7: بند الحد الأدنى لمساحة أرض المنتجع الريفي بدون علامة الاستثناء (*) خلافاً لبقية بنود المساحة والعرض."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "farm_private_housing",
+      "nameAr": "السكن الخاص بمالك المزرعة",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "rural_resort",
+      "nameAr": "المنتجع الريفي",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "farm_fencing",
+      "nameAr": "التسوير للمزارع",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "farm_worker_housing",
+      "nameAr": "سكن خاص بعمالة المزرعة",
+      "kind": "support_use",
+      "page": 7
+    },
+    {
+      "id": "livestock",
+      "nameAr": "تربية المواشي",
+      "kind": "support_use",
+      "page": 7
+    },
+    {
+      "id": "greenhouse",
+      "nameAr": "البيوت المحمية",
+      "kind": "support_use",
+      "page": 7
+    },
+    {
+      "id": "storage",
+      "nameAr": "التخزين",
+      "kind": "support_use",
+      "page": 7
+    },
+    {
+      "id": "restaurant",
+      "nameAr": "مطعم",
+      "kind": "commercial_use_license_required",
+      "page": 7
+    },
+    {
+      "id": "retail_outlet",
+      "nameAr": "منفذ بيع",
+      "kind": "commercial_use_license_required",
+      "page": 7
+    },
+    {
+      "id": "veterinary",
+      "nameAr": "الخدمات البيطرية",
+      "kind": "commercial_use_license_required",
+      "page": 7
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T22-TERMS-01",
+      "title": "مرجعية وثائق الكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 2,
+      "section": "الشروط والأحكام",
+      "conditionText": "وثائق الكود العمراني لوادي حنيفة هي المرجع الأساسي وتلغي الضوابط السابقة المتعارضة معها، مع الالتزام باشتراطات الأمن والسلامة وكود البناء السعودي والاشتراطات البلدية. الوثائق تخضع للمراجعة والتحديث الدوري.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-TERMS-02",
+      "title": "عدم إنشاء حق رجوع على الهيئة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 2,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالضوابط لا ينشئ أي حق للرجوع على الهيئة الملكية لمدينة الرياض بمطالبات أو تعويضات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-AREA",
+      "title": "الحد الأدنى لمساحة الأرض — السكن الخاص بمالك المزرعة",
+      "category": "lot",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لمساحة الأرض 10,000 م².",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 10000,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-FRONT",
+      "title": "الحد الأدنى لعرض القطعة على الشارع الرئيسي — السكن الخاص بمالك المزرعة",
+      "category": "lot",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لعرض قطعة الأرض على الشارع الرئيسي 40 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 40,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-AREA",
+      "title": "الحد الأدنى لمساحة الأرض — المنتجع الريفي",
+      "category": "lot",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لمساحة الأرض 10,000 م². (لا توجد علامة الاستثناء * على هذا البند في ص 7)",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 10000,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-FRONT",
+      "title": "الحد الأدنى لعرض القطعة على الشارع الرئيسي — المنتجع الريفي",
+      "category": "lot",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لعرض قطعة الأرض على الشارع الرئيسي 40 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 40,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT3-AREA",
+      "title": "الحد الأدنى لمساحة الأرض — التسوير للمزارع",
+      "category": "lot",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لمساحة الأرض 10,000 م².",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 10000,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT3-FRONT",
+      "title": "الحد الأدنى لعرض القطعة على الشارع الرئيسي — التسوير للمزارع",
+      "category": "lot",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "الحد الأدنى لعرض قطعة الأرض على الشارع الرئيسي 40 م.",
+      "constraint": {
+        "kind": "min_frontage",
+        "comparator": "min",
+        "value": 40,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT3-LICENSE",
+      "title": "مدة رخصة التسوير",
+      "category": "use",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "أرض زراعية خاصة يمكن تسويرها وإضافة بعض الاستعمالات والمنشآت المساندة، ورخصة التسوير مؤقتة.",
+      "constraint": {
+        "kind": "license_duration",
+        "comparator": "eq",
+        "value": 3,
+        "unit": "years"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-USES-SUPPORT",
+      "title": "الاستخدامات الخدمية المساندة",
+      "category": "use",
+      "appliesTo": [
+        "farm_private_housing",
+        "rural_resort",
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "يمكن إضافة الاستخدامات المساندة التالية لأي نمط تطوير: سكن خاص بعمالة المزرعة، تربية المواشي، البيوت المحمية، التخزين (بالالتزام بضوابط كل استخدام).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-USES-COMMERCIAL",
+      "title": "الاستخدامات التجارية المشروطة",
+      "category": "use",
+      "appliesTo": [
+        "farm_private_housing",
+        "rural_resort",
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "يمكن إضافة مطعم أو منفذ بيع أو خدمات بيطرية بشرط الحصول على رخصة تشغيل إضافية والالتزام بضوابط كل استخدام.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-COMM-50K",
+      "title": "المشاريع التجارية الكبيرة",
+      "category": "procedure",
+      "appliesTo": [
+        "farm_private_housing",
+        "rural_resort",
+        "farm_fencing"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة",
+      "conditionText": "يجب مراجعة الهيئة الملكية لمدينة الرياض للمشاريع التجارية التي تزيد مساحتها عن 50,000 م².",
+      "constraint": {
+        "kind": "review_threshold_area",
+        "comparator": "min",
+        "value": 50000,
+        "unit": "m2",
+        "appliesWhen": "مساحة المشروع التجاري أكبر من القيمة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-COV",
+      "title": "نسبة تغطية الأرض — السكن الخاص بمالك المزرعة",
+      "category": "coverage",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "نسبة التغطية 10% كحد أقصى، ويمكن أن تصل إلى 15% إذا استُبدل السور بسياج نافذ (حسب أحكام السور النافذ).",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 10,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "تصل إلى 15% عند استبدال السور بسياج نافذ."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-COV-CALC",
+      "title": "احتساب المساحة البنائية — السكن الخاص بمالك المزرعة",
+      "category": "coverage",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "تُحتسب المساحة البنائية من كامل مساحة الأرض إذا كانت ضمن مخطط معتمد.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-RIDGE",
+      "title": "منع البناء على الظهار والسفوح — السكن الخاص بمالك المزرعة",
+      "category": "site",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "يُمنع البناء على الظهار والسفوح.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-FLOORS",
+      "title": "عدد الأدوار — المبنى الرئيسي",
+      "category": "height",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "دوران كحد أقصى لـالمبنى الرئيسي.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 2,
+        "unit": "floors",
+        "appliesWhen": "المبنى الرئيسي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-FLOORS-ANNEX",
+      "title": "عدد أدوار الملاحق — السكن الخاص بمالك المزرعة",
+      "category": "height",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "دور واحد كحد أقصى للملاحق والمنشآت الإضافية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors",
+        "appliesWhen": "الملاحق والمنشآت الإضافية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-SB-NEIGH",
+      "title": "الارتداد من جهة المجاورين — المبنى الرئيسي",
+      "category": "setback",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "الارتداد من الواجهات من جهة المجاورين 5 م كحد أدنى.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 5,
+        "unit": "m",
+        "appliesWhen": "الواجهات من جهة المجاورين"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-SB-OTHER",
+      "title": "الارتداد من الواجهات الأخرى — المبنى الرئيسي",
+      "category": "setback",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "الارتداد من الواجهات الأخرى 10 م كحد أدنى.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "الواجهات الأخرى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-QABW",
+      "title": "منع بناء القبو — السكن الخاص بمالك المزرعة",
+      "category": "architecture",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "يُمنع بناء القبو.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-COV",
+      "title": "نسبة تغطية الأرض — المنتجع الريفي",
+      "category": "coverage",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "نسبة التغطية 10% كحد أقصى، ويمكن أن تصل إلى 15% إذا استُبدل السور بسياج نافذ (حسب أحكام السور النافذ).",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 10,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "تصل إلى 15% عند استبدال السور بسياج نافذ."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-COV-CALC",
+      "title": "احتساب المساحة البنائية — المنتجع الريفي",
+      "category": "coverage",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "تُحتسب المساحة البنائية من كامل مساحة الأرض إذا كانت ضمن مخطط معتمد.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-RIDGE",
+      "title": "منع البناء على الظهار والسفوح — المنتجع الريفي",
+      "category": "site",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "يُمنع البناء على الظهار والسفوح.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-FLOORS",
+      "title": "عدد الأدوار — المبنى الرئيسي والشاليهات",
+      "category": "height",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "دوران كحد أقصى لـالمبنى الرئيسي والشاليهات.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 2,
+        "unit": "floors",
+        "appliesWhen": "المبنى الرئيسي والشاليهات"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-FLOORS-ANNEX",
+      "title": "عدد أدوار الملاحق — المنتجع الريفي",
+      "category": "height",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "دور واحد كحد أقصى للملاحق والمنشآت الإضافية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors",
+        "appliesWhen": "الملاحق والمنشآت الإضافية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-SB-NEIGH",
+      "title": "الارتداد من جهة المجاورين — المبنى الرئيسي والشاليهات",
+      "category": "setback",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "الارتداد من الواجهات من جهة المجاورين 5 م كحد أدنى.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 5,
+        "unit": "m",
+        "appliesWhen": "الواجهات من جهة المجاورين"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-SB-OTHER",
+      "title": "الارتداد من الواجهات الأخرى — المبنى الرئيسي والشاليهات",
+      "category": "setback",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "الارتداد من الواجهات الأخرى 10 م كحد أدنى.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "الواجهات الأخرى"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-QABW",
+      "title": "منع بناء القبو — المنتجع الريفي",
+      "category": "architecture",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "يُمنع بناء القبو.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-DENSITY",
+      "title": "الكثافة البنائية",
+      "category": "density",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "يسمح ببناء مبنى رئيسي واحد لكل 5,000 م² من مساحة الأرض.",
+      "constraint": {
+        "kind": "land_area_per_main_building",
+        "comparator": "min",
+        "value": 5000,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT1-ANNEX-POS",
+      "title": "موقع الملحق",
+      "category": "setback",
+      "appliesTo": [
+        "farm_private_housing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — السكن الخاص بمالك المزرعة",
+      "conditionText": "يُبنى الملحق على حد الملكية (الصامت) أو يرتد 10 م كحد أدنى من جميع الواجهات، عدا جهة المجاورين فيكون على حد الملكية (الصامت) أو يرتد 5 م كحد أدنى.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "الملحق غير الملاصق لحد الملكية — الواجهات عدا جهة المجاورين"
+      },
+      "exceptions": [
+        "من جهة المجاورين: على الحد الصامت أو ارتداد 5 م كحد أدنى."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-CHALET-AREA",
+      "title": "المساحة البنائية للشاليه",
+      "category": "built_area",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "مساحة تغطية الشاليه الواحد لا تقل عن 100 م² ولا تزيد عن 250 م².",
+      "constraint": {
+        "kind": "built_area_per_unit",
+        "comparator": "range",
+        "value": 100,
+        "valueMax": 250,
+        "unit": "m2"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-MAIN-BLDG",
+      "title": "المبنى الرئيسي للمنتجع",
+      "category": "use",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "يسمح بمبنى رئيسي واحد لكل منتجع للإدارة والاستقبال، ويُمنع أن يحتوي على وحدات تأجيرية مثل قاعات الاحتفالات والغرف الفندقية.",
+      "constraint": {
+        "kind": "count",
+        "comparator": "max",
+        "value": 1,
+        "unit": "buildings",
+        "appliesWhen": "المبنى الرئيسي للإدارة والاستقبال"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT2-ANNEX",
+      "title": "ملاحق المنتجع",
+      "category": "use",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — المنتجع الريفي",
+      "conditionText": "يسمح ببناء ملاحق دور واحد ككبائن إدارية غير قابلة للتأجير على الحد الصامت في الواجهة الرئيسية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT3-FENCE",
+      "title": "تسوير حدود المزرعة",
+      "category": "fence",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — التسوير للمزارع",
+      "conditionText": "يجب تسوير المزرعة بسور مبني ارتفاعه 0.50 م، ويمكن إضافة سياج نافذ فوقه بارتفاع 1.70 م، فيكون إجمالي الارتفاع 2.20 م كحد أقصى.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2.2,
+        "unit": "m",
+        "appliesWhen": "إجمالي السور المبني (0.50 م) + السياج النافذ (1.70 م)"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-DT3-FENCE-TRANSP",
+      "title": "نفاذية السياج",
+      "category": "fence",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 9,
+      "section": "اشتراطات التطوير وضوابط البناء — التسوير للمزارع",
+      "conditionText": "يجب ألا تقل نفاذية السياج عن 80% (حسب أحكام الأسوار).",
+      "constraint": {
+        "kind": "fence_transparency",
+        "comparator": "min",
+        "value": 80,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LIVE-COV",
+      "title": "تغطية مباني تربية المواشي",
+      "category": "coverage",
+      "appliesTo": [
+        "livestock"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "نسبة التغطية 5% من مساحة الأرض كحد أقصى وبما لا يتجاوز 500 م².",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 5,
+        "unit": "percent",
+        "appliesWhen": "وبحد أقصى 500 م²"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LIVE-SB",
+      "title": "ارتداد مباني المواشي",
+      "category": "setback",
+      "appliesTo": [
+        "livestock"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "ارتداد لا يقل عن 20 م من حدود الملكية من جميع الجهات.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 20,
+        "unit": "m",
+        "appliesWhen": "جميع الجهات"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LIVE-USE",
+      "title": "حدود نشاط المواشي",
+      "category": "use",
+      "appliesTo": [
+        "livestock"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "يُمنع استخدام النشاط لإنتاج اللحوم والبيع التجاري، وعدد المواشي 5 كحد أقصى لكل هكتار وللاستعمال الشخصي فقط.",
+      "constraint": {
+        "kind": "animals_per_hectare",
+        "comparator": "max",
+        "value": 5,
+        "unit": "head/ha"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-STOR-COV",
+      "title": "تغطية المخزن",
+      "category": "coverage",
+      "appliesTo": [
+        "storage"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "نسبة التغطية 5% من مساحة الأرض كحد أقصى وبما لا يتجاوز 500 م².",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 5,
+        "unit": "percent",
+        "appliesWhen": "وبحد أقصى 500 م²"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-STOR-SB",
+      "title": "ارتداد المخزن",
+      "category": "setback",
+      "appliesTo": [
+        "storage"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "ارتداد لا يقل عن 10 م من جهة الشوارع.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "جهة الشوارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-STOR-FLOORS",
+      "title": "أدوار المخزن",
+      "category": "height",
+      "appliesTo": [
+        "storage"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "يسمح بدور واحد فقط.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-STOR-USE",
+      "title": "استخدام المخزن ومواده",
+      "category": "use",
+      "appliesTo": [
+        "storage"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "تخزين منتجات المزرعة وما تحتاجه من مواد ومعدات فقط، وتكسية متوافقة مع طابع الوادي ولوحة الألوان، والتقيد باشتراطات الدفاع المدني للمستودعات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GREEN-COV",
+      "title": "تغطية البيوت المحمية",
+      "category": "coverage",
+      "appliesTo": [
+        "greenhouse"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "نسبة التغطية 5% من مساحة الأرض كحد أقصى.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 5,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GREEN-SB",
+      "title": "ارتداد البيوت المحمية",
+      "category": "setback",
+      "appliesTo": [
+        "greenhouse"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "ارتداد لا يقل عن 20 م من جهة الشوارع.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 20,
+        "unit": "m",
+        "appliesWhen": "جهة الشوارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GREEN-H",
+      "title": "ارتفاع البيوت المحمية",
+      "category": "height",
+      "appliesTo": [
+        "greenhouse"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "الارتفاع 5 م كحد أقصى، ويجب حجبها حتى لا تكون مرئية من الشارع.",
+      "constraint": {
+        "kind": "max_height",
+        "comparator": "max",
+        "value": 5,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-WORK-AREA",
+      "title": "مساحة سكن العمالة",
+      "category": "built_area",
+      "appliesTo": [
+        "farm_worker_housing"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "مساحة البناء 100 م² كحد أقصى وتشمل السكن وخدماته.",
+      "constraint": {
+        "kind": "built_area",
+        "comparator": "max",
+        "value": 100,
+        "unit": "m2"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-WORK-SB",
+      "title": "ارتداد سكن العمالة",
+      "category": "setback",
+      "appliesTo": [
+        "farm_worker_housing"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "ارتداد لا يقل عن 10 م من جهة الشوارع.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "جهة الشوارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-WORK-FLOORS",
+      "title": "أدوار سكن العمالة",
+      "category": "height",
+      "appliesTo": [
+        "farm_worker_housing"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "يسمح بدور واحد فقط.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-WORK-USE",
+      "title": "استخدام سكن العمالة",
+      "category": "use",
+      "appliesTo": [
+        "farm_worker_housing"
+      ],
+      "page": 10,
+      "section": "اشتراطات وضوابط الاستخدامات الخدمية المساندة",
+      "conditionText": "يقتصر على العمالة العاملين بالمزرعة، مع التقيد بالضوابط المعمارية ولوحة الألوان في الدليل.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-COUNT",
+      "title": "عدد المطاعم",
+      "category": "use",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "يسمح بمطعم واحد على الأراضي بين 10,000 و25,000 م²، ثم مطعم إضافي لكل 25,000 م².",
+      "constraint": {
+        "kind": "land_area_per_additional_unit",
+        "comparator": "eq",
+        "value": 25000,
+        "unit": "m2",
+        "appliesWhen": "بعد المطعم الأول (أرض 10,000–25,000 م²)"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-SB",
+      "title": "ارتداد المطعم",
+      "category": "setback",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "يرتد المطعم وجميع مرافقه ومنها المواقف 10 م من جهة الشارع، مع تشجير الارتداد لحجب المواقف والخدمات.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "جهة الشارع — يشمل المواقف"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-AREA",
+      "title": "مساحة بناء المطعم",
+      "category": "built_area",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "مساحة البناء 150 م² كحد أقصى.",
+      "constraint": {
+        "kind": "built_area",
+        "comparator": "max",
+        "value": 150,
+        "unit": "m2"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-FLOORS",
+      "title": "أدوار المطعم",
+      "category": "height",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "دور واحد فقط مع إمكانية استخدام السطح كجلسات خارجية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-SEATS",
+      "title": "الجلسات الخارجية والمواقف",
+      "category": "parking",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "المقاعد الخارجية 100 مقعد كحد أقصى، وموقف سيارة لكل 4 مقاعد، والجلسات متسقة مع بيئة المزرعة.",
+      "constraint": {
+        "kind": "max_outdoor_seats",
+        "comparator": "max",
+        "value": 100,
+        "unit": "seats"
+      },
+      "exceptions": [
+        "موقف سيارة واحد لكل 4 مقاعد."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-REST-DELIV",
+      "title": "منع خدمة التوصيل",
+      "category": "use",
+      "appliesTo": [
+        "restaurant"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "لا يسمح بتقديم خدمة توصيل الطلبات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-RETAIL-AREA",
+      "title": "مساحة منفذ البيع",
+      "category": "built_area",
+      "appliesTo": [
+        "retail_outlet"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "مساحة منفذ البيع 40 م² كحد أقصى.",
+      "constraint": {
+        "kind": "built_area",
+        "comparator": "max",
+        "value": 40,
+        "unit": "m2"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-RETAIL-FRONT",
+      "title": "موقع منفذ البيع",
+      "category": "site",
+      "appliesTo": [
+        "retail_outlet"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "يكون على الواجهة الرئيسية ولا يتجاوز عرضه عليها 5 م.",
+      "constraint": {
+        "kind": "max_frontage_width",
+        "comparator": "max",
+        "value": 5,
+        "unit": "m",
+        "appliesWhen": "على الواجهة الرئيسية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-RETAIL-USE",
+      "title": "ما يباع في المنفذ",
+      "category": "use",
+      "appliesTo": [
+        "retail_outlet"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "بيع منتجات المزرعة فقط، ويُمنع التوزيع لإعادة البيع في منافذ أخرى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-RETAIL-FLOORS",
+      "title": "أدوار منفذ البيع",
+      "category": "height",
+      "appliesTo": [
+        "retail_outlet"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "دور واحد فقط.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-RETAIL-PARK",
+      "title": "مواقف منفذ البيع",
+      "category": "parking",
+      "appliesTo": [
+        "retail_outlet"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "3 مواقف كحد أدنى داخل حدود الملكية.",
+      "constraint": {
+        "kind": "parking_spaces",
+        "comparator": "min",
+        "value": 3,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-VET-COV",
+      "title": "تغطية الخدمات البيطرية",
+      "category": "coverage",
+      "appliesTo": [
+        "veterinary"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "نسبة التغطية 5% كحد أقصى وبما لا يتجاوز 500 م².",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 5,
+        "unit": "percent",
+        "appliesWhen": "وبحد أقصى 500 م²"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-VET-SB",
+      "title": "ارتداد الخدمات البيطرية",
+      "category": "setback",
+      "appliesTo": [
+        "veterinary"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "ارتداد لا يقل عن 10 م من جميع الجهات.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "جميع الجهات"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-VET-FLOORS",
+      "title": "أدوار الخدمات البيطرية",
+      "category": "height",
+      "appliesTo": [
+        "veterinary"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "دور واحد فقط.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 1,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-VET-OPS",
+      "title": "تشغيل الخدمات البيطرية",
+      "category": "use",
+      "appliesTo": [
+        "veterinary"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "التخلص من النفايات البيولوجية وفق الاشتراطات البلدية، وتوفير منطقة تحميل للحيوانات الكبيرة تستوعب الشاحنات، وساعات العمل من 6 صباحاً حتى 3 مساءً.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-COMM-OTHER",
+      "title": "استخدامات تجارية غير مذكورة",
+      "category": "procedure",
+      "appliesTo": [
+        "restaurant",
+        "retail_outlet",
+        "veterinary"
+      ],
+      "page": 10,
+      "section": "الاستخدامات التجارية (يلزم الحصول على رخصة نشاط تجاري)",
+      "conditionText": "يجب التقيد باشتراطات الجهات ذات العلاقة لكل نشاط، ولا يسمح بأي استخدام تجاري غير المذكور إلا بموافقة الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-H-FLOOR",
+      "title": "ارتفاع الدور",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "الارتفاعات",
+      "conditionText": "ارتفاع الدور 4 م كحد أقصى، ويُحسب من سطح البلاطة الخرسانية إلى سطح البلاطة التي تليها.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "max",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-H-ANNEX-PARAPET",
+      "title": "ارتفاع دروة الملحق",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "الارتفاعات",
+      "conditionText": "ارتفاع دروة الملحق بين 0.20 م و0.40 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 0.2,
+        "valueMax": 0.4,
+        "unit": "m",
+        "appliesWhen": "دروة الملحق"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-H-ROOF-PARAPET",
+      "title": "ارتفاع دروة السطح",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "الارتفاعات",
+      "conditionText": "ارتفاع دروة السطح 1.80 م.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "دروة سطح المبنى الرئيسي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-ADV",
+      "title": "سور الواجهة المتقدمة",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الأسوار — ضوابط الأسوار حسب أنواعها",
+      "conditionText": "الواجهة المتقدمة هي المساحة بين حدود الملكية وأدنى ارتداد مسموح (10 م) من واجهات الشارع؛ أقصى ارتفاع للسور فيها 2.2 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2.2,
+        "unit": "m",
+        "appliesWhen": "منطقة الواجهة المتقدمة"
+      },
+      "exceptions": [
+        "لا تنطبق في رخصة التسوير (T22-FENCE-LICENSE)."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-REC",
+      "title": "سور الواجهة المتراجعة",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الأسوار — ضوابط الأسوار حسب أنواعها",
+      "conditionText": "الواجهة المتراجعة هي المساحة خلف أدنى ارتداد مسموح (10 م) من واجهات الشارع؛ أقصى ارتفاع للسور فيها 3 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "منطقة الواجهة المتراجعة"
+      },
+      "exceptions": [
+        "لا تنطبق في رخصة التسوير (T22-FENCE-LICENSE)."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-NEIGH",
+      "title": "أسوار حدود الملكية (جهة المجاورين)",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الأسوار — ضوابط الأسوار حسب أنواعها",
+      "conditionText": "يلزم بناء الأسوار على حدود المجاورين بارتفاع 3 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "eq",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "حدود الملكية جهة المجاورين"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-DATUM",
+      "title": "منسوب قياس ارتفاع الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 15,
+      "section": "الأسوار — ضوابط الأسوار حسب أنواعها",
+      "conditionText": "تُحسب ارتفاعات الأسوار من مستوى الرصيف، وعند عدم وجود رصيف من بعد 0.15 م فوق مستوى الشارع.",
+      "constraint": {
+        "kind": "datum_offset",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m",
+        "appliesWhen": "عند عدم وجود رصيف"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-LICENSE",
+      "title": "الأسوار في رخصة التسوير",
+      "category": "fence",
+      "appliesTo": [
+        "farm_fencing"
+      ],
+      "page": 15,
+      "section": "الأسوار — ضوابط الأسوار حسب أنواعها",
+      "conditionText": "في رخصة التسوير لا تنطبق أحكام الواجهتين المتقدمة والمتراجعة، ويجب الالتزام بأحكام السور النافذ.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-MAT",
+      "title": "مواد ممنوعة في الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "يُمنع استخدام الزجاج المكسور والأسلاك الشائكة والمواد المشابهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-GATE",
+      "title": "موقع البوابات",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "توضع البوابات ومداخل السيارات بعد 3 م كحد أدنى من تقاطعات الشوارع.",
+      "constraint": {
+        "kind": "distance_from_intersection",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-INSIDE",
+      "title": "السور داخل حدود القطعة",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "يكون السور وهياكله الداعمة داخل حدود قطعة الأرض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-GUIDE",
+      "title": "دليل شروط بناء الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "يُراعى دليل «شروط ومواصفات بناء الأسوار في منطقة وادي حنيفة» الصادر من الهيئة، بما لا يتعارض مع أحكام هذا الدليل.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-SEE",
+      "title": "السور النافذ",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "سور الواجهة المتقدمة بارتفاع لا يزيد عن 0.5 م، ويمكن إضافة سياج لا يحجب الرؤية (نفاذية لا تقل عن 80%) بارتفاع 1.7 م كحد أقصى، فيكون الإجمالي 2.2 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2.2,
+        "unit": "m",
+        "appliesWhen": "سور مبني ≤ 0.5 م + سياج نافذ ≤ 1.7 م"
+      },
+      "exceptions": [
+        "نفاذية السياج لا تقل عن 80%."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-FENCE-COVER",
+      "title": "منع تغطية الأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 16,
+      "section": "الأسوار — أحكام الأسوار",
+      "conditionText": "يُمنع تغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة ونحوها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-ROOF",
+      "title": "الاستفادة من الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "ألا تكون الأسطح على استقامة واحدة، ويُفضّل عمل تفريغات أفقية ورأسية، دون تجاوز ضوابط ارتفاع الأدوار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-GARAGE",
+      "title": "مدخل السيارة",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "مداخل السيارات (الكراجات) لا تتجاوز 30% من عرض الواجهة المطلة على الشارع، ويُمنع بروز منحدر المدخل خارج حدود الملكية أو على الرصيف.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "مداخل السيارات من عرض الواجهة على الشارع"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-PARKING",
+      "title": "موقع مواقف السيارات",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "جميع مواقف السيارات داخل حدود الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-ANNEX",
+      "title": "الملاحق والمباني الإضافية",
+      "category": "built_area",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "تشغل الملاحق والمباني الإضافية 30% كحد أقصى من الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "الملاحق من الواجهة الرئيسية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-DOORS",
+      "title": "موقع الأبواب",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "يُمنع فتح أبواب المباني على الشارع مباشرة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-CHALETS",
+      "title": "ممارسات خاطئة في المنتجعات",
+      "category": "architecture",
+      "appliesTo": [
+        "rural_resort"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "يُمنع فتح الشاليهات على الشوارع الخارجية، ويجب تصميم وتوزيع الشاليهات بما يتسق مع البيئة المحلية والطبيعية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-SEPTIC",
+      "title": "خزان الصرف الصحي",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "يُمنع خزان الصرف الصحي إلا عند عدم وجود شبكة صرف، ويجب عزله لمنع التسرب والإضرار بالتربة والمياه الجوفية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-STYLE",
+      "title": "الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "يُمنع استخدام الأنماط والتشكيلات الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (القرميد).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-LIGHT",
+      "title": "الإضاءة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "الالتزام بكود الإضاءة المعتمد من الهيئة، ومراعاة الجيران عند وضع الإضاءات القوية وعدم توجيهها نحوهم.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-GEN-SCREENS",
+      "title": "السواتر",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 19,
+      "section": "أحكام عامة",
+      "conditionText": "يُمنع تركيب السواتر المعدنية ونحوها على الأسوار وأسطح المباني.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-RIDGE",
+      "title": "منع التطوير على الظهار",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "تُمنع كافة أنواع التطوير على الظهار، ويجب تقديم رفع مساحي يوضح مناطق الظهار والسفوح ضمن القطعة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-DEF",
+      "title": "تعريف السفح ومنع تعديله",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "تُمنع أعمال الحفر أو البناء أو تغيير تضاريس السفح والمنحدر وحوافه، وتُعتبر الأرض جزءاً من السفح عندما تتجاوز نسبة الميول 12%.",
+      "constraint": {
+        "kind": "slope_gradient_threshold",
+        "comparator": "min",
+        "value": 12,
+        "unit": "percent",
+        "appliesWhen": "تُعد الأرض سفحاً إذا تجاوز الميل القيمة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-SB",
+      "title": "الارتداد عن حافة السفح",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "ترتد المباني والمنشآت 8 م على الأقل من الحافة السفلية للسفح.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 8,
+        "unit": "m",
+        "appliesWhen": "من الحافة السفلية للسفح"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-WADI",
+      "title": "الارتداد عن مجرى السيل",
+      "category": "setback",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "الارتداد 10 م على الأقل عن حدود مجرى السيل.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "من حدود مجرى السيل"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-WALLS",
+      "title": "تعديلات السفوح",
+      "category": "procedure",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "تُمنع التعديلات مثل الجدران الداعمة، وتتطلب موافقة الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-SLOPE-LIGHT",
+      "title": "إضاءة السفوح",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — السفوح والظهار",
+      "conditionText": "تُمنع إضاءة السفوح بالإضاءات الملونة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-STAIRS",
+      "title": "الدرج على السفوح",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — إنشاء الدرج على السفوح",
+      "conditionText": "أقصى عرض للدرج 3 م، بمواد عالية الجودة مثل حجر الرياض أو الخشب (وتُحظر الخرسانة المكشوفة)، وبلون يتطابق مع ألوان الوادي من لوحة الألوان.",
+      "constraint": {
+        "kind": "max_width",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-ELEVATOR",
+      "title": "المصعد (عنصر حركة عمودي)",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 20,
+      "section": "أحكام عامة — إنشاء عنصر حركة عمودي",
+      "conditionText": "يسمح بمصعد واحد لكل قطعة إذا تجاوزت نسبة الميول 50%، دون المساس بحواف السفوح، وبمبنى يطبق موجهات الهوية، ولا يرتفع أكثر من 3 م عن مستوى الظهار، وبموقع غير بارز، وبموافقة الهيئة.",
+      "constraint": {
+        "kind": "slope_gradient_threshold",
+        "comparator": "min",
+        "value": 50,
+        "unit": "percent",
+        "appliesWhen": "شرط السماح بالمصعد"
+      },
+      "exceptions": [
+        "ارتفاع المصعد لا يزيد 3 م عن مستوى الظهار.",
+        "يتطلب موافقة الهيئة الملكية لمدينة الرياض."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-ENV-NATURE",
+      "title": "الحفاظ على البيئة الطبيعية",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "الحفاظ على البيئة الطبيعية الحالية من أشجار وقنوات تصريف وعكس تأثيرها على المباني واحترام التضاريس.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-ENV-DEADTREE",
+      "title": "استبدال الأشجار الميتة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "تُستبدل الأشجار الميتة خلال أسبوعين كحد أقصى.",
+      "constraint": {
+        "kind": "replacement_period",
+        "comparator": "max",
+        "value": 2,
+        "unit": "weeks"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-ENV-COURTYARD",
+      "title": "الأفنية",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "عند وجود أفنية تكون واسعة قدر الإمكان لتحقيق أقصى قدر من التبريد.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-ENV-ENERGY",
+      "title": "كفاءة الطاقة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "يؤدي تصميم المباني إلى رفع كفاءة الطاقة، مثل التبريد السلبي، والمواد المحلية أو المتجددة، ووسائل التظليل، ومواد الرصف الخفيفة، والأجهزة الموفرة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LAND-TREES",
+      "title": "تغطية الأشجار",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "يغطي الشجر 5% من مساحة الأرض كحد أدنى، بكثافة شجرة واحدة لكل 50 م².",
+      "constraint": {
+        "kind": "tree_cover",
+        "comparator": "min",
+        "value": 5,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "كثافة: شجرة لكل 50 م²."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LAND-STREET",
+      "title": "التشجير على السور المطل على الشارع",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "تُزرع الأشجار/النخيل بتباعد 10 م على طول السور المطل على الشارع وفي حدود 3 م داخل حدود الأرض.",
+      "constraint": {
+        "kind": "tree_spacing",
+        "comparator": "eq",
+        "value": 10,
+        "unit": "m",
+        "appliesWhen": "على طول السور المطل على الشارع"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LAND-GUIDE",
+      "title": "أدلة التشجير",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "اتباع متطلبات تنسيق المواقع والتشجير ودليل نباتات الرياض وبرنامج الرياض الخضراء المعتمد من الهيئة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T22-LAND-NATIVE",
+      "title": "النباتات المحلية والري",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 21,
+      "section": "أحكام عامة — الضوابط البيئية وضوابط تنسيق المواقع",
+      "conditionText": "استخدام النباتات المحلية المتحملة للجفاف، وتجنب الزراعة المفرطة والمسطحات الخضراء كثيفة الري.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}

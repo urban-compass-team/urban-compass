@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+  "language": "ar",
+  "generatedBy": "Json_Wadi_Hanifa/build_index.py (built from each file's metadata block)",
+  "howToUse": [
+    "اختر ملف المقطع حسب تصنيف القطعة الموثق (code) — هذا الفهرس لا يثبت تصنيف أي قطعة.",
+    "ملفات role=supplement تُطبق مع دليل المقطع ولا تغني عنه؛ وملفات role=district_edition لا تُطبق إلا داخل الحي المذكور في geographicScope.",
+    "ملف role=existing_buildings (code=ALL) للمباني القائمة عند رخصة الترميم فقط.",
+    "عند وجود أكثر من إصدار للمقطع نفسه لا تُرجّح بالأحدث تلقائياً؛ يُعرض التعارض للمراجعة (CLAUDE.md §2).",
+    "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
+  ],
+  "totals": {
+    "files": 11,
+    "requirements": 908,
+    "withNumericConstraint": 573,
+    "renderable3d": 273,
+    "evidenceStatus": {
+      "partial": 908
+    },
+    "humanReviewedFiles": 0
+  },
+  "byCode": {
+    "ALL": [
+      "ExistingBuildings_v1.0_requirements.json"
+    ],
+    "T2.1": [
+      "T2.1_requirements.json"
+    ],
+    "T2.2": [
+      "T2.2_requirements.json"
+    ],
+    "T3.1": [
+      "T3.1_requirements.json"
+    ],
+    "T3.3": [
+      "T3.3_requirements.json"
+    ],
+    "T4.1": [
+      "T4.1_requirements.json"
+    ],
+    "T4.2": [
+      "T4.2_requirements.json"
+    ],
+    "T5.1": [
+      "T5.1_requirements.json",
+      "T5.1_v2.0_Mahdiyah_requirements.json"
+    ],
+    "T5.2": [
+      "T5.2_DriveThrough_v1.0_requirements.json",
+      "T5.2_requirements.json"
+    ]
+  },
+  "files": [
+    {
+      "fileName": "ExistingBuildings_v1.0_requirements.json",
+      "reviewChecklist": "ExistingBuildings_v1.0_review_checklist.csv",
+      "fileSha256": "b0f56b60a443329a769d68359081c6fa4934445474137ac230d1bf8be6b996c2",
+      "documentId": "WH-EB-v1.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — دليل مواءمة المباني القائمة (معالجات يتم تطبيقها في حال إصدار رخصة ترميم)",
+      "code": "ALL",
+      "variant": "Existing buildings harmonization",
+      "role": "existing_buildings",
+      "roleNote": "يُطبق على المباني القائمة فقط عند إصدار رخصة ترميم، في كل المقاطع.",
+      "documentVersion": "1.0",
+      "editionYear": 2023,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 30,
+      "geographicScope": "المباني القائمة ضمن حدود الكود العمراني لمنطقة وادي حنيفة (كل المقاطع)",
+      "applicabilityNote": "يُطبق على المباني القائمة فقط عند إصدار رخصة ترميم، ولا يحل محل دليل المقطع للمباني الجديدة. نوع المبنى (فيلا / عمارة سكنية / عمارة تجارية) يحدد القسم المطبق؛ والأنشطة المسموحة تُؤخذ من دليل المقطع.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "73c0f12bb9ae775d3b2aca89e4c63c655da2e331146e6118718d08367a93391c",
+      "sourceUrl": null,
+      "idPrefix": "WHEB-",
+      "developmentTypes": [
+        "existing_villa",
+        "existing_residential_apartment",
+        "existing_commercial_apartment"
+      ],
+      "stats": {
+        "requirements": 82,
+        "withNumericConstraint": 44,
+        "renderable3d": 25,
+        "evidenceStatus": {
+          "partial": 82
+        }
+      },
+      "knownIssuesCount": 8,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T2.1_requirements.json",
+      "reviewChecklist": "T2.1_review_checklist.csv",
+      "fileSha256": "dde326c53c023afe11820aacecf75293ae9d4b712f478d485ee5ad494cc15d1a",
+      "documentId": "WH-T2.1-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الريفية)",
+      "code": "T2.1",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 28,
+      "geographicScope": "مقطع المزارع T2.1 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.1 وبالإصدار المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "858ce718cd2154ad5b92d036882f96711be5ca4b4438e716a4986ac524d60873",
+      "sourceUrl": null,
+      "idPrefix": "T21-",
+      "developmentTypes": [
+        "farm_private_housing",
+        "rural_resort",
+        "farm_fencing",
+        "farm_worker_housing",
+        "livestock",
+        "greenhouse",
+        "storage",
+        "restaurant",
+        "retail_outlet",
+        "veterinary"
+      ],
+      "stats": {
+        "requirements": 105,
+        "withNumericConstraint": 67,
+        "renderable3d": 37,
+        "evidenceStatus": {
+          "partial": 105
+        }
+      },
+      "knownIssuesCount": 1,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T2.2_requirements.json",
+      "reviewChecklist": "T2.2_review_checklist.csv",
+      "fileSha256": "c72ececfc587c65d09351c7d235a0a685e1720307800deeed9f8e51e54e05384",
+      "documentId": "WH-T2.2-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي لمقطع المزارع (المنطقة الحضرية)",
+      "code": "T2.2",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 28,
+      "geographicScope": "مقطع المزارع T2.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T2.2 وبالإصدار المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "7c4101d11061d3c38a6595a793b5e68876bbf3e1ab993b351a7440c5325f5906",
+      "sourceUrl": null,
+      "idPrefix": "T22-",
+      "developmentTypes": [
+        "farm_private_housing",
+        "rural_resort",
+        "farm_fencing",
+        "farm_worker_housing",
+        "livestock",
+        "greenhouse",
+        "storage",
+        "restaurant",
+        "retail_outlet",
+        "veterinary"
+      ],
+      "stats": {
+        "requirements": 105,
+        "withNumericConstraint": 67,
+        "renderable3d": 37,
+        "evidenceStatus": {
+          "partial": 105
+        }
+      },
+      "knownIssuesCount": 2,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T3.1_requirements.json",
+      "reviewChecklist": "T3.1_review_checklist.csv",
+      "fileSha256": "533088c6b9e808606c903268121f1d52ec14362c41f8287e3e7c224947413546",
+      "documentId": "WH-T3.1-v4.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع السكني (فلل كبيرة)",
+      "code": "T3.1",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "4.0",
+      "editionYear": 2025,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 38,
+      "geographicScope": "المقطع السكني T3.1 (فلل كبيرة) ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T3.1 وبالإصدار المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "55e90ee70191f16581baa4b4bcab127426f6cb573ce8ee3cf6da405d8472c4d0",
+      "sourceUrl": null,
+      "idPrefix": "T31-",
+      "developmentTypes": [
+        "villa"
+      ],
+      "stats": {
+        "requirements": 96,
+        "withNumericConstraint": 57,
+        "renderable3d": 32,
+        "evidenceStatus": {
+          "partial": 96
+        }
+      },
+      "knownIssuesCount": 4,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T3.3_requirements.json",
+      "reviewChecklist": "T3.3_review_checklist.csv",
+      "fileSha256": "77acc182be3f7c20c0304d67197916a8c13583ce4679efe65079256c9e8b9f86",
+      "documentId": "WH-T3.3-v3.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع السكني T3.3",
+      "code": "T3.3",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "3.0",
+      "editionYear": 2025,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 17,
+      "geographicScope": "المقطع السكني T3.3 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T3.3 وبالإصدار المعتمد. ما لم يذكره الدليل يرجع للنظام الحالي (T33-TERMS-03).",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "9cf5264680bdcc445b19b0653305218c2b30d068f0d8aab9f80815792ddab304",
+      "sourceUrl": null,
+      "idPrefix": "T33-",
+      "developmentTypes": [
+        "villa",
+        "duplex"
+      ],
+      "stats": {
+        "requirements": 44,
+        "withNumericConstraint": 25,
+        "renderable3d": 6,
+        "evidenceStatus": {
+          "partial": 44
+        }
+      },
+      "knownIssuesCount": 4,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T4.1_requirements.json",
+      "reviewChecklist": "T4.1_review_checklist.csv",
+      "fileSha256": "2144c75f6dc3fa2e5fa734634554c72a1b7063debe2a5653dd0964b0137be8bd",
+      "documentId": "WH-T4.1-v3.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع الحضري T4.1",
+      "code": "T4.1",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "3.0",
+      "editionYear": 2024,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 101,
+      "geographicScope": "المقطع الحضري T4.1 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T4.1 وبالإصدار المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "4ab401b2b5925eb9e16201401fae4e92c873d0188be2ad9b75bc042ddf43555c",
+      "sourceUrl": null,
+      "idPrefix": "T41-",
+      "developmentTypes": [
+        "apartment_residential",
+        "apartment_mixed",
+        "townhouse",
+        "subdivided_units",
+        "detached_villa"
+      ],
+      "stats": {
+        "requirements": 124,
+        "withNumericConstraint": 92,
+        "renderable3d": 42,
+        "evidenceStatus": {
+          "partial": 124
+        }
+      },
+      "knownIssuesCount": 7,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T4.2_requirements.json",
+      "reviewChecklist": "T4.2_review_checklist.csv",
+      "fileSha256": "1a0207b7db695e6e5559b8305a3df3cd452687fdd56fd51674f1709f2ac6ed0b",
+      "documentId": "WH-T4.2-v3.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع الحضري T4.2 (بالارتداد النظامي)",
+      "code": "T4.2",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "3.0",
+      "editionYear": 2024,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 99,
+      "geographicScope": "المقطع الحضري T4.2 (بالارتداد النظامي) ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T4.2 وبالإصدار المعتمد. لا تُستبدل بنود T4.1 ببنود T4.2 أو العكس.",
+      "relatedDocument": null,
+      "derivedFrom": "WH-T4.1-v3.0",
+      "sourcePdfSha256": "544363c494d6a1b036fe8c61711a972cfb54a5848c8ce7acaab5baad33d9abb4",
+      "sourceUrl": null,
+      "idPrefix": "T42-",
+      "developmentTypes": [
+        "apartment_residential",
+        "apartment_mixed",
+        "townhouse",
+        "subdivided_units",
+        "detached_villa"
+      ],
+      "stats": {
+        "requirements": 128,
+        "withNumericConstraint": 94,
+        "renderable3d": 42,
+        "evidenceStatus": {
+          "partial": 128
+        }
+      },
+      "knownIssuesCount": 8,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T5.1_requirements.json",
+      "reviewChecklist": "T5.1_review_checklist.csv",
+      "fileSha256": "f88db6cc3dd96f95361380697358760fae99947df6e6a76958bab82290af20f2",
+      "documentId": "WH-T5.1-v2.3",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع المركزي T5.1 (بالارتداد النظامي)",
+      "code": "T5.1",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "2.3",
+      "editionYear": 2024,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 40,
+      "geographicScope": "المقطع المركزي T5.1 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T5.1 وبالإصدار المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "e74c89ac196db24b667de3c4b0689782efb45c99c7667d6e8e5ebedfb58282ef",
+      "sourceUrl": null,
+      "idPrefix": "T51-",
+      "developmentTypes": [
+        "mixed_building"
+      ],
+      "stats": {
+        "requirements": 69,
+        "withNumericConstraint": 40,
+        "renderable3d": 16,
+        "evidenceStatus": {
+          "partial": 69
+        }
+      },
+      "knownIssuesCount": 4,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T5.1_v2.0_Mahdiyah_requirements.json",
+      "reviewChecklist": "T5.1_v2.0_Mahdiyah_review_checklist.csv",
+      "fileSha256": "3f6ac27c9e66f400dd9c8a1cffbe3e850f8c907944ed352e1f5c920523e0c632",
+      "documentId": "WH-T5.1-v2.0-Mahdiyah",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع المركزي T5.1 (يطبق في حي المهدية فقط)",
+      "code": "T5.1",
+      "variant": "Al-Mahdiyah only",
+      "role": "district_edition",
+      "roleNote": "إصدار خاص بحي محدد حسب غلافه؛ لا يُطبق خارج ذلك الحي ولا يُخلط مع إصدار المقطع العام.",
+      "documentVersion": "2.0",
+      "editionYear": 2024,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 40,
+      "geographicScope": "حي المهدية فقط، ضمن المقطع المركزي T5.1 في نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذا الإصدار مخصص لحي المهدية بحسب غلافه، ويختلف عن الإصدار 2.3 (بالارتداد النظامي). لا يُطبق على قطعة إلا بعد إثبات أنها T5.1 داخل حي المهدية وأن هذا الإصدار هو المعتمد لها.",
+      "relatedDocument": null,
+      "derivedFrom": "WH-T5.1-v2.3",
+      "sourcePdfSha256": "91f854d069a22ddf0f257fa82292884ac9198f9adcc7a11beb26172f64c1a07d",
+      "sourceUrl": null,
+      "idPrefix": "T51MH-",
+      "developmentTypes": [
+        "mixed_building"
+      ],
+      "stats": {
+        "requirements": 68,
+        "withNumericConstraint": 39,
+        "renderable3d": 16,
+        "evidenceStatus": {
+          "partial": 68
+        }
+      },
+      "knownIssuesCount": 5,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T5.2_DriveThrough_v1.0_requirements.json",
+      "reviewChecklist": "T5.2_DriveThrough_v1.0_review_checklist.csv",
+      "fileSha256": "5964eda18d2aa6d2ca0b4642399e6b477401b64473348cee4a3f398c95ff0be7",
+      "documentId": "WH-T5.2-DT-v1.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمنشآت التي تقدم خدمة طلبات السيارات (Drive-through) في المقطع المركزي T5.2",
+      "code": "T5.2",
+      "variant": "Drive-through supplement",
+      "role": "supplement",
+      "roleNote": "دليل مكمّل يُطبق مع دليل المقطع ولا يغني عنه.",
+      "documentVersion": "1.0",
+      "editionYear": 2022,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 16,
+      "geographicScope": "طرق وشوارع المقطع المركزي T5.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "دليل مكمّل: يُطبق مع T5.2_requirements.json (لا يغني عنه) وفقط لمنشآت المطاعم والمقاهي ذات خدمة طلبات السيارات في قطعة مصنفة T5.2.",
+      "relatedDocument": "WH-T5.2-v2.3",
+      "derivedFrom": null,
+      "sourcePdfSha256": "5aa059b9b96916e848928ec3832c9c1b883cfdc3b5bd9221e61c0b0350d24ddb",
+      "sourceUrl": null,
+      "idPrefix": "T52DT-",
+      "developmentTypes": [
+        "drive_through_restaurant_cafe"
+      ],
+      "stats": {
+        "requirements": 22,
+        "withNumericConstraint": 10,
+        "renderable3d": 4,
+        "evidenceStatus": {
+          "partial": 22
+        }
+      },
+      "knownIssuesCount": 4,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    },
+    {
+      "fileName": "T5.2_requirements.json",
+      "reviewChecklist": "T5.2_review_checklist.csv",
+      "fileSha256": "970a51f173e828ecac6ab1493eec6755ea007b67a094fdd78e53882576b0e9b9",
+      "documentId": "WH-T5.2-v2.3",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع المركزي T5.2",
+      "code": "T5.2",
+      "variant": null,
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "2.3",
+      "editionYear": 2024,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 38,
+      "geographicScope": "المقطع المركزي T5.2 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T5.2 وبالإصدار المعتمد. لا تُستبدل ببنود T5.1.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "d5cd64161371d8e2fe1c00bc62d9628c31ce2bfbcb86dc6be686ea80365ffcfb",
+      "sourceUrl": null,
+      "idPrefix": "T52-",
+      "developmentTypes": [
+        "mixed_building"
+      ],
+      "stats": {
+        "requirements": 65,
+        "withNumericConstraint": 38,
+        "renderable3d": 16,
+        "evidenceStatus": {
+          "partial": 65
+        }
+      },
+      "knownIssuesCount": 4,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-28"
+    }
+  ],
+  "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملفات PDF الأصلية لا تُعاد نشرها (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+}

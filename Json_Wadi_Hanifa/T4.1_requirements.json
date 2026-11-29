@@ -1,0 +1,2630 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Wadi Hanifah Urban Code — structured requirements (Json_Wadi_Hanifa)",
+    "fileName": "T4.1_requirements.json",
+    "language": "ar",
+    "idPrefix": "T41-",
+    "document": {
+      "id": "WH-T4.1-v3.0",
+      "title": "الكود العمراني لمنطقة وادي حنيفة — الدليل التطبيقي للمقطع الحضري T4.1",
+      "code": "T4.1",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "3.0",
+      "editionYear": 2024,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف T4_1-v2_6_compressed، أُنشئ أكتوبر 2024)؛ الإصدار 3.0 / 2024 كما على الغلاف. الرابط الرسمي لهذا الإصدار لم يُتحقق منه بعد.",
+      "fileSha256": "4ab401b2b5925eb9e16201401fae4e92c873d0188be2ad9b75bc042ddf43555c",
+      "pages": 101,
+      "geographicScope": "المقطع الحضري T4.1 ضمن نطاق الكود العمراني لوادي حنيفة",
+      "applicabilityNote": "هذه البنود لا تنطبق على قطعة إلا بعد إثبات رسمي أن القطعة مصنفة T4.1 وبالإصدار المعتمد.",
+      "pageNumbering": "أرقام الصفحات هي المطبوعة على الصفحة؛ بعد ص 28 تزيد بمقدار 2 عن ترتيب الصفحة في ملف PDF.",
+      "notExtracted": "صفحات الأمثلة المصورة (12، 20، 38، 60، 76) وص 97–101 (الموجهات التصميمية) لم تُحوَّل إلى بنود؛ وجداول الحالات الثلاث للواجهة الثانوية لُخّصت في بند واحد لكل نمط."
+    },
+    "extraction": {
+      "method": "استخراج نص PDF مع إعادة ترتيب الكلمات، ومطابقة الجداول بقراءة بصرية للصفحات؛ النصوص مختصرة بإعادة صياغة وليست نسخاً حرفياً",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-28",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 124,
+      "withNumericConstraint": 92,
+      "renderable3d": 42,
+      "byCategory": {
+        "architecture": 18,
+        "built_area": 1,
+        "courtyard": 10,
+        "coverage": 6,
+        "document_terms": 2,
+        "fence": 10,
+        "height": 16,
+        "landscape": 2,
+        "lot": 6,
+        "parking": 6,
+        "privacy": 3,
+        "procedure": 2,
+        "setback": 12,
+        "sidewalk": 7,
+        "site": 11,
+        "use": 12
+      },
+      "pagesCovered": [
+        3,
+        7,
+        11,
+        15,
+        17,
+        19,
+        24,
+        25,
+        26,
+        27,
+        31,
+        32,
+        33,
+        35,
+        39,
+        40,
+        43,
+        45,
+        47,
+        49,
+        50,
+        51,
+        52,
+        57,
+        59,
+        61,
+        65,
+        71,
+        73,
+        75,
+        77,
+        81,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        92,
+        93,
+        94,
+        95
+      ],
+      "evidenceStatus": {
+        "partial": 124
+      }
+    },
+    "knownIssues": [
+      "ص 7 تسمح بفرز الوحدة الواحدة في التاون هاوس وتمنع فرز الأدوار، بينما ص 49 تقول «يُمنع الفرز في التاون هاوس» (انظر T41-TH-DEF وT41-TH-NO-SUBDIV).",
+      "تسييج الأرض قبل التطوير: ص 7 أقصى 1.5 م بجزء مصمت 0.75 م، وص 89 سياج 1.8 م بنفاذية ≥ 80% (T41-TEMP-FENCE-7 وT41-TEMP-FENCE-89).",
+      "عرض الرصيف: ص 92 ثابت 2.2 م بغض النظر عن عرض الشارع، بينما جداول الواجهة الثانوية تعرض الجدول المتدرج 1.2–2.2 م.",
+      "منسوب الدور الأرضي للتاون هاوس 0.60–1.80 م (ص 45) يختلف عن بقية الأنماط (0.60–1 م).",
+      "الإصدار: الغلاف 3.0 / 2024، واسم الملف المرفوع v2_6؛ اعتُمد ما على الغلاف.",
+      "أرقام الصفحات المطبوعة تزيد بمقدار 2 عن ترتيب صفحات ملف PDF بعد ص 28؛ البنود تستخدم الرقم المطبوع.",
+      "ص 90: لوحة الألوان نفس لوحة T3.1 بما فيها ملاحظة FFF5C7."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره (شروط استخدام موقع الهيئة الملكية لمدينة الرياض)."
+  },
+  "developmentTypes": [
+    {
+      "id": "apartment_residential",
+      "nameAr": "عمارة سكنية",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "apartment_mixed",
+      "nameAr": "عمارة مختلطة (تجاري في الدور الأرضي)",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "townhouse",
+      "nameAr": "فلل متلاصقة (تاون هاوس)",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "subdivided_units",
+      "nameAr": "وحدات مفروزة",
+      "kind": "development_type",
+      "page": 7
+    },
+    {
+      "id": "detached_villa",
+      "nameAr": "فلة منفصلة",
+      "kind": "development_type",
+      "page": 7
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T41-TERMS-01",
+      "title": "مرجعية وثائق الكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "وثائق الكود العمراني لوادي حنيفة هي المرجع الأساسي وتلغي الضوابط السابقة المتعارضة معها، مع الالتزام باشتراطات الأمن والسلامة وكود البناء السعودي والاشتراطات البلدية. الوثائق تخضع للمراجعة والتحديث الدوري.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TERMS-02",
+      "title": "عدم إنشاء حق رجوع على الهيئة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالضوابط لا ينشئ أي حق للرجوع على الهيئة الملكية لمدينة الرياض بمطالبات أو تعويضات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-RES-DEF",
+      "title": "العمائر السكنية",
+      "category": "use",
+      "appliesTo": [
+        "apartment_residential"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "تحتوي على 3 وحدات سكنية كحد أدنى، ولا تقل مساحة الوحدة عن 100 م²، مع فراغ مشترك لسكان العمارة.",
+      "constraint": {
+        "kind": "min_units",
+        "comparator": "min",
+        "value": 3,
+        "unit": "units"
+      },
+      "exceptions": [
+        "مساحة الوحدة ≥ 100 م²."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-MIX-DEF",
+      "title": "العمائر المختلطة",
+      "category": "use",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "يُسمح في الدور الأرضي بالاستخدام التجاري، وتحتوي على 3 وحدات سكنية كحد أدنى لا تقل مساحة الوحدة عن 100 م²، مع فراغ مشترك لسكان العمارة.",
+      "constraint": {
+        "kind": "min_units",
+        "comparator": "min",
+        "value": 3,
+        "unit": "units"
+      },
+      "exceptions": [
+        "مساحة الوحدة ≥ 100 م²."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SERVICE-USES",
+      "title": "الأنشطة الخدمية",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "يُسمح بالأنشطة الخدمية في المقطع الحضري T4 مثل المدارس ورياض الأطفال الأهلية والمستوصفات والمراكز الصحية بشرط أن تقتصر على دورين.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 2,
+        "unit": "floors",
+        "appliesWhen": "الأنشطة الخدمية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-LOT-W",
+      "title": "عرض قطعة الأرض — العمائر",
+      "category": "lot",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "عرض القطعة 20 م كحد أدنى و65 م كحد أقصى، وتُستثنى القطع المدمجة.",
+      "constraint": {
+        "kind": "frontage",
+        "comparator": "range",
+        "value": 20,
+        "valueMax": 65,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7).",
+        "تُستثنى القطع المدمجة من الحد الأقصى."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-LOT-A",
+      "title": "مساحة الأرض — العمائر",
+      "category": "lot",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "مساحة الأرض 400 م² كحد أدنى.",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 400,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-DEF",
+      "title": "الفلل المتلاصقة (التاون هاوس)",
+      "category": "use",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "وحدات سكنية متلاصقة من 3 إلى 8 وحدات، مع فناء أو فراغ خارجي خاص لكل وحدة، ويُسمح بفرز الوحدة الواحدة ويُمنع فرز الأدوار، ويُسمح بالبناء على الصامت في الواجهات الجانبية.",
+      "constraint": {
+        "kind": "units_in_row",
+        "comparator": "range",
+        "value": 3,
+        "valueMax": 8,
+        "unit": "units"
+      },
+      "documentNote": "ص 7 تسمح بفرز الوحدة الواحدة، بينما ص 49 تقول «يُمنع الفرز في التاون هاوس».",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-LOT-W",
+      "title": "عرض الأرض للوحدة — التاون هاوس",
+      "category": "lot",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "عرض قطعة الأرض للوحدة الواحدة 6 م كحد أدنى و10 م كحد أقصى.",
+      "constraint": {
+        "kind": "frontage_per_unit",
+        "comparator": "range",
+        "value": 6,
+        "valueMax": 10,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-LOT-A",
+      "title": "مساحة الأرض للوحدة — التاون هاوس",
+      "category": "lot",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "مساحة الأرض للوحدة الواحدة 130 م² كحد أدنى.",
+      "constraint": {
+        "kind": "min_lot_area_per_unit",
+        "comparator": "min",
+        "value": 130,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-DEF",
+      "title": "الوحدات المفروزة",
+      "category": "use",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "مبنى سكني مقسم إلى عدة وحدات مفروزة (وحدتان كحد أدنى و6 كحد أقصى)، لا تقل الوحدة عن 100 م²، ويلزم مدخل مستقل لكل وحدة أو لكل وحدتين كحد أقصى.",
+      "constraint": {
+        "kind": "units",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 6,
+        "unit": "units"
+      },
+      "exceptions": [
+        "مساحة الوحدة ≥ 100 م²."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-DEF",
+      "title": "الفلل المنفصلة",
+      "category": "use",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "مبنى سكني مستقل من وحدة سكنية واحدة ولا يمكن فرزه أو تجزئته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SUVL-LOT-W",
+      "title": "عرض قطعة الأرض — الوحدات المفروزة والفلل المنفصلة",
+      "category": "lot",
+      "appliesTo": [
+        "subdivided_units",
+        "detached_villa"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "عرض القطعة 20 م كحد أدنى و35 م كحد أقصى.",
+      "constraint": {
+        "kind": "frontage",
+        "comparator": "range",
+        "value": 20,
+        "valueMax": 35,
+        "unit": "m"
+      },
+      "exceptions": [
+        "قطع الأراضي الموجودة والمعتمدة قبل اعتماد تطبيق الكود مستثناة من ضوابط مساحات وأبعاد القطع فقط (حاشية * ص 7)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SUVL-LOT-A",
+      "title": "مساحة الأرض — الوحدات المفروزة والفلل المنفصلة",
+      "category": "lot",
+      "appliesTo": [
+        "subdivided_units",
+        "detached_villa"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "مساحة الأرض 400 م² كحد أدنى.",
+      "constraint": {
+        "kind": "min_lot_area",
+        "comparator": "min",
+        "value": 400,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-REVIEW-5000",
+      "title": "مراجعة الهيئة للأراضي الكبيرة",
+      "category": "procedure",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "يجب مراجعة الهيئة الملكية لمدينة الرياض للأراضي الأكبر من 5,000 م².",
+      "constraint": {
+        "kind": "review_threshold_area",
+        "comparator": "min",
+        "value": 5000,
+        "unit": "m2",
+        "appliesWhen": "مساحة الأرض أكبر من القيمة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-BANNED-USES",
+      "title": "الاستخدامات الممنوعة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "يُمنع في المقطع الحضري T4.1 سكن العمالة ومحطات الوقود.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TEMP-FENCE-7",
+      "title": "تسييج الأرض قبل تطويرها (ص 7)",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 7,
+      "section": "أنماط التطوير المتاحة في المقطع الحضري T4.1",
+      "conditionText": "يمكن تسييج الأرض لحمايتها حتى تطويرها: أقصى ارتفاع 1.5 م، والجزء المصمت ≤ 0.75 م، وعرض الأعمدة ≤ 0.75 م، ودمج أحواض نباتات، وفتحات ≥ 40% بنفاذية زخارف ≥ 50%، والمسافة بين الأعمدة 2–5 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m"
+      },
+      "documentNote": "يتعارض مع ص 89 التي تحدد سياج التسييج بارتفاع 1.8 م ونفاذية ≥ 80%.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-OPEN",
+      "title": "الفراغ الخارجي للعمائر",
+      "category": "courtyard",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "يجب في العمائر بنوعيها توفير فناء داخلي أو فراغ خارجي مفتوح (حوش)، ولكل منهما اشتراطاته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-COV-CY",
+      "title": "نسبة التغطية — عمارة بفناء داخلي",
+      "category": "coverage",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "75% كحد أقصى في حال توفير فناء داخلي.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 75,
+        "unit": "percent",
+        "appliesWhen": "فناء داخلي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-COV-HOSH",
+      "title": "نسبة التغطية — عمارة بحوش",
+      "category": "coverage",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "70% كحد أقصى في حال توفير حوش.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 70,
+        "unit": "percent",
+        "appliesWhen": "حوش"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-FLOORS",
+      "title": "عدد الأدوار — العمائر",
+      "category": "height",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "الحد الأقصى 3 أدوار + ملاحق علوية بنسبة 10% من مساحة الأرض (خدمات مشتركة لا تُستخدم كوحدة سكنية)، والحد الأدنى دوران (أرضي + أول).",
+      "constraint": {
+        "kind": "floors",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 3,
+        "unit": "floors",
+        "appliesWhen": "إضافة إلى ملاحق علوية 10% من مساحة الأرض"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-SB-MAIN",
+      "title": "ارتداد الواجهة الرئيسية — العمائر",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "الدور الأرضي: ما لا يقل عن 60% من الواجهة الرئيسية ارتدادها بين صفر و2 م والـ40% الباقية بدون شروط؛ الأدوار العلوية: بدون شروط.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0_to_2m",
+        "comparator": "min",
+        "value": 60,
+        "unit": "percent",
+        "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-SB-REAR",
+      "title": "ارتداد الواجهة الخلفية — العمائر",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "2 م كحد أدنى للدور الأرضي والأدوار العلوية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهة الخلفية — كل الأدوار"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-SB-SIDE",
+      "title": "ارتداد الواجهات الجانبية (المجاورين) — العمائر",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "2 م كحد أدنى للدور الأرضي والأدوار العلوية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية — كل الأدوار"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-SB-FRONT3",
+      "title": "ارتداد أمامي إضافي للعمائر السكنية بحوش أمامي",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "يُسمح للعمائر السكنية بالكامل فقط بالارتداد متراً إضافياً ليصبح الارتداد الأمامي 3 م كحد أقصى عند توفير الحوش على الواجهة الأمامية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "عمارة سكنية بالكامل مع حوش أمامي"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-CY-SIZE",
+      "title": "مساحة وأبعاد الفناء الداخلي — العمائر",
+      "category": "courtyard",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "6% من مساحة الأرض كحد أدنى، وأقل ضلع 5 م، ولا يُحتسب الارتداد ضمنه.",
+      "constraint": {
+        "kind": "courtyard_area_share",
+        "comparator": "min",
+        "value": 6,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "أقل ضلع ≥ 5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-HOSH-SIZE",
+      "title": "مساحة وأبعاد الحوش — العمائر",
+      "category": "courtyard",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 11,
+      "section": "اشتراطات التطوير وضوابط البناء — العمائر",
+      "conditionText": "8% من مساحة الأرض كحد أدنى، وأقل ضلع 3 م، ولا يُحتسب الارتداد ضمنه.",
+      "constraint": {
+        "kind": "open_space_area_share",
+        "comparator": "min",
+        "value": 8,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "أقل ضلع ≥ 3 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-CY-FRONT",
+      "title": "الفناء على الواجهة الرئيسية",
+      "category": "courtyard",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 15,
+      "section": "أحكام وضوابط الفراغات الخارجية — العمائر",
+      "conditionText": "إذا وُضع الفناء على الواجهة الرئيسية يمكن احتسابه ضمن نسبة الواجهة المتقدمة (60%) بشرط ألا يتجاوز التبليط 70% من مساحته والباقي مسطحات خضراء، وزراعة شجرة لكل 6 م من طول واجهة الفناء وبحد أدنى شجرة واحدة.",
+      "constraint": {
+        "kind": "courtyard_paving_share",
+        "comparator": "max",
+        "value": 70,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 6 م من طول واجهة الفناء (≥ 1)."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-OPEN-BANS",
+      "title": "ممنوعات في الفراغات الخارجية — العمائر",
+      "category": "courtyard",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 15,
+      "section": "أحكام وضوابط الفراغات الخارجية — العمائر",
+      "conditionText": "يُمنع بروز كتل علوية على الفناء إذا كان على الحد الأدنى (عدا شرفات ≤ 1 م و≤ 40% من المحيط)، ويُمنع تسقيفه (مظلات خفيفة فقط)، ويُمنع احتساب الارتداد ضمنه وإنشاء مواقف فيه، وتُحظر فيه وحدات التكييف والمولدات ومنافذ تهوية المواقف وخزانات الغاز ما لم تكن تحت الأرض، وتُغطى عدادات المياه بسواتر.",
+      "constraint": {
+        "kind": "balcony_projection",
+        "comparator": "max",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "الفناء على الحد الأدنى"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-H-GFLEVEL-RES",
+      "title": "منسوب الدور الأرضي عن الرصيف — عمائر سكنية",
+      "category": "height",
+      "appliesTo": [
+        "apartment_residential"
+      ],
+      "page": 17,
+      "section": "الارتفاعات — العمائر",
+      "conditionText": "0.60 م كحد أدنى و1 م كحد أقصى (من جهة الشوارع الرئيسية).",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "range",
+        "value": 0.6,
+        "valueMax": 1,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-H-GFLEVEL-MIX",
+      "title": "منسوب الدور الأرضي عن الرصيف — عمائر مختلطة",
+      "category": "height",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 17,
+      "section": "الارتفاعات — العمائر",
+      "conditionText": "0.15 م كحد أقصى (من جهة الشوارع الرئيسية).",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-H-GF-RES",
+      "title": "ارتفاع الدور الأرضي — عمائر سكنية",
+      "category": "height",
+      "appliesTo": [
+        "apartment_residential"
+      ],
+      "page": 17,
+      "section": "الارتفاعات — العمائر",
+      "conditionText": "3.25 م كحد أدنى و4 م كحد أقصى.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "range",
+        "value": 3.25,
+        "valueMax": 4,
+        "unit": "m",
+        "appliesWhen": "الدور الأرضي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-H-GF-MIX",
+      "title": "ارتفاع الدور الأرضي — عمائر مختلطة",
+      "category": "height",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 17,
+      "section": "الارتفاعات — العمائر",
+      "conditionText": "3.25 م كحد أدنى و5 م كحد أقصى.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "range",
+        "value": 3.25,
+        "valueMax": 5,
+        "unit": "m",
+        "appliesWhen": "الدور الأرضي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-H-UP",
+      "title": "ارتفاع الأدوار العلوية وملحق الخدمات — العمائر",
+      "category": "height",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 17,
+      "section": "الارتفاعات — العمائر",
+      "conditionText": "الأدوار العلوية 4 م كحد أقصى، وملحق الخدمات 4 م كحد أقصى.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "max",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الأدوار العلوية وملحق الخدمات"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-FENCE-ADV",
+      "title": "سور الواجهة المتقدمة — العمائر",
+      "category": "fence",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 19,
+      "section": "ضوابط الأسوار حسب أنواعها — العمائر",
+      "conditionText": "الواجهة المتقدمة: كتل مرتدة حتى 2 م وتشكل ≥ 60% من الواجهة الرئيسية و30% من الثانوية؛ السور 1 م كحد أقصى أمام الاستخدام السكني فقط، ويُمنع أمام المحلات التجارية.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-FENCE-REC",
+      "title": "سور الواجهة المتراجعة — العمائر",
+      "category": "fence",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 19,
+      "section": "ضوابط الأسوار حسب أنواعها — العمائر",
+      "conditionText": "الواجهة المتراجعة: كتل مرتدة أكثر من 2 م وتشكل ≤ 40% من الواجهة الرئيسية و70% من الثانوية؛ السور 1.5 م كحد أقصى أمام الاستخدام السكني فقط، ويُمنع أمام المحلات، ويكون ممتداً من واجهات المباني.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-ENTRANCE",
+      "title": "المدخل الرئيسي للعمارة",
+      "category": "architecture",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 24,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "يكون المدخل مميزاً وواضحاً ضمن الواجهة، ويُسمح بالمظلات المتحركة والثابتة داخل حدود الملكية، ويُحتسب المدخل المشترك من الواجهة المتقدمة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-LIGHTWELLS",
+      "title": "المناور",
+      "category": "architecture",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 24,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "يجب فصل المناور الخدمية (مطابخ ودورات مياه) عن مناور الفراغات الأخرى.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-FRONT-PROJ",
+      "title": "البروز خارج حد الارتداد الأمامي",
+      "category": "site",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 24,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "يُمنع بروز أي عنصر من المبنى أو السور أو الدرج أو منحدرات السيارات على حد الارتداد الأمامي، عدا المظلات المعلقة على الواجهات الرئيسية وفق اشتراطاتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-PARK-ENTR",
+      "title": "مداخل مواقف السيارات — العمائر",
+      "category": "site",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 25,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "لا تشغل مداخل المواقف أكثر من 30% من عرض الواجهات المطلة على الشارع، ويستمر الرصيف على منسوبه، ويبدأ منحدر القبو بعد حد الملكية.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "مداخل المواقف"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-PARK-CORNER",
+      "title": "موقع مدخل المواقف في أراضي الزوايا",
+      "category": "site",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 25,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "على شارعين رئيسي وفرعي: المدخل على الفرعي ويرتد 9 م على الأقل من زاوية الأرض؛ على شارعين رئيسيين: يرتد 12 م على الأقل.",
+      "constraint": {
+        "kind": "distance_from_corner",
+        "comparator": "min",
+        "value": 9,
+        "unit": "m",
+        "appliesWhen": "شارع رئيسي + فرعي"
+      },
+      "exceptions": [
+        "شارعان رئيسيان: ≥ 12 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-PARK-WIDTH",
+      "title": "عرض مداخل ومخارج المواقف",
+      "category": "site",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 25,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "أكثر من 20 موقفاً: مدخل 3.5 م ومخرج 3.5 م (يُفضّل متجاورين)؛ حتى 20 موقفاً: مدخل ومخرج مشترك لا يقل عن 3.5 م. يوضَّح مخطط القبو بمسارات الحركة والأعمدة، ولا تُحتسب المواقف صعبة الاستخدام.",
+      "constraint": {
+        "kind": "driveway_width",
+        "comparator": "min",
+        "value": 3.5,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-PARK-LOC",
+      "title": "موقع المواقف — العمائر",
+      "category": "parking",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 26,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "يُمنع توفير مواقف في أول 6 م من حد الملكية للواجهة الرئيسية، وتُمنع المواقف الأمامية؛ ويُسمح بها خلف المبنى أو بجانبه أو في القبو.",
+      "constraint": {
+        "kind": "no_parking_zone_depth",
+        "comparator": "eq",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "من حد الملكية للواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-PARK-COUNT",
+      "title": "عدد المواقف — العمائر",
+      "category": "parking",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 26,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "موقف واحد لكل شقة مساحتها 130 م² أو أقل، وموقفان لكل شقة أكبر من 130 م².",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "شقة ≤ 130 م²"
+      },
+      "exceptions": [
+        "شقة > 130 م²: موقفان."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-APT-SECONDARY",
+      "title": "الواجهة الثانوية — العمائر",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 27,
+      "section": "الأحكام العامة — العمائر",
+      "conditionText": "الواجهة على شارع أو ممر ≥ 10 م تُعتبر ثانوية: إما 30% منها بارتداد 0–2 م أو تتبع الارتداد الخلفي (2 م)؛ نوافذ 20% من كل دور؛ السور 2.2 م مصمت أو 2.6 م مزخرف؛ مداخل المواقف على الشارع الفرعي؛ وتُمنع مداخل المشاة على الثانوية للعمائر المختلطة.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0_to_2m",
+        "comparator": "min",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "الواجهة الثانوية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-ACTIVITIES",
+      "title": "الأنشطة التجارية المتاحة في العمائر المختلطة",
+      "category": "use",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 31,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "قائمة محددة من الأنشطة التجارية يُسمح بها في الدور الأرضي، مع الالتزام باشتراطات البلدية والدفاع المدني لكل نشاط.",
+      "constraint": null,
+      "allowedActivities": [
+        "محمصة ومكسرات",
+        "مغسلة ملابس",
+        "صالونات الحلاقة",
+        "إصلاح الكمبيوتر والجوال",
+        "صراف آلي (ATM)",
+        "متجر تمور",
+        "بيع أقمشة",
+        "ألعاب أطفال",
+        "ملابس وأكسسوارات",
+        "بيع البيض",
+        "إصلاح الأحذية والجلود",
+        "خدمات طلاب",
+        "تحف وهدايا وورود",
+        "بيع وصيانة دراجات",
+        "معدات ولوازم طبية",
+        "خياط رجالي",
+        "خياط نسائي",
+        "مستلزمات فنية أو مرسم",
+        "مركز استجمام (سبا)",
+        "قهوة وشاي",
+        "مكملات غذائية",
+        "محلات المثلجات (الآيسكريم)",
+        "وكالة سفر وسياحة",
+        "صالون نسائي",
+        "لحوم طازجة أو مجمدة",
+        "محلات العصائر الطازجة",
+        "الأسماك المجمدة",
+        "مستلزمات رجالية",
+        "المعدات والأجهزة الرياضية",
+        "خضار وفواكه",
+        "استديو تصوير"
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-SHOP",
+      "title": "مساحة وعمق المحل التجاري",
+      "category": "built_area",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 31,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "مساحة المحل الواحد لا تزيد عن 100 م²، وعمقه لا يقل عن 4 م.",
+      "constraint": {
+        "kind": "shop_area",
+        "comparator": "max",
+        "value": 100,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "عمق المحل ≥ 4 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-WASTE",
+      "title": "غرفة جمع النفايات",
+      "category": "site",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 31,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "يلزم فراغ لجمع النفايات في الدور الأرضي غير ظاهر، لا يقل عن 6 م² وأقصر ضلع 2 م، ولا تزيد المسافة بينه وبين مدخل الواجهة عن 10 م، ويكون الوصول إليه من خارج المبنى.",
+      "constraint": {
+        "kind": "waste_room_area",
+        "comparator": "min",
+        "value": 6,
+        "unit": "m2"
+      },
+      "exceptions": [
+        "أقصر ضلع ≥ 2 م.",
+        "≤ 10 م من مدخل الواجهة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-PUBLIC-PARK",
+      "title": "المواقف العامة الأمامية",
+      "category": "parking",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 31,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "يمكن احتساب المواقف العامة الأمامية خارج حد الملكية ضمن المواقف المطلوبة للاستخدام التجاري فقط.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-FURNISHED",
+      "title": "الشقق المفروشة",
+      "category": "use",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 31,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "يُسمح بنشاط الشقق المفروشة (دوران ونصف كحد أقصى) فقط في الشوارع بعرض 40 م فأكثر في المناطق المخططة قبل اعتماد الكود.",
+      "constraint": {
+        "kind": "min_street_width",
+        "comparator": "min",
+        "value": 40,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-SHOPFRONT",
+      "title": "واجهات المحلات والمداخل",
+      "category": "architecture",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 32,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "يُمنع السور الأمامي أمام المحلات، ولا تقل المسافة بين مدخل الاستخدام السكني ومداخل المحلات عن 4 م، وتُمنع البروزات خارج حد الملكية عدا المظلات الخفيفة والمتحركة.",
+      "constraint": {
+        "kind": "distance_between_entrances",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-SLOPE",
+      "title": "منسوب الدور الأرضي مع ميول الأرض",
+      "category": "height",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 32,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "عند وجود ميول فقط: يُسمح بارتفاع منسوب الدور الأرضي حتى 0.6 م عن رصيف الشارع الرئيسي في أخفض نقطة، دون أن تمتد معالجات الفرق على الارتداد الأمامي أو تقطع الرصيف.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "max",
+        "value": 0.6,
+        "unit": "m",
+        "appliesWhen": "أرض مائلة، عند أخفض نقطة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-GLAZING",
+      "title": "زجاج واجهات المحلات",
+      "category": "architecture",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 32,
+      "section": "الأحكام العامة الخاصة بالعمائر ذات الاستعمال المختلط",
+      "conditionText": "زجاج شفاف غير عاكس بلا لافتات أو ملصقات دعائية ولا تحجبه المعدات، ولا تقل نسبة الزجاج عن 40% من واجهة المحل، وتلتزم واجهة المحل بتصميم المبنى دون تعديل.",
+      "constraint": {
+        "kind": "glazing_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent",
+        "appliesWhen": "من مساحة واجهة المحل"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MIX-SHADE",
+      "title": "تظليل الواجهات التجارية",
+      "category": "architecture",
+      "appliesTo": [
+        "apartment_mixed"
+      ],
+      "page": 33,
+      "section": "أحكام تظليل الواجهات التجارية",
+      "conditionText": "يجب تظليل ≥ 50% من طول الواجهات التجارية بأحد نوعين. المظلات: معلقة بلا أعمدة وقد تبرز عن حد الملكية مع ترك 0.8 م من حافة الرصيف، عمقها ≥ 1.4 م، وارتفاعها الصافي 3.75 م إلى 4 أو 5 م ولا تتجاوز سقف الأرضي، بلا إضاءة أو إعلانات، وتُمنع الألواح المعدنية (الشينكو) والبلاستيك. الرواق: على طول الواجهة، عمقه 2.5–4 م، بأعمدة متساوية بلا إعلانات، ولا يبرز عن حد الملكية.",
+      "constraint": {
+        "kind": "shaded_frontage_share",
+        "comparator": "min",
+        "value": 50,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "عمق المظلة ≥ 1.4 م.",
+        "عمق الرواق 2.5–4 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MERGE-REAR",
+      "title": "دمج القطع السكنية المظاهرة",
+      "category": "setback",
+      "appliesTo": [
+        "apartment_residential",
+        "apartment_mixed"
+      ],
+      "page": 35,
+      "section": "الأحكام العامة الخاصة بدمج القطع السكنية المظاهرة",
+      "conditionText": "عند دمج قطعة T4.1 مع قطعة سكنية مظاهرة (T3) خلفها: داخل منطقة القطعة الخلفية يُمنع بناء الدور الثالث، ويلزم ارتداد 2 م من الخلفية والجانبية، ويُمنع فتح نوافذ جانبية للأدوار العلوية إلا على الفناء أو مناور مغلقة؛ ويظهر في الرسم ارتداد 10 م في الدور الثاني للواجهة الخلفية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "منطقة القطعة الخلفية بعد الدمج — الخلفية والجانبية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-COV",
+      "title": "نسبة التغطية — التاون هاوس",
+      "category": "coverage",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "75% كحد أقصى مع فناء داخلي، و70% كحد أقصى مع حوش.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 75,
+        "unit": "percent",
+        "appliesWhen": "فناء داخلي"
+      },
+      "exceptions": [
+        "مع حوش: 70%."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-FLOORS",
+      "title": "عدد الأدوار — التاون هاوس",
+      "category": "height",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "الحد الأقصى 3 أدوار + ملاحق علوية 10% من مساحة الأرض، والحد الأدنى دوران.",
+      "constraint": {
+        "kind": "floors",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 3,
+        "unit": "floors",
+        "appliesWhen": "إضافة إلى ملاحق علوية 10% من مساحة الأرض"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-SB-MAIN",
+      "title": "ارتداد الواجهة الرئيسية — التاون هاوس",
+      "category": "setback",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "الدور الأرضي: ما لا يقل عن 40% من الواجهة الرئيسية ارتدادها بين صفر و2 م والـ60% الباقية بدون شروط؛ الأدوار العلوية: بدون شروط.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0_to_2m",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent",
+        "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-SB-REAR",
+      "title": "ارتداد الواجهة الخلفية — التاون هاوس",
+      "category": "setback",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "2 م كحد أدنى لقطعة الأرض كاملة؛ وعند وجود ممر خلفي يُسمح ببناء كراج داخلي خلفي يصل لحد الملكية في الدور الأرضي فقط.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الواجهة الخلفية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-SB-SIDE",
+      "title": "الواجهات الجانبية — التاون هاوس",
+      "category": "setback",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "دون ارتداد (على الصامت) باستثناء الفراغات الخارجية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 0,
+        "unit": "m",
+        "appliesWhen": "الواجهات الجانبية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-CY",
+      "title": "الفناء والحوش — التاون هاوس",
+      "category": "courtyard",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 39,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "فناء داخلي ≥ 6% من مساحة أرض الوحدة بأقل ضلع 3 م، أو حوش ≥ 8% بأقل ضلع 3 م، ولا يُحتسب الارتداد ضمنهما.",
+      "constraint": {
+        "kind": "courtyard_area_share",
+        "comparator": "min",
+        "value": 6,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "الحوش ≥ 8%.",
+        "أقل ضلع ≥ 3 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-CY-ORIENT",
+      "title": "توجيه الأفنية — التاون هاوس",
+      "category": "privacy",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 40,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المتلاصقة (التاون هاوس)",
+      "conditionText": "لا يُسمح لأفنية القطع المتجاورة بمواجهة بعضها، ولا يُسمح بتوجيه الفناء نحو الشوارع أو الممرات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-CY-BANS",
+      "title": "ممنوعات الفناء والحوش — التاون هاوس",
+      "category": "courtyard",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 43,
+      "section": "أحكام وضوابط الفناء الداخلي — التاون هاوس",
+      "conditionText": "يُمنع بروز كتل علوية على الفناء الأدنى (عدا شرفات ≤ 1 م و≤ 40%)، وتسقيفه، ووضع التكييف على أضلاعه، واحتساب الارتداد ضمن الحوش، والمواقف داخل الحوش والأفنية، وفتح نوافذ جانبية باتجاه الفلل الملاصقة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-H-GFLEVEL",
+      "title": "منسوب الدور الأرضي عن الرصيف — التاون هاوس",
+      "category": "height",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 45,
+      "section": "الارتفاعات — التاون هاوس",
+      "conditionText": "0.60 م كحد أدنى و1.80 م كحد أقصى (من جهة الشوارع الرئيسية).",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "range",
+        "value": 0.6,
+        "valueMax": 1.8,
+        "unit": "m"
+      },
+      "documentNote": "الحد الأقصى 1.80 م يختلف عن بقية الأنماط في الدليل (1 م)؛ يحتاج تحقق.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-H-FLOORS",
+      "title": "ارتفاع الأدوار — التاون هاوس",
+      "category": "height",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 45,
+      "section": "الارتفاعات — التاون هاوس",
+      "conditionText": "الدور الأرضي والأدوار العلوية والملحق العلوي 4 م كحد أقصى لكل منها.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "max",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-FENCE",
+      "title": "الأسوار — التاون هاوس",
+      "category": "fence",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 47,
+      "section": "ضوابط الأسوار حسب أنواعها — التاون هاوس",
+      "conditionText": "الواجهة المتقدمة (حتى 2 م وتشكل ≥ 40% من الرئيسية): سور 1 م كحد أقصى؛ المتراجعة (أكثر من 2 م و≤ 60%): سور 1.5 م كحد أقصى ممتد من واجهات المباني.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m",
+        "appliesWhen": "الواجهة المتراجعة"
+      },
+      "exceptions": [
+        "الواجهة المتقدمة: 1 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-PARKING",
+      "title": "المواقف — التاون هاوس",
+      "category": "parking",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 49,
+      "section": "الأحكام العامة — التاون هاوس",
+      "conditionText": "موقف واحد لكل وحدة، وتُمنع المواقف الأمامية، ويمكن توفيرها في الجهة الخلفية أو مواقف مشتركة لمجموعة وحدات أو تحت الأرض، وعرض الممر الخلفي ≥ 8 م.",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces"
+      },
+      "exceptions": [
+        "عرض الممر الخلفي ≥ 8 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-NO-SUBDIV",
+      "title": "الفرز في التاون هاوس",
+      "category": "use",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 49,
+      "section": "الأحكام العامة — التاون هاوس",
+      "conditionText": "يُمنع الفرز في التاون هاوس.",
+      "constraint": null,
+      "documentNote": "يتعارض مع ص 7 التي تسمح بفرز الوحدة الواحدة وتمنع فرز الأدوار.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-T3-CONVERT",
+      "title": "تحويل أراضي T3 إلى تاون هاوس",
+      "category": "procedure",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 50,
+      "section": "حالة خاصة — إعادة تقسيم T3 إلى T4",
+      "conditionText": "المطور الذي يملك بلوكاً كاملاً يجمع T3 وT4 يمكنه تحويل أراضي T3 إلى T4 لاستخدام التاون هاوس فقط، بشرط تطوير البلوك كاملاً تاون هاوس وتوفير ممر خلفي ≥ 8 م وأن تكون كل الكراجات من الممر الخلفي، ومع نوافذ على الشارع الفرعي المطل على T3 يلزم ارتداد ≥ 1.2 م وسترة 1.8 م في الدور الثاني.",
+      "constraint": {
+        "kind": "rear_lane_width",
+        "comparator": "min",
+        "value": 8,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-SECONDARY",
+      "title": "الواجهة الثانوية — التاون هاوس",
+      "category": "site",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 51,
+      "section": "أحكام الواجهة الثانوية — التاون هاوس",
+      "conditionText": "مداخل ومخارج السيارات على الشارع الفرعي وتُمنع على الرئيسي، وسور الواجهة الخلفية 2.2 م مصمت أو 2.6 م مزخرف.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TH-SIDE-OWNERS",
+      "title": "الارتداد الجانبي بين الملكيات — التاون هاوس",
+      "category": "setback",
+      "appliesTo": [
+        "townhouse"
+      ],
+      "page": 52,
+      "section": "حالة خاصة في الارتداد الجانبي — التاون هاوس",
+      "conditionText": "كل مطور يرتد 1.5 م جانبياً عن الأراضي المجاورة المملوكة لمطورين آخرين؛ ويُعفى من يملك عدة أراضٍ متجاورة من الارتدادات بينها بشرط ممر لا يقل عن 3 م بين كل 8 فلل.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 1.5,
+        "unit": "m",
+        "appliesWhen": "عن أرض مطور آخر"
+      },
+      "exceptions": [
+        "ممر ≥ 3 م كل 8 فلل لنفس المالك."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-COV",
+      "title": "نسبة التغطية — الوحدات المفروزة",
+      "category": "coverage",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 57,
+      "section": "اشتراطات التطوير وضوابط البناء — الوحدات المفروزة",
+      "conditionText": "75% كحد أقصى.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 75,
+        "unit": "percent"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-FLOORS",
+      "title": "عدد الأدوار — الوحدات المفروزة",
+      "category": "height",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 57,
+      "section": "اشتراطات التطوير وضوابط البناء — الوحدات المفروزة",
+      "conditionText": "الحد الأقصى 3 أدوار + ملاحق علوية 10% من مساحة الأرض (خدمات مشتركة)، والحد الأدنى دوران.",
+      "constraint": {
+        "kind": "floors",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 3,
+        "unit": "floors",
+        "appliesWhen": "إضافة إلى ملاحق علوية 10%"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-SB",
+      "title": "الارتدادات — الوحدات المفروزة",
+      "category": "setback",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 57,
+      "section": "اشتراطات التطوير وضوابط البناء — الوحدات المفروزة",
+      "conditionText": "الرئيسية: ≥ 60% من الواجهة بارتداد 0–2 م في الأرضي والباقي بدون شروط، والعلوية بدون شروط؛ الخلفية والجانبية: 2 م كحد أدنى لكل الأدوار.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الخلفية والجانبية — كل الأدوار"
+      },
+      "exceptions": [
+        "الرئيسية: ≥ 60% بارتداد 0–2 م في الأرضي."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-SMALL",
+      "title": "أراضٍ أقل من 500 م²",
+      "category": "use",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 57,
+      "section": "اشتراطات التطوير وضوابط البناء — الوحدات المفروزة",
+      "conditionText": "الأراضي الأقل من 500 م² يُسمح فيها ببناء وحدتين متلاصقتين (دوبلكس).",
+      "constraint": {
+        "kind": "lot_area_threshold",
+        "comparator": "max",
+        "value": 500,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-OPEN",
+      "title": "الفراغ الخارجي لكل وحدة",
+      "category": "courtyard",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 57,
+      "section": "اشتراطات التطوير وضوابط البناء — الوحدات المفروزة",
+      "conditionText": "فراغ خارجي خاص لكل وحدة (مثل فناء داخلي) لا يقل مجموعه عن 6% من مساحة الوحدة، وأقل ضلع 2 م.",
+      "constraint": {
+        "kind": "open_space_share_of_unit",
+        "comparator": "min",
+        "value": 6,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "أقل ضلع ≥ 2 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-H",
+      "title": "الارتفاعات — الوحدات المفروزة",
+      "category": "height",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 59,
+      "section": "الارتفاعات — الوحدات المفروزة",
+      "conditionText": "منسوب الدور الأرضي عن الرصيف 0.60–1 م؛ الأرضي والعلوية وملحق الخدمات 4 م كحد أقصى.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "range",
+        "value": 0.6,
+        "valueMax": 1,
+        "unit": "m"
+      },
+      "exceptions": [
+        "ارتفاع كل دور ≤ 4 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-FENCE",
+      "title": "الأسوار — الوحدات المفروزة",
+      "category": "fence",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 61,
+      "section": "ضوابط الأسوار — الوحدات المفروزة",
+      "conditionText": "المتقدمة: 1 م كحد أقصى؛ المتراجعة: 1.5 م كحد أقصى ممتد من واجهات المباني.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m",
+        "appliesWhen": "الواجهة المتراجعة"
+      },
+      "exceptions": [
+        "المتقدمة: 1 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-GARAGE",
+      "title": "مدخل السيارة — الوحدات المفروزة",
+      "category": "site",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 65,
+      "section": "الأحكام العامة — الوحدات المفروزة",
+      "conditionText": "لا تشغل مداخل السيارات أكثر من 30% من عرض الواجهة ولا يزيد المدخل الواحد عن 3 م، ولا يبرز المنحدر على الرصيف، وفي الزاوية يبتعد المدخل 3 م على الأقل.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "المدخل الواحد ≤ 3 م.",
+        "≥ 3 م من الزاوية."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SU-PARKING",
+      "title": "المواقف — الوحدات المفروزة",
+      "category": "parking",
+      "appliesTo": [
+        "subdivided_units"
+      ],
+      "page": 65,
+      "section": "الأحكام العامة — الوحدات المفروزة",
+      "conditionText": "موقف لكل وحدة 130 م² أو أقل، وموقفان لكل وحدة أكبر؛ تُمنع المواقف الأمامية ويُسمح بها خلف المبنى أو في القبو.",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "وحدة ≤ 130 م²"
+      },
+      "exceptions": [
+        "وحدة > 130 م²: موقفان."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-COV",
+      "title": "نسبة التغطية — الفلل المنفصلة",
+      "category": "coverage",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 71,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المنفصلة",
+      "conditionText": "75% كحد أقصى.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "max",
+        "value": 75,
+        "unit": "percent"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-FLOORS",
+      "title": "عدد الأدوار — الفلل المنفصلة",
+      "category": "height",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 71,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المنفصلة",
+      "conditionText": "الحد الأقصى 3 أدوار + ملاحق علوية 10% من مساحة الأرض (خدمات)، والحد الأدنى دوران.",
+      "constraint": {
+        "kind": "floors",
+        "comparator": "range",
+        "value": 2,
+        "valueMax": 3,
+        "unit": "floors",
+        "appliesWhen": "إضافة إلى ملاحق علوية 10%"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-SB",
+      "title": "الارتدادات — الفلل المنفصلة",
+      "category": "setback",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 71,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المنفصلة",
+      "conditionText": "الرئيسية: ≥ 60% من الواجهة بارتداد 0–2 م في الأرضي والباقي بدون شروط، والعلوية بدون شروط؛ الخلفية والجانبية: 2 م كحد أدنى لكل الأدوار.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الخلفية والجانبية — كل الأدوار"
+      },
+      "exceptions": [
+        "الرئيسية: ≥ 60% بارتداد 0–2 م في الأرضي."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-CY",
+      "title": "الفناء الداخلي — الفلل المنفصلة",
+      "category": "courtyard",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 71,
+      "section": "اشتراطات التطوير وضوابط البناء — الفلل المنفصلة",
+      "conditionText": "فناء داخلي لكل فلة لا يقل عن 6% من مساحة الأرض، وأقل ضلع 5 م، ولا يُحتسب الارتداد ضمنه.",
+      "constraint": {
+        "kind": "courtyard_area_share",
+        "comparator": "min",
+        "value": 6,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "أقل ضلع ≥ 5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-CY-BANS",
+      "title": "ممنوعات الفناء — الفلل المنفصلة",
+      "category": "courtyard",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 73,
+      "section": "أحكام وضوابط الفناء الداخلي — الفلل المنفصلة",
+      "conditionText": "يُمنع بروز كتل علوية على الفناء الأدنى (عدا شرفات ≤ 1 م و≤ 40%)، ولا يُعتبر موقف السيارة فناءً ولا يُدمج معه، ويُمنع التكييف على واجهات الفناء وتسقيفه.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-H",
+      "title": "الارتفاعات — الفلل المنفصلة",
+      "category": "height",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 75,
+      "section": "الارتفاعات — الفلل المنفصلة",
+      "conditionText": "منسوب الدور الأرضي عن الرصيف 0.60–1 م؛ الأرضي والعلوية وملحق الخدمات 4 م كحد أقصى.",
+      "constraint": {
+        "kind": "level_above_sidewalk",
+        "comparator": "range",
+        "value": 0.6,
+        "valueMax": 1,
+        "unit": "m"
+      },
+      "exceptions": [
+        "ارتفاع كل دور ≤ 4 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-FENCE",
+      "title": "الأسوار — الفلل المنفصلة",
+      "category": "fence",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 77,
+      "section": "ضوابط الأسوار — الفلل المنفصلة",
+      "conditionText": "المتقدمة: 1 م كحد أقصى؛ المتراجعة: مصمت 2.2 م كحد أقصى أو مزخرف 2.6 م كحد أقصى ممتد من واجهات المباني. المزخرف: جزء مصمت ≤ 2.2 م، أعمدة ≤ 1 م، فتحات ≥ 20% بنفاذية زخارف ≥ 50%، والمسافة بين الأعمدة 2–5 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2.6,
+        "unit": "m",
+        "appliesWhen": "الواجهة المتراجعة — مزخرف"
+      },
+      "exceptions": [
+        "المتقدمة: 1 م.",
+        "المتراجعة المصمت: 2.2 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-PARKING",
+      "title": "المواقف — الفلل المنفصلة",
+      "category": "parking",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 81,
+      "section": "الأحكام العامة — الفلل المنفصلة",
+      "conditionText": "موقف واحد على الأقل للفلل 550 م² أو أقل، وموقفان للأكبر من 550 م².",
+      "constraint": {
+        "kind": "parking_spaces",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "مساحة الأرض ≤ 550 م²"
+      },
+      "exceptions": [
+        "> 550 م²: موقفان."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-GARAGE-CLASS",
+      "title": "تصنيف الكراجات — الفلل المنفصلة",
+      "category": "coverage",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 81,
+      "section": "الأحكام العامة — الفلل المنفصلة",
+      "conditionText": "الكراج المغلق (المسقوف) يُحسب ضمن نسبة الواجهة المبنية ونسبة التغطية، والكراج المفتوح لا يُحسب في أي منهما.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-VL-NO-SUBDIV",
+      "title": "الفرز في الفلل المنفصلة",
+      "category": "use",
+      "appliesTo": [
+        "detached_villa"
+      ],
+      "page": 81,
+      "section": "الأحكام العامة — الفلل المنفصلة",
+      "conditionText": "يُمنع الفرز في الفلل المنفصلة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SECONDARY-DEF",
+      "title": "تعريف الواجهة الثانوية",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 27,
+      "section": "أحكام الواجهة الثانوية",
+      "conditionText": "تُعتبر الواجهة ثانوية إن كانت على شارع أو ممر مشاة بعرض 10 م أو أكبر، وإلا تُعامل كواجهة ملتصقة بالجار.",
+      "constraint": {
+        "kind": "min_street_width_for_secondary",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-WINDOWS-STREET",
+      "title": "نسبة النوافذ على الواجهات المطلة على الشوارع",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 24,
+      "section": "الأحكام العامة",
+      "conditionText": "نوافذ بنسبة 20% كحد أدنى من مساحة واجهة كل دور للواجهات المطلة على الشوارع، و10% منها على الأقل في الواجهة المتقدمة (تتكرر لكل الأنماط).",
+      "constraint": {
+        "kind": "window_share",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-FACADE-FINISH",
+      "title": "تصميم وتشطيب الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 24,
+      "section": "الأحكام العامة",
+      "conditionText": "تُصمَّم كل الواجهات المطلة على الشوارع بالمواد والألوان المسموحة، وتُشطَّب الواجهات الجانبية بلون يتماشى مع تصميم الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SHUTTERS",
+      "title": "الدرف والشترات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 85,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع استخدام الدرف على نوافذ الواجهات المطلة على الشارع في الطابق الأرضي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-WIN-GRILLE",
+      "title": "شبك النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 85,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "شبك النوافذ لا يحجب أكثر من 20% من النافذة.",
+      "constraint": {
+        "kind": "window_grille_coverage",
+        "comparator": "max",
+        "value": 20,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TREE",
+      "title": "التشجير",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 85,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "زراعة شجرة واحدة على الأقل في ارتداد الواجهة الأمامية، وإن لم يوجد ارتداد ففي الفناء أو الفراغ المفتوح.",
+      "constraint": {
+        "kind": "trees",
+        "comparator": "min",
+        "value": 1,
+        "unit": "trees"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SEMI-PRIVATE",
+      "title": "الفراغات شبه الخاصة",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 85,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "الفراغات المشتركة بين مجموعة من السكان تقع مسؤولية العناية بها وصيانتها على تلك المجموعة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-EQUIPMENT",
+      "title": "المعدات والخدمات على الواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 85,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع وضع الأجهزة والمعدات وتمديدات التكييف والخدمات على أي واجهة، مطلة على شارع أو على مجاورين.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-REAR-WINDOWS",
+      "title": "فتح النوافذ على الواجهة الخلفية",
+      "category": "privacy",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "عند فتح نوافذ خلفية للأدوار العلوية يلزم ارتداد 1.2 م إضافية بعد الارتداد الخلفي ورفع سترة 1.8 م (صافٍ بعد البلاط) غير نافذة بصرياً.",
+      "constraint": {
+        "kind": "additional_setback",
+        "comparator": "min",
+        "value": 1.2,
+        "unit": "m",
+        "appliesWhen": "بعد الارتداد الخلفي"
+      },
+      "exceptions": [
+        "سترة 1.8 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-PROJECTION",
+      "title": "البروز خارج حد الملكية",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع بروز أي عنصر من المبنى أو السور أو الدرج عن حد الملكية، عدا المظلات المعلقة على الواجهات التجارية وفق اشتراطاتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SIDE-FENCES",
+      "title": "الأسوار الجانبية",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "تُبنى الأسوار الجانبية داخل حد الملكية دون الاكتفاء بجدار الجار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-ROOF-SERVICES",
+      "title": "عناصر الخدمات على الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "إخفاء عناصر الخدمات، ويُمنع رفع الخزان فوق الدروة ووضع أي خدمات على سطح بيت الدرج، وترتد 4 م على الأقل من دروة السطح المطلة على الشارع، ويُفضّل سطح خلفي لها.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "عناصر الخدمات من دروة السطح المطلة على الشارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-ROOF-USE",
+      "title": "الاستفادة من الأسطح",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "ألا تكون الأسطح على استقامة واحدة مع تفريغات أفقية ورأسية دون تجاوز ضوابط ارتفاع الأدوار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SOLID-VOID",
+      "title": "الكتلة المصمتة والمفرغة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 86,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "نسبة الكتلة المصمتة في العمائر السكنية والتجارية بين 50% و55%، والباقي مفرغ بعمق لا يقل عن 1 م على الواجهات المطلة على الشوارع (تُحتسب النوافذ ضمن المفرغ).",
+      "constraint": {
+        "kind": "solid_facade_share",
+        "comparator": "range",
+        "value": 50,
+        "valueMax": 55,
+        "unit": "percent",
+        "appliesWhen": "الواجهات المطلة على الشوارع"
+      },
+      "exceptions": [
+        "عمق التفريغ ≥ 1 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-STRUCT",
+      "title": "العناصر الإنشائية",
+      "category": "site",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "لا تتعدى الأساسات والقواعد والهياكل على الأراضي المجاورة، وتكون بالكامل داخل حدود الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-BASEMENT",
+      "title": "القبو",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "إذا ارتفع القبو أكثر من 1.5 م عن أي واجهة يُحسب كدور أرضي.",
+      "constraint": {
+        "kind": "basement_exposure",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-ELEC-DOORS",
+      "title": "أبواب غرف الكهرباء",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "تُطلى أبواب غرف الكهرباء بنفس لون الواجهة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-STYLE",
+      "title": "الأنماط المعمارية الغريبة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع استخدام الأنماط الغريبة عن المنطقة مثل الأكواخ الخشبية والأسقف المائلة (القرميد) بجميع أشكالها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-GF-SILL",
+      "title": "ارتفاع نوافذ الدور الأرضي",
+      "category": "privacy",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "ارتفاع جلسة النافذة السفلية عن الرصيف 1.8 م كحد أدنى للواجهات المطلة على الشارع في الدور الأرضي.",
+      "constraint": {
+        "kind": "window_sill_height",
+        "comparator": "min",
+        "value": 1.8,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SCREENS",
+      "title": "السواتر",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 87,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع تركيب السواتر المعدنية وغيرها على الأسوار وأسطح المباني.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-PARK-SCREEN",
+      "title": "سترة ساحة المواقف",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 88,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "تُحجب ساحات المواقف عن الشوارع بالمباني أو بسترة: أقصى ارتفاع 1.5 م، جزء مصمت ≤ 0.75 م، أعمدة ≤ 0.75 م، أحواض نباتات إلزامية، فتحات ≥ 40% بنفاذية زخارف ≥ 50%، والمسافة بين الأعمدة 2–5 م.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 1.5,
+        "unit": "m",
+        "appliesWhen": "سترة المواقف"
+      },
+      "exceptions": [
+        "الجزء المصمت ≤ 0.75 م.",
+        "فتحات ≥ 40%."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-TEMP-FENCE-89",
+      "title": "تسييج الأرض قبل تطويرها (ص 89)",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 89,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "ارتفاع السياج 1.8 م، ونافذ بنسبة لا تقل عن 80%، وتُمنع الأسلاك الشائكة وتغطيته بالألواح المعدنية واللوح الدعائية والأقمشة، ويمكن استبداله بصبات جلوس مع تشجير.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m"
+      },
+      "exceptions": [
+        "نفاذية ≥ 80%."
+      ],
+      "documentNote": "يتعارض مع ص 7 (أقصى ارتفاع 1.5 م).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-FENCE-BANS",
+      "title": "إضافات وتغطية ممنوعة للأسوار",
+      "category": "fence",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 89,
+      "section": "الأحكام العامة لجميع أنماط التطوير في المقطع الحضري",
+      "conditionText": "يُمنع الزجاج المهشم والأسلاك الشائكة والمواد المشابهة، وتغطية الأسوار بالألواح المعدنية واللوح الدعائية والأقمشة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-COLORS",
+      "title": "الألوان المسموحة للواجهات",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 90,
+      "section": "أحكام الألوان ومواد التكسية",
+      "conditionText": "تُستخدم ألوان الواجهات من اللوحة المعتمدة (36 لوناً)، ويُحظر الألوان الأساسية والزاهية غير المتوافقة مع الألوان الطبيعية أو الصحراوية للوادي.",
+      "constraint": null,
+      "allowedColorsHex": [
+        "FBDC71",
+        "FBE797",
+        "F5DFB3",
+        "FFF5C7",
+        "C18049",
+        "BE8861",
+        "ECD798",
+        "DBB52D",
+        "DAAB6A",
+        "D4B56C",
+        "D29156",
+        "C09060",
+        "D9C199",
+        "D3BF8C",
+        "E0D0AE",
+        "EFC390",
+        "D9B293",
+        "D8BEA5",
+        "AEA071",
+        "C9BDA7",
+        "EFE6D4",
+        "E2D9D0",
+        "836844",
+        "99824B",
+        "D88E51",
+        "BE8961",
+        "BF8F63",
+        "B9925E",
+        "BE996A",
+        "C6A577",
+        "D1AD85",
+        "D4B99A",
+        "9B8F78",
+        "A18458",
+        "DDA88C",
+        "94665B"
+      ],
+      "documentNote": "نفس لوحة T3.1؛ المربع المكتوب عليه FFF5C7 يظهر بلون أصفر مشبع.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-MATERIALS",
+      "title": "المواد الممنوعة",
+      "category": "architecture",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 90,
+      "section": "أحكام الألوان ومواد التكسية",
+      "conditionText": "يُمنع المواد العاكسة (رخام وجرانيت عاكس وكلادينج)، والزجاج الملون (شفاف أو بدرجات من اللوحة)، وترك البلوك دون تشطيب، وبناء الملحق العلوي بمواد مختلفة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SW-LEVEL",
+      "title": "منسوب الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 92,
+      "section": "تصميم الأرصفة",
+      "conditionText": "ارتفاع الرصيف 0.15 م.",
+      "constraint": {
+        "kind": "sidewalk_height",
+        "comparator": "eq",
+        "value": 0.15,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SW-WIDTH",
+      "title": "عرض الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 92,
+      "section": "تصميم الأرصفة",
+      "conditionText": "عرض الرصيف ثابت 2.2 م بغض النظر عن عرض الشارع.",
+      "constraint": {
+        "kind": "sidewalk_width",
+        "comparator": "eq",
+        "value": 2.2,
+        "unit": "m"
+      },
+      "documentNote": "جداول الواجهة الثانوية (ص 27 و51 و66 و82) تعرض جدولاً متدرجاً 1.2/1.8/2/2.2 م حسب عرض الشارع.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SW-PLANTERS",
+      "title": "أحواض النباتات",
+      "category": "landscape",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 92,
+      "section": "تصميم الأرصفة",
+      "conditionText": "أحواض على ≥ 20% من طول الواجهات المطلة على الشارع، لا توضع أمام المداخل ولا تعلو الرصيف، وشجرة لكل 10 م من الواجهة، دون إعاقة المشاة، ووفق دليل نباتات الرياض؛ والإنترلوك بألوان رمادية وبيجية فاتحة فقط.",
+      "constraint": {
+        "kind": "planter_share_of_frontage",
+        "comparator": "min",
+        "value": 20,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "شجرة لكل 10 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-RAMP-PED",
+      "title": "منحدر المشاة",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 93,
+      "section": "تصميم الأرصفة",
+      "conditionText": "عرض منحدر المشاة لا يقل عن 1 م وزاوية ميله لا تزيد عن 8.5 درجة، ولا ينزل الرصيف إلى مستوى الشارع.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "min",
+        "value": 1,
+        "unit": "m",
+        "appliesWhen": "منحدر المشاة"
+      },
+      "exceptions": [
+        "الميل ≤ 8.5°."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-RAMP-CAR",
+      "title": "منحدر السيارات",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 93,
+      "section": "تصميم الأرصفة",
+      "conditionText": "عرض منحدر السيارات لا يزيد عن 3 م، أو 3.3 م إذا كان على زاوية الأرض؛ ويمكن للجيران الاتفاق على مدخل موحد.",
+      "constraint": {
+        "kind": "ramp_width",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "منحدر السيارات"
+      },
+      "exceptions": [
+        "على زاوية الأرض: 3.3 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-RAMP-SHARED",
+      "title": "المنحدرات المشتركة والزوايا",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 94,
+      "section": "تصميم الأرصفة",
+      "conditionText": "منحدر الزاوية 3.3 م مع منحدر مشاة من جهة واحدة ويستكمل الجار الثاني؛ ويمكن لملكيتين الاشتراك في منحدر السيارات مع منحدر مشاة لكل منهما.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SW-END",
+      "title": "إقفال الرصيف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 94,
+      "section": "تصميم الأرصفة",
+      "conditionText": "يُقفل الرصيف ببلوكة أو بردورة بعرض 10 سم عند نهايته سواء وُجد جار قائم أم لا، ويمكن للجار الجديد إزالته بعد موافقة الجار القائم.",
+      "constraint": {
+        "kind": "end_curb_width",
+        "comparator": "eq",
+        "value": 10,
+        "unit": "cm"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-SW-CONNECT",
+      "title": "ربط الأرصفة بالمجاورين",
+      "category": "sidewalk",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 95,
+      "section": "تصميم الأرصفة",
+      "conditionText": "يربط التطوير الجديد أرصفته بالمجاورين، ويتدرج العرض بزاوية 45 درجة، وتُعالج فروق المنسوب بمنحدر.",
+      "constraint": {
+        "kind": "transition_angle",
+        "comparator": "eq",
+        "value": 45,
+        "unit": "degrees"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "T41-PARAPETS",
+      "title": "دروة السطح والملاحق (كل الأنماط)",
+      "category": "height",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 17,
+      "section": "الارتفاعات",
+      "conditionText": "ارتفاع دروة السطح 1.8 م، ودروة الملحق العلوي بين 0.20 و0.40 م، وتُحسب ارتفاعات الأدوار من سطح البلاطة إلى سطح البلاطة التي تليها، والدرج والمنحدرات داخل حدود الملكية.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "eq",
+        "value": 1.8,
+        "unit": "m",
+        "appliesWhen": "سطح المبنى"
+      },
+      "exceptions": [
+        "دروة الملحق 0.20–0.40 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
