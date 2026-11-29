@@ -111,6 +111,9 @@ API (handlers and tests: `src/server/layers/api.ts`, `api.test.ts`):
 | POST | `/api/regions` | editor: new region |
 | PATCH / DELETE | `/api/regions/:regionId` | editor: update (send the current `version`) / delete |
 | GET | `/api/authorities-at?lon=&lat=` | public: authorities covering a point |
+| GET | `/api/requirements-at?lon=&lat=` | public: … plus each covering region's documents and the requirement set behind each |
+| GET | `/api/requirement-sets` | public: every requirement set (no records) |
+| GET | `/api/requirement-sets/:setId[?type=]` | public: one set's records, optionally for one development type |
 | GET | `/api/map/authority-regions` | public: GeoJSON for the map |
 | GET / POST / DELETE | `/api/editor/session` | editor sign-in state / sign in / sign out |
 
@@ -119,6 +122,26 @@ the spatial lookup (`spatial.test.ts`), one behavioural contract run against bot
 stores (`src/server/layers/storeContract.ts`: memory locally, PostGIS in CI), the
 editor session, every API handler, the route wiring, the browser client against the
 real handlers, and the map and editor components.
+
+### Requirement sets (the PDFs' extracted requirements)
+
+The team's structured requirement files (`Json_Wadi_Hanifa/`, `Urban_Code/`,
+`RCRC_Design_Guidelines/` at the repository root: one file per PDF, with page
+numbers, all `partial`) are compiled into `src/data/requirements/catalog.json`.
+Each document gets a stable register id (`RQ-001`…, kept in `set-ids.json`), so a
+layer document can point at it through its `registerId`, with no database change.
+
+- In `/editor`, **+** offers each authority's requirement sets (code and record
+  count shown); tick the ones that apply to a region.
+- On `/`, clicking a point inside a region shows "what applies here (candidate)":
+  authority → region → documents → requirement set, linking to
+  `/requirements/RQ-…`, which lists the records with their page numbers.
+- After adding or changing a `*_requirements.json` file, run
+  `npm run requirements:build` and commit the result. CI fails if the catalog is
+  out of date (`src/lib/requirements/catalog.test.ts`).
+
+Nothing here proves that a requirement applies to a parcel: regions are
+approximate, records are unreviewed, and the original PDFs are never re-hosted.
 
 ## Structure
 

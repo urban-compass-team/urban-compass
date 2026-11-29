@@ -66,3 +66,33 @@ describe("NewLayerForm (+ flow)", () => {
     expect(screen.getByRole("alert").textContent).toBe("رسالة خطأ");
   });
 });
+
+describe("NewLayerForm with requirement sets", () => {
+  it("labels a requirement set with its code and count, and sends only document fields", async () => {
+    const onSubmit = vi.fn(async () => null as string | null);
+    render(
+      <NewLayerForm
+        suggestions={[{
+          nameAr: "مؤسسة المسار الرياضي",
+          documents: [{
+            titleAr: "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.1", url: "", edition: "الإصدار 1.3", effectiveFrom: null,
+            registerId: "RQ-002", requirementSet: { code: "T3.1", variant: "Sports Boulevard", requirements: 81 },
+          }],
+        }]}
+        existing={[]}
+        onSubmit={onSubmit}
+        onCancel={() => {}}
+      />,
+    );
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText("اسم الجهة"), "مؤسسة المسار الرياضي");
+    expect(screen.getByText("T3.1")).toBeTruthy();
+    expect(screen.getByText(/81 بنداً مستخرجاً/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "حفظ الطبقة" }));
+    const [input] = onSubmit.mock.calls[0] as unknown as [{ documents: Record<string, unknown>[] }];
+    expect(input.documents[0]).toEqual({
+      titleAr: "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.1", url: "", edition: "الإصدار 1.3",
+      effectiveFrom: null, registerId: "RQ-002", status: "partial", note: "",
+    });
+  });
+});

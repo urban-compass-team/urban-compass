@@ -48,7 +48,10 @@ export function NewLayerForm({ suggestions, existing, onSubmit, onCancel }: Prop
     if (!nameAr.trim() || duplicate || badUrl) return;
     const fromRegister: DocumentInput[] = (match?.documents ?? [])
       .filter(({ registerId }) => !registerId || !unchecked.has(registerId))
-      .map((document) => ({ ...document, status: "partial", note: "" }));
+      // `requirementSet` is a display label only; the API takes the document fields.
+      .map(({ titleAr, url, edition, effectiveFrom, registerId }) => ({
+        titleAr, url, edition, effectiveFrom, registerId, status: "partial", note: "",
+      }));
     const manual: DocumentInput[] = rows
       .filter(({ titleAr }) => titleAr.trim())
       .map(({ titleAr, url, edition, effectiveFrom, status }) => ({
@@ -114,8 +117,18 @@ export function NewLayerForm({ suggestions, existing, onSubmit, onCancel }: Prop
                     })}
                   />
                   <span>
+                    {document.requirementSet && (
+                      <span className="me-1 rounded bg-brand-50 px-1.5 py-0.5 text-xs font-bold text-brand-800">
+                        {document.requirementSet.code}
+                      </span>
+                    )}
                     {document.titleAr}
-                    {document.edition && <span className="block text-xs text-ink-muted">{document.edition}</span>}
+                    {(document.edition || document.requirementSet) && (
+                      <span className="block text-xs text-ink-muted">
+                        {[document.edition, document.requirementSet && arLayers.requirementCount(document.requirementSet.requirements)]
+                          .filter(Boolean).join(" · ")}
+                      </span>
+                    )}
                   </span>
                 </label>
               );
