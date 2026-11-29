@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1 and T5.1 TOD). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1, T5.1 TOD and T5.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -12,6 +12,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T4.2_v1.3_requirements.json` | Sports Boulevard — T4.2: mixed-use building, subdivided units, residential building, townhouse, live-work building | 1.3 (cover gives no year; file created Dec 2025) | 89 (56 numeric, 30 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.1_v1.3_requirements.json` | Sports Boulevard — T5.1: mixed-use building, live-work building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 27 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.1TOD_v1.3_requirements.json` | Sports Boulevard — T5.1 TOD (within 400 m of a metro station): mixed-use tower | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 26 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T5.2_v1.3_requirements.json` | Sports Boulevard — T5.2: live-work building, residential building, mixed-use building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 82 (49 numeric, 26 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -124,6 +125,25 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 | Other uses | 3 per 100 m² | **2** per 100 m² |
 
 - See `metadata.knownIssues`. Examples: the 400 m measuring point is not defined; the 30 × 30 m limit does not say which floors it covers; and the special-case side street for floors 2–5 is given as 7.5 m only.
+
+## Sports Boulevard T5.2 — notes
+
+- Ids use the prefix `SBT52-`. Development types, heights, uses, parking and the main-facade notes (pp. 6, 8–11) were read again from the page images. Setbacks and every other page were compared line by line with T5.1 and carried over, with the differences edited (`derivedFrom` = T5.1).
+- Four types, all 4 floors at most, lot ≥ 30 × 30 m: live-work building (rear parking), residential building (underground parking), mixed-use building (rear parking), and mixed-use building with underground parking. The minimum height is **3 floors** (T5.1: 2).
+- Coverage, open space and setbacks are the same as T5.1. T5.2 has **no special case** for a new public sidewalk.
+- Differences from T5.1:
+
+| Control | T5.1 | T5.2 | T5.2 page |
+|---|---|---|---|
+| Minimum height | 2 floors | 3 floors | 6 |
+| Education, social and health facilities, government | permitted | **conditional** | 6 |
+| Restaurants and shops, upper floors | not listed | conditional | 6 |
+| Offices parking | 1 per 25 m² | 1 per **43** m² | 8 |
+| Main facade | either type may cover the whole facade | canopies may not; the arcade must cover ≥ 60% | 11 |
+| Glazing minimum exemption | side and rear facades | side facades only | 18 |
+| Fence type 2 | decorative elements | divided into units | 24 |
+
+- See `metadata.knownIssues`. Examples: the uses table names "building with multiple residential units" rather than the four types; and paving segment 4 is labelled "Rub' al Khali – Eastern Ring", which overlaps segment 5.
 
 ## File and record shape
 
