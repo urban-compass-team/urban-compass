@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1 and T3.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2 and T4.1). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -8,6 +8,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 |---|---|---|---|---|
 | `SportsBoulevard_T3.1_v1.3_requirements.json` | Sports Boulevard (المسار الرياضي) — T3.1 residential: villa, courtyard house, two attached units, large house | 1.3 (cover gives no year; file created Dec 2025) | 81 (51 numeric, 35 `renderable3d`) | all `partial` — not yet human-reviewed |
 | `SportsBoulevard_T3.2_v1.2_requirements.json` | Sports Boulevard — T3.2 residential: courtyard house, two attached units, large house (no villa type) | 1.2 per cover (file name says V1.3; created Feb 2026) | 86 (56 numeric, 40 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T4.1_v1.3_requirements.json` | Sports Boulevard — T4.1: subdivided units, two attached units, residential building, townhouse, courtyard house | 1.3 (cover gives no year; file created Dec 2025) | 92 (61 numeric, 36 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -37,6 +38,25 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 | Services and utilities use | conditional | permitted | 6 |
 | Social facilities | — | conditional (ground and upper floors) | 6 |
 | Rest houses | west of Airport Road | east of Airport Road | 6 |
+
+## Sports Boulevard T4.1 — notes
+
+- Building controls (pp. 6–11) were read again and written from scratch. The terms (p. 3) and the architectural pages (pp. 14–22) were compared line by line with T3.1 and carried over. Ids use the prefix `SBT41-`.
+- Five development types, all 3 floors at most:
+  - subdivided units: ≥ 2 units, rear parking, lot ≥ 20 × 30 m;
+  - two attached units: front parking, unit ≥ 10 m wide;
+  - residential building: ≥ 3 units, underground parking, lot ≥ 20 × 30 m;
+  - townhouse: 3–7 units, rear parking, units 6–10 m wide, lot ≥ 21 × 30 m, extra open space ≥ 8% of coverage;
+  - courtyard house: 1 unit.
+  Lots wider than 30 m may use the "large house" type with approval.
+- Coverage is 50–70%, with open space ≥ 35%.
+- General setbacks (subdivided units, residential building, courtyard house):
+  - Main street: 0 m for 35–65% of the frontage, then 2 m on the ground floor and 4 m on the first floor.
+  - Sides: 0 m on south/west facades, **3 m** on north/east.
+  - Rear: **4 m** on the ground and first floors, 7.5 m on the second.
+  - Second floor: ≤ 50% of coverage, 4 m from the main street, sides 3 m.
+- The townhouse page (p. 8) uses the same values and also applies to two attached units.
+- Parking: offices 1 space per 43 m² GFA; hotels 1 per room; ground-floor parking 15 m back from the main street (read from a diagram; see `knownIssues`). Driveway and ramp widths: one-way 3 m, two-way 6 m, ramps 3.5 / 7.5 m. Front glass recess: 0.20 m for residential use, 0.50 m for commercial.
 
 ## File and record shape
 
