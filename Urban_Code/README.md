@@ -1,0 +1,35 @@
+# Urban_Code — الكود العمراني
+
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code. Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+
+## Files
+
+| File | Code / section | Edition | Records | Status |
+|---|---|---|---|---|
+| `SportsBoulevard_T3.1_v1.3_requirements.json` | Sports Boulevard (المسار الرياضي) — T3.1 residential: villa, courtyard house, two attached units, large house | 1.3 (cover gives no year; file created Dec 2025) | 81 (51 numeric, 35 `renderable3d`) | all `partial` — not yet human-reviewed |
+| `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
+| `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
+| `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
+
+## Sports Boulevard T3.1 v1.3 — notes
+
+- **Not the Wadi Hanifah T3.1.** The section code is the same, but the issuer (مؤسسة المسار الرياضي), development types and values differ. Ids use the prefix `SBT31-`. In `index.json`, `byVariant` keeps the two code families apart.
+- Four development types, all 3 floors at most: villa, courtyard house, two attached units (unit ≥ 10 m wide), and large house (lot ≥ 30 m wide; no 2-floor minimum). Rest houses west of Airport Road are a conditional ground-floor use.
+- Coverage is 35–70% (75% with an internal courtyard), with open space ≥ 40%. Villa and courtyard house setbacks: 0 m for 35–65% of the main frontage and 2 m for the rest; 2 m sides and rear. The second floor is ≤ 50% of coverage and set back 4 m from the main street. The large house's main-street setback is 8 or 10 m for 65% of the frontage.
+- Parking: 1 space (lot ≤ 400 m²) or 2 spaces (lot > 400 m²) per unit; 1 per attached unit; 3 per 100 m² GFA for other uses. Driveway 3.5 m; at least 15 m from an intersection.
+- Architecture: 60–80% solid and 20–40% glass on facades; glass recessed ≥ 0.20 m; parapet 1.1–2 m; roof structures ≤ 3 m and ≥ 3 m back from the main parapet; services on the roof only; an NCS palette of 8 primary and 32 secondary colours (`allowedColorsNCS`); lighting at 2700 K.
+- Page numbers are the printed ones, which match the PDF page order.
+- Internal inconsistencies are recorded in `metadata.knownIssues`. Examples: the solid-to-glass ratio on p. 14 vs the checklist on p. 32, the fence location on p. 20 vs p. 11, and the large house's "8 or 10 m".
+- Pages 26–29 (illustrative development models) and the separate utilities and sustainability guides were not converted.
+
+## File and record shape
+
+Same as `Json_Wadi_Hanifa/` (`schemaVersion` 1.1): top-level `metadata` (document, extraction, stats, knownIssues, rights), `developmentTypes`, and `requirements`. Each record holds `id`, `title`, `category`, `appliesTo`, `page`, `section`, `conditionText` (a paraphrase), and `constraint` (`kind`, `comparator` min|max|eq|range, `value`, optional `valueMax`, `unit`, optional `appliesWhen`) or `null`. Optional fields: `exceptions`, `documentNote`, `usesByFloor`, `allowedColorsNCS` and `allowedSpecies`. Every record also has `renderable3d` and `evidenceStatus`.
+
+## Rules for this folder
+
+- **Every JSON file carries the `metadata` block.** Run `python3 build_index.py` in this folder after adding or changing a file.
+- **Applicability is not proven by these files.** A record applies to a parcel only after official evidence that the parcel lies inside that code's area and section, and that this edition governs (see `CLAUDE.md` §2 and §5).
+- **Never mix editions or code families.** Add one file per guide and edition.
+- **Status stays `partial` until a teammate checks each value against the original page** using the checklist CSV.
+- **No source PDFs here.** This folder holds short paraphrases, values and page references only. Each file records the source PDF's SHA-256.

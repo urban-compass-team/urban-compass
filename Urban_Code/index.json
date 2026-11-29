@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "Urban Code — structured requirements (Urban_Code)",
+  "language": "ar",
+  "generatedBy": "Urban_Code/build_index.py (built from each file's metadata block)",
+  "howToUse": [
+    "اختر الملف حسب الكود الذي تقع فيه القطعة (variant) ثم المقطع (code) — هذا الفهرس لا يثبت موقع أي قطعة ولا تصنيفها.",
+    "رمز المقطع وحده لا يكفي: T3.1 في كود المسار الرياضي غير T3.1 في كود وادي حنيفة (المجلد Json_Wadi_Hanifa).",
+    "عند وجود أكثر من إصدار للمقطع نفسه لا تُرجّح بالأحدث تلقائياً؛ يُعرض التعارض للمراجعة (CLAUDE.md §2).",
+    "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
+  ],
+  "totals": {
+    "files": 1,
+    "requirements": 81,
+    "withNumericConstraint": 51,
+    "renderable3d": 35,
+    "evidenceStatus": {
+      "partial": 81
+    },
+    "humanReviewedFiles": 0
+  },
+  "byVariant": {
+    "Sports Boulevard": {
+      "T3.1": [
+        "SportsBoulevard_T3.1_v1.3_requirements.json"
+      ]
+    }
+  },
+  "byCode": {
+    "T3.1": [
+      "SportsBoulevard_T3.1_v1.3_requirements.json"
+    ]
+  },
+  "files": [
+    {
+      "fileName": "SportsBoulevard_T3.1_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T3.1_v1.3_review_checklist.csv",
+      "fileSha256": "252db0bee4913abea5478ced6a97769518b1c4485e42e390bd48d3f92c7099a2",
+      "documentId": "SB-T3.1-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.1",
+      "code": "T3.1",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 34,
+      "geographicScope": "مقطع T3.1 ضمن نطاق تأثير المسار الرياضي في الرياض (الرسم في ص 3 يبين مقاطع T3 وT4 وT5 على جانبي المسار)",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T3.1. لا يُطبق على قطعة إلا بعد إثبات أنها ضمن نطاق المسار الرياضي ومصنفة T3.1، وأن هذا الإصدار هو المعتمد.",
+      "relatedDocument": null,
+      "derivedFrom": null,
+      "sourcePdfSha256": "f7979b909e4473af00456706e904db54beeaa81463e0f7ed42b5e798765e63dd",
+      "sourceUrl": null,
+      "idPrefix": "SBT31-",
+      "developmentTypes": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house",
+        "rest_house"
+      ],
+      "stats": {
+        "requirements": 81,
+        "withNumericConstraint": 51,
+        "renderable3d": 35,
+        "evidenceStatus": {
+          "partial": 81
+        }
+      },
+      "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    }
+  ],
+  "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملفات PDF الأصلية لا تُعاد نشرها."
+}

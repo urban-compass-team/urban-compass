@@ -1,0 +1,1843 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Urban Code — structured requirements (Urban_Code)",
+    "fileName": "SportsBoulevard_T3.1_v1.3_requirements.json",
+    "language": "ar",
+    "idPrefix": "SBT31-",
+    "document": {
+      "id": "SB-T3.1-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.1",
+      "code": "T3.1",
+      "variant": "Sports Boulevard",
+      "issuer": "مؤسسة المسار الرياضي",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف T3.1_V1.3_Arabic، أُنشئت 11 ديسمبر 2025). الغلاف: «الإصدار 1.3» دون سنة. الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "f7979b909e4473af00456706e904db54beeaa81463e0f7ed42b5e798765e63dd",
+      "pages": 34,
+      "geographicScope": "مقطع T3.1 ضمن نطاق تأثير المسار الرياضي في الرياض (الرسم في ص 3 يبين مقاطع T3 وT4 وT5 على جانبي المسار)",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T3.1. لا يُطبق على قطعة إلا بعد إثبات أنها ضمن نطاق المسار الرياضي ومصنفة T3.1، وأن هذا الإصدار هو المعتمد.",
+      "pageNumbering": "أرقام الصفحات المطبوعة تساوي ترتيب صفحات ملف PDF.",
+      "notExtracted": "ص 1–2 (غلاف وصورة)، 4–5 و12–13 و24–25 و30 (فواصل)، 23 و31 و33 (فارغة)، 26–29 (نماذج إرشادية مصورة لأنماط التطوير)، 34 (غلاف خلفي)، وص 32 (قائمة المراجعة؛ استُخدمت للمقارنة فقط)."
+    },
+    "extraction": {
+      "method": "استخراج نص PDF مع إعادة ترتيب الكلمات، ومطابقة كل صفحة بقراءة بصرية للرسوم والقيم؛ النصوص مختصرة بإعادة صياغة",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-29",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية"
+    },
+    "stats": {
+      "requirements": 81,
+      "withNumericConstraint": 51,
+      "renderable3d": 35,
+      "byCategory": {
+        "architecture": 6,
+        "built_area": 1,
+        "courtyard": 2,
+        "coverage": 3,
+        "document_terms": 5,
+        "environment": 2,
+        "fence": 5,
+        "height": 4,
+        "landscape": 1,
+        "lot": 2,
+        "massing": 2,
+        "materials": 5,
+        "open_space": 2,
+        "parking": 13,
+        "privacy": 1,
+        "roof": 4,
+        "services": 5,
+        "setback": 13,
+        "use": 5
+      },
+      "pagesCovered": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "evidenceStatus": {
+        "partial": 81
+      }
+    },
+    "knownIssues": [
+      "رمز المقطع T3.1 مشترك مع كود وادي حنيفة لكنه دليل مختلف (جهة الإصدار مؤسسة المسار الرياضي، وأنماط وقيم مختلفة)؛ لا يُخلط بينهما.",
+      "الغلاف يذكر «الإصدار 1.3» دون سنة؛ editionYear فارغ، وتاريخ إنشاء الملف ديسمبر 2025.",
+      "نسبة المصمت إلى الزجاج: ص 14 تقول 60–80% مصمت و20–40% زجاج، وقائمة المراجعة ص 32 تقول من 60:40 إلى 70:30 (انظر SBT31-SOLID-GLASS).",
+      "موقع السور: ص 20 تقصر السور على الجوانب والخلف وتشير إلى ارتداد شارع 4 م، بينما ص 11 تعرض السور الخارجي على حد الملكية كنمط واجهة، وص 7 تحدد ارتداد الواجهة الرئيسية صفر/2 م (انظر SBT31-FENCE-LOCATION).",
+      "ارتداد المنزل الكبير على الشارع الرئيسي «8 م أو 10 م» دون تحديد متى تُطبق كل قيمة (SBT31-LH-SB-FRONT).",
+      "ارتفاع الدور 4 م مأخوذ من الرسم فقط، دون نص يحدد هل هو حد أقصى (SBT31-FLOOR-HEIGHT).",
+      "التغطية حتى 70% مع فراغات مفتوحة ≥ 40%: يتحقق ذلك فقط باحتساب الأسطح المخصصة (SBT31-OPEN-MIN).",
+      "ص 16 تحتوي طبقة نص إنجليزية مخفية من كود نطاق تأثير المسار الرياضي (قائمة المواد الممنوعة، الجدول VIII.K.6.1)؛ لم تُستخدم.",
+      "يحيل الدليل إلى دليلين منفصلين لم يُحوّلا: دليل المرافق والخدمات، ودليل ضوابط الاستدامة."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره."
+  },
+  "developmentTypes": [
+    {
+      "id": "villa",
+      "nameAr": "فيلا",
+      "kind": "development_type",
+      "page": 6
+    },
+    {
+      "id": "courtyard_house",
+      "nameAr": "منزل بفناء داخلي",
+      "kind": "development_type",
+      "page": 6
+    },
+    {
+      "id": "attached_units",
+      "nameAr": "وحدتان متلاصقتان",
+      "kind": "development_type",
+      "page": 6
+    },
+    {
+      "id": "large_house",
+      "nameAr": "منزل كبير",
+      "kind": "development_type",
+      "page": 6
+    },
+    {
+      "id": "rest_house",
+      "nameAr": "استراحات (غرب طريق المطار) — استخدام مشروط",
+      "kind": "conditional_use",
+      "page": 6
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SBT31-TERMS-01",
+      "title": "مرجعية الكود وإلغاء الضوابط المتعارضة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الكود العمراني للمسار الرياضي هو المرجع الأساسي للمتطلبات والضوابط العمرانية والمعمارية، ويلغي الضوابط السابقة التي تتعارض معه، مع الالتزام باشتراطات الأمن والسلامة في كود البناء السعودي والاشتراطات البلدية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TERMS-02",
+      "title": "مراجعة دورية للكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "تخضع متطلبات الكود لمراجعة دورية وتطوير وتحديث مستمر.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TERMS-03",
+      "title": "عدم إنشاء حق رجوع على المؤسسة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالكود لا يُنشئ حقاً بالرجوع إلى مؤسسة المسار الرياضي بأي مطالبات أو تعويضات عن خسائر أو أضرار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-GOV-01",
+      "title": "الموافقات والمرونة في التطبيق",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الحوكمة",
+      "conditionText": "تخضع جميع الموافقات لتقدير إدارة مؤسسة المسار الرياضي، بما في ذلك المرونة في تطبيق الكود، وفق سياسات المؤسسة وإجراءاتها المعتمدة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-GOV-02",
+      "title": "تبرير المرونة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الحوكمة",
+      "conditionText": "المرونة في تطبيق الكود تستلزم تقديم مبررات ضمن التقييم، وأن تفضي الموافقات إلى تصاميم عالية الجودة متوافقة بوجه عام مع كود التصميم ومبادئه ورؤيته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TYPE-VILLA",
+      "title": "النمط 1: فيلا",
+      "category": "use",
+      "appliesTo": [
+        "villa"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "فيلا: الحد الأقصى للارتفاع 3 أدوار، وعدد الوحدات 1.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 3,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TYPE-COURTYARD",
+      "title": "النمط 2: منزل بفناء داخلي",
+      "category": "use",
+      "appliesTo": [
+        "courtyard_house"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "منزل بفناء داخلي: الحد الأقصى للارتفاع 3 أدوار، وعدد الوحدات 1.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 3,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TYPE-ATTACHED",
+      "title": "النمط 3: وحدتان متلاصقتان",
+      "category": "use",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "وحدتان متلاصقتان: الحد الأقصى للارتفاع 3 أدوار، وعدد الوحدات 2. أكثر من وحدتين يتطلب تغيير لغة التصميم المعماري لكل وحدتين.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 3,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-TYPE-LARGE",
+      "title": "النمط 4: منزل كبير",
+      "category": "use",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "منزل كبير: الحد الأقصى للارتفاع 3 أدوار، وعدد الوحدات 1.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 3,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LARGE-LOT-WIDTH",
+      "title": "الحد الأدنى لعرض قطعة المنزل الكبير",
+      "category": "lot",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "الحد الأدنى لعرض قطعة الأرض للمنزل الكبير 30 م.",
+      "constraint": {
+        "kind": "min_lot_width",
+        "comparator": "min",
+        "value": 30,
+        "unit": "m"
+      },
+      "documentNote": "قائمة المراجعة (ص 32) تكتبها «30×30 م إذا كان ينطبق».",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-HEIGHT-MAX",
+      "title": "الحد الأقصى للارتفاع",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "الحد الأقصى 3 أدوار (أرضي وأول وثانٍ)، ويُقاس من أعلى نقطة في الرصيف إلى مستوى تشطيب الأرضية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 3,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-HEIGHT-MIN",
+      "title": "الحد الأدنى للارتفاع",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "الحد الأدنى دوران (أرضي وأول).",
+      "constraint": {
+        "kind": "min_floors",
+        "comparator": "min",
+        "value": 2,
+        "unit": "floors"
+      },
+      "exceptions": [
+        "نمط المنزل الكبير غير خاضع للحد الأدنى ويمكن تطويره بطابق واحد."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FLOOR-HEIGHT",
+      "title": "ارتفاع الدور في الرسم التوضيحي",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "يحدد مقطعا الارتفاع 4 م لكل دور.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "كل دور — من الرسم"
+      },
+      "documentNote": "القيمة من الرسم فقط؛ الدليل لا يذكر هل هي حد أقصى أو قيمة ثابتة.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-USES",
+      "title": "الاستخدامات المسموحة والمشروطة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 6,
+      "section": "الاستخدامات",
+      "conditionText": "الوحدات السكنية: فيلا/منزل بفناء داخلي ووحدتان متلاصقتان مسموحة في الدور الأرضي والأدوار العلوية؛ استراحات (غرب طريق المطار) مشروطة في الدور الأرضي. النقل والبنية التحتية: الخدمات والمرافق مشروطة في الأرضي والعلوي. المرافق الترفيهية: المساحات المفتوحة مشروطة في الدور الأرضي.",
+      "constraint": null,
+      "usesByFloor": [
+        {
+          "group": "الوحدات السكنية",
+          "use": "فيلا / منزل بفناء داخلي",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "الوحدات السكنية",
+          "use": "وحدتان متلاصقتان",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "الوحدات السكنية",
+          "use": "استراحات (غرب طريق المطار)",
+          "ground": "conditional",
+          "upper": null
+        },
+        {
+          "group": "النقل والبنية التحتية",
+          "use": "الخدمات والمرافق",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الترفيهية",
+          "use": "المساحات المفتوحة",
+          "ground": "conditional",
+          "upper": null
+        }
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-COVERAGE",
+      "title": "نسبة تغطية البناء",
+      "category": "coverage",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "تغطية البناء بين 35% و70% من الأرض، وتشمل كل عناصر المبنى المحاطة بجدران خارجية أو جدران حماية من الحريق والإسقاطات الأفقية للأدوار العلوية، باستثناء الأفنية والشرفات وأحواض السباحة والمظلات والبرجولات.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "range",
+        "value": 35,
+        "valueMax": 70,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "مع الفناء الداخلي ترتفع التغطية إلى 75%."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-OPEN-MIN",
+      "title": "الحد الأدنى للفراغات المفتوحة",
+      "category": "open_space",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الفراغات المفتوحة 40% كحد أدنى، وتُحتسب الأسطح ضمنها إذا خُصصت لذلك.",
+      "constraint": {
+        "kind": "open_space_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent"
+      },
+      "documentNote": "تغطية 70% تترك 30% من الأرض فقط؛ يتحقق 40% فراغات مفتوحة عندها باحتساب الأسطح المخصصة.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-FRONT-GF",
+      "title": "الواجهة الرئيسية — الأرضي والأول",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "على الشارع الرئيسي: صفر م لنسبة 35–65% من طول الواجهة، و2 م للطول المتبقي. يمكن تقسيم الجزء 35–65% إلى أجزاء متعددة.",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0m",
+        "comparator": "range",
+        "value": 35,
+        "valueMax": 65,
+        "unit": "percent",
+        "appliesWhen": "الدور الأرضي والأول — الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "الطول المتبقي: ارتداد 2 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-SIDES-GF",
+      "title": "الجانبان — الأرضي والأول",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الارتداد الجانبي 2 م في الدور الأرضي والأول.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الجوانب — الأرضي والأول"
+      },
+      "exceptions": [
+        "البناء على حد الملكية مسموح من جهتين كحد أقصى في الدور الأرضي فقط (SBT31-BOUNDARY-GF)."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-REAR-GF",
+      "title": "الخلف — الأرضي والأول",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الارتداد الخلفي 2 م كحد أدنى في الدور الأرضي والأول.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الخلف — الأرضي والأول"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-SIDESTREET-GF",
+      "title": "الشارع الجانبي — الأرضي والأول",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "القطعة على زاوية: ارتداد 2 م على الشارع الجانبي.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الشارع الجانبي — قطعة زاوية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SECOND-COVERAGE",
+      "title": "مساحة الدور الثاني",
+      "category": "built_area",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الدور الثاني 50% كحد أقصى من نسبة تغطية البناء.",
+      "constraint": {
+        "kind": "upper_floor_share_of_coverage",
+        "comparator": "max",
+        "value": 50,
+        "unit": "percent",
+        "appliesWhen": "الدور الثاني"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-FRONT-2ND",
+      "title": "الواجهة الرئيسية — الدور الثاني",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "يرتد الدور الثاني 4 م كحد أدنى عن الشارع الرئيسي.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الدور الثاني — الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-REAR-2ND",
+      "title": "الخلف — الدور الثاني",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الخلف في الدور الثاني 2 م كحد أدنى، ومتلاصق على الأقل مع الطابق السفلي.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الدور الثاني — الخلف"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SB-SIDES-2ND",
+      "title": "الجانبان والشارع الجانبي — الدور الثاني",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "الجانبان 2 م، والشارع الجانبي في قطعة الزاوية 2 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الدور الثاني — الجوانب والشارع الجانبي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-UPPER-ENVELOPE",
+      "title": "الأدوار العليا ضمن الطابق السفلي",
+      "category": "massing",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 7,
+      "section": "الارتدادات (عام)",
+      "conditionText": "تكون الطوابق العليا متلاصقة مع الطابق السفلي أو متراجعة عنه بشكل متناسق، ولا يتجاوز أي جزء من طابق علوي حدود الطابق الذي تحته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LH-REF",
+      "title": "التغطية والفراغات المفتوحة للمنزل الكبير",
+      "category": "coverage",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 8,
+      "section": "الارتدادات (منزل كبير)",
+      "conditionText": "يُرجع إلى الارتدادات (العامة) لنسبة التغطية واشتراطات الفراغات المفتوحة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LH-SB-FRONT",
+      "title": "الواجهة الرئيسية — الأرضي والأول (منزل كبير)",
+      "category": "setback",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 8,
+      "section": "الارتدادات (منزل كبير)",
+      "conditionText": "على الشارع الرئيسي: ارتداد 8 م أو 10 م لنسبة 65% من طول الواجهة، و2 م لنسبة 35%.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "range",
+        "value": 8,
+        "valueMax": 10,
+        "unit": "m",
+        "appliesWhen": "65% من طول الواجهة الرئيسية — الأرضي والأول"
+      },
+      "exceptions": [
+        "35% من الواجهة: ارتداد 2 م."
+      ],
+      "documentNote": "الرسم يكتب «8 م أو 10 م» دون تحديد متى تُطبق كل قيمة.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LH-SB-OTHER",
+      "title": "الجوانب والخلف والشارع الجانبي — الأرضي والأول (منزل كبير)",
+      "category": "setback",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 8,
+      "section": "الارتدادات (منزل كبير)",
+      "conditionText": "الجانبان 2 م، والخلف 2 م كحد أدنى، والشارع الجانبي في قطعة الزاوية 2 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "الجوانب والخلف والشارع الجانبي"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LH-GARAGE",
+      "title": "كراج منفصل (اختياري)",
+      "category": "parking",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 8,
+      "section": "الارتدادات (منزل كبير)",
+      "conditionText": "يمكن إنشاء كراج منفصل بارتداد صفر م على الشارع الرئيسي، ولا يتجاوز عرضه 35% من عرض المبنى عند هذا الارتداد.",
+      "constraint": {
+        "kind": "max_share_of_building_width",
+        "comparator": "max",
+        "value": 35,
+        "unit": "percent",
+        "appliesWhen": "عرض الكراج المنفصل"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LH-SECOND",
+      "title": "الدور الثاني (منزل كبير)",
+      "category": "setback",
+      "appliesTo": [
+        "large_house"
+      ],
+      "page": 8,
+      "section": "الارتدادات (منزل كبير)",
+      "conditionText": "الدور الثاني 50% كحد أقصى من نسبة التغطية؛ يرتد 4 م كحد أدنى عن الشارع الرئيسي، والخلف 2 م كحد أدنى متلاصق على الأقل مع الطابق السفلي، والجانبان 2 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الدور الثاني — الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "مساحة الدور الثاني ≤ 50% من التغطية."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-AT-REF",
+      "title": "التغطية والفراغات المفتوحة للوحدتين",
+      "category": "coverage",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 9,
+      "section": "الارتدادات (وحدتين متلاصقتين)",
+      "conditionText": "يُرجع إلى الارتدادات (العامة) لنسبة التغطية واشتراطات الفراغات المفتوحة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-AT-UNIT-WIDTH",
+      "title": "الحد الأدنى لعرض الوحدة",
+      "category": "lot",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 9,
+      "section": "الارتدادات (وحدتين متلاصقتين)",
+      "conditionText": "لا يقل عرض الوحدة الواحدة عن 10 م (وكذلك ص 6).",
+      "constraint": {
+        "kind": "min_unit_width",
+        "comparator": "min",
+        "value": 10,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-AT-SB-GF",
+      "title": "ارتدادات الأرضي والأول (وحدتين)",
+      "category": "setback",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 9,
+      "section": "الارتدادات (وحدتين متلاصقتين)",
+      "conditionText": "على الشارع الرئيسي: صفر م لنسبة 35–65% من طول واجهة كل وحدة و2 م للمتبقي؛ الجانبان 2 م؛ الخلف 2 م كحد أدنى (قطعة في وسط البلك).",
+      "constraint": {
+        "kind": "frontage_share_with_setback_0m",
+        "comparator": "range",
+        "value": 35,
+        "valueMax": 65,
+        "unit": "percent",
+        "appliesWhen": "واجهة كل وحدة — الأرضي والأول"
+      },
+      "exceptions": [
+        "الجانبان 2 م والخلف ≥ 2 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-AT-SECOND",
+      "title": "الدور الثاني (وحدتين)",
+      "category": "setback",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 9,
+      "section": "الارتدادات (وحدتين متلاصقتين)",
+      "conditionText": "الدور الثاني 50% كحد أقصى من نسبة التغطية؛ يرتد 4 م كحد أدنى عن الشارع الرئيسي؛ الخلف 2 م كحد أدنى متلاصق على الأقل مع الطابق السفلي؛ الجانبان 2 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الدور الثاني — الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "مساحة الدور الثاني ≤ 50% من التغطية."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-AT-ENVELOPE",
+      "title": "الأدوار العليا ضمن الطابق السفلي (وحدتين)",
+      "category": "massing",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 9,
+      "section": "الارتدادات (وحدتين متلاصقتين)",
+      "conditionText": "تكون الطوابق العليا متصلة أو مرتدة بشكل متسق عن الطابق السفلي، ولا يمتد أي جزء منها خارج حدود الطابق السفلي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-BOUNDARY-GF",
+      "title": "الارتدادات المشروطة للدور الأرضي",
+      "category": "setback",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 9,
+      "section": "الارتدادات المشروطة للدور الأرضي",
+      "conditionText": "يُسمح بالبناء على حد الملكية من جهتين كحد أقصى للدور الأرضي فقط، باستثناء الواجهات المطلة على شارع.",
+      "constraint": {
+        "kind": "max_sides_on_boundary",
+        "comparator": "max",
+        "value": 2,
+        "unit": "sides",
+        "appliesWhen": "الدور الأرضي فقط — غير المطلة على شارع"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-SETBACK",
+      "title": "ارتدادات مواقف السيارات في الدور الأرضي",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "مواقف الدور الأرضي: 2 م على الشارع الرئيسي، و2 م على الشارع الجانبي (قطعة زاوية)، وصفر م على الجانبين والخلف.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 2,
+        "unit": "m",
+        "appliesWhen": "مواقف الدور الأرضي — الشارع الرئيسي والجانبي"
+      },
+      "exceptions": [
+        "الجانبان والخلف: صفر م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-CORNER-ACCESS",
+      "title": "دخول السيارات في قطعة على شارعين",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "إذا كانت القطعة على شارعين أو أكثر يكون دخول السيارات من الشارع الجانبي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-NARROW-LOT",
+      "title": "موقع ممر السيارات في القطع الضيقة",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "في القطع التي يقل عرضها عن 15 م يقع ممر السيارات في أبعد نقطة عن التقاطع.",
+      "constraint": {
+        "kind": "lot_width_threshold",
+        "comparator": "max",
+        "value": 15,
+        "unit": "m",
+        "appliesWhen": "عرض القطعة أقل من القيمة"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-INTERSECTION",
+      "title": "المسافة بين التقاطع وممر السيارات",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "الحد الأدنى للمسافة بين التقاطع وممر السيارات 15 م (قطعة الزاوية).",
+      "constraint": {
+        "kind": "distance_from_corner",
+        "comparator": "min",
+        "value": 15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-GARAGE",
+      "title": "الموقف ضمن حدود المبنى",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "يوضع موقف السيارات داخل حدود المبنى ككراج ملحق ويُحتسب ضمن نسبة التغطية؛ عرضه 30% كحد أقصى من الواجهة للفيلا والمنزل بفناء، و50% للوحدتين المتلاصقتين.",
+      "constraint": {
+        "kind": "max_share_of_frontage",
+        "comparator": "max",
+        "value": 30,
+        "unit": "percent",
+        "appliesWhen": "فيلا / منزل بفناء داخلي"
+      },
+      "exceptions": [
+        "وحدتان متلاصقتان: 50% من الواجهة كحد أقصى."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-GARAGE-EXC",
+      "title": "استثناءات الكراج ضمن المبنى",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "القطع التي يقل عرضها عن 15 م ومساحتها أكبر من 400 م² يمكنها استخدام نسبة أكبر من الواجهة للكراج بموافقة مشروطة من المؤسسة؛ والموقف ضمن حدود المبنى للمنزل الكبير يخضع لموافقة مشروطة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-COUNT-SINGLE",
+      "title": "عدد المواقف — وحدة واحدة (فيلا/منزل كبير)",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "أرض حتى 400 م²: موقف واحد لكل وحدة؛ أرض أكبر من 400 م²: موقفان لكل وحدة.",
+      "constraint": {
+        "kind": "parking_spaces",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces",
+        "appliesWhen": "مساحة الأرض ≤ 400 م²"
+      },
+      "exceptions": [
+        "أرض > 400 م²: موقفان."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-COUNT-ATTACHED",
+      "title": "عدد المواقف — وحدتان متلاصقتان",
+      "category": "parking",
+      "appliesTo": [
+        "attached_units"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "موقف واحد لكل وحدة.",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 1,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-COUNT-PUBLIC",
+      "title": "عدد المواقف — المرافق العامة",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "تُتبع ضوابط وزارة الشؤون البلدية والقروية والإسكان وأمانة منطقة الرياض والهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-COUNT-OTHER",
+      "title": "عدد المواقف — كافة الاستخدامات الأخرى",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "3 مواقف لكل 100 م² من المساحة الأرضية الإجمالية (GFA).",
+      "constraint": {
+        "kind": "parking_per_100m2_gfa",
+        "comparator": "min",
+        "value": 3,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-AREA-BASIS",
+      "title": "أساس حساب المساحة للمواقف",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "تُحسب المساحة حسب المساحة الأرضية الإجمالية داخل الحدود الداخلية للجدران الخارجية، دون خصم الأروقة والسلالم والمنحدرات والجدران الداخلية والأعمدة، وباستثناء آبار التهوية المفتوحة والساحات الداخلية (كود البناء السعودي SBC 201).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PK-DRIVEWAY",
+      "title": "عرض ممر السيارات",
+      "category": "parking",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 10,
+      "section": "مواقف السيارات",
+      "conditionText": "عرض ممر السيارات 3.5 م (قطعة في وسط البلك أو على زاوية).",
+      "constraint": {
+        "kind": "driveway_width",
+        "comparator": "eq",
+        "value": 3.5,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FACADE-TYPES",
+      "title": "أنماط الواجهات المسموحة",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات",
+      "conditionText": "الأنماط: شرفات في الأدوار العلوية، وحديقة أمامية في الدور الأرضي، وسور خارجي على حد الملكية في الدور الأرضي. قد يكون للمبنى أكثر من واجهة على الشارع، وبناء السور الخارجي غير إلزامي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-BALCONY",
+      "title": "الشرفات",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات",
+      "conditionText": "عمق الشرفة 1–2 م، وعرضها 35% كحد أقصى من الواجهة، وارتفاعها حسب ارتفاع الدور. تُستخدم في أي واجهة ويمكن دمجها رأسياً على أكثر من طابق.",
+      "constraint": {
+        "kind": "balcony_depth",
+        "comparator": "range",
+        "value": 1,
+        "valueMax": 2,
+        "unit": "m"
+      },
+      "exceptions": [
+        "العرض ≤ 35% من الواجهة."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FENCE-FRONT",
+      "title": "ارتفاع السور الخارجي",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات",
+      "conditionText": "ارتفاع السور الخارجي 2 م كحد أقصى، و2.5 م لنمط المنزل الكبير.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2,
+        "unit": "m"
+      },
+      "exceptions": [
+        "المنزل الكبير: 2.5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-CY-DIM",
+      "title": "أبعاد الفناء الداخلي",
+      "category": "courtyard",
+      "appliesTo": [
+        "courtyard_house"
+      ],
+      "page": 11,
+      "section": "الفناء الداخلي",
+      "conditionText": "عرض الفناء 4 م كحد أدنى وعمقه 4 م كحد أدنى، وموقعه جانبي أو زاوية أو خلفي أو وسط.",
+      "constraint": {
+        "kind": "courtyard_side",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-CY-RULES",
+      "title": "شروط الفناء الداخلي",
+      "category": "courtyard",
+      "appliesTo": [
+        "courtyard_house"
+      ],
+      "page": 11,
+      "section": "الفناء الداخلي",
+      "conditionText": "لا يواجه الفناء شارعاً رئيسياً، ويبدأ من الدور الأرضي مفتوحاً على السماء، ويُطبق مع ارتدادات الدور الأرضي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-BOUNDARY-BUILD",
+      "title": "شروط البناء على حد الملكية",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 11,
+      "section": "الشروط الإضافية — البناء على حد الملكية",
+      "conditionText": "تكون الواجهة كاملة ضمن حدود الأرض؛ لا نوافذ ولا فتحات في واجهة على حد الملكية؛ تُشطب الواجهة المطلة على الجار بالكامل؛ وللسور أساسات منفصلة تماماً عن أساسات الجار وسوره.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SOLID-GLASS",
+      "title": "نسبة المصمت إلى الزجاج",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 14,
+      "section": "واجهات المباني",
+      "conditionText": "الجزء المصمت 60–80% والزجاج 20–40% من الواجهة. الواجهات الجانبية والخلفية لا تخضع للحد الأدنى للزجاج لكنها تخضع للحد الأقصى.",
+      "constraint": {
+        "kind": "glazing_share",
+        "comparator": "range",
+        "value": 20,
+        "valueMax": 40,
+        "unit": "percent"
+      },
+      "documentNote": "قائمة المراجعة (ص 32) تكتب «من 60:40 إلى 70:30»، أي حد أقصى للمصمت 70% بدل 80%.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-GLASS-RECESS",
+      "title": "عمق زجاج النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 14,
+      "section": "واجهات المباني",
+      "conditionText": "يرتد زجاج النوافذ 0.20 م كحد أدنى عن حد الواجهة.",
+      "constraint": {
+        "kind": "glass_recess",
+        "comparator": "min",
+        "value": 0.2,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-OPENING-TYPES",
+      "title": "نسب الفتحات والنوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 14,
+      "section": "واجهات المباني",
+      "conditionText": "النوع أ: العرض/الارتفاع ≤ 0.4 (1 إلى 2.5)؛ النوع ب: العرض/الارتفاع = 1؛ النوع ج: العرض/الارتفاع ≥ 2.5. فتحات الدور الأرضي على حد الملكية بالنوع أ فقط.",
+      "constraint": {
+        "kind": "window_width_to_height",
+        "comparator": "max",
+        "value": 0.4,
+        "unit": "ratio",
+        "appliesWhen": "النوع أ — وإلزامي لفتحات الأرضي على حد الملكية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PARAPET",
+      "title": "دروة السطح",
+      "category": "height",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 14,
+      "section": "واجهات المباني",
+      "conditionText": "ارتفاع دروة السطح (مصمتة أو زجاجية) 1.1 م كحد أدنى إلى 2 م كحد أقصى. عناصر التشجير توضيحية واختيارية وتخضع لاشتراطات البستنة.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 1.1,
+        "valueMax": 2,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PRIVACY",
+      "title": "الخصوصية",
+      "category": "privacy",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 15,
+      "section": "واجهات المباني — الخصوصية",
+      "conditionText": "تُراعى خصوصية الجار في الواجهات الخلفية والجانبية بحلول تحجب الرؤية المباشرة. يُنصح بعدم تقابل النوافذ، وباستخدام النوافذ المائلة، والزجاج الضبابي جهة المجاورين. تُقدَّم استراتيجية الخصوصية لتقييم المؤسسة وموافقتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-MAT-ALLOWED",
+      "title": "المواد المسموحة",
+      "category": "materials",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 16,
+      "section": "المواد المسموح باستخدامها",
+      "conditionText": "المواد الرئيسية: الحجر الطبيعي والرملي والجيري والطيني؛ الزجاج الشفاف والضبابي؛ أنواع خشب محلية بالألوان المطلوبة؛ المعادن. اللمعان 60% كحد أقصى، وتُقدَّم معلومات المواد لموافقة المؤسسة.",
+      "constraint": {
+        "kind": "max_gloss",
+        "comparator": "max",
+        "value": 60,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-MAT-MBS",
+      "title": "المواد حسب الموقع من طريق الأمير محمد بن سلمان",
+      "category": "materials",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 16,
+      "section": "المواد المسموح باستخدامها",
+      "conditionText": "القطع المواجهة لطريق الأمير محمد بن سلمان: المواد الموضحة والألوان المحددة بنظام NCS. غير المواجهة: المواد الموضحة أو ما يماثلها لوناً وملمساً (كالبورسلين أو GRC) بموافقة المؤسسة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-MAT-BANNED",
+      "title": "المواد الممنوعة",
+      "category": "materials",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 16,
+      "section": "المواد الممنوعة",
+      "conditionText": "يُمنع: المواد ذات الأسطح العاكسة؛ الزجاج الملون أو العاكس؛ ترك الأسطح الخارجية دون تشطيب (كالخرسانة أو الأسمنت دون دهان)؛ الحُلي المعدنية العاكسة؛ التكسية المعدنية (الكلادينج)؛ الطرز المعمارية غير المحلية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-COLORS",
+      "title": "لوحة الألوان (NCS)",
+      "category": "materials",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 17,
+      "section": "الألوان",
+      "conditionText": "الألوان محددة بنظام الألوان الطبيعية NCS: 8 ألوان أساسية و32 لوناً ثانوياً.",
+      "constraint": null,
+      "allowedColorsNCS": {
+        "primary": [
+          "S1515-Y",
+          "S2020-Y30R",
+          "S3010-Y50R",
+          "S4020-Y40R",
+          "S2005-Y50R",
+          "S1510-Y50R",
+          "S1505-Y50R",
+          "S0804-Y10R"
+        ],
+        "secondary": [
+          "S0907-G90Y",
+          "S1010-Y",
+          "S1515-Y10R",
+          "S3005-Y20R",
+          "S1510-Y10R",
+          "S1515-Y20R",
+          "S2020-Y20R",
+          "S3020-Y20R",
+          "S1010-Y20R",
+          "S1510-Y40R",
+          "S3020-Y40R",
+          "S4020-Y30R",
+          "S2010-Y20R",
+          "S3020-Y30R",
+          "S4030-Y40R",
+          "S5020-Y30R",
+          "S1005-Y30R",
+          "S1505-Y40R",
+          "S3005-Y50R",
+          "S4005-Y50R",
+          "S1005-Y50R",
+          "S1005-Y20R",
+          "S3010-Y40R",
+          "S4010-Y50R",
+          "S0603-Y80R",
+          "S1005-Y70R",
+          "S2005-Y70R",
+          "S3005-Y80R",
+          "S0502-Y",
+          "S0500-N",
+          "S1002-Y",
+          "S1502-Y"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-COLOR-MIX",
+      "title": "نسب توزيع الألوان",
+      "category": "materials",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 17,
+      "section": "الألوان",
+      "conditionText": "القطع المطلة على طريق الأمير محمد بن سلمان: 80% من لون أساسي واحد و20% من ألوان أساسية أخرى. غير المطلة: 80% من الألوان الأساسية و20% من الثانوية. تُطبق الألوان في مساحات كتلية، وتُمنع الخطوط والإطارات والزخارف، وتتطابق الأبواب والنوافذ والهياكل الإضافية مع الألوان والمواد المسموحة.",
+      "constraint": {
+        "kind": "primary_colour_share",
+        "comparator": "min",
+        "value": 80,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-ROOF-USE",
+      "title": "استخدام السطح",
+      "category": "roof",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 18,
+      "section": "أسطح المباني",
+      "conditionText": "يُمنع أي مكان مغلق قابل للاستعمال على السطح؛ يُسمح فقط بالسلالم وغرفة المصعد النافذة إلى السطح والخدمات الميكانيكية المغطاة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-ROOF-HEIGHT",
+      "title": "ارتفاع هياكل السطح",
+      "category": "roof",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 18,
+      "section": "أسطح المباني",
+      "conditionText": "لا يتجاوز أي هيكل على السطح (السلالم والمصاعد وعناصر التظليل ومجموعات المعدات) 3 م.",
+      "constraint": {
+        "kind": "roof_structure_height",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-ROOF-SETBACK",
+      "title": "ارتداد عناصر السطح",
+      "category": "roof",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 18,
+      "section": "أسطح المباني",
+      "conditionText": "تبعد جميع عناصر السطح 3 م على الأقل عن دروة سطح الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "عناصر السطح من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-ROOF-APPROVAL",
+      "title": "موافقة هياكل السطح",
+      "category": "roof",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 18,
+      "section": "أسطح المباني",
+      "conditionText": "تتوافق هياكل السطح مع متطلبات الموقع والأبعاد والمواد والألوان، وتُقدَّم معلوماتها لموافقة المؤسسة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SVC-ROOF",
+      "title": "موقع الخدمات",
+      "category": "services",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 19,
+      "section": "الخدمات",
+      "conditionText": "توضع جميع عناصر الخدمات على السطح بارتداد 3 م على الأقل عن دروة الواجهة الرئيسية، ولا يُسمح بتثبيت الخدمات أو المعدات على أي واجهة أو مسطح آخر.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "عناصر الخدمات من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SVC-COVER",
+      "title": "تغطية الخدمات",
+      "category": "services",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 19,
+      "section": "الخدمات",
+      "conditionText": "تُغطى الخدمات الميكانيكية بالمواد المسموحة (أمثلة: حائط مصمت، ألواح عمودية، فتحات تهوية)، مع تلبية متطلبات تدفق الهواء، وتُقدَّم وسائل التغطية لموافقة المؤسسة. تظليل الخدمات لا يتجاوز ارتفاع التغطية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SVC-VENTS",
+      "title": "فتحات التهوية ومداخن المطابخ",
+      "category": "services",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 19,
+      "section": "الخدمات",
+      "conditionText": "تُدمج فتحات التهوية ومداخن المطابخ في غلاف المبنى مع الالتزام بالارتدادات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SVC-DISH",
+      "title": "الأطباق الفضائية",
+      "category": "services",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 19,
+      "section": "الخدمات",
+      "conditionText": "يجوز تركيب الأطباق الفضائية على السطح العلوي بارتداد 3 م على الأقل عن دروة الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "الأطباق الفضائية من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-UTIL-METERS",
+      "title": "عدادات المرافق",
+      "category": "services",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 20,
+      "section": "المرافق العامة",
+      "conditionText": "تُدمج عدادات المرافق والخدمات العامة في الواجهة وتُحجب عن النظر؛ إن تعذّر حجبها تُدمج بطريقة إيقاعية منسجمة دون عناصر بارزة؛ وتتوافق مواد التغطية مع مزودي الخدمات. التفاصيل في الدليل المنفصل للمرافق والخدمات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FENCE-TYPES",
+      "title": "أنواع السور الخارجي",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 20,
+      "section": "السور الخارجي",
+      "conditionText": "النوع 1 بعناصر التشجير والنوع 2 بعناصر ديكورية، بارتفاع 2 م (2.5 م في الرسوم). المسافة بين الوحدات ثابتة على طول السور وعرضها 4–5 م. تُقدَّم معلومات السور لموافقة المؤسسة.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2,
+        "unit": "m"
+      },
+      "exceptions": [
+        "2.5 م (كما في الرسوم؛ وص 11 تحددها للمنزل الكبير)."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FENCE-PUBLIC",
+      "title": "عدم التدخل في المجال العام",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 20,
+      "section": "السور الخارجي",
+      "conditionText": "لا يُسمح بأي تدخل في المجال العام؛ يُحافظ على الرصيف الحالي ويُعاد تأهيله بعد التطوير، ويُحافظ على مستويات الأرصفة ومحاذاتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FENCE-LOCATION",
+      "title": "موقع السور",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 20,
+      "section": "السور الخارجي",
+      "conditionText": "يُستخدم السور على الجوانب والخلف فقط، ولا يعيق ممر المشاة ضمن ارتداد الشارع البالغ 4 م.",
+      "constraint": {
+        "kind": "street_setback_kept_clear",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m"
+      },
+      "documentNote": "يتعارض مع ص 11 (سور خارجي على حد الملكية كنمط واجهة في الدور الأرضي) ومع ارتداد الواجهة الرئيسية صفر/2 م في ص 7.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-FENCE-BANNED",
+      "title": "ممنوعات السور",
+      "category": "fence",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 20,
+      "section": "السور الخارجي",
+      "conditionText": "يُمنع: الزجاج المهشم والأسلاك الشائكة على السور؛ تغطية السور بالأقمشة؛ وضع درج أو منحدر خارج حد الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-OPEN-RATIOS",
+      "title": "نسب الفراغات المفتوحة",
+      "category": "open_space",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 21,
+      "section": "اشتراطات الفراغات والمساحات المفتوحة",
+      "conditionText": "مساحات التنسيق الصلبة 60% كحد أقصى، ومساحات البستنة 40% كحد أدنى، والمساحات المظللة 40% كحد أدنى. تُحتسب المساحة المفتوحة فقط إذا كانت قابلة للوصول والاستخدام.",
+      "constraint": {
+        "kind": "landscape_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "التنسيق الصلب ≤ 60%.",
+        "المساحات المظللة ≥ 40%."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-PLANTS",
+      "title": "الأشجار وأشجار الحدائق",
+      "category": "landscape",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 21,
+      "section": "اشتراطات الفراغات والمساحات المفتوحة",
+      "conditionText": "نباتات محلية ملائمة للبيئة، قليلة إلى متوسطة استهلاك المياه ومقاومة للجفاف، بقدرة تظليل متوسطة إلى عالية، وتتحمل التربة الحمضية والقلوية والمالحة. تُقدَّم معلومات الري والرعاية لموافقة المؤسسة.",
+      "constraint": null,
+      "allowedSpecies": {
+        "trees": [
+          "سنط صفصافية الأوراق",
+          "سنط أنورا",
+          "طلح نجدي",
+          "هجليج مصري",
+          "سنط بروينكاربا"
+        ],
+        "gardenPlants": [
+          "بيتونيا الصحراء",
+          "المرامية الفضية",
+          "شجيرة الثمام",
+          "بذور الجعد",
+          "عشبة الضعة",
+          "القطف (الرغل الملحي)",
+          "شجرة الزويتة",
+          "السنا الفضي",
+          "ظلف الماعز (ست الحسن)",
+          "الحلفا (النافورة)",
+          "شجرة الدلب",
+          "الأقحوان الإفريقي"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-LIGHTING",
+      "title": "اشتراطات الإنارة",
+      "category": "environment",
+      "appliesTo": [
+        "villa",
+        "courtyard_house",
+        "attached_units",
+        "large_house"
+      ],
+      "page": 22,
+      "section": "اشتراطات الإنارة",
+      "conditionText": "حرارة لون الإضاءة 2700 ك. تُطبق استراتيجية الإضاءة على جميع الواجهات، والإضاءة الساقطة للأسفل على واجهات الشوارع، والإضاءة الزخرفية على الأسطح الصلبة ضمن ارتدادات المبنى، وإضاءة الطوابق العليا زخرفية متجهة للأعلى فقط.",
+      "constraint": {
+        "kind": "colour_temperature",
+        "comparator": "eq",
+        "value": 2700,
+        "unit": "K"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT31-SUSTAINABILITY",
+      "title": "إرشادات الاستدامة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 22,
+      "section": "إرشادات الاستدامة",
+      "conditionText": "استهلاك المياه والطاقة وإدارة النفايات والحركة والتنقل؛ المتطلبات في الدليل المنفصل «الدليل التطبيقي للكود العمراني وضوابط الاستدامة». قائمة المراجعة (ص 32) تطلب تحقيق أي من الإرشادات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
