@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 3,
-    "requirements": 259,
-    "withNumericConstraint": 168,
-    "renderable3d": 111,
+    "files": 10,
+    "requirements": 835,
+    "withNumericConstraint": 516,
+    "renderable3d": 293,
     "evidenceStatus": {
-      "partial": 259
+      "partial": 835
     },
     "humanReviewedFiles": 0
   },
@@ -29,6 +29,27 @@
       ],
       "T4.1": [
         "SportsBoulevard_T4.1_v1.3_requirements.json"
+      ],
+      "T4.2": [
+        "SportsBoulevard_T4.2_v1.3_requirements.json"
+      ],
+      "T5.1": [
+        "SportsBoulevard_T5.1_v1.3_requirements.json"
+      ],
+      "T5.1-TOD": [
+        "SportsBoulevard_T5.1TOD_v1.3_requirements.json"
+      ],
+      "T5.2": [
+        "SportsBoulevard_T5.2_v1.3_requirements.json"
+      ],
+      "T5.3": [
+        "SportsBoulevard_T5.3_v1.3_requirements.json"
+      ],
+      "T5.3-TOD": [
+        "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
+      ],
+      "T6": [
+        "SportsBoulevard_T6_v1.3_requirements.json"
       ]
     }
   },
@@ -41,6 +62,27 @@
     ],
     "T4.1": [
       "SportsBoulevard_T4.1_v1.3_requirements.json"
+    ],
+    "T4.2": [
+      "SportsBoulevard_T4.2_v1.3_requirements.json"
+    ],
+    "T5.1": [
+      "SportsBoulevard_T5.1_v1.3_requirements.json"
+    ],
+    "T5.1-TOD": [
+      "SportsBoulevard_T5.1TOD_v1.3_requirements.json"
+    ],
+    "T5.2": [
+      "SportsBoulevard_T5.2_v1.3_requirements.json"
+    ],
+    "T5.3": [
+      "SportsBoulevard_T5.3_v1.3_requirements.json"
+    ],
+    "T5.3-TOD": [
+      "SportsBoulevard_T5.3TOD_v1.3_requirements.json"
+    ],
+    "T6": [
+      "SportsBoulevard_T6_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -160,6 +202,269 @@
         }
       },
       "knownIssuesCount": 11,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T4.2_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T4.2_v1.3_review_checklist.csv",
+      "fileSha256": "10686b8b754347b8505fa50a725cf72cf055f309dda46eedf2dc3014ce2bda06",
+      "documentId": "SB-T4.2-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T4.2",
+      "code": "T4.2",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 44,
+      "geographicScope": "مقطع T4.2 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف تخص القطع المواجهة لطريق الأمير محمد بن سلمان بين طريق الملك خالد وطريق الجنادرية)",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T4.2. لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T4.2 وأن هذا الإصدار هو المعتمد. ارتدادات الجوانب تعتمد على اتجاه الواجهة، والحالة الخاصة (ص 9–10) تتوقف على وجود رصيف عام جديد ومواقف تتعدى على القطعة.",
+      "relatedDocument": "SB-T4.1-v1.3",
+      "derivedFrom": "SB-T4.1-v1.3",
+      "sourcePdfSha256": "53c8dbaae88a82620e57c5e9f1a25d1a2155ed1e287b215b17818eab8bfb206d",
+      "sourceUrl": null,
+      "idPrefix": "SBT42-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "subdivided_units",
+        "residential_building",
+        "townhouse",
+        "live_work_building"
+      ],
+      "stats": {
+        "requirements": 89,
+        "withNumericConstraint": 56,
+        "renderable3d": 30,
+        "evidenceStatus": {
+          "partial": 89
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.1TOD_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.1TOD_v1.3_review_checklist.csv",
+      "fileSha256": "efc2cf45c77c62dc49137556ad19a80c89f37dc277bc7f511f6f77a803425cc0",
+      "documentId": "SB-T5.1TOD-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.1 TOD",
+      "code": "T5.1-TOD",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.1 ضمن نطاق تأثير المسار الرياضي في الرياض، في محيط 400 م من محطات المترو (التطوير الموجه نحو النقل TOD)",
+      "applicabilityNote": "نسخة TOD من دليل T5.1 وليست بديلاً عنه: لا تُطبق إلا بعد إثبات أن القطعة مصنفة T5.1 ضمن نطاق المسار الرياضي وتقع في محيط 400 م من محطة مترو، وأن هذا الإصدار هو المعتمد. الحالة الخاصة (ص 8–9) تتوقف على وجود رصيف عام جديد ومواقف تتعدى على القطعة.",
+      "relatedDocument": "SB-T5.1-v1.3",
+      "derivedFrom": "SB-T5.1-v1.3",
+      "sourcePdfSha256": "8156bd0f3240b86a4328f217df5eff90bb88973ff0ff92a94173a4bf0c263a2a",
+      "sourceUrl": null,
+      "idPrefix": "SBT51TOD-",
+      "developmentTypes": [
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 83,
+        "withNumericConstraint": 50,
+        "renderable3d": 26,
+        "evidenceStatus": {
+          "partial": 83
+        }
+      },
+      "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.1_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.1_v1.3_review_checklist.csv",
+      "fileSha256": "fcb92b4d190a8ea17ae1421898a05fb0e049bd11326276b1dbc9a90c5d90e76d",
+      "documentId": "SB-T5.1-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.1",
+      "code": "T5.1",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.1 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T5.1 وأن هذا الإصدار هو المعتمد. الحالة الخاصة (ص 8–9) تتوقف على وجود رصيف عام جديد ومواقف تتعدى على القطعة، وممر المشاة الفاصل (ص 13) على أن يتجاوز عرض القطعة 80 م.",
+      "relatedDocument": "SB-T4.2-v1.3",
+      "derivedFrom": "SB-T4.2-v1.3",
+      "sourcePdfSha256": "0a0f02d34c2ddf0555e83a0b069700057eafa44577e843a19b3541d34e372317",
+      "sourceUrl": null,
+      "idPrefix": "SBT51-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "live_work_building",
+        "mixed_use_underground_parking"
+      ],
+      "stats": {
+        "requirements": 83,
+        "withNumericConstraint": 50,
+        "renderable3d": 27,
+        "evidenceStatus": {
+          "partial": 83
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.2_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.2_v1.3_review_checklist.csv",
+      "fileSha256": "d8c012715967beb720203e290e052c3c507897cfa11281ddd7994d26179fb27b",
+      "documentId": "SB-T5.2-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.2",
+      "code": "T5.2",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.2 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T5.2 وأن هذا الإصدار هو المعتمد. لا توجد في هذا الدليل حالة خاصة للرصيف العام الجديد (بخلاف T5.1)، وممر المشاة الفاصل (ص 12) يتوقف على أن يتجاوز عرض القطعة 80 م.",
+      "relatedDocument": "SB-T5.1-v1.3",
+      "derivedFrom": "SB-T5.1-v1.3",
+      "sourcePdfSha256": "f05d6f4faae7178ed66d8b30976bebb48132abdab538aee21c3d51b6faec068a",
+      "sourceUrl": null,
+      "idPrefix": "SBT52-",
+      "developmentTypes": [
+        "live_work_building",
+        "residential_building",
+        "mixed_use_building",
+        "mixed_use_underground_parking"
+      ],
+      "stats": {
+        "requirements": 82,
+        "withNumericConstraint": 49,
+        "renderable3d": 26,
+        "evidenceStatus": {
+          "partial": 82
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.3TOD_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.3TOD_v1.3_review_checklist.csv",
+      "fileSha256": "d98ac1cba64e0b09d4616a47dc19144cc44dc52cfe67f551ceae057b8277b45c",
+      "documentId": "SB-T5.3TOD-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.3 TOD",
+      "code": "T5.3-TOD",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 38,
+      "geographicScope": "مقطع T5.3 ضمن نطاق تأثير المسار الرياضي في الرياض، في محيط 400 م من محطات المترو (التطوير الموجه نحو النقل TOD)",
+      "applicabilityNote": "نسخة TOD من دليل T5.3 وليست بديلاً عنه: لا تُطبق إلا بعد إثبات أن القطعة مصنفة T5.3 ضمن نطاق المسار الرياضي وتقع في محيط 400 م من محطة مترو، وأن هذا الإصدار هو المعتمد. لا توجد حالة خاصة للرصيف العام الجديد.",
+      "relatedDocument": "SB-T5.3-v1.3",
+      "derivedFrom": "SB-T5.3-v1.3",
+      "sourcePdfSha256": "341704986a63769aa7a7a1a96dbf8e2c5ff693e213fc10f8998a4850693539a1",
+      "sourceUrl": null,
+      "idPrefix": "SBT53TOD-",
+      "developmentTypes": [
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 80,
+        "withNumericConstraint": 48,
+        "renderable3d": 24,
+        "evidenceStatus": {
+          "partial": 80
+        }
+      },
+      "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.3_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.3_v1.3_review_checklist.csv",
+      "fileSha256": "c57956ff732d52c1c9adae4ac79dacefb2dacf98a4f549a06e7dc2c0c8014310",
+      "documentId": "SB-T5.3-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.3",
+      "code": "T5.3",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.3 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T5.3 وأن هذا الإصدار هو المعتمد. لا توجد حالة خاصة للرصيف العام الجديد، وممر المشاة الفاصل (ص 12) يتوقف على أن يتجاوز عرض القطعة 80 م.",
+      "relatedDocument": "SB-T5.2-v1.3",
+      "derivedFrom": "SB-T5.2-v1.3",
+      "sourcePdfSha256": "584dfb13be67e8b09c2f9b8df33f8cd7fa63ffbe12ec30a8c858c7aea82e1176",
+      "sourceUrl": null,
+      "idPrefix": "SBT53-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "mixed_use_underground_parking"
+      ],
+      "stats": {
+        "requirements": 79,
+        "withNumericConstraint": 47,
+        "renderable3d": 24,
+        "evidenceStatus": {
+          "partial": 79
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T6_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T6_v1.3_review_checklist.csv",
+      "fileSha256": "ebe09225045dc3c17e2e3d2179b5d2f31cc3aaeb12e6fc9198bd724e95c302a3",
+      "documentId": "SB-T6-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T6",
+      "code": "T6",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 38,
+      "geographicScope": "مقطع T6 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T6 وأن هذا الإصدار هو المعتمد. لا يشترط الدليل القرب من محطة مترو، لكنه يستخدم معدلات المواقف المخفضة نفسها في أدلة TOD.",
+      "relatedDocument": "SB-T5.3TOD-v1.3",
+      "derivedFrom": "SB-T5.3TOD-v1.3",
+      "sourcePdfSha256": "1ced0bfc75bd1898af7c62f69951f3014d0889225778df6813dfd202a844cff8",
+      "sourceUrl": null,
+      "idPrefix": "SBT6-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "mixed_use_tower"
+      ],
+      "stats": {
+        "requirements": 80,
+        "withNumericConstraint": 48,
+        "renderable3d": 25,
+        "evidenceStatus": {
+          "partial": 80
+        }
+      },
+      "knownIssuesCount": 9,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     }

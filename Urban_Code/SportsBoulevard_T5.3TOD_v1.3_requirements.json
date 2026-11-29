@@ -1,0 +1,1890 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "Urban Code — structured requirements (Urban_Code)",
+    "fileName": "SportsBoulevard_T5.3TOD_v1.3_requirements.json",
+    "language": "ar",
+    "idPrefix": "SBT53TOD-",
+    "document": {
+      "id": "SB-T5.3TOD-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.3 TOD",
+      "code": "T5.3-TOD",
+      "variant": "Sports Boulevard",
+      "issuer": "مؤسسة المسار الرياضي",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف T5.3TOD_V1.3_Arabic، أُنشئت 11 ديسمبر 2025). الغلاف: «الإصدار 1.3» دون سنة. الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "341704986a63769aa7a7a1a96dbf8e2c5ff693e213fc10f8998a4850693539a1",
+      "pages": 38,
+      "geographicScope": "مقطع T5.3 ضمن نطاق تأثير المسار الرياضي في الرياض، في محيط 400 م من محطات المترو (التطوير الموجه نحو النقل TOD)",
+      "applicabilityNote": "نسخة TOD من دليل T5.3 وليست بديلاً عنه: لا تُطبق إلا بعد إثبات أن القطعة مصنفة T5.3 ضمن نطاق المسار الرياضي وتقع في محيط 400 م من محطة مترو، وأن هذا الإصدار هو المعتمد. لا توجد حالة خاصة للرصيف العام الجديد.",
+      "relatedDocument": "SB-T5.3-v1.3",
+      "pageNumbering": "أرقام الصفحات المطبوعة تساوي ترتيب صفحات ملف PDF.",
+      "notExtracted": "ص 1–2 (غلاف وصورة)، 4–5 و14–15 و30–31 و34–35 (فواصل أو فارغة)، 13 و29 و33 و37 (فارغة)، 32 (نموذج إرشادي مصور)، 38 (غلاف خلفي)، وص 36 (قائمة المراجعة؛ استُخدمت للمقارنة فقط)."
+    },
+    "extraction": {
+      "method": "قراءة بصرية لصفحات الموقع والنمط والارتفاعات والاستخدامات والارتدادات ومواقف السيارات؛ بقية الصفحات قورنت سطراً بسطر مع T5.3 الإصدار 1.3 ونُقلت، والبنود الخاصة بـ TOD (الموقع، الدوران السادس والسابع، حد 30 × 30 م، معدلات المواقف) نُقلت من T5.1 TOD بعد التحقق من تطابقها؛ النصوص مختصرة بإعادة صياغة",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-29",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية",
+      "derivedFrom": "SB-T5.3-v1.3"
+    },
+    "stats": {
+      "requirements": 80,
+      "withNumericConstraint": 48,
+      "renderable3d": 24,
+      "byCategory": {
+        "architecture": 9,
+        "courtyard": 2,
+        "coverage": 1,
+        "document_terms": 5,
+        "environment": 2,
+        "fence": 4,
+        "height": 4,
+        "landscape": 1,
+        "lot": 1,
+        "massing": 3,
+        "materials": 5,
+        "open_space": 3,
+        "parking": 20,
+        "privacy": 1,
+        "roof": 4,
+        "services": 5,
+        "setback": 4,
+        "sidewalk": 1,
+        "signage": 2,
+        "use": 3
+      },
+      "pagesCovered": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "evidenceStatus": {
+        "partial": 80
+      }
+    },
+    "knownIssues": [
+      "الغلاف يذكر «الإصدار 1.3» دون سنة؛ تاريخ إنشاء الملف ديسمبر 2025.",
+      "شرط محيط 400 م من محطة المترو (ص 6) لا يحدد نقطة القياس.",
+      "ارتداد الواجهة الرئيسية والشارع الجانبي للدورين الأول والثاني «صفر أو 4 م» (ص 7) دون معيار للاختيار.",
+      "الحد الأقصى لأبعاد الأدوار العليا 30 × 30 م (ص 8) لا يحدد الأدوار المقصودة؛ الرسم يلوّن الدورين السادس والسابع.",
+      "نسبة 65% تُحسب على واجهة الطابق الثاني (ص 7)، كما في T5.3.",
+      "جدول الاستخدامات (ص 6) يذكر «مبنى ذو وحدات سكنية متعددة» فقط، ولا يسمّي البرج.",
+      "ص 18 تحتوي في طبقة النص عبارة «باستثناء الزخارف المعدنية غير اللامعة المسموح بها» لا تظهر في الصفحة المعروضة؛ لم تُستخدم.",
+      "قيمة انخفاض قاعدة المحلات (ص 17) تظهر «8.0» في طبقة النص؛ اعتُمدت 0.8 م كما في T4.2.",
+      "يحيل الدليل إلى أدلة المرافق والاستدامة والتقسيم الفرعي المنفصلة (لم تُحوّل)."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره."
+  },
+  "developmentTypes": [
+    {
+      "id": "mixed_use_tower",
+      "nameAr": "برج متعدد الاستخدامات",
+      "kind": "development_type",
+      "page": 6
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SBT53TOD-TERMS-01",
+      "title": "مرجعية الكود وإلغاء الضوابط المتعارضة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الكود العمراني للمسار الرياضي هو المرجع الأساسي للمتطلبات والضوابط العمرانية والمعمارية، ويلغي الضوابط السابقة التي تتعارض معه، مع الالتزام باشتراطات الأمن والسلامة في كود البناء السعودي والاشتراطات البلدية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-TERMS-02",
+      "title": "مراجعة دورية للكود",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "تخضع متطلبات الكود لمراجعة دورية وتطوير وتحديث مستمر.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-TERMS-03",
+      "title": "عدم إنشاء حق رجوع على المؤسسة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الشروط والأحكام",
+      "conditionText": "الالتزام بالكود لا يُنشئ حقاً بالرجوع إلى مؤسسة المسار الرياضي بأي مطالبات أو تعويضات عن خسائر أو أضرار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-GOV-01",
+      "title": "الموافقات والمرونة في التطبيق",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الحوكمة",
+      "conditionText": "تخضع جميع الموافقات لتقدير إدارة مؤسسة المسار الرياضي، بما في ذلك المرونة في تطبيق الكود، وفق سياسات المؤسسة وإجراءاتها المعتمدة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-GOV-02",
+      "title": "تبرير المرونة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 3,
+      "section": "الحوكمة",
+      "conditionText": "المرونة في تطبيق الكود تستلزم تقديم مبررات ضمن التقييم، وأن تفضي الموافقات إلى تصاميم عالية الجودة متوافقة بوجه عام مع كود التصميم ومبادئه ورؤيته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-LOCATION-METRO",
+      "title": "الموقع: محيط محطة المترو",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 6,
+      "section": "الموقع",
+      "conditionText": "يُسمح بالبناء حتى 8 أدوار في محيط 400 م من محطة المترو.",
+      "constraint": {
+        "kind": "distance_from_metro_station",
+        "comparator": "max",
+        "value": 400,
+        "unit": "m",
+        "appliesWhen": "للسماح بالبناء حتى 8 أدوار"
+      },
+      "documentNote": "الدليل لا يحدد هل تُقاس المسافة إلى حد القطعة أم إلى مركزها، ولا يحدد مدخل المحطة المعتمد.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-TYPE-TOWER",
+      "title": "النمط 1: برج متعدد الاستخدامات",
+      "category": "use",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "برج متعدد الاستخدامات: الحد الأقصى للارتفاع 8 أدوار، ومواقف السيارات سفلية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 8,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-LOT-MIN-30x30",
+      "title": "الحد الأدنى لأبعاد القطعة",
+      "category": "lot",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 6,
+      "section": "أنماط التطوير",
+      "conditionText": "الحد الأدنى لأبعاد قطعة الأرض 30 م عرض × 30 م عمق. القطع الأصغر من الحد الأدنى تتطلب موافقة مشروطة.",
+      "constraint": {
+        "kind": "min_lot_width",
+        "comparator": "min",
+        "value": 30,
+        "unit": "m",
+        "appliesWhen": "العمق ≥ 30 م"
+      },
+      "exceptions": [
+        "القطع الأصغر من الحد الأدنى تتطلب موافقة مشروطة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-HEIGHT-MAX",
+      "title": "الحد الأقصى للارتفاع",
+      "category": "height",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "الحد الأقصى 8 أدوار (أرضي حتى السابع)، ويُقاس من أعلى نقطة في الرصيف إلى مستوى تشطيب الأرضية.",
+      "constraint": {
+        "kind": "max_floors",
+        "comparator": "max",
+        "value": 8,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-HEIGHT-MIN",
+      "title": "الحد الأدنى للارتفاع",
+      "category": "height",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "الحد الأدنى 4 أدوار (أرضي وأول وثانٍ وثالث).",
+      "constraint": {
+        "kind": "min_floors",
+        "comparator": "min",
+        "value": 4,
+        "unit": "floors"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FLOOR-HEIGHT",
+      "title": "ارتفاع الأدوار في الرسم التوضيحي",
+      "category": "height",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 6,
+      "section": "الارتفاعات",
+      "conditionText": "يحدد مقطعا الارتفاع 5.4 م للدور الأرضي و4 م لكل دور علوي.",
+      "constraint": {
+        "kind": "floor_height",
+        "comparator": "eq",
+        "value": 5.4,
+        "unit": "m",
+        "appliesWhen": "الدور الأرضي — من الرسم"
+      },
+      "exceptions": [
+        "الأدوار العلوية: 4 م."
+      ],
+      "documentNote": "القيم من الرسم فقط؛ الدليل لا يذكر هل هي حدود قصوى. تتوافق مع ارتفاع المظلات 5.4 م (ص 11).",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-USES",
+      "title": "الاستخدامات المسموحة والمشروطة",
+      "category": "use",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 6,
+      "section": "الاستخدامات",
+      "conditionText": "الوحدات السكنية (مبنى ذو وحدات سكنية متعددة) مشروطة في الدور الأرضي ومسموحة في العلوي. مسموحة في الأرضي والعلوي: المكاتب والضيافة والصحية والطبية والمستشفيات (أقل من 100 سرير) ومركز الرعاية الصحية المركزي والمرافق الثقافية. المطاعم ومحلات البيع بالتجزئة مسموحة في الأرضي ومشروطة في العلوي. النادي الرياضي مسموح في الأرضي والعلوي، والمساحات المفتوحة مشروطة في الأرضي. مشروطة في الأرضي والعلوي: التعليمية والاجتماعية والحكومية ومراكز الرعاية المحلية والإسعاف والأسنان والمحلات/الأسواق المكشوفة ومحل الاجتماع والخدمات والمرافق العامة والمواقف العامة. مرافق النقل مشروطة في الأرضي.",
+      "constraint": null,
+      "usesByFloor": [
+        {
+          "group": "الوحدات السكنية",
+          "use": "مبنى ذو وحدات سكنية متعددة",
+          "ground": "conditional",
+          "upper": "permitted"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "مكاتب",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "الخدمات الفندقية والضيافة",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "محلات البيع بالتجزئة / الأسواق المكشوفة",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "محل للاجتماع",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "مطاعم",
+          "ground": "permitted",
+          "upper": "conditional"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "محلات البيع بالتجزئة",
+          "ground": "permitted",
+          "upper": "conditional"
+        },
+        {
+          "group": "المنشآت التجارية",
+          "use": "صحية وطبية",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "النقل والبنية التحتية",
+          "use": "الخدمات والمرافق العامة",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "النقل والبنية التحتية",
+          "use": "مواقف عامة للسيارات",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "النقل والبنية التحتية",
+          "use": "مرافق النقل",
+          "ground": "conditional",
+          "upper": null
+        },
+        {
+          "group": "الخدمات التعليمية",
+          "use": "مدارس ابتدائية",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "الخدمات التعليمية",
+          "use": "مدارس متوسطة",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "الخدمات التعليمية",
+          "use": "مدارس ثانوية",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "الخدمات التعليمية",
+          "use": "مدارس تحفيظ القرآن",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "الخدمات التعليمية",
+          "use": "كلية / جامعة",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مستشفى (أقل من 100 سرير فقط)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مستشفى تخصصي (أقل من 100 سرير فقط)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مراكز رعاية صحية (محلي)",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مركز رعاية صحية (مركزي)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مركز إسعافات ومساعدات",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الصحية",
+          "use": "مركز العناية بالأسنان",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "معرض / متحف فني (عام)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "مركز مجتمع / ثقافي (محلي)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "مركز مجتمع / ثقافي (مركزي)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "مكتبة (محلية)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "مكتبة (مركزية)",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الثقافية",
+          "use": "مسرح",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الاجتماعية",
+          "use": "مرافق اجتماعية",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "منشآت / المرافق الحكومية",
+          "use": "منشآت حكومية",
+          "ground": "conditional",
+          "upper": "conditional"
+        },
+        {
+          "group": "المرافق الترفيهية",
+          "use": "نادي رياضي",
+          "ground": "permitted",
+          "upper": "permitted"
+        },
+        {
+          "group": "المرافق الترفيهية",
+          "use": "المساحات المفتوحة",
+          "ground": "conditional",
+          "upper": null
+        }
+      ],
+      "documentNote": "الدائرة الممتلئة = مسموح، والفارغة = مشروط، والخانة الخالية = غير مذكور لذلك الدور (قراءة بصرية). جدول الوحدات السكنية يذكر «مبنى ذو وحدات سكنية متعددة» فقط.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-COVERAGE",
+      "title": "نسبة تغطية البناء",
+      "category": "coverage",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "تغطية البناء بين 50% و75%، وتشمل كل عناصر المبنى المحيطة بجدران خارجية أو جدران حماية من الحريق والإسقاطات الأفقية للأدوار العلوية، باستثناء الأفنية والشرفات وأحواض السباحة والمظلات والبرجولات.",
+      "constraint": {
+        "kind": "coverage",
+        "comparator": "range",
+        "value": 50,
+        "valueMax": 75,
+        "unit": "percent"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-OPEN-GF",
+      "title": "الفراغات المفتوحة في الدور الأرضي",
+      "category": "open_space",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "الفراغات المفتوحة 25% كحد أدنى في الدور الأرضي.",
+      "constraint": {
+        "kind": "open_space_share",
+        "comparator": "min",
+        "value": 25,
+        "unit": "percent",
+        "appliesWhen": "الدور الأرضي"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-OPEN-TERRACE",
+      "title": "الفراغات المفتوحة في الشُّرَف",
+      "category": "open_space",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "الفراغات المفتوحة 15% كحد أدنى في الشُّرَف.",
+      "constraint": {
+        "kind": "open_space_share",
+        "comparator": "min",
+        "value": 15,
+        "unit": "percent",
+        "appliesWhen": "الشُّرَف"
+      },
+      "documentNote": "الدليل لا يحدد أساس حساب نسبة الشُّرَف (من مساحة القطعة أم من الدور).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SB-GF",
+      "title": "ارتدادات الدور الأرضي",
+      "category": "setback",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "الواجهة الرئيسية 4 م؛ الجانبان صفر م أو 3 م؛ الخلف 4 م؛ الشارع الجانبي في قطعة الزاوية 4 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m",
+        "appliesWhen": "الدور الأرضي — الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "الجانبان صفر أو 3 م.",
+        "الخلف 4 م.",
+        "الشارع الجانبي 4 م."
+      ],
+      "documentNote": "الرسم يكتب «صفر أو 3 م» للجانبين دون ذكر معيار الاختيار (في T4.2 كان حسب اتجاه الواجهة).",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SB-1ST-2ND",
+      "title": "ارتدادات الدورين الأول والثاني",
+      "category": "setback",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "الواجهة الرئيسية صفر م أو 4 م؛ الجانبان 3 م كحد أدنى (يُسمح بصفر م بموافقة مشروطة حسب المباني القائمة والمحيطة)؛ الخلف 4 م؛ الشارع الجانبي صفر م أو 4 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "range",
+        "value": 0,
+        "valueMax": 4,
+        "unit": "m",
+        "appliesWhen": "الدوران الأول والثاني — الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "الجانبان ≥ 3 م.",
+        "الخلف 4 م.",
+        "الشارع الجانبي صفر أو 4 م."
+      ],
+      "documentNote": "الرسم يكتب «صفر أو 4 م» دون معيار؛ يُرجّح أن الصفر يقابل بناء الأدوار فوق الرواق حتى حد الملكية (ص 11)، ويحتاج تأكيد.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SB-3RD",
+      "title": "ارتدادات الدور الثالث إلى الخامس",
+      "category": "setback",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "الأدوار من الثالث إلى الخامس: الواجهة الرئيسية 5.5–7.5 م لنسبة 65% من طول الواجهة و35% المتبقية على حد الارتداد؛ الجانبان 3 م كحد أدنى؛ الخلف 7.5 م كحد أدنى؛ الشارع الجانبي 5.5–7.5 م لنسبة 65% والباقي على حد الارتداد. ويمكن تقسيم الـ 65% إلى أجزاء، وتُحسب على طول واجهة الطابق الثاني.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "range",
+        "value": 5.5,
+        "valueMax": 7.5,
+        "unit": "m",
+        "appliesWhen": "الأدوار 3–5 — 65% من الواجهة الرئيسية"
+      },
+      "exceptions": [
+        "الجانبان ≥ 3 م.",
+        "الخلف ≥ 7.5 م."
+      ],
+      "documentNote": "«حد الارتداد» لنسبة 35% لا يحدد رقماً؛ وارتداد الدورين الأول والثاني صفر أو 4 م.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-UPPER-ENVELOPE",
+      "title": "الأدوار العليا ضمن الطابق السفلي",
+      "category": "massing",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 7,
+      "section": "الارتدادات",
+      "conditionText": "تكون الطوابق العليا متلاصقة مع الطابق السفلي أو متراجعة عنه بشكل متناسق، ولا يتجاوز أي جزء من طابق علوي حدود الطابق الذي تحته.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SB-6TH-7TH",
+      "title": "ارتدادات الدورين السادس والسابع",
+      "category": "setback",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "الارتدادات",
+      "conditionText": "الواجهة الرئيسية 5.5–7.5 م؛ الجانبان 7.5 م؛ الخلف 11.5 م؛ الشارع الجانبي 5.5–7.5 م.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "range",
+        "value": 5.5,
+        "valueMax": 7.5,
+        "unit": "m",
+        "appliesWhen": "الدوران السادس والسابع — الواجهة الرئيسية والشارع الجانبي"
+      },
+      "exceptions": [
+        "الجانبان 7.5 م.",
+        "الخلف 11.5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-TOWER-MAX-DIM",
+      "title": "الحد الأقصى لأبعاد الأدوار العليا",
+      "category": "massing",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "الارتدادات",
+      "conditionText": "بعد تطبيق الارتدادات لا يتجاوز عمق كتلة الأدوار العليا 30 م ولا عرضها 30 م؛ ويعرض الرسم كتلتين منفصلتين ضمن القطعة نفسها.",
+      "constraint": {
+        "kind": "upper_floor_plate_width",
+        "comparator": "max",
+        "value": 30,
+        "unit": "m",
+        "appliesWhen": "الأدوار العليا بعد الارتدادات"
+      },
+      "exceptions": [
+        "العمق ≤ 30 م."
+      ],
+      "documentNote": "العنوان يقول «الأدوار العلوية» دون تحديد أرقامها، والرسم يلوّن الدورين السادس والسابع.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-SETBACK",
+      "title": "ارتدادات مواقف السيارات في الدور الأرضي",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "مواقف السيارات",
+      "conditionText": "مواقف الدور الأرضي: 15 م من الشارع الرئيسي، و10 م من الشارع الجانبي، و4 م من الخلف، وصفر م من الجانبين.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "eq",
+        "value": 15,
+        "unit": "m",
+        "appliesWhen": "مواقف الدور الأرضي — من الشارع الرئيسي"
+      },
+      "exceptions": [
+        "الشارع الجانبي 10 م.",
+        "الخلف 4 م.",
+        "الجانبان صفر م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-INTERSECTION",
+      "title": "المسافة بين التقاطع وممر السيارات",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "مواقف السيارات",
+      "conditionText": "الحد الأدنى للمسافة بين التقاطع وممر السيارات 15 م (قطع الزاوية).",
+      "constraint": {
+        "kind": "distance_from_corner",
+        "comparator": "min",
+        "value": 15,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-RULES",
+      "title": "موقع المواقف والدخول",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "مواقف السيارات",
+      "conditionText": "إذا كانت القطعة على شارعين أو أكثر يكون دخول السيارات من الشارع الجانبي؛ وتقع المواقف داخل محيط المبنى؛ وفي القطع التي يقل عرضها عن 15 م يقع ممر السيارات في أبعد نقطة عن التقاطع.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-MULTI",
+      "title": "عدد المواقف — وحدات متعددة",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 8,
+      "section": "مواقف السيارات",
+      "conditionText": "نصف موقف لكل وحدة.",
+      "constraint": {
+        "kind": "parking_spaces_per_unit",
+        "comparator": "min",
+        "value": 0.5,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-HOTEL",
+      "title": "عدد المواقف — فندق / ضيافة",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "نصف موقف لكل غرفة.",
+      "constraint": {
+        "kind": "parking_per_room",
+        "comparator": "min",
+        "value": 0.5,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-OFFICE",
+      "title": "عدد المواقف — مكاتب",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "موقف واحد لكل 43 م² من المساحة الأرضية الإجمالية (GFA).",
+      "constraint": {
+        "kind": "gfa_per_parking_space",
+        "comparator": "max",
+        "value": 43,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-MEDICAL",
+      "title": "عدد المواقف — الخدمات الطبية والصحية",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "موقف واحد لكل 300 م² GFA.",
+      "constraint": {
+        "kind": "gfa_per_parking_space",
+        "comparator": "max",
+        "value": 300,
+        "unit": "m2"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-RESTAURANT",
+      "title": "عدد المواقف — مطاعم",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "8 مواقف لكل 100 م² GFA.",
+      "constraint": {
+        "kind": "parking_per_100m2_gfa",
+        "comparator": "min",
+        "value": 8,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-ASSEMBLY",
+      "title": "عدد المواقف — أماكن التجمع",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "موقف واحد لكل 7 مقاعد ثابتة.",
+      "constraint": {
+        "kind": "seats_per_parking_space",
+        "comparator": "max",
+        "value": 7,
+        "unit": "seats"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-SUPERMARKET",
+      "title": "عدد المواقف — محلات تجارية (سوبر ماركت)",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "5 مواقف لكل 300 م² من المساحة الإجمالية.",
+      "constraint": {
+        "kind": "parking_per_300m2_gfa",
+        "comparator": "min",
+        "value": 5,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-RETAIL",
+      "title": "عدد المواقف — محلات تجارية (جميع الاستخدامات)",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "3 مواقف لكل 300 م² GFA.",
+      "constraint": {
+        "kind": "parking_per_300m2_gfa",
+        "comparator": "min",
+        "value": 3,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-OTHER",
+      "title": "عدد المواقف — كافة الاستخدامات الأخرى",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "موقفان لكل 100 م² GFA.",
+      "constraint": {
+        "kind": "parking_per_100m2_gfa",
+        "comparator": "min",
+        "value": 2,
+        "unit": "spaces"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-COUNT-PUBLIC",
+      "title": "عدد المواقف — المرافق العامة",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "تُتبع ضوابط وزارة الشؤون البلدية والقروية والإسكان وأمانة منطقة الرياض والهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-AREA-BASIS",
+      "title": "أساس حساب المساحة للمواقف",
+      "category": "parking",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "تُحسب المساحة حسب المساحة الأرضية الإجمالية داخل الحدود الداخلية للجدران الخارجية، دون خصم الأروقة والسلالم والمنحدرات والجدران الداخلية والأعمدة، وباستثناء آبار التهوية المفتوحة والساحات الداخلية (كود البناء السعودي SBC 201).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PK-ACCESS-TYPES",
+      "title": "مدخل مواقف السيارات والممر الخلفي",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 9,
+      "section": "مواقف السيارات",
+      "conditionText": "النوع الأول: مدخل يلتف من الشارع حين لا يوجد ممر خلفي، ويتحول إلى الممر الخلفي بعد توفره. النوع الثاني: مدخل من الشارع الرئيسي حين لا يوجد ممر خلفي، ومن الممر الخلفي عند وجوده. الممر الخلفي يوجد فقط في سياق التقسيم الفرعي (دليل التقسيم الفرعي).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-DRIVEWAY-WIDTHS",
+      "title": "عرض ممرات السيارات والمنحدرات",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 10,
+      "section": "ممر السيارات وعرض المنحدرات",
+      "conditionText": "ممر باتجاه واحد 3 م؛ ممر باتجاهين 6 م، أو 3.5 م إذا كانت المواقف أقل من 10؛ منحدر باتجاه واحد 3.5 م؛ منحدر باتجاهين 7.5 م.",
+      "constraint": {
+        "kind": "driveway_width",
+        "comparator": "eq",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "ممر باتجاهين"
+      },
+      "exceptions": [
+        "اتجاه واحد 3 م.",
+        "باتجاهين 3.5 م إذا كانت المواقف < 10.",
+        "منحدر اتجاه واحد 3.5 م.",
+        "منحدر باتجاهين 7.5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-DRIVEWAY-MIDBLOCK",
+      "title": "خيارات ممر السيارات — قطعة وسط البلك",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 10,
+      "section": "ممر السيارات وعرض المنحدرات",
+      "conditionText": "الخيارات: ممر مزدوج الاتجاه 6 م؛ ممرّان أحاديا الاتجاه 3 م؛ مدخل من الممر الخلفي؛ ممر واحد 3.5 م على جانب واحد (استعمال مشروط، أقل من 10 مواقف)؛ مدخل منحدر ثنائي الاتجاه 7.5 م؛ مدخل مشترك مع الجار.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-DRIVEWAY-CORNER",
+      "title": "خيارات ممر السيارات — قطعة الزاوية",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 10,
+      "section": "ممر السيارات وعرض المنحدرات",
+      "conditionText": "الخيارات: مدخل منحدر ثنائي الاتجاه 7.5 م؛ ممر مزدوج الاتجاه 6 م؛ ممر 3.5 م (استعمال مشروط، أقل من 10 مواقف).",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-RAMP-LOCATION",
+      "title": "موقع المنحدر",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 10,
+      "section": "ممر السيارات وعرض المنحدرات",
+      "conditionText": "تقع جميع المنحدرات المؤدية إلى المواقف السفلية داخل حدود المبنى؛ وعند توفير ممر أو منحدر يُسمح بتجاوز عمق ارتداد الدور الأرضي ويُتبع عرض الممر أو المنحدر بدلاً منه.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FACADE-MAIN",
+      "title": "أنماط الواجهات الرئيسية",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات الرئيسية",
+      "conditionText": "ثلاثة أنماط: رواق (الأدوار العليا حتى حد الواجهة)، ورواق بشرفة خارجية، كلاهما بعمق 4 م وعرض 60% كحد أدنى من عرض المبنى وارتفاع سقف 4.6 م كحد أدنى؛ ومظلات ثابتة بعمق 3 م وعرض متماشٍ مع عرض المبنى وارتفاع 5.4 م متماشٍ مع مستوى أرضية الطابق العلوي. تنطبق النسب الدنيا على جميع واجهات الشوارع؛ ولا يمكن للمظلات الثابتة أن تشغل وجه المبنى بالكامل، إذ يجب أن تشغل الأروقة والأروقة بشرفة معاً 60% على الأقل من الواجهة، ويمكن أن يتبع الباقي أياً من الأنماط الثلاثة.",
+      "constraint": {
+        "kind": "arcade_depth",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m"
+      },
+      "exceptions": [
+        "الأروقة ≥ 60% من الواجهة.",
+        "ارتفاع السقف ≥ 4.6 م.",
+        "المظلات: عمق 3 م، ارتفاع 5.4 م."
+      ],
+      "documentNote": "يضيف نمط «الرواق» (دون شرفة) مقارنة بـ T5.2.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FACADE-EXTRA",
+      "title": "أنماط الواجهات الإضافية",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات الإضافية",
+      "conditionText": "مناطق جلوس خارجية في الدور الأرضي: عمق 3 م كحد أقصى وعرض 35% كحد أقصى من الواجهة. شرفات في الأدوار العلوية: عمق 1–2 م وعرض 35% كحد أقصى. فناء أمامي: عمق 4 م كحد أدنى، وعرض من 4 م إلى أقل من 50% من الواجهة. فناء داخلي: عمق 4 م كحد أدنى، وعرض من 4 م إلى أقل من 50% من الواجهة. الارتفاع حسب ارتفاع الدور.",
+      "constraint": {
+        "kind": "balcony_depth",
+        "comparator": "range",
+        "value": 1,
+        "valueMax": 2,
+        "unit": "m",
+        "appliesWhen": "الشرفات"
+      },
+      "exceptions": [
+        "جلسات خارجية: عمق ≤ 3 م، عرض ≤ 35%.",
+        "الفناء الأمامي والداخلي: عمق ≥ 4 م، عرض 4 م – أقل من 50% من الواجهة."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FACADE-EXTRA-RULES",
+      "title": "شروط الواجهات الإضافية",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 11,
+      "section": "أنماط الواجهات الإضافية",
+      "conditionText": "تُطبق الواجهات الإضافية مع ارتدادات الأدوار لتوفير فراغات أعمق؛ قد يكون للمبنى أكثر من واجهة إضافية؛ يُفضّل التنويع بين الأنماط الرئيسية والإضافية؛ يمكن استخدام الشرفات في أي واجهة ودمجها رأسياً على أكثر من طابق؛ الأفنية الأمامية على حدود القطعة المواجهة للشارع فقط؛ وعند استخدام الفناء الأمامي تُحسب نسبة 35–65% على كامل الواجهة، وإذا نتجت أقسام يزيد عرضها عن 9 م يُطبق الحساب على كل قسم منفصلاً.",
+      "constraint": null,
+      "documentNote": "ملاحظة الفناء الأمامي تذكر نسبة 35–65% بينما ارتدادات هذا الدليل (ص 7) تحدد 65% من الواجهة و35% على حد الارتداد.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-CY-DIM",
+      "title": "أبعاد الفناء الداخلي",
+      "category": "courtyard",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 11,
+      "section": "الفناء الداخلي",
+      "conditionText": "عرض الفناء 4 م كحد أدنى وعمقه 4 م كحد أدنى، وموقعه: جنوب شرق، أو شمال شرق، أو شرق، أو جنوب، أو شمال، أو وسط.",
+      "constraint": {
+        "kind": "courtyard_side",
+        "comparator": "min",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-CY-RULES",
+      "title": "شروط الفناء الداخلي",
+      "category": "courtyard",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 11,
+      "section": "الفناء الداخلي",
+      "conditionText": "تبدأ الأفنية من الدور الأرضي ويكون الفناء الخارجي مفتوحاً دون تغطية، مع تطبيق ارتدادات الدور الأرضي.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PED-PASSAGE",
+      "title": "المسافة الفاصلة بين ممرات المشاة",
+      "category": "massing",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 12,
+      "section": "الشروط الإضافية",
+      "conditionText": "القطع التي يتجاوز عرضها 80 م يُفصل فيها المبنى بممر مشاة: عرض الممر 6–10 م؛ يربط بين الواجهات المطلة على الشارع، أو بمساحة مفتوحة أو منطقة مواقف خلفية إذا كانت للقطعة واجهة واحدة على الشارع؛ يُظلل بدور علوي؛ ولا يقل طول كل جزء من الواجهة الناتجة عن 30 م (والرسم: 30 م كحد أدنى و80 م كحد أقصى).",
+      "constraint": {
+        "kind": "pedestrian_passage_width",
+        "comparator": "range",
+        "value": 6,
+        "valueMax": 10,
+        "unit": "m",
+        "appliesWhen": "عرض القطعة > 80 م"
+      },
+      "exceptions": [
+        "كل جزء من الواجهة ≥ 30 م."
+      ],
+      "documentNote": "هذا هو البند 8 «فاصل ممر المشاة» في قائمة المراجعة (ص 36).",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-BOUNDARY-BUILD",
+      "title": "شروط البناء على حد الملكية",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 12,
+      "section": "الشروط الإضافية — البناء على حد الملكية",
+      "conditionText": "تكون الواجهة كاملة ضمن حدود الأرض؛ لا نوافذ ولا فتحات في واجهة على حد الملكية؛ تُشطب الواجهة المطلة على الجار بالكامل؛ وللسور أساسات منفصلة تماماً عن أساسات الجار وسوره.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-CANOPY",
+      "title": "الرواق والرواق بشرفات خارجية والمظلات الثابتة",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 16,
+      "section": "مقدمة المبنى",
+      "conditionText": "رواق أو رواق بشرفات خارجية أو مظلات ثابتة؛ عمق المظلة 3 م؛ تُقاس الفتحات بين الأعمدة من خط الوسط إلى خط الوسط بمسافة ثابتة على طول الواجهة وعرضها 4–5 م؛ تُحاذى الأعمدة مع أعمدة واجهات المحلات؛ وتُدعم المظلات وعناصر التظليل من داخل عمقها الإنشائي لا من الأسفل أو الأعلى.",
+      "constraint": {
+        "kind": "canopy_depth",
+        "comparator": "eq",
+        "value": 3,
+        "unit": "m"
+      },
+      "exceptions": [
+        "عرض الفتحة بين الأعمدة 4–5 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SIGNAGE",
+      "title": "ضوابط اللافتات",
+      "category": "signage",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 16,
+      "section": "اللافتات",
+      "conditionText": "شريط اللافتة 0.9 م، ويعلوه 0.9 م كحد أدنى حتى المظلة، والارتفاع الصافي تحتها 3 م؛ هوامش الأحرف 0.3 م أعلى وأسفل و0.4 م كحد أدنى جانبياً. تُقدَّم عناصر اللافتات لموافقة المؤسسة، وتتناسق في الموقع والأبعاد، وتتناسق خلفياتها مع الألوان المسموحة (عدا العلامات التجارية).",
+      "constraint": {
+        "kind": "sign_band_height",
+        "comparator": "eq",
+        "value": 0.9,
+        "unit": "m"
+      },
+      "exceptions": [
+        "الارتفاع الصافي تحت اللافتة 3 م."
+      ],
+      "allowedColorsNCS": {
+        "signBackground": [
+          "S1515-Y10R",
+          "S3010-Y40R",
+          "S4020-Y30R",
+          "S3020-Y40R",
+          "S5020-Y30R",
+          "S4030-Y40R",
+          "S4005-Y50R",
+          "S3005-Y50R",
+          "S4010-Y50R"
+        ]
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SIGN-PROJECTING",
+      "title": "ضوابط اللوحات البارزة",
+      "category": "signage",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 17,
+      "section": "اللافتات",
+      "conditionText": "لافتة بارزة باسم أو شعار تجاري 0.5 × 0.5 م متماشية مع الجزء الأسفل للافتة (ارتفاع 2.75 م)؛ لافتة رقم المتجر 0.2 × 0.2 م، أو 0.2 × 0.5 م مع رمز الاستجابة السريعة، على ارتفاع 1.5 م. لا يتخطى سطوع الضوء 800 كانديلا/م²، وتُقدَّم معلومات إنارة اللافتات.",
+      "constraint": {
+        "kind": "sign_luminance",
+        "comparator": "max",
+        "value": 800,
+        "unit": "cd/m2"
+      },
+      "exceptions": [
+        "اللافتة البارزة 0.5 × 0.5 م.",
+        "رقم المتجر 0.2 × 0.2 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SHOPFRONT",
+      "title": "نوافذ المحلات التجارية",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 17,
+      "section": "ضوابط الدور الأرضي",
+      "conditionText": "يكون مسند السقف ولافتات التجزئة مستويين ومستمرين، وتظل نافذة عرض المتاجر على مستوى أفقي مستمر، وأرضية المحلات مسطحة، وتتبع ممرات المشاة تدرجات الميول المطبقة على طريق الأمير محمد بن سلمان. إذا تجاوز الانحدار 0.8 م تُخفض القاعدة إلى مستوى الأرض ويُنشأ مستوى أفقي جديد، وتنطبق هذه الاستراتيجية عندما لا يتجاوز التغير في المنسوب 2 م؛ وإلا تُقدَّم استراتيجية للميول.",
+      "constraint": {
+        "kind": "max_storefront_base_drop",
+        "comparator": "max",
+        "value": 0.8,
+        "unit": "m"
+      },
+      "exceptions": [
+        "تغير المنسوب > 2 م: استراتيجية خاصة."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial",
+      "documentNote": "طبقة النص تقرأ «8.0 متر» والصورة تعرض الرقم بأرقام عربية يحتمل أن يكون 0.80؛ اعتُمدت 0.8 م كما في T4.2، وتحتاج تأكيد."
+    },
+    {
+      "id": "SBT53TOD-GARAGE-GATE",
+      "title": "بوابات الدخول لمواقف السيارات السفلية",
+      "category": "parking",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 17,
+      "section": "بوابات الدخول لمواقف السيارات السفلية",
+      "conditionText": "تتوافق مواد البوابة مع المواد والألوان المسموحة، وتتوافق البوابة مع واجهة المبنى في الدور الأرضي. أعمدة المصدات في المثال: ارتفاع 0.9 م، وتباعد 1.5 م، وقطر 0.3 م.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SOLID-GLASS",
+      "title": "نسبة المصمت إلى الزجاج",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 18,
+      "section": "واجهات المباني",
+      "conditionText": "الجزء المصمت 60–70% والزجاج 30–40% من الواجهة. الواجهات الجانبية والخلفية لا تخضع للحد الأدنى للزجاج لكنها تخضع للحد الأقصى.",
+      "constraint": {
+        "kind": "glazing_share",
+        "comparator": "range",
+        "value": 30,
+        "valueMax": 40,
+        "unit": "percent"
+      },
+      "documentNote": "قائمة المراجعة (ص 36) تكتب «من 60:40 إلى 70:30»، وهي تطابق هذه الصفحة.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-GLASS-RECESS",
+      "title": "عمق زجاج النوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 18,
+      "section": "واجهات المباني",
+      "conditionText": "يرتد زجاج النوافذ 0.50 م كحد أدنى عن حد الواجهة.",
+      "constraint": {
+        "kind": "glass_recess",
+        "comparator": "min",
+        "value": 0.5,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-OPENING-TYPES",
+      "title": "نسب الفتحات والنوافذ",
+      "category": "architecture",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 18,
+      "section": "واجهات المباني",
+      "conditionText": "النوع أ: العرض/الارتفاع ≤ 0.4 (1 إلى 2.5)؛ النوع ب: العرض/الارتفاع = 1؛ النوع ج: العرض/الارتفاع ≥ 2.5.",
+      "constraint": {
+        "kind": "window_width_to_height",
+        "comparator": "max",
+        "value": 0.4,
+        "unit": "ratio",
+        "appliesWhen": "النوع أ"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PARAPET",
+      "title": "دروة السطح",
+      "category": "height",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 18,
+      "section": "واجهات المباني",
+      "conditionText": "ارتفاع دروة السطح (مصمتة أو زجاجية) 1.1 م كحد أدنى إلى 2 م كحد أقصى. عناصر التشجير توضيحية واختيارية وتخضع لاشتراطات البستنة.",
+      "constraint": {
+        "kind": "parapet_height",
+        "comparator": "range",
+        "value": 1.1,
+        "valueMax": 2,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PRIVACY",
+      "title": "الخصوصية",
+      "category": "privacy",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 19,
+      "section": "واجهات المباني — الخصوصية",
+      "conditionText": "تُراعى خصوصية الجار في الواجهات الخلفية والجانبية بحلول تحجب الرؤية المباشرة. يُنصح بعدم تقابل النوافذ، وباستخدام النوافذ المائلة، والزجاج الضبابي جهة المجاورين. تُقدَّم استراتيجية الخصوصية لتقييم المؤسسة وموافقتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-MAT-ALLOWED",
+      "title": "المواد المسموحة",
+      "category": "materials",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 20,
+      "section": "المواد المسموح باستخدامها",
+      "conditionText": "المواد الرئيسية: الحجر الطبيعي والرملي والجيري والطيني؛ الزجاج الشفاف والضبابي؛ أنواع خشب محلية بالألوان المطلوبة؛ المعادن. اللمعان 60% كحد أقصى، وتُقدَّم معلومات المواد لموافقة المؤسسة.",
+      "constraint": {
+        "kind": "max_gloss",
+        "comparator": "max",
+        "value": 60,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-MAT-MBS",
+      "title": "المواد حسب الموقع من طريق الأمير محمد بن سلمان",
+      "category": "materials",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 20,
+      "section": "المواد المسموح باستخدامها",
+      "conditionText": "القطع المواجهة لطريق الأمير محمد بن سلمان: المواد الموضحة والألوان المحددة بنظام NCS. غير المواجهة: المواد الموضحة أو ما يماثلها لوناً وملمساً (كالبورسلين أو GRC) بموافقة المؤسسة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-MAT-BANNED",
+      "title": "المواد الممنوعة",
+      "category": "materials",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 20,
+      "section": "المواد الممنوعة",
+      "conditionText": "يُمنع: المواد ذات الأسطح العاكسة؛ الزجاج الملون أو العاكس؛ ترك الأسطح الخارجية دون تشطيب (كالخرسانة أو الأسمنت دون دهان)؛ الحُلي المعدنية العاكسة؛ التكسية المعدنية (الكلادينج)؛ الطرز المعمارية غير المحلية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-COLORS",
+      "title": "لوحة الألوان (NCS)",
+      "category": "materials",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 21,
+      "section": "الألوان",
+      "conditionText": "الألوان محددة بنظام الألوان الطبيعية NCS: 8 ألوان أساسية و32 لوناً ثانوياً.",
+      "constraint": null,
+      "allowedColorsNCS": {
+        "primary": [
+          "S1515-Y",
+          "S2020-Y30R",
+          "S3010-Y50R",
+          "S4020-Y40R",
+          "S2005-Y50R",
+          "S1510-Y50R",
+          "S1505-Y50R",
+          "S0804-Y10R"
+        ],
+        "secondary": [
+          "S0907-G90Y",
+          "S1010-Y",
+          "S1515-Y10R",
+          "S3005-Y20R",
+          "S1510-Y10R",
+          "S1515-Y20R",
+          "S2020-Y20R",
+          "S3020-Y20R",
+          "S1010-Y20R",
+          "S1510-Y40R",
+          "S3020-Y40R",
+          "S4020-Y30R",
+          "S2010-Y20R",
+          "S3020-Y30R",
+          "S4030-Y40R",
+          "S5020-Y30R",
+          "S1005-Y30R",
+          "S1505-Y40R",
+          "S3005-Y50R",
+          "S4005-Y50R",
+          "S1005-Y50R",
+          "S1005-Y20R",
+          "S3010-Y40R",
+          "S4010-Y50R",
+          "S0603-Y80R",
+          "S1005-Y70R",
+          "S2005-Y70R",
+          "S3005-Y80R",
+          "S0502-Y",
+          "S0500-N",
+          "S1002-Y",
+          "S1502-Y"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-COLOR-MIX",
+      "title": "نسب توزيع الألوان",
+      "category": "materials",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 21,
+      "section": "الألوان",
+      "conditionText": "القطع المطلة على طريق الأمير محمد بن سلمان: 80% من لون أساسي واحد و20% من ألوان أساسية أخرى. غير المطلة: 80% من الألوان الأساسية و20% من الثانوية. تُطبق الألوان في مساحات كتلية، وتُمنع الخطوط والإطارات والزخارف، وتتطابق الأبواب والنوافذ والهياكل الإضافية مع الألوان والمواد المسموحة.",
+      "constraint": {
+        "kind": "primary_colour_share",
+        "comparator": "min",
+        "value": 80,
+        "unit": "percent"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-ROOF-USE",
+      "title": "استخدام السطح",
+      "category": "roof",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 22,
+      "section": "أسطح المباني",
+      "conditionText": "يُمنع أي مكان مغلق قابل للاستعمال على السطح؛ يُسمح فقط بالسلالم وغرفة المصعد النافذة إلى السطح والخدمات الميكانيكية المغطاة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-ROOF-HEIGHT",
+      "title": "ارتفاع هياكل السطح",
+      "category": "roof",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 22,
+      "section": "أسطح المباني",
+      "conditionText": "لا يتجاوز أي هيكل على السطح (السلالم والمصاعد وعناصر التظليل ومجموعات المعدات) 3 م.",
+      "constraint": {
+        "kind": "roof_structure_height",
+        "comparator": "max",
+        "value": 3,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-ROOF-SETBACK",
+      "title": "ارتداد عناصر السطح",
+      "category": "roof",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 22,
+      "section": "أسطح المباني",
+      "conditionText": "تبعد جميع عناصر السطح 3 م على الأقل عن دروة سطح الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "عناصر السطح من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-ROOF-APPROVAL",
+      "title": "موافقة هياكل السطح",
+      "category": "roof",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 22,
+      "section": "أسطح المباني",
+      "conditionText": "تتوافق هياكل السطح مع متطلبات الموقع والأبعاد والمواد والألوان، وتُقدَّم معلوماتها لموافقة المؤسسة.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SVC-ROOF",
+      "title": "موقع الخدمات",
+      "category": "services",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 23,
+      "section": "الخدمات",
+      "conditionText": "توضع جميع عناصر الخدمات على السطح بارتداد 3 م على الأقل عن دروة الواجهة الرئيسية، ولا يُسمح بتثبيت الخدمات أو المعدات على أي واجهة أو مسطح آخر.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "عناصر الخدمات من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SVC-COVER",
+      "title": "تغطية الخدمات",
+      "category": "services",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 23,
+      "section": "الخدمات",
+      "conditionText": "تُغطى الخدمات الميكانيكية بالمواد المسموحة (أمثلة: حائط مصمت، ألواح عمودية، فتحات تهوية)، مع تلبية متطلبات تدفق الهواء، وتُقدَّم وسائل التغطية لموافقة المؤسسة. تظليل الخدمات لا يتجاوز ارتفاع التغطية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SVC-VENTS",
+      "title": "فتحات التهوية ومداخن المطابخ",
+      "category": "services",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 23,
+      "section": "الخدمات",
+      "conditionText": "تُدمج فتحات التهوية ومداخن المطابخ في غلاف المبنى مع الالتزام بالارتدادات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SVC-DISH",
+      "title": "الأطباق الفضائية",
+      "category": "services",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 23,
+      "section": "الخدمات",
+      "conditionText": "يجوز تركيب الأطباق الفضائية على السطح العلوي بارتداد 3 م على الأقل عن دروة الواجهة الرئيسية.",
+      "constraint": {
+        "kind": "setback",
+        "comparator": "min",
+        "value": 3,
+        "unit": "m",
+        "appliesWhen": "الأطباق الفضائية من دروة الواجهة الرئيسية"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-UTIL-METERS",
+      "title": "عدادات المرافق",
+      "category": "services",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 24,
+      "section": "المرافق العامة",
+      "conditionText": "تُدمج عدادات المرافق والخدمات العامة في الواجهة وتُحجب أو تُغطى ضمن تصميم الواجهة؛ ويُتجنب وضع أي معدات تقنية على الواجهة الرئيسية؛ وإن تعذّر حجبها تُدمج بطريقة إيقاعية منسجمة؛ وتتوافق مواد التغطية مع مزودي الخدمات. التفاصيل في الدليل المنفصل للمرافق والخدمات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FENCE-TYPES",
+      "title": "أنواع السور الخارجي",
+      "category": "fence",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 24,
+      "section": "السور الخارجي",
+      "conditionText": "النوع 1 بعناصر التشجير والنوع 2 سور مقسم إلى وحدات، بارتفاع 2 م. المسافة بين الوحدات ثابتة على طول السور وعرضها 4–5 م. تُقدَّم معلومات السور لموافقة المؤسسة. وإضافة السور الخارجي اختيارية.",
+      "constraint": {
+        "kind": "fence_height",
+        "comparator": "max",
+        "value": 2,
+        "unit": "m"
+      },
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FENCE-PUBLIC",
+      "title": "عدم التدخل في المجال العام",
+      "category": "fence",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 24,
+      "section": "السور الخارجي",
+      "conditionText": "لا يُسمح بأي تدخل في المجال العام؛ يُحافظ على الرصيف الحالي ويُعاد تأهيله بعد التطوير، ويُحافظ على مستويات الأرصفة ومحاذاتها.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FENCE-LOCATION",
+      "title": "موقع السور",
+      "category": "fence",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 24,
+      "section": "السور الخارجي",
+      "conditionText": "يُستخدم السور على الجوانب والخلف فقط، ولا يعيق ممر المشاة ضمن ارتداد الشارع البالغ 4 م.",
+      "constraint": {
+        "kind": "street_setback_kept_clear",
+        "comparator": "eq",
+        "value": 4,
+        "unit": "m"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-FENCE-BANNED",
+      "title": "ممنوعات السور",
+      "category": "fence",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 24,
+      "section": "السور الخارجي",
+      "conditionText": "يُمنع: الزجاج المهشم والأسلاك الشائكة على السور؛ تغطية السور بالأقمشة؛ وضع درج أو منحدر خارج حد الملكية.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-LIGHTING",
+      "title": "اشتراطات الإنارة",
+      "category": "environment",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 25,
+      "section": "اشتراطات الإنارة",
+      "conditionText": "إضاءة ساقطة للأسفل وإضاءة ديكورية مسلطة للأعلى، كلتاهما بحرارة 2700 ك وسطوع 10–60 كانديلا/م². تُطبق استراتيجية الإضاءة على جميع الواجهات، والإضاءة الساقطة على واجهات الشوارع، والزخرفية على الأسطح الصلبة ضمن ارتدادات المبنى، وإضاءة الطوابق العليا زخرفية متجهة للأعلى فقط.",
+      "constraint": {
+        "kind": "colour_temperature",
+        "comparator": "eq",
+        "value": 2700,
+        "unit": "K"
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial",
+      "exceptions": [
+        "سطوع الضوء 10–60 كانديلا/م²."
+      ]
+    },
+    {
+      "id": "SBT53TOD-OPEN-RATIOS",
+      "title": "نسب الفراغات المفتوحة",
+      "category": "open_space",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 26,
+      "section": "اشتراطات الفراغات والمساحات المفتوحة",
+      "conditionText": "مساحات التنسيق الصلبة 60% كحد أقصى، ومساحات البستنة 40% كحد أدنى، والمساحات المظللة 40% كحد أدنى. تُحتسب المساحة المفتوحة فقط إذا كانت قابلة للوصول والاستخدام.",
+      "constraint": {
+        "kind": "landscape_share",
+        "comparator": "min",
+        "value": 40,
+        "unit": "percent"
+      },
+      "exceptions": [
+        "التنسيق الصلب ≤ 60%.",
+        "المساحات المظللة ≥ 40%."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PLANTS",
+      "title": "الأشجار وأشجار الحدائق",
+      "category": "landscape",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 26,
+      "section": "اشتراطات الفراغات والمساحات المفتوحة",
+      "conditionText": "نباتات محلية ملائمة للبيئة، قليلة إلى متوسطة استهلاك المياه ومقاومة للجفاف، بقدرة تظليل متوسطة إلى عالية، وتتحمل التربة الحمضية والقلوية والمالحة. تُقدَّم معلومات الري والرعاية لموافقة المؤسسة.",
+      "constraint": null,
+      "allowedSpecies": {
+        "trees": [
+          "سنط صفصافية الأوراق",
+          "سنط أنورا",
+          "طلح نجدي",
+          "هجليج مصري",
+          "سنط بروينكاربا"
+        ],
+        "gardenPlants": [
+          "بيتونيا الصحراء",
+          "المرامية الفضية",
+          "شجيرة الثمام",
+          "بذور الجعد",
+          "عشبة الضعة",
+          "القطف (الرغل الملحي)",
+          "شجرة الزويتة",
+          "السنا الفضي",
+          "ظلف الماعز (ست الحسن)",
+          "الحلفا (النافورة)",
+          "شجرة الدلب",
+          "الأقحوان الإفريقي"
+        ]
+      },
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-PAVING",
+      "title": "اشتراطات الرصف",
+      "category": "sidewalk",
+      "appliesTo": [
+        "mixed_use_tower"
+      ],
+      "page": 27,
+      "section": "اشتراطات الرصف",
+      "conditionText": "القطع المواجهة لطريق الأمير محمد بن سلمان: تتماشى مواد وألوان وأشكال أرصفة المشاة والممرات داخل القطعة مع نمط القطاع: الملك خالد–الأمير تركي الأول، والأمير تركي الأول–سويد بن حارثة، وسويد بن حارثة–الربع الخالي: بلاطات سابقة الصب بتشطيب خشن؛ الربع الخالي–أبي بكر: سابقة الصب أصفر رملي؛ أبي بكر–الدائري الشرقي، والدائري الشرقي–الجنادرية: سابقة الصب أبيض إيطالي.",
+      "constraint": null,
+      "paving": [
+        {
+          "segment": "طريق الملك خالد – طريق الأمير تركي الأول",
+          "finish": "بلاطات سابقة الصب (تشطيب خشن)",
+          "pattern": "مثلثات 199 مم، فواصل رملية 1 مم"
+        },
+        {
+          "segment": "طريق الأمير تركي الأول – طريق سويد بن حارثة",
+          "finish": "بلاطات سابقة الصب (تشطيب خشن)",
+          "pattern": "600 × 150 مم مائلة، فواصل 10 مم"
+        },
+        {
+          "segment": "طريق سويد بن حارثة – طريق الربع الخالي",
+          "finish": "بلاطات سابقة الصب (تشطيب خشن)",
+          "pattern": "1200 × 250 و600 × 120 مم مائلة، فواصل 10 مم"
+        },
+        {
+          "segment": "طريق الربع الخالي – طريق أبي بكر",
+          "finish": "بلاطات سابقة الصب (أصفر رملي)",
+          "pattern": "1200 × 200 مم"
+        },
+        {
+          "segment": "طريق أبي بكر – الدائري الشرقي",
+          "finish": "بلاطات سابقة الصب (أبيض إيطالي)",
+          "pattern": "1200 × 200 مم"
+        },
+        {
+          "segment": "الدائري الشرقي – طريق الجنادرية",
+          "finish": "بلاطات سابقة الصب (أبيض إيطالي)",
+          "pattern": "1200 × 200 مم"
+        }
+      ],
+      "documentNote": "المقاسات مقروءة من رسومات تفصيلية صغيرة؛ تحتاج مراجعة.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "SBT53TOD-SUSTAINABILITY",
+      "title": "إرشادات الاستدامة",
+      "category": "environment",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 28,
+      "section": "إرشادات الاستدامة",
+      "conditionText": "استهلاك المياه والطاقة وإدارة النفايات والحركة والتنقل؛ المتطلبات في الدليل المنفصل «الدليل التطبيقي للكود العمراني وضوابط الاستدامة». قائمة المراجعة (ص 36) تطلب تحقيق أي من الإرشادات.",
+      "constraint": null,
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
