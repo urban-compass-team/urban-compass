@@ -1,9 +1,8 @@
 /**
  * Builds the layers API from the deployment's environment, once per server
- * instance:
- *   DATABASE_URL set                 → Postgres + PostGIS store
- *   else LAYERS_STORE=memory, or dev → in-memory store (lost on restart)
- *   else (production, no database)   → no store: reads are empty, writes 503
+ * instance. The store is chosen by `selectLayerStore` (Postgres for a valid
+ * DATABASE_URL, else in-memory in development, else none in production; an
+ * invalid DATABASE_URL is ignored and reported without its value).
  * EDITOR_PASSCODE + EDITOR_SESSION_SECRET switch editing on (see editorSession.ts).
  */
 import "server-only";
@@ -14,18 +13,17 @@ import { createMemoryStore } from "./memoryStore";
 import { connectPostgres } from "./postgresConnection";
 import { createPostgresStore } from "./postgresStore";
 import type { LayerStore } from "./store";
+import { selectLayerStore } from "./storeSelection";
 
 const globalCache = globalThis as typeof globalThis & { __ucLayersApi?: LayersApi; __ucLayersMemory?: LayerStore };
 
 function configuredStore(): LayerStore | null {
-  const url = process.env.DATABASE_URL;
-  if (url) return createPostgresStore(connectPostgres(url));
-  if (process.env.LAYERS_STORE === "memory" || process.env.NODE_ENV !== "production") {
+  return selectLayerStore(process.env, {
+    postgres: (url) => createPostgresStore(connectPostgres(url)),
     // Kept on globalThis so dev hot reloads do not wipe the drawings.
-    globalCache.__ucLayersMemory ??= createMemoryStore();
-    return globalCache.__ucLayersMemory;
-  }
-  return null;
+    memory: () => (globalCache.__ucLayersMemory ??= createMemoryStore()),
+    log: (message) => console.error(message),
+  });
 }
 
 export function layersApi(): LayersApi {

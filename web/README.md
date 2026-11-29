@@ -88,14 +88,17 @@ approximate and can never be marked verified. Decision note:
 Setup (once):
 
 1. Create a Supabase project and copy its **Transaction pooler** connection string.
-2. In Vercel, set `DATABASE_URL`, `EDITOR_PASSCODE` and `EDITOR_SESSION_SECRET`
+2. In Vercel, set `DATABASE_URL` (the whole `postgresql://…` string, not the
+   password alone), `EDITOR_PASSCODE` and `EDITOR_SESSION_SECRET`
    (see `.env.example`), then redeploy.
 3. Apply the schema: put `DATABASE_URL` in `web/.env.local` and run
    `npm run db:migrate` (safe to repeat), or paste
    `db/migrations/0001_authority_layers.sql` into Supabase's SQL editor.
 
 Without `DATABASE_URL`, `npm run dev` uses an in-memory store (lost on restart);
-production shows no layers and refuses edits with a clear message.
+production shows no layers and refuses edits with a clear message. A
+`DATABASE_URL` that is not a `postgres://` connection string is treated the same
+way, and the server logs that it was ignored (never its value).
 
 API (handlers and tests: `src/server/layers/api.ts`, `api.test.ts`):
 
