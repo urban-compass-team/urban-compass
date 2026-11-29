@@ -12,6 +12,7 @@ const captured = vi.hoisted(() => ({
   overlay: undefined as MapViewProps["overlay"],
   view: undefined as MapViewProps["view"],
   authorityRegions: undefined as MapViewProps["authorityRegions"],
+  card: undefined as MapViewProps["card"],
 }));
 
 // Authority layers are loaded by their own hook (tested in useAuthorityRegions.test.ts);
@@ -20,12 +21,14 @@ const regionsState = vi.hoisted(() => ({ current: { status: "loading", data: nul
 vi.mock("../map/useAuthorityRegions", () => ({ useAuthorityRegions: () => regionsState.current }));
 
 vi.mock("../map/LazyMapView", () => ({
-  LazyMapView: ({ onSelect, overlay, view, authorityRegions }: MapViewProps) => {
+  LazyMapView: ({ onSelect, overlay, view, authorityRegions, card }: MapViewProps) => {
+    captured.card = card;
     captured.overlay = overlay;
     captured.view = view;
     captured.authorityRegions = authorityRegions;
     return (
       <div>
+        <div data-testid="map-card">{card?.content}</div>
         <button
           type="button"
           onClick={() => onSelect({ latitude: 24.635, longitude: 46.61505, verification: "unverified" })}
@@ -61,6 +64,7 @@ beforeEach(() => {
   captured.overlay = undefined;
   captured.view = undefined;
   captured.authorityRegions = undefined;
+  captured.card = undefined;
   regionsState.current = { status: "loading", data: null };
 });
 
@@ -164,8 +168,13 @@ describe("DemoExplorer", () => {
     renderExplorer();
     await user.click(screen.getByText("simulate-click-inside-parcel"));
 
-    expect(screen.getByText("DEMO-P001")).toBeTruthy();
-    expect(screen.getByText("بطاقة القطعة التوضيحية")).toBeTruthy();
+    // The parcel card hangs on the map at the clicked point, not in the side panel.
+    const card = within(screen.getByTestId("map-card"));
+    expect(card.getByText("DEMO-P001")).toBeTruthy();
+    expect(card.getByText("بطاقة القطعة التوضيحية")).toBeTruthy();
+    expect(card.getByText("حي حطين (شكل توضيحي)")).toBeTruthy();
+    expect(captured.card?.lngLat).toEqual([46.61505, 24.635]);
+    expect(within(screen.getByRole("complementary")).queryByText("بطاقة القطعة التوضيحية")).toBeNull();
     expect(screen.getByTestId("spatial-demo-scope-a").textContent).toBe("داخل النطاق بالكامل");
     expect(screen.getByTestId("spatial-demo-scope-b").textContent).toBe("داخل النطاق بالكامل");
     expect(screen.getByTestId("spatial-demo-scope-c").textContent).toBe("تقاطع جزئي");
@@ -310,6 +319,43 @@ describe("DemoExplorer", () => {
 
     const section = screen.getByText("اسأل مساعد الشرح").closest("section")!;
     expect((await within(section).findByRole("alert")).textContent).toContain("تجاوز حد الطلبات");
+  });
+});
+
+describe("DemoExplorer parcel card on the map", () => {
+  it("shows no card until the parcel is clicked, and removes it on close or on a click elsewhere", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    expect(captured.card).toBeNull();
+
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    await user.click(screen.getByRole("button", { name: "إغلاق بطاقة القطعة" }));
+    expect(captured.card).toBeNull();
+    // Closing the card keeps the parcel selected in the side panel.
+    expect(captured.overlay?.parcelSelected).toBe(true);
+
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    expect(captured.card).not.toBeNull();
+    await user.click(screen.getByText("simulate-click-desert"));
+    expect(captured.card).toBeNull();
+  });
+});
+
+describe("DemoExplorer explanation agent placement", () => {
+  it("offers one explanation box, below the applicant's inputs, in every state", async () => {
+    const user = userEvent.setup();
+    renderExplorer();
+    const below = () => {
+      const boxes = screen.getAllByRole("textbox", { name: "اسأل مساعد الشرح" });
+      expect(boxes).toHaveLength(1);
+      const inputs = screen.getByRole("region", { name: "فحص مشروع على قطعة حقيقية" });
+      return Boolean(inputs.compareDocumentPosition(boxes[0]) & Node.DOCUMENT_POSITION_FOLLOWING);
+    };
+    expect(below()).toBe(true);
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    expect(below()).toBe(true);
+    await user.click(screen.getByText("simulate-click-city-centre"));
+    expect(below()).toBe(true);
   });
 });
 

@@ -11,6 +11,7 @@ import { LazyMapView } from "../map/LazyMapView";
 import { RequirementsAtPointCard, useRequirementsAt } from "../map/RequirementsAtPoint";
 import { useAuthorityRegions } from "../map/useAuthorityRegions";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
+import { DemoParcelCard } from "./DemoParcelCard";
 import { VillaModal } from "./VillaModal";
 
 /**
@@ -29,6 +30,8 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const authorityRegions = useAuthorityRegions();
   // "What applies here": only asked when the map has authority regions at all.
   const [clicked, setClicked] = useState<{ lon: number; lat: number } | null>(null);
+  // Where the parcel card hangs on the map: the point clicked inside the parcel.
+  const [parcelCardAt, setParcelCardAt] = useState<[number, number] | null>(null);
   const requirements = useRequirementsAt(clicked, (authorityRegions.data?.features.length ?? 0) > 0);
 
   const overlay: DemoOverlay = useMemo(
@@ -47,8 +50,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
     setClicked({ lon: next.longitude, lat: next.latitude });
     if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
       setSelection({ kind: "parcel" });
+      setParcelCardAt([next.longitude, next.latitude]);
       return;
     }
+    setParcelCardAt(null);
     // Spatial identity of a free point: which DEMO scope boundaries contain it.
     const scopeIds = model.scopes
       .filter(({ ring }) => ringContains(ring as Ring, next.longitude, next.latitude))
@@ -97,6 +102,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           overlay={overlay}
           view={view}
           authorityRegions={authorityRegions.data}
+          card={parcelCardAt && {
+            lngLat: parcelCardAt,
+            content: <DemoParcelCard parcel={model.parcel} onClose={() => setParcelCardAt(null)} />,
+          }}
         />
         <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />
         <RequirementsAtPointCard state={requirements} onClose={() => setClicked(null)} />

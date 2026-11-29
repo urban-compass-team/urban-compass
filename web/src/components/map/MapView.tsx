@@ -3,7 +3,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MultiPolygon, Polygon } from "geojson";
 import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
 import type { RegionFeatureCollection } from "@/lib/layers/spatial";
@@ -49,6 +50,8 @@ export type MapViewProps = {
   focusParcel?: boolean;
   /** Authority layers (hand-drawn, approximate). Hovering names the authorities under the cursor. */
   authorityRegions?: RegionFeatureCollection | null;
+  /** A card pinned to the map just below a coordinate (MapLibre order: [lng, lat]); it moves with the map. */
+  card?: { lngLat: [number, number]; content: ReactNode } | null;
 };
 
 type MapStatus = "loading" | "ready" | "error";
@@ -72,7 +75,7 @@ function polygonFeature(geometry: Polygon, properties: Record<string, unknown> =
  */
 export default function MapView({
   selected, onSelect, overlay, view, center = RIYADH_CENTER, zoom = INITIAL_ZOOM,
-  parcels, boundary, activeParcel, focusParcel, authorityRegions,
+  parcels, boundary, activeParcel, focusParcel, authorityRegions, card,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -83,6 +86,15 @@ export default function MapView({
   const [tileWarning, setTileWarning] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [hover, setHover] = useState<{ state: HoverState; width: number }>({ state: null, width: 0 });
+  // Host element for the pinned card. Events inside it must not reach the map,
+  // or a click on the card would select a new point underneath it.
+  const [cardHost] = useState(() => {
+    const host = document.createElement("div");
+    for (const type of ["click", "dblclick", "mousedown", "pointerdown", "touchstart", "wheel", "contextmenu"]) {
+      host.addEventListener(type, (event) => event.stopPropagation());
+    }
+    return host;
+  });
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -339,6 +351,18 @@ export default function MapView({
     }
   }, [selected, attempt]);
 
+  // Pin the card below its coordinate; `anchor: "top"` hangs it under the point.
+  const cardLng = card?.lngLat[0];
+  const cardLat = card?.lngLat[1];
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || cardLng === undefined || cardLat === undefined) return;
+    const marker = new Marker({ element: cardHost, anchor: "top", offset: [0, 10] }).setLngLat([cardLng, cardLat]).addTo(map);
+    return () => {
+      marker.remove();
+    };
+  }, [cardHost, cardLng, cardLat, status, attempt]);
+
   const retry = () => {
     setStatus("loading");
     setTileWarning(false);
@@ -352,6 +376,7 @@ export default function MapView({
       <div ref={containerRef} dir="ltr" className="h-full w-full" />
 
       {status === "ready" && <AuthorityTooltip hover={hover.state} width={hover.width} />}
+      {card && createPortal(card.content, cardHost)}
 
       {status === "loading" && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center bg-surface/80">

@@ -51,6 +51,10 @@ export const ar = {
 
     parcelCardTitle: "بطاقة القطعة التوضيحية",
     parcelIdLabel: "معرّف القطعة",
+    parcelPlaceLabel: "الموقع",
+    parcelPlace: "حي حطين (شكل توضيحي)",
+    parcelCardNote: "شكل اصطناعي للعرض، وليس قطعة حقيقية ولا سجلًا بلديًا.",
+    parcelCardClose: "إغلاق بطاقة القطعة",
     approxAreaLabel: "مساحة تقريبية محسوبة من الشكل التوضيحي",
     areaUnit: "م²",
     landUseLabel: "استخدام الأرض",

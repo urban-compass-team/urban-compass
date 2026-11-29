@@ -8,7 +8,7 @@ clearly labelled public demo** of the "spatial identity" idea approved in
   On 28 Nov 2026 the six hand-drawn illustrative scopes were **removed** because they did not match
   actual boundaries, so the file is currently empty: the map shows no scopes, no demo clauses and no
   3D envelope, and says so. Traced scopes are added by exporting from `/editor` and opening a PR.
-- One synthetic parcel `DEMO-P001` remains; land use stays «غير معروف».
+- One synthetic parcel `DEMO-P001` remains, placed in the Hittin district since 30 Nov (a synthetic shape, not a real parcel); its card opens on the map under the clicked point. Land use stays «غير معروف».
 - An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
   displayed results only, with a deterministic Arabic fallback when no key is configured.
 - Clicks outside any scope show "not covered", never "no regulations".
