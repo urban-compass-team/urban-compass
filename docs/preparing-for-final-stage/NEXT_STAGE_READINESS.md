@@ -192,13 +192,15 @@ Do not mark this checklist “ready” until:
 
 ### Open information — do not guess
 
-- Official deadline, allowed file types/size/number, and whether private GitHub access can be provided to judges.
-- Actual deployed live-demo URL and access requirements.
+- ~~Official deadline~~ **Resolved 26 Nov from the organiser agenda:** presentations are submitted **30 Nov 2026, 12:00**; judging panel **14:00–17:00** ([agenda](../references/competition/AgentX-Al-Riyadh-R2-agenda.md)). Still open: allowed file types/size/number, submission channel, and whether private GitHub access can be provided to judges.
+- ~~Actual deployed live-demo URL~~ **Resolved:** public at https://urban-compass-khpdry-7974.vercel.app (no login; checked 26 Nov). Note: the explain agent currently answers from the deterministic fallback because no model key is configured.
 - Owners of currently unassigned tracks and final submission.
 - Status/results of end-to-end browser testing on the current integrated commit.
 - Authorization status and completeness of Riyadh geographic datasets.
 
 ## 11. Useful project references
+
+- [**Round 2 Criteria Alignment Map**](R2_CRITERIA_ALIGNMENT.md): the official 8 judging criteria → evidence, gaps, owners
 
 - [Spatial Identity & Regulation Discovery decision brief](../decisions/2026-11-21-spatial-identity-regulation-discovery.md)
 - [Session & Decision Log](../SESSION_AND_DECISION_LOG.md)

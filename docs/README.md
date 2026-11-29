@@ -6,6 +6,7 @@ The project documentation is organised as follows:
 | --- | --- |
 | `docs/tasks/` | Scoped engineering tasks and acceptance criteria |
 | `docs/references/` | Source references and searchable text extracts |
+| `docs/references/competition/` | Organiser-issued Round 2 evaluation criteria and agenda (originals + text extracts) |
 | `docs/screenshots/` | Screenshots from engineering PRs (currently in TASK-001 branch until merged) |
 | `docs/preparing-for-final-stage/` | Final-stage readiness, integration quality gates, demo rehearsal, submission packaging, and private WhatsApp-feedback synthesis templates |
 
@@ -15,6 +16,7 @@ Source-of-truth priority for **project requirements** is defined in the reposito
 
 ## Current team decisions
 
+- [**Round 2 Criteria Alignment Map**](preparing-for-final-stage/R2_CRITERIA_ALIGNMENT.md): the 8 official judging criteria mapped to our evidence, gaps, owners and actions before submission on **30 Nov, 12:00** ([criteria](references/competition/AGXR-R2-evaluation-criteria.md) · [agenda](references/competition/AgentX-Al-Riyadh-R2-agenda.md)).
 - [**Preparing for the Next Stage — Readiness Plan (24 Nov 2026)**](preparing-for-final-stage/NEXT_STAGE_READINESS.md): integration checkpoints, five-track handoffs, judge-ready demo and submission checklist.
 - [**Private Team Feedback Process**](preparing-for-final-stage/team-feedback/README.md): private WhatsApp collection, facilitator guidance, and blank non-attributed summary/priority templates. No individual responses are stored in GitHub.
 - [**Spatial Identity & Regulation Discovery — 21 Nov 2026**](decisions/2026-11-21-spatial-identity-regulation-discovery.md): the shared architectural direction, layered regulation discovery, activity filtering, evidence boundaries, optional Knowledge Graph, and next work by track.
