@@ -178,11 +178,13 @@ export function createPostgresStore(sql: Sql): LayerStore {
           const [exists] = await tx`select 1 from layers.authorities where id = ${input.authorityId}`;
           if (!exists) throw new LayerStoreError("not_found", "authority not found");
           await assertDocumentsBelong(tx, input.authorityId, input.documentIds);
+          // The jsonb column takes the OBJECT (the driver serialises it once); PostGIS takes the text.
           const geometry = JSON.stringify(input.geometry);
           const [{ id }] = await tx<{ id: string }[]>`
             insert into layers.regions (authority_id, name_ar, geometry_json, geom, method, status, source_title, source_url,
                                         accuracy_note, created_by, updated_by)
-            values (${input.authorityId}::uuid, ${input.nameAr}, ${geometry}::jsonb, ST_SetSRID(ST_GeomFromGeoJSON(${geometry}::text), 4326),
+            values (${input.authorityId}::uuid, ${input.nameAr}, ${tx.json(input.geometry)}::jsonb,
+                    ST_SetSRID(ST_GeomFromGeoJSON(${geometry}::text), 4326),
                     ${input.method}, ${input.status}, ${input.sourceTitle}, ${input.sourceUrl}, ${input.accuracyNote}, ${actor}, ${actor})
             returning id`;
           await linkDocuments(tx, input.authorityId, id, input.documentIds);
@@ -209,7 +211,8 @@ export function createPostgresStore(sql: Sql): LayerStore {
           const geometry = JSON.stringify(next.geometry);
           await tx`
             update layers.regions set
-              name_ar = ${next.nameAr}, geometry_json = ${geometry}::jsonb, geom = ST_SetSRID(ST_GeomFromGeoJSON(${geometry}::text), 4326),
+              name_ar = ${next.nameAr}, geometry_json = ${tx.json(next.geometry)}::jsonb,
+              geom = ST_SetSRID(ST_GeomFromGeoJSON(${geometry}::text), 4326),
               method = ${next.method}, status = ${next.status}, source_title = ${next.sourceTitle}, source_url = ${next.sourceUrl},
               accuracy_note = ${next.accuracyNote}, version = version + 1, updated_by = ${actor}, updated_at = now()
             where id = ${id}`;
