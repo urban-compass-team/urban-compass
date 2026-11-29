@@ -2,9 +2,9 @@
   "type": "FeatureCollection",
   "metadata": {
     "generator": "Urban Compass scope editor",
-    "exportedAt": "2026-11-29T18:50:00.000Z",
+    "exportedAt": "2026-11-29T21:30:00.000Z",
     "crs": "EPSG:4326 (WGS84 longitude, latitude)",
-    "note": "DRAFT, not on the public map. Assumed extents inside Hittin, derived from the district outline and not from any official boundary. Approximate; not survey-grade and not an official boundary. See README.md in this folder."
+    "note": "DRAFT, not on the public map. Assumed extents inside Hittin, derived from the district outline and two points read off OpenStreetMap, not from any official boundary. Approximate; not survey-grade and not an official boundary. See README.md in this folder."
   },
   "features": [
     {
@@ -108,80 +108,24 @@
         "coordinates": [
           [
             [
-              46.57498,
-              24.769517
+              46.622525,
+              24.766549
             ],
             [
-              46.572507,
-              24.774932
+              46.583322,
+              24.751597
             ],
             [
-              46.582681,
-              24.778753
+              46.58027,
+              24.758258
             ],
             [
-              46.584561,
-              24.778939
+              46.619336,
+              24.773158
             ],
             [
-              46.586452,
-              24.778877
-            ],
-            [
-              46.587077,
-              24.778802
-            ],
-            [
-              46.590136,
-              24.777682
-            ],
-            [
-              46.591311,
-              24.777592
-            ],
-            [
-              46.592479,
-              24.777749
-            ],
-            [
-              46.612715,
-              24.786224
-            ],
-            [
-              46.614375,
-              24.782947
-            ],
-            [
-              46.593766,
-              24.77433
-            ],
-            [
-              46.592055,
-              24.774021
-            ],
-            [
-              46.590311,
-              24.774015
-            ],
-            [
-              46.588597,
-              24.774315
-            ],
-            [
-              46.586872,
-              24.774949
-            ],
-            [
-              46.585723,
-              24.773824
-            ],
-            [
-              46.584674,
-              24.773188
-            ],
-            [
-              46.57498,
-              24.769517
+              46.622525,
+              24.766549
             ]
           ]
         ]
@@ -190,15 +134,15 @@
         "nameAr": "نطاق الكود العمراني للمسار الرياضي داخل حي حطين (تقريبي)",
         "authority": "مؤسسة المسار الرياضي",
         "kind": "special",
-        "sourceTitle": "افتراض الفريق: شريط بمحاذاة طريق الأمير محمد بن سلمان، بلا مصدر حدود رسمي",
+        "sourceTitle": "افتراض الفريق: شريط على جانبي طريق الأمير محمد بن سلمان، بلا مصدر حدود رسمي",
         "sourceUrl": "",
         "method": "imported",
         "status": "demo",
-        "accuracyNote": "العمق مفترض: 400 م من ضلع طريق الأمير محمد بن سلمان، و650 م في أول كيلومتر من جهة طريق الملك خالد. الكود يطبق على الأراضي المحددة في الخريطة الرقمية لأنظمة البناء، فيُستبدل هذا الشكل بحدودها.",
+        "accuracyNote": "العمق مفترض: 400 م على كل جانب من طريق الأمير محمد بن سلمان، الذي يقطع وسط الحي. خط الطريق مستقيم تقريبي بين نقطتين مقروءتين من خريطة OpenStreetMap (تقاطعه مع طريق الملك خالد ومع طريق الأمير تركي الأول). الكود يطبق على الأراضي المحددة في الخريطة الرقمية لأنظمة البناء، فيُستبدل هذا الشكل بحدودها.",
         "color": "#b45309",
         "id": "hittin-sb-approx",
         "geometryPrecision": "approximate",
-        "areaM2": 2055274
+        "areaM2": 3422757
       }
     }
   ]
