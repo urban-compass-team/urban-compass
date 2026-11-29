@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applicabilityResultSchema } from "../contracts";
 import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
 import { TEST_SCENARIO } from "../test/demoScenario";
+import { isResidentialLandUse } from "./activity";
 import {
   assessSpatialIdentity,
   buildingEnvelope,
@@ -15,6 +16,7 @@ import {
   DEMO_PARCEL_VIEW,
   documentRegister,
   identifyPoint,
+  makeDemoParcel,
   NO_SCOPES_GAP,
   pointAgentContext,
   resolveDemoSelection,
@@ -149,6 +151,51 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
     expect(context.parcel).toHaveProperty("inventedDemoFacts.building", "existing");
     expect(demoAgentContext("residential").parcel).not.toHaveProperty("inventedDemoFacts");
     expect(demoAgentContext("residential").parcel.landUse).toBe("غير معروف");
+  });
+});
+
+describe("residential-only MVP gate", () => {
+  it("treats only the exact residential class as residential", () => {
+    expect(isResidentialLandUse("سكني")).toBe(true);
+    expect(isResidentialLandUse(" سكني ")).toBe(true);
+    for (const other of ["سكني – تجاري", "تجاري", "مساجد", "", null, undefined]) {
+      expect(isResidentialLandUse(other), String(other)).toBe(false);
+    }
+  });
+
+  it("flags each parcel from the land use on its card", () => {
+    const { parcels, parcel } = demoViewModel();
+    for (const { id, landUse, residential } of parcels) expect(residential, id).toBe(landUse.valueAr === "سكني");
+    expect(parcels.filter(({ residential }) => residential)).toHaveLength(10);
+    // The primary parcel's land use is unknown, so it is not residential.
+    expect(parcel.residential).toBe(false);
+  });
+
+  it("assumes a building system for residential parcels only, as an invented demo value", () => {
+    const { parcels } = demoViewModel();
+    for (const { id, residential, facts } of parcels.slice(1)) {
+      expect(facts!.buildingSystem !== null, id).toBe(residential);
+    }
+    const systems = parcels.map(({ facts }) => facts?.buildingSystem).filter(Boolean);
+    expect(systems.filter((code) => code === "T3.1")).toHaveLength(7);
+    expect(systems.filter((code) => code === "T4.1")).toHaveLength(3);
+    const context = demoAgentContext("residential", DEMO_DATA, DEMO_DATA.neighbours[1]);
+    expect(context.parcel).toHaveProperty("inventedDemoFacts.buildingSystem", "T3.1");
+  });
+
+  it("hands the agent no clauses or constraints for a parcel that is not residential", () => {
+    const commercial = { ...TEST_SCENARIO, parcel: makeDemoParcel(TEST_SCENARIO.parcel.geometry, "DEMO-P001", "تجاري"), facts: {} };
+    const context = demoAgentContext("residential", commercial);
+    expect(context.parcel.residential).toBe(false);
+    expect(context.activity).toBe("غير محدد");
+    expect(context.clauses).toEqual([]);
+    expect(context.constraints).toEqual([]);
+    expect(context.gaps.join(" ")).toContain("متاح حاليًا للقطع المصنّفة سكنية فقط");
+    // The residential test parcel still gets them.
+    const residential = demoAgentContext("residential", TEST_SCENARIO);
+    expect(residential.parcel.residential).toBe(true);
+    expect(residential.clauses.length).toBeGreaterThan(0);
+    expect(residential.gaps.join(" ")).not.toContain("سكنية فقط");
   });
 });
 

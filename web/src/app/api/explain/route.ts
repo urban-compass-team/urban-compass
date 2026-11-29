@@ -131,8 +131,10 @@ export function deterministicAnswer(context: ParcelContext | PointContext): stri
       (partial.length
         ? `، وتتقاطع جزئيًا مع ${partial.map(({ scope }) => scope).join("، ")}، لذلك يبقى انطباق اشتراطاته غير محسوم.`
         : "."),
-    `لنشاط «${context.activity}» تظهر ${context.clauses.length} اشتراطات توضيحية مرشّحة:`,
-    clauseLines,
+    // Not classified residential: no clauses are listed; the gap below says why.
+    ...(context.parcel.residential
+      ? [`لنشاط «${context.activity}» تظهر ${context.clauses.length} اشتراطات توضيحية مرشّحة:`, clauseLines]
+      : []),
     `فجوات معلنة: ${context.gaps.join(" ")}`,
     context.disclaimer,
   ].join("\n\n");
