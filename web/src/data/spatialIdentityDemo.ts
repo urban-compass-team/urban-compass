@@ -31,6 +31,7 @@ import {
   type Provenance,
   type SourceDocument,
 } from "../contracts";
+import { z } from "zod";
 import { checkApplicability } from "../lib/applicability";
 import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
 import { parseImport } from "../lib/scopes/scopeDraft";
@@ -71,8 +72,12 @@ export type DemoClause = {
 
 /** Everything the demo logic reads. Production data is below; tests pass their own. */
 export type DemoData = {
-  /** The one synthetic parcel of the scenario (always `demo`). */
+  /** The scenario's primary synthetic parcel (always `demo`). */
   parcel: ParcelEvidence;
+  /** More synthetic parcels next to it; each is selectable like the primary one. */
+  neighbours: ParcelEvidence[];
+  /** Invented, demo-only facts per parcel id, for variety in the cards. */
+  facts: Record<string, DemoParcelFacts>;
   scopes: DemoScope[];
   documents: SourceDocument[];
   clauses: DemoClause[];
@@ -153,20 +158,43 @@ export function scopesFromCollection(collection: unknown): DemoScope[] {
   });
 }
 
-/** A synthetic DEMO parcel from a hand-made polygon; edge 0 is its illustrative front. */
-export function makeDemoParcel(geometry: unknown): ParcelEvidence {
+export type DemoParcelFacts = {
+  building: "vacant" | "existing" | "uncertain";
+  existingFloors: number | null;
+  streetWidthM: number | null;
+  corner: boolean;
+};
+
+/**
+ * A synthetic DEMO parcel from a hand-made polygon; edge 0 is its illustrative
+ * front. A land use given here is an invented value and is stored as `demo`.
+ */
+export function makeDemoParcel(geometry: unknown, id = "DEMO-P001", landUseAr: string | null = null): ParcelEvidence {
   return parcelEvidenceSchema.parse({
-    id: "DEMO-P001",
+    id,
     planNumber: null,
     parcelNumber: null,
     identityStatus: "demo",
     provenance: demoProvenance,
     geometry: polygonSchema.parse(geometry),
     areaM2: null,
-    landUse: { valueAr: null, status: "unknown", provenance: null },
+    landUse: landUseAr
+      ? { valueAr: landUseAr, status: "demo", provenance: demoProvenance }
+      : { valueAr: null, status: "unknown", provenance: null },
     edges: [{ index: 0, polygonIndex: 0, role: "front", streetNameAr: null }],
   });
 }
+
+const neighbourSchema = z.strictObject({
+  id: z.string().regex(/^DEMO-P\d{3}$/),
+  geometry: polygonSchema,
+  landUseAr: z.string().min(1).nullable(),
+  building: z.enum(["vacant", "existing", "uncertain"]),
+  existingFloors: z.number().int().positive().nullable(),
+  streetWidthM: z.number().positive().nullable(),
+  corner: z.boolean(),
+});
+const fixtureNeighbours = z.array(neighbourSchema).parse(fixture.neighbours);
 
 /** Production parcel: a synthetic shape placed in the Hittin district (see the fixture's comment). */
 export const demoParcel: ParcelEvidence = makeDemoParcel(fixture.parcel);
@@ -174,27 +202,42 @@ export const demoParcel: ParcelEvidence = makeDemoParcel(fixture.parcel);
 /** Production data: scopes from the reviewed data file; no demo clauses without scopes. */
 export const DEMO_DATA: DemoData = {
   parcel: demoParcel,
+  neighbours: fixtureNeighbours.map(({ id, geometry, landUseAr }) => makeDemoParcel(geometry, id, landUseAr)),
+  facts: Object.fromEntries(
+    fixtureNeighbours.map(({ id, building, existingFloors, streetWidthM, corner }) => [id, { building, existingFloors, streetWidthM, corner }]),
+  ),
   scopes: scopesFromCollection(scopesFile),
   documents: [],
   clauses: [],
   constraints: [],
 };
 
-const geometryOf = (data: DemoData) => data.parcel.geometry as { type: "Polygon"; coordinates: Ring[] };
-const ringOf = (data: DemoData) => geometryOf(data).coordinates[0];
-const approxAreaOf = (data: DemoData) => Math.round(approximateAreaM2(ringOf(data)));
+/** Every parcel of a scenario, primary first. */
+export const demoParcels = (data: DemoData = DEMO_DATA): ParcelEvidence[] => [data.parcel, ...data.neighbours];
+export const findDemoParcel = (parcelId: string, data: DemoData = DEMO_DATA): ParcelEvidence | null =>
+  demoParcels(data).find(({ id }) => id === parcelId) ?? null;
 
-/** Approximate planar area of the production parcel shape, for display only. */
-export const demoParcelApproxAreaM2 = approxAreaOf(DEMO_DATA);
+const geometryOf = (parcel: ParcelEvidence) => parcel.geometry as { type: "Polygon"; coordinates: Ring[] };
+const ringOf = (parcel: ParcelEvidence) => geometryOf(parcel).coordinates[0];
+const approxAreaOf = (parcel: ParcelEvidence) => Math.round(approximateAreaM2(ringOf(parcel)));
+/** Length of edge 0 (the illustrative front), in metres, from the drawn shape. */
+const frontageOf = (parcel: ParcelEvidence) => {
+  const [[lon1, lat1], [lon2, lat2]] = ringOf(parcel);
+  const metres = Math.hypot((lon2 - lon1) * 111_320 * Math.cos((lat1 * Math.PI) / 180), (lat2 - lat1) * 110_574);
+  return Number(metres.toFixed(1));
+};
+
+/** Approximate planar area of the production primary parcel shape, for display only. */
+export const demoParcelApproxAreaM2 = approxAreaOf(demoParcel);
 
 export type ScopeAssessment = {
   scope: DemoScope;
   result: ApplicabilityResult;
 };
 
-/** Deterministic JSTS polygon tests of the parcel against every scope. */
-export function assessSpatialIdentity(data: DemoData = DEMO_DATA): ScopeAssessment[] {
-  return data.scopes.map((scope) => ({ scope, result: checkApplicability(data.parcel, scope.area) }));
+/** Deterministic JSTS polygon tests of a parcel (default: the primary one) against every scope. */
+export function assessSpatialIdentity(data: DemoData = DEMO_DATA, parcel: ParcelEvidence = data.parcel): ScopeAssessment[] {
+  return data.scopes.map((scope) => ({ scope, result: checkApplicability(parcel, scope.area) }));
 }
 
 export function clausesForActivity(activity: DemoActivityId, data: DemoData = DEMO_DATA): DemoClause[] {
@@ -212,11 +255,12 @@ export function identifyPoint(lon: number, lat: number, data: DemoData = DEMO_DA
   });
 }
 
-export type DemoSelection = { kind: "parcel" } | { kind: "outside" };
+export type DemoSelection = { kind: "parcel"; parcelId: string } | { kind: "outside" };
 
-/** A map click resolves to the synthetic parcel or to "not covered by demo data". */
+/** A map click resolves to one of the synthetic parcels or to "not covered by demo data". */
 export function resolveDemoSelection(lon: number, lat: number, data: DemoData = DEMO_DATA): DemoSelection {
-  return ringContains(ringOf(data), lon, lat) ? { kind: "parcel" } : { kind: "outside" };
+  const hit = demoParcels(data).find((parcel) => ringContains(ringOf(parcel), lon, lat));
+  return hit ? { kind: "parcel", parcelId: hit.id } : { kind: "outside" };
 }
 
 export type BuildingEnvelope = {
@@ -232,15 +276,15 @@ export type BuildingEnvelope = {
  * rendered volume can never drift from the cited clause values. No
  * constraint, no envelope.
  */
-export function buildingEnvelope(data: DemoData = DEMO_DATA): BuildingEnvelope | null {
+export function buildingEnvelope(data: DemoData = DEMO_DATA, parcel: ParcelEvidence = data.parcel): BuildingEnvelope | null {
   const setback = data.constraints.find(({ kind }) => kind === "setback");
   const height = data.constraints.find(({ kind }) => kind === "max_height");
   if (!setback || !height || setback.unit !== "m" || height.unit !== "m") return null;
   const edges = setback.edgeRole === null
-    ? data.parcel.edges.map(({ index }) => index)
-    : data.parcel.edges.filter(({ role }) => role === setback.edgeRole).map(({ index }) => index);
+    ? parcel.edges.map(({ index }) => index)
+    : parcel.edges.filter(({ role }) => role === setback.edgeRole).map(({ index }) => index);
   if (edges.length === 0) return null;
-  const inset = insetConvexRing(ringOf(data), edges.map((edge) => ({ edge, metres: setback.value })));
+  const inset = insetConvexRing(ringOf(parcel), edges.map((edge) => ({ edge, metres: setback.value })));
   if (!inset) return null;
   return {
     geometry: { type: "Polygon", coordinates: [inset] },
@@ -252,7 +296,7 @@ export function buildingEnvelope(data: DemoData = DEMO_DATA): BuildingEnvelope |
 
 /** Where the demo features live on the basemap. MapLibre order: [lng, lat]. */
 const parcelViewOf = (data: DemoData) => {
-  const vertices = ringOf(data).slice(0, -1);
+  const vertices = ringOf(data.parcel).slice(0, -1);
   const mean = (axis: 0 | 1) => Number((vertices.reduce((sum, point) => sum + point[axis], 0) / vertices.length).toFixed(6));
   return { center: [mean(0), mean(1)] as [number, number], zoom: 16.8 };
 };
@@ -280,13 +324,26 @@ const candidatesOf = (scope: DemoScope) =>
  */
 export function demoViewModel(data: DemoData = DEMO_DATA) {
   const documentOf = (id: string) => data.documents.find((doc) => doc.id === id);
+  const parcelView = (parcel: ParcelEvidence) => ({
+    id: parcel.id,
+    ring: ringOf(parcel),
+    geometry: geometryOf(parcel),
+    approxAreaM2: approxAreaOf(parcel),
+    frontageM: frontageOf(parcel),
+    landUse: { valueAr: parcel.landUse.valueAr, status: parcel.landUse.status },
+    facts: data.facts[parcel.id] ?? null,
+    /** This parcel's relation to each scope, by scope id. */
+    identity: Object.fromEntries(
+      assessSpatialIdentity(data, parcel).map(({ scope, result }) => [scope.id, { spatial: result.spatial, status: result.status }]),
+    ),
+    envelope: buildingEnvelope(data, parcel),
+  });
+  const parcels = demoParcels(data).map(parcelView);
   return {
-    parcel: {
-      id: data.parcel.id,
-      ring: ringOf(data),
-      geometry: geometryOf(data),
-      approxAreaM2: approxAreaOf(data),
-    },
+    /** The primary parcel; `scopes[].spatial` and `envelope` below describe it. */
+    parcel: parcels[0],
+    /** Every selectable parcel, primary first. */
+    parcels,
     scopes: assessSpatialIdentity(data).map(({ scope, result }) => ({
       id: scope.id,
       nameAr: scope.nameAr,
@@ -343,17 +400,29 @@ const candidateContext = (scope: DemoScope) =>
  * Facts plus real candidate-document metadata; the model never decides
  * geometry or rules.
  */
-export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO_DATA) {
+export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO_DATA, parcel: ParcelEvidence = data.parcel) {
   const activityLabel = demoActivities.find(({ id }) => id === activity)?.labelAr ?? activity;
-  const assessments = assessSpatialIdentity(data);
+  const assessments = assessSpatialIdentity(data, parcel);
+  const facts = data.facts[parcel.id] ?? null;
   return {
     disclaimer:
       "الأشكال والبنود والقيم توضيحية؛ المستندات الحقيقية المذكورة روابط رسمية مرشحة للمراجعة فقط وليست إثبات انطباق.",
     parcel: {
-      id: data.parcel.id,
-      identityStatus: data.parcel.identityStatus,
-      approxAreaM2: approxAreaOf(data),
-      landUse: "غير معروف",
+      id: parcel.id,
+      identityStatus: parcel.identityStatus,
+      approxAreaM2: approxAreaOf(parcel),
+      landUse: parcel.landUse.valueAr ? `${parcel.landUse.valueAr} (قيمة توضيحية مخترعة)` : "غير معروف",
+      // Invented values for variety; never facts about a real parcel.
+      ...(facts
+        ? {
+            inventedDemoFacts: {
+              building: facts.building,
+              existingFloors: facts.existingFloors,
+              streetWidthM: facts.streetWidthM,
+              corner: facts.corner,
+            },
+          }
+        : {}),
     },
     activity: activityLabel,
     scopes: assessments.map(({ scope, result }) => ({
@@ -372,7 +441,7 @@ export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO
     })),
     constraints: data.constraints.map(({ kind, value, unit }) => ({ kind, value, unit, status: "demo" })),
     gaps: [
-      "استخدام الأرض الفعلي للقطعة غير معروف.",
+      "القطعة شكل اصطناعي للعرض، واستخدام الأرض الفعلي غير معروف.",
       ...(data.scopes.length === 0 ? [NO_SCOPES_GAP] : []),
       ...assessments
         .filter(({ result }) => result.spatial === "partial")

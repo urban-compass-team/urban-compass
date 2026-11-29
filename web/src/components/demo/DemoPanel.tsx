@@ -11,7 +11,7 @@ type ScopeView = DemoViewModel["scopes"][number];
 type CandidateDocument = ScopeView["candidateDocuments"][number];
 
 export type DemoSelectionState =
-  | { kind: "parcel" }
+  | { kind: "parcel"; parcelId: string }
   | { kind: "point"; location: SelectedLocation; scopeIds: string[] }
   | { kind: "outside"; location: SelectedLocation }
   | null;
@@ -173,9 +173,14 @@ export function DemoPanel({
   onViewScopes,
 }: DemoPanelProps) {
   const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
-  const sortedScopes = [...model.scopes].sort(
-    (a, b) => spatialOrder[a.spatial] - spatialOrder[b.spatial],
-  );
+  // The selected parcel (any of the synthetic ones); scope relations and the 3D envelope are its own.
+  const selectedParcel =
+    (selection?.kind === "parcel" && model.parcels.find(({ id }) => id === selection.parcelId)) || model.parcel;
+  const isPrimaryParcel = selectedParcel.id === model.parcel.id;
+  const envelope = selectedParcel.envelope;
+  const sortedScopes = model.scopes
+    .map((scope) => ({ ...scope, ...selectedParcel.identity[scope.id] }))
+    .sort((a, b) => spatialOrder[a.spatial] - spatialOrder[b.spatial]);
   const pointScopes =
     selection?.kind === "point"
       ? model.scopes.filter(({ id }) => selection.scopeIds.includes(id))
@@ -376,7 +381,7 @@ export function DemoPanel({
           </section>
 
           {/* Offer the 3D view only when an envelope actually exists to draw. */}
-          {model.envelope && (
+          {envelope && (
             <section aria-labelledby="massing-title" className="flex flex-col gap-2">
               <h2 id="massing-title" className="sr-only">
                 3D
@@ -391,10 +396,10 @@ export function DemoPanel({
               </button>
               {show3D && (
                 <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
-                  {ar.demo.massingNote(model.envelope.setbackM, model.envelope.heightM)}
+                  {ar.demo.massingNote(envelope.setbackM, envelope.heightM)}
                 </p>
               )}
-              {show3D && (
+              {show3D && isPrimaryParcel && (
                 <>
                   <button
                     type="button"
@@ -435,9 +440,10 @@ export function DemoPanel({
       {/* The explanation agent sits below the applicant's inputs. A free point
           sends its coordinates; otherwise the question is about the demo parcel. */}
       <ExplainBox
-        key={explainLocation ? `${explainLocation.longitude},${explainLocation.latitude}` : "parcel"}
+        key={explainLocation ? `${explainLocation.longitude},${explainLocation.latitude}` : selectedParcel.id}
         activity={activity}
         location={explainLocation}
+        parcelId={explainLocation || isPrimaryParcel ? undefined : selectedParcel.id}
       />
 
       <DocumentRegister model={model} />

@@ -66,4 +66,4 @@ const constraints = [
 );
 
 /** The parcel sits where it did when these scopes were drawn around it (central Riyadh). */
-export const TEST_SCENARIO: DemoData = { parcel: makeDemoParcel(legacy.parcel), scopes, documents, clauses, constraints };
+export const TEST_SCENARIO: DemoData = { parcel: makeDemoParcel(legacy.parcel), neighbours: [], facts: {}, scopes, documents, clauses, constraints };
