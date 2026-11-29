@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0",
+  "collection": "RCRC design and architectural guidelines — structured requirements (RCRC_Design_Guidelines)",
+  "language": "ar",
+  "generatedBy": "RCRC_Design_Guidelines/build_index.py (built from each file's metadata block)",
+  "howToUse": [
+    "اختر الملف حسب المنطقة (variant) ثم المجلد (code) — هذا الفهرس لا يثبت أن قطعة ما داخل نطاق أي دليل.",
+    "بنود كل ملف مقيدة بنطاق تطبيق (applicabilityScopes) مثل القطع المتأثرة بالشريط الأخضر؛ تحديد ذلك يحتاج خرائط المخطط التنظيمي الرسمية.",
+    "عند تعارض دليل الهيئة مع كود عمراني آخر لا يُرجّح أحدهما تلقائياً؛ يُعرض التعارض للمراجعة (CLAUDE.md §2).",
+    "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
+  ],
+  "totals": {
+    "files": 1,
+    "requirements": 54,
+    "withNumericConstraint": 22,
+    "renderable3d": 14,
+    "evidenceStatus": {
+      "partial": 54
+    },
+    "humanReviewedFiles": 0
+  },
+  "byVariant": {
+    "RCRC Central Business Spine": {
+      "CBS-V2": [
+        "RCRC_CentralBusinessSpine_Vol2_GreenSpine_v1-2026_requirements.json"
+      ]
+    }
+  },
+  "byCode": {
+    "CBS-V2": [
+      "RCRC_CentralBusinessSpine_Vol2_GreenSpine_v1-2026_requirements.json"
+    ]
+  },
+  "files": [
+    {
+      "fileName": "RCRC_CentralBusinessSpine_Vol2_GreenSpine_v1-2026_requirements.json",
+      "reviewChecklist": "RCRC_CentralBusinessSpine_Vol2_GreenSpine_v1-2026_review_checklist.csv",
+      "fileSha256": "a714610aee82f683c0aaa69c5ee1b761377453605815986327b5785fa46ef4cd",
+      "documentId": "RCRC-CBS-V2-2026-1",
+      "title": "دليل استرشادي تطبيقي — الموجهات التصميمية والمعمارية للمنطقة بين طريق العروبة والطريق الدائري الشمالي ضمن العصب التجاري المركزي — المجلد 2: المخطط التنظيمي والموجهات التصميمية للشريط الأخضر",
+      "code": "CBS-V2",
+      "variant": "RCRC Central Business Spine",
+      "role": "area_design_guide",
+      "roleNote": "دليل استرشادي تطبيقي لمنطقة محددة تصدره الهيئة الملكية لمدينة الرياض؛ يُقرأ مع بقية مجلدات الدليل نفسه ومع الكود العمراني.",
+      "documentVersion": "1",
+      "editionYear": 2026,
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "pages": 29,
+      "geographicScope": "المنطقة بين طريق الملك فهد وشارع العليا، من طريق العروبة (برج المملكة) جنوباً إلى الطريق الدائري الشمالي (مركز الملك عبدالله المالي) شمالاً، ضمن العصب التجاري المركزي لمدينة الرياض",
+      "applicabilityNote": "يُطبق فقط بعد إثبات أن القطعة داخل نطاق هذا الدليل، وتحديد علاقتها بالشريط الأخضر أو الممرات الشرقية–الغربية أو ممرات المشاة أو الواجهات النشطة من الخرائط الرسمية للمخطط التنظيمي (غير متاحة كطبقة مكانية). ضوابط المقاطع والارتفاعات والاستخدامات في المجلد 1 (غير مرفوع).",
+      "relatedDocument": "المجلد 1: ضوابط التطوير العمراني والموجهات المعمارية والتصميمية (غير متوفر في الريبو)",
+      "derivedFrom": null,
+      "sourcePdfSha256": "cac133f89f76891620529ae5de73bb98878fcfea54c0e07fb809366c7dfac64c",
+      "sourceUrl": null,
+      "idPrefix": "RCV2-",
+      "developmentTypes": [],
+      "applicabilityScopes": [
+        "green_spine_plots",
+        "green_spine_area",
+        "east_west_link_plots",
+        "pedestrian_passage_plots",
+        "active_frontage_plots"
+      ],
+      "stats": {
+        "requirements": 54,
+        "withNumericConstraint": 22,
+        "renderable3d": 14,
+        "evidenceStatus": {
+          "partial": 54
+        }
+      },
+      "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    }
+  ],
+  "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملفات PDF الأصلية لا تُعاد نشرها."
+}

@@ -1,0 +1,1301 @@
+{
+  "metadata": {
+    "schemaVersion": "1.1",
+    "collection": "RCRC design and architectural guidelines — structured requirements (RCRC_Design_Guidelines)",
+    "fileName": "RCRC_CentralBusinessSpine_Vol2_GreenSpine_v1-2026_requirements.json",
+    "language": "ar",
+    "idPrefix": "RCV2-",
+    "document": {
+      "id": "RCRC-CBS-V2-2026-1",
+      "title": "دليل استرشادي تطبيقي — الموجهات التصميمية والمعمارية للمنطقة بين طريق العروبة والطريق الدائري الشمالي ضمن العصب التجاري المركزي — المجلد 2: المخطط التنظيمي والموجهات التصميمية للشريط الأخضر",
+      "code": "CBS-V2",
+      "variant": "RCRC Central Business Spine",
+      "issuer": "الهيئة الملكية لمدينة الرياض",
+      "documentVersion": "1",
+      "editionYear": 2026,
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "sourceUrl": null,
+      "sourceNote": "نسخة PDF رفعها الفريق (اسم الملف Artery_Manual_Volume2_20260619، أُنشئت 19 يونيو 2026). الغلاف: «الإصدار 1 | 2026». الرابط الرسمي لم يُتحقق منه.",
+      "fileSha256": "cac133f89f76891620529ae5de73bb98878fcfea54c0e07fb809366c7dfac64c",
+      "pages": 29,
+      "printedPages": 53,
+      "geographicScope": "المنطقة بين طريق الملك فهد وشارع العليا، من طريق العروبة (برج المملكة) جنوباً إلى الطريق الدائري الشمالي (مركز الملك عبدالله المالي) شمالاً، ضمن العصب التجاري المركزي لمدينة الرياض",
+      "applicabilityNote": "يُطبق فقط بعد إثبات أن القطعة داخل نطاق هذا الدليل، وتحديد علاقتها بالشريط الأخضر أو الممرات الشرقية–الغربية أو ممرات المشاة أو الواجهات النشطة من الخرائط الرسمية للمخطط التنظيمي (غير متاحة كطبقة مكانية). ضوابط المقاطع والارتفاعات والاستخدامات في المجلد 1 (غير مرفوع).",
+      "relatedDocument": "المجلد 1: ضوابط التطوير العمراني والموجهات المعمارية والتصميمية (غير متوفر في الريبو)",
+      "pageNumbering": "الملف صفحات مزدوجة (A3): أرقام الصفحات في البنود هي الأرقام المطبوعة؛ الصفحة المطبوعة n تقع في صفحة PDF رقم floor(n/2)+1 (الزوجية يميناً والفردية يساراً).",
+      "notExtracted": "الغلاف وصفحات الفواصل والصور (ص PDF 1–2 و5 و8 و13 و21 و24 و26 و28–29)، وخريطة المخطط التنظيمي (ص 13) لأنها صورة فقط، وص 53 فارغة."
+    },
+    "extraction": {
+      "method": "نص كل نصف صفحة من طبقة النص مع عكس ترتيب الكلمات، وقراءة بصرية لرسومات القطاعات ومسارات الدراجات وفئات الأشجار وقوائم النباتات ومقاسات ومواد الرصف؛ النصوص مختصرة بإعادة صياغة",
+      "extractedBy": "Claude",
+      "extractedAt": "2026-11-29",
+      "humanReviewed": false,
+      "statusRule": "كل البنود partial حتى يراجعها عضو من الفريق على الصفحة الأصلية",
+      "derivedFrom": null
+    },
+    "stats": {
+      "requirements": 54,
+      "withNumericConstraint": 22,
+      "renderable3d": 14,
+      "byCategory": {
+        "active_frontage": 2,
+        "document_terms": 11,
+        "east_west_link": 4,
+        "furniture": 1,
+        "green_spine": 19,
+        "landscape": 8,
+        "lighting": 1,
+        "paving": 3,
+        "pedestrian_passage": 3,
+        "regulatory_plan": 1,
+        "signage": 1
+      },
+      "byStrength": {
+        "informative": 6,
+        "mandatory": 44,
+        "recommended": 4
+      },
+      "pagesCovered": [
+        4,
+        5,
+        10,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38,
+        42,
+        43,
+        44,
+        45,
+        48,
+        49,
+        52
+      ],
+      "evidenceStatus": {
+        "partial": 54
+      }
+    },
+    "knownIssues": [
+      "المجلد 1 (ضوابط المقاطع والارتفاعات والاستخدامات) غير مرفوع؛ هذا الملف لا يحدد ما يُبنى على القطعة.",
+      "خريطة المخطط التنظيمي (ص 13) صورة فقط؛ لا تتوفر حدود الشريط الأخضر أو مواقع الممرات والواجهات النشطة كطبقة مكانية.",
+      "«مسار مشترك أو ممر مشاة … محاذياً للشارع من الفئة كحد أدنى» (ص 19): فئة الشارع ساقطة من النص.",
+      "شرط «10 م ثابتة في منتصف الأرض لكلا الاتجاهين» (ص 22) غامض؛ الرسم يعرض 10 م على جانبي الخط الفاصل.",
+      "أرقام الصفحات في جدول المحتويات من الفصل 2 وما بعده تزيد 4 عن الأرقام المطبوعة (مثلاً الممرات الشرقية–الغربية: 46 في الجدول و42 في الصفحة)، والقسم 3.3 غير مدرج؛ اعتُمدت الأرقام المطبوعة.",
+      "عنوان الفصل 5: «الأنشطة والواجهات» في الفاصل و«الواجهات النشطة الإلزامية» في الصفحة.",
+      "فئات الأشجار (ص 29) ومقاسات ومواد الرصف (ص 34–35) مقروءة من رسومات.",
+      "قيمة الإضاءة 25 لوكس (ص 38) غير محددة كحد أدنى أو قيمة تصميمية.",
+      "البند العام يقول إن معاملات البناء حدود أو نطاقات محتملة وليست حقاً مكتسباً (ص 5)، والتفسير الرسمي للهيئة يُقدَّم على الرسومات."
+    ],
+    "rights": "قيم وأرقام صفحات وصياغة مختصرة فقط؛ ملف PDF الأصلي لا يُعاد نشره."
+  },
+  "applicabilityScopes": [
+    {
+      "id": "green_spine_plots",
+      "nameAr": "القطع المتأثرة بالشريط الأخضر",
+      "chapter": "1",
+      "page": 15
+    },
+    {
+      "id": "green_spine_area",
+      "nameAr": "القطع الواقعة ضمن نطاق الشريط الأخضر",
+      "chapter": "2",
+      "page": 25
+    },
+    {
+      "id": "east_west_link_plots",
+      "nameAr": "القطع المتأثرة بالممرات الشرقية–الغربية",
+      "chapter": "3",
+      "page": 41
+    },
+    {
+      "id": "pedestrian_passage_plots",
+      "nameAr": "القطع المتأثرة بممرات المشاة",
+      "chapter": "4",
+      "page": 47
+    },
+    {
+      "id": "active_frontage_plots",
+      "nameAr": "الواجهات والنقاط المحددة في المخطط التنظيمي",
+      "chapter": "5",
+      "page": 51
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RCV2-SCOPE-01",
+      "title": "نطاق الدليل وعلاقته بالمجلد 1",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 4,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "الدليل جزء من وثائق الكود العمراني لمدينة الرياض للأراضي بين طريق العروبة جنوباً والطريق الدائري الشمالي شمالاً ضمن العصب التجاري المركزي. المجلد 1: ضوابط التطوير العمراني والموجهات المعمارية والتصميمية؛ المجلد 2 (هذا الملف): المخطط التنظيمي والموجهات التصميمية للشريط الأخضر، ويُقرأ بالتكامل مع المجلد 1.",
+      "constraint": null,
+      "strength": "informative",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-01",
+      "title": "المرجع التنظيمي",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "وثائق الكود العمراني لمدينة الرياض وملاحقه وخرائطه ومخططاته التنظيمية المعتمدة هي المرجع التنظيمي داخل نطاق تطبيقه، وتُطبق وفق ما تعتمده الهيئة الملكية لمدينة الرياض.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-02",
+      "title": "لا يعفي من الأنظمة الأخرى",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "الالتزام بالدليل لا يعفي من كود البناء السعودي واشتراطات السلامة والوقاية من الحريق والوصول الشامل والاشتراطات البلدية والخدمية والمرورية والبيئية وأي موافقات أو تراخيص لازمة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-03",
+      "title": "ليس ترخيصاً ولا إقراراً بالملكية",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "الالتزام بالدليل وحده ليس موافقة نهائية ولا ترخيص بناء ولا إقراراً بالملكية أو الحدود أو الحقوق أو الارتفاقات؛ هذه تبقى للوثائق والجهات المختصة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-04",
+      "title": "المعاملات حدود أو نطاقات محتملة",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "معاملات البناء والارتفاعات ونسب التغطية والمؤشرات حدود تنظيمية أو نطاقات محتملة بحسب الحالة، ولا تعني أحقية المشروع في بلوغها كاملة؛ ذلك يخضع لموقع الأرض ومساحتها وأبعادها وعلاقتها بالشوارع والسلامة والمرور والبنية التحتية والموافقات الفنية.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-05",
+      "title": "الرسومات توضيحية",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "الرسومات والصور والمخططات وسائل تفسيرية ولا تغني عن النصوص التنظيمية والخرائط المعتمدة؛ وعند الاختلاف يُعتد بالتفسير الرسمي الصادر من الهيئة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-06",
+      "title": "التحقق من التصنيف عبر القنوات الرسمية",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "يتحقق مقدم الطلب من نطاق تطبيق الكود وتصنيف الأرض ونوع الواجهة أو الشارع وعلاقتها بالشريط الأخضر وممرات المشاة وغيرها، عبر القنوات والخرائط الرسمية المعتمدة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-07",
+      "title": "الاستخدام العام لا ينقل الملكية",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "إتاحة ممرات المشاة أو الفراغات المفتوحة أو أجزاء الشريط الأخضر الواقعة في أراضٍ خاصة للاستخدام العام لا تنقل الملكية ما لم تنص الوثائق أو القرارات على غير ذلك، والتنفيذ والتشغيل والصيانة حسب ما تقرره الهيئة والجهات المختصة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-08",
+      "title": "حق التفسير والتحديث واستخدام النسخة الأحدث",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "للهيئة حق تفسير الدليل وتحديثه وإصدار ملاحق أو اشتراطات إضافية، وعلى المالك أو المطور أو المصمم التأكد من استخدام النسخة الأحدث والمعتمدة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-TERMS-09",
+      "title": "حدود المسؤولية والتعويض",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 5,
+      "section": "تمهيد والشروط والأحكام",
+      "conditionText": "لا تتحمل الهيئة مسؤولية تصاميم أو دراسات أو حسابات الأطراف الأخرى ولا أخطاء تفسير الدليل أو تطبيقه، ولا ينشأ عن تطبيقه أو تعديله أو عدم بلوغ الحد الأعلى من الكثافة أو الارتفاع أي التزام تعويضي لمجرد فوات فرصة استثمارية.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-HOWTO",
+      "title": "آلية استخدام الدليل",
+      "category": "document_terms",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 10,
+      "section": "المقدمة",
+      "conditionText": "1) تحديد القطعة على الخريطة المكانية/الرقمية لمدينة الرياض لمعرفة المقطع العمراني؛ 2) تطبيق أنظمة البناء وفق المقطع والموجهات المعمارية من المجلد 1؛ 3) تطبيق ما ينطبق على القطعة من الإطار التنظيمي للشريط الأخضر واتصالية المشاة والمركبات من المجلد 2.",
+      "constraint": null,
+      "strength": "informative",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-PLAN-COMPONENTS",
+      "title": "مكونات المخطط التنظيمي",
+      "category": "regulatory_plan",
+      "appliesTo": [
+        "all"
+      ],
+      "page": 13,
+      "section": "المقدمة",
+      "conditionText": "يحدد المخطط التنظيمي هيكل الشوارع والكتل وتموضع المباني والواجهات النشطة على الشريط الأخضر وممرات الحركة، ومكوناته: الشريط الأخضر، والممرات الشرقية–الغربية، وممرات المشاة، والواجهات النشطة. وتعرض الخريطة نطاق الشريط الأخضر (38–50 م) ومحطات المترو وشوارع الفئتين A وB والأنشطة التجارية والأسواق القائمة ومواقع المرافق العامة.",
+      "constraint": null,
+      "strength": "informative",
+      "documentNote": "للهيئة صلاحية تعديل مكونات المخطط ومواقعها ومساراتها ونطاقاتها وأبعادها مع الحفاظ على استمرارية الشريط الأخضر ووظيفته. الخريطة صورة فقط ولا تتوفر طبقة مكانية قابلة للاستخدام.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-PURPOSE",
+      "title": "الغرض من الشريط الأخضر",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 16,
+      "section": "1 الشريط الأخضر — 1.1 المبادئ العامة",
+      "conditionText": "الشريط الأخضر هو العنصر التنظيمي الرئيسي للمنطقة: يدمج الممرات والمناظر الطبيعية ومحاور الحركة والفراغات العامة في شريط أخضر متصل، وهو متاح للعامة لكنه يقع داخل قطع أراضٍ خاصة كمناطق ارتداد. ينطبق هذا الفصل على جميع القطع المتأثرة بالشريط الأخضر.",
+      "constraint": null,
+      "strength": "informative",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-WIDTH",
+      "title": "نطاق عرض الشريط الأخضر",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 17,
+      "section": "1 الشريط الأخضر — 1.2 نطاق الشريط الأخضر",
+      "conditionText": "الشريط الأخضر ممر يتراوح عرضه بين 38 م كحد أدنى و50 م كحد أقصى، بين طريق الملك فهد وشارع العليا.",
+      "constraint": {
+        "kind": "green_spine_width",
+        "comparator": "range",
+        "value": 38,
+        "valueMax": 50,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-ELEMENTS",
+      "title": "المكونات الإلزامية للشريط الأخضر",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 18,
+      "section": "1 الشريط الأخضر — 1.3 العناصر والتكوين",
+      "conditionText": "المكونات الإلزامية: الممشى الطولي (ممشى خطي يتضمن مرافق للدراجات)، والمسار المخصص للنقل العام، والمسار المشترك (أولوية للمشاة على المركبات مع وقوف مؤقت عند الحاجة)، ورصيف المشاة، ومناطق التشجير والتأثيث العمراني.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-SECTION-38",
+      "title": "القطاع النموذجي للشريط الأخضر (38 م)",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 18,
+      "section": "1 الشريط الأخضر — 1.3 العناصر والتكوين",
+      "conditionText": "عرض العناصر في القطاع النموذجي: رصيف مشاة 4 م، ممشى طولي مع مسار دراجات 15 م، مسار نقل 4.5 م، مسار مشترك 8.5 م، منطقة تشجير 2 م، رصيف مشاة 4 م (المجموع 38 م).",
+      "constraint": {
+        "kind": "green_spine_width",
+        "comparator": "min",
+        "value": 38,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "crossSection": [
+        {
+          "element": "رصيف مشاة",
+          "width_m": 4
+        },
+        {
+          "element": "الممشى الطولي + مسار الدراجات",
+          "width_m": 15
+        },
+        {
+          "element": "مسار النقل",
+          "width_m": 4.5
+        },
+        {
+          "element": "مسار مشترك",
+          "width_m": 8.5
+        },
+        {
+          "element": "منطقة التشجير",
+          "width_m": 2
+        },
+        {
+          "element": "رصيف مشاة",
+          "width_m": 4
+        }
+      ],
+      "documentNote": "العروض مقروءة من رسم القطاع (ص 18) ومكررة في ص 22–23؛ ترتيب العناصر حسب الرسم.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-TRANSIT",
+      "title": "مسار النقل المستقبلي",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 18,
+      "section": "1 الشريط الأخضر — 1.3 العناصر والتكوين",
+      "conditionText": "مسار النقل مسار مستقبلي يُرصف في المرحلة الحالية.",
+      "constraint": {
+        "kind": "transit_lane_width",
+        "comparator": "eq",
+        "value": 4.5,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-EXTRA-WIDTH",
+      "title": "توزيع العرض الزائد عن 38 م",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 18,
+      "section": "1 الشريط الأخضر — 1.3 العناصر والتكوين",
+      "conditionText": "عند زيادة عرض الشريط عن 38 م تُخصص الزيادة لأرصفة المشاة ومناطق التشجير لتعزيز التظليل وجودة البيئة للمشاة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-APPROVAL",
+      "title": "اعتماد التصاميم النهائية من الهيئة",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 18,
+      "section": "1 الشريط الأخضر — 1.3 العناصر والتكوين",
+      "conditionText": "يجب التنسيق مع الهيئة الملكية لمدينة الرياض واعتمادها للتصاميم النهائية للشريط الأخضر، وللهيئة حق تعديل عناصره ومواقعها.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-SHADE",
+      "title": "نسبة التظليل في الممشى الطولي",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 19,
+      "section": "1 الشريط الأخضر — الممشى الطولي",
+      "conditionText": "يجب ألا تقل نسبة التظليل في الموقع عن 70%.",
+      "constraint": {
+        "kind": "shade_share",
+        "comparator": "min",
+        "value": 70,
+        "unit": "percent"
+      },
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-PROMENADE",
+      "title": "الممشى الطولي",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 19,
+      "section": "1 الشريط الأخضر — الممشى الطولي",
+      "conditionText": "ممشى طولي مستمر من مساحات مظللة للمشاة بعرض 15 م كحد أدنى (يمكن أن يشمل مسار دراجات)، ويُحدد عرضه وطوله وموقعه وفق المخطط التنظيمي المعتمد.",
+      "constraint": {
+        "kind": "promenade_width",
+        "comparator": "min",
+        "value": 15,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-SHARED-SIDE",
+      "title": "مسار مشترك أو ممر مشاة على أحد الجانبين",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 19,
+      "section": "1 الشريط الأخضر — الممشى الطولي",
+      "conditionText": "يجب توفير مسار مشترك أو ممر مشاة على أحد الجانبين على الأقل، محاذٍ للشارع من الفئة … كحد أدنى.",
+      "constraint": null,
+      "strength": "mandatory",
+      "documentNote": "فئة الشارع ناقصة في النص المطبوع («للشارع من الفئة كحد أدنى»)؛ خريطة المخطط تعرض الفئتين A وB.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-ACTIVITIES",
+      "title": "الأنشطة المشجعة في الممشى",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 19,
+      "section": "1 الشريط الأخضر — الممشى الطولي",
+      "conditionText": "يُشجع تضمين أنشطة دون حصر: ملاعب أطفال ومناطق أنشطة بدنية؛ أسواق خارجية أو مؤقتة، فعاليات، عناصر فرش، جلسات طعام خارجية، منتزهات؛ دورات مياه وأنشطة مائية. ويجب الحصول على موافقة الجهة المعنية لأي نشاط.",
+      "constraint": null,
+      "strength": "recommended",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-PLANTING-ZONE",
+      "title": "عرض مناطق التشجير وفرش الموقع",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 20,
+      "section": "1 الشريط الأخضر — التشجير وعناصر فرش الموقع",
+      "conditionText": "يجب ألا يقل عرض مناطق التشجير وعناصر فرش الموقع عن 2 م، مع التنسيق مع المرافق القائمة والمستقبلية.",
+      "constraint": {
+        "kind": "planting_zone_width",
+        "comparator": "min",
+        "value": 2,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-TREE-CLEAR",
+      "title": "تباعدات أشجار الشوارع",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 20,
+      "section": "1 الشريط الأخضر — متطلبات تباعد أشجار الشوارع",
+      "conditionText": "أشجار الشوارع: 0.5 م عن الممرات وحواف الأرصفة في الحوض المنفصل و1 م في الحوض المستمر؛ 1.5 م عن أعمدة الإنارة والمرافق والعدادات والأسوار والحوائط؛ 2 م عن المظلات؛ 2.5 م عن الشرفات وبروزات الأسقف؛ ارتفاع صافٍ 2.5 م فوق الأرصفة و4 م فوق الشوارع والمواقف.",
+      "constraint": {
+        "kind": "tree_clear_height_over_sidewalk",
+        "comparator": "min",
+        "value": 2.5,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "فوق الشوارع والمواقف 4 م."
+      ],
+      "tree_clearances": [
+        {
+          "from": "حواف الممرات والأرصفة — حوض شجري منفصل",
+          "min_m": 0.5
+        },
+        {
+          "from": "حواف الممرات والأرصفة — حوض شجري مستمر",
+          "min_m": 1
+        },
+        {
+          "from": "أعمدة الإنارة والمرافق الأرضية والعدادات والأسوار والحوائط والعوائق الأرضية",
+          "min_m": 1.5
+        },
+        {
+          "from": "المظلات والعناصر المرتبطة بمستوى الأرض",
+          "min_m": 2
+        },
+        {
+          "from": "الشرفات وبروزات الأسقف والكورنيش والحواف المعمارية في الأدوار العليا",
+          "min_m": 2.5
+        },
+        {
+          "clearHeightOver": "الأرصفة",
+          "min_m": 2.5
+        },
+        {
+          "clearHeightOver": "الشوارع ومواقف السيارات",
+          "min_m": 4
+        }
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-BIKE-LANE",
+      "title": "معايير مسار الدراجات",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots",
+        "east_west_link_plots"
+      ],
+      "page": 21,
+      "section": "1 الشريط الأخضر — 1.4 أنماط التكوين",
+      "conditionText": "عند توفير مسار للدراجات: المسار المخصص 2.5 م مع منطقة عازلة 0.75 م؛ المسار المشترك 1.25 م مع منطقة عازلة 0.75 م.",
+      "constraint": {
+        "kind": "bike_lane_width",
+        "comparator": "eq",
+        "value": 2.5,
+        "unit": "m",
+        "appliesWhen": "مسار مخصص"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "مسار مشترك: 1.25 م.",
+        "منطقة عازلة: 0.75 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-BIKE-PARKING",
+      "title": "مواقف الدراجات",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 21,
+      "section": "1 الشريط الأخضر — 1.4 أنماط التكوين",
+      "conditionText": "حامل يتيح نقطتي تماس للقفل؛ يُمنع وضعه على بعد أقل من 1.5 م من مضخات الحريق، و1.25 م من مناطق التحميل أو لوحات الحافلات، و1.0 م من مداخل المركبات الفرعية أو فتحات المرافق، و0.5 م من العدادات أو أحواض الأشجار؛ لا يقلص مسار المشاة لأقل من 2 م؛ الحامل الموازي للرصيف يبعد 1 م عن حافته، والعمودي يترك 0.5 م بين الرصيف والدراجة (عرض الدراجة 56 سم)؛ ولا يبعد الموقف أكثر من 50 م عن المدخل الرئيسي للمبنى.",
+      "constraint": {
+        "kind": "max_distance_to_main_entrance",
+        "comparator": "max",
+        "value": 50,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "مسار المشاة المتبقي ≥ 2 م."
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-CONTINUITY",
+      "title": "استمرارية الشريط ومحاذاته",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 22,
+      "section": "1 الشريط الأخضر — 1.5 الاستمرارية والمحاذاة",
+      "conditionText": "يجب أن يكون الشريط الأخضر مستمراً ومحاذياً لحدود القطع المطلة عليه، مع توفير 10 م ثابتة في منتصف الأرض لكلا الاتجاهين لضمان عدم انقطاع الترابط الوظيفي والحركي.",
+      "constraint": {
+        "kind": "continuity_overlap",
+        "comparator": "eq",
+        "value": 10,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "documentNote": "رسم «مطابق» يعرض 10 م على جانبي الخط الفاصل؛ صياغة «منتصف الأرض» تحتاج تفسيراً من الهيئة.",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-SHIFT",
+      "title": "إزاحة الشريط الأخضر",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 22,
+      "section": "1 الشريط الأخضر — 1.5 الاستمرارية والمحاذاة",
+      "conditionText": "يمكن إزاحة الشريط للأراضي الممتدة من طريق الملك فهد إلى شارع العليا فقط، وفي أي اتجاه ضمن المخطط التنظيمي بشرط استمرارية الممشى الطولي ومسار النقل وعدم الإخلال بالحد الأدنى للعرض.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-CASE-FULL",
+      "title": "حالة 1: قطعة من طريق الملك فهد إلى شارع العليا",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 22,
+      "section": "1 الشريط الأخضر — 1.6 الحالات التطبيقية",
+      "conditionText": "يمر الشريط بعرض لا يقل عن 38 م داخل القطعة، وتُنفذ جميع عناصره.",
+      "constraint": {
+        "kind": "green_spine_width_in_plot",
+        "comparator": "min",
+        "value": 38,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-CASE-STREET",
+      "title": "حالة 2: قطعة واحدة مجاورة لشارع قائم",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 23,
+      "section": "1 الشريط الأخضر — 1.6 الحالات التطبيقية",
+      "conditionText": "تُنفذ فقط الممشى الطولي مع مسار الدراجات (19 م) ورصيف المشاة (4 م)، بحيث لا يقل عرض الشريط داخل الأرض عن 23 م.",
+      "constraint": {
+        "kind": "green_spine_width_in_plot",
+        "comparator": "min",
+        "value": 23,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-GS-CASE-SPLIT",
+      "title": "حالة 3: الشريط مناصفة بين قطعتين",
+      "category": "green_spine",
+      "appliesTo": [
+        "green_spine_plots"
+      ],
+      "page": 23,
+      "section": "1 الشريط الأخضر — 1.6 الحالات التطبيقية",
+      "conditionText": "تلتزم كل قطعة بتنفيذ عناصر الشريط وفق القطاع الموضح، بحيث لا يقل عرض الشريط داخل كل أرض عن 19 م.",
+      "constraint": {
+        "kind": "green_spine_width_in_plot",
+        "comparator": "min",
+        "value": 19,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-SCOPE",
+      "title": "نطاق الموجهات والتزام ضوابط الرياض الخضراء",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 26,
+      "section": "2 الموجهات التصميمية للشريط الأخضر",
+      "conditionText": "ينطبق الفصل على القطع داخل نطاق الشريط الأخضر، ويغطي التنسيق والرصف وفرش الموقع والإضاءة واللوحات؛ ويجب الالتزام بمعايير وضوابط التشجير للرياض الخضراء.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-HIERARCHY",
+      "title": "تسلسل الزراعة",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 28,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.1 العناصر النباتية",
+      "conditionText": "تتبع الزراعة تسلسلاً هرمياً: أشجار (ظل، تحسين المناخ، نموذجية)، ثم شجيرات متوسطة الارتفاع، ثم مغطيات التربة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-SPECIES",
+      "title": "اختيار أنواع النباتات ومتطلبات الأداء",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 29,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.1 العناصر النباتية",
+      "conditionText": "تُختار الأنواع من دليل ضوابط التشجير لمدينة الرياض ودليل نباتات الرياض، بأولوية الاحتياج المائي المنخفض وتحمل الجفاف والملاءمة للسياق الحضري؛ عمر افتراضي 30 سنة فأكثر، وتحمل الملوحة وكفاءة التظليل؛ ويُمنع استخدام الأشجار منخفضة القدرة على التظليل.",
+      "constraint": {
+        "kind": "plant_lifespan",
+        "comparator": "min",
+        "value": 30,
+        "unit": "years"
+      },
+      "strength": "mandatory",
+      "treeClasses": [
+        {
+          "class": "كبيرة",
+          "spread_m": "15+",
+          "height_m": "10+"
+        },
+        {
+          "class": "متوسطة",
+          "spread_m": "10+",
+          "height_m": "8+"
+        },
+        {
+          "class": "صغيرة",
+          "spread_m": "5+",
+          "height_m": "5+"
+        }
+      ],
+      "documentNote": "فئات الأشجار مقروءة من الرسم (ص 29): الرقم أسفل كل شجرة يُفهم أنه عرض التاج والرقم الجانبي الارتفاع؛ يحتاج تأكيد.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-PLANTING",
+      "title": "استراتيجية التشجير",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 30,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.1 العناصر النباتية",
+      "conditionText": "تشجير متكامل على امتداد المسارات والأرصفة ومسارات الدراجات والساحات ومناطق اللعب؛ نباتات زينة في المناطق البارزة؛ مبادئ الزراعة الجافة؛ الري بالتنقيط؛ تجميع النباتات حسب احتياجها المائي؛ أحواض زراعة مستوية مع سطح الأرض دون حواف مرتفعة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-TREE-SPACING",
+      "title": "مسافات زراعة الأشجار",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 31,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.1 العناصر النباتية",
+      "conditionText": "الزراعة المموجة على امتداد مسارات المشاة الرئيسية والمستقيمة على امتداد الأرصفة؛ يوصى بحد أدنى 2 م من حافة الرصيف و5 م من حد المباني، و6–10 م بين الأشجار؛ وتُقدَّم استمرارية الغطاء الشجري على الأشجار المنفردة.",
+      "constraint": {
+        "kind": "tree_spacing",
+        "comparator": "range",
+        "value": 6,
+        "valueMax": 10,
+        "unit": "m"
+      },
+      "strength": "recommended",
+      "exceptions": [
+        "2 م من حافة الرصيف.",
+        "5 م من حد المباني."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-PLANT-LIST",
+      "title": "قائمة النباتات",
+      "category": "landscape",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 32,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.1 العناصر النباتية",
+      "conditionText": "قائمة الأشجار والشجيرات ومغطيات التربة والمتسلقات المعروضة في الدليل (ص 32–33).",
+      "constraint": null,
+      "strength": "recommended",
+      "allowedSpecies": {
+        "trees": [
+          "Albizia lebbeck (اللبخ، ذقن الباشا)",
+          "Ficus altissima (شجرة القنصل)",
+          "Azadirachta indica (النيم، الشريش)",
+          "Delonix regia (البونسيانا)",
+          "Ficus religiosa (الفيكس، لسان العصفور)",
+          "Parkinsonia aculeata (الباركنسونيا)",
+          "Ziziphus spina-christi (السدر)",
+          "Acacia farnesiana (الطلح الأنباري، عنبر، فتنة)"
+        ],
+        "shrubs": [
+          "Dodonaea viscosa (الشث)",
+          "Tecoma stans (التيكوما)",
+          "Plumbago auriculata (الياسمين الأزرق)",
+          "Hibiscus rosa-sinensis (الكركديه)",
+          "Bougainvillea spectabilis (الجهنمية)",
+          "Leucophyllum frutescens (المرامية الفضية)",
+          "Murraya paniculata (الياسمين البرتقالي)",
+          "Rosmarinus officinalis (حصا البان، إكليل الجبل)"
+        ],
+        "groundcovers": [
+          "Aptenia cordifolia (زهرة الشمس الصغيرة)",
+          "Iresine herbstii (دم العاشق)",
+          "Gazania rigens var. leucolaena (الجزانيا الفضي)",
+          "Sesuvium portulacastrum (الدلب)",
+          "Pennisetum setaceum (الحلفا)",
+          "Cymbopogon citratus (حشيشة الليمون)"
+        ],
+        "climbers": [
+          "Bougainvillea glabra (الجهنمية)",
+          "Clerodendrum splendens (طربوش الملك)",
+          "Jacquemontia pentantha (نبات الكتلة الزرقاء)",
+          "Quisqualis indica (تمر حنة، الياسمين الهندي)"
+        ]
+      },
+      "documentNote": "الدليل لا يصرح بأن القائمة حصرية؛ والاختيار النهائي من دليل ضوابط التشجير ودليل نباتات الرياض (ص 29).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-PAVING-PROPS",
+      "title": "خصائص مواد الأرضيات",
+      "category": "paving",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 34,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.2 مواد الأرضيات",
+      "conditionText": "مسارات المشاة واضحة بمواد رصف موحدة؛ عند السماح بالمركبات الخفيفة تبقى المواد بمقياس المشاة (يمكن بلاطات مسلحة أو ذات تحمل إنشائي متوافقة بصرياً)؛ تجنب الأرضيات الممتدة غير المظللة؛ المواد متينة وفاتحة اللون (تجنب الداكنة والمشبعة) ومنخفضة الوهج مع معامل انعكاس شمسي مرتفع؛ أولوية للمواد والمنتجات المحلية.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-PAVING-SIZES",
+      "title": "مقاسات البلاطات حسب الموقع",
+      "category": "paving",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 34,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.2 مواد الأرضيات",
+      "conditionText": "الساحات العامة ومناطق الجلوس: 80×80×5 سم أو 120×60×5 سم؛ الأرصفة ومسارات المشاة: 40×20×5 سم؛ الأسطح المشتركة متعددة الاستخدام: 10×10×8 سم؛ مسارات الدراجات ومناطق اللعب: أرضيات مطاطية.",
+      "constraint": null,
+      "strength": "mandatory",
+      "paving": [
+        {
+          "location": "الساحات العامة ومناطق الجلوس",
+          "unit_cm": [
+            "80×80×5",
+            "120×60×5"
+          ],
+          "materials": [
+            "حجر طبيعي معالج (مفرش أو مطرّق) أو بوشارد، مثل الحجر الجيري",
+            "بلاطات رصف مسبقة الصب"
+          ]
+        },
+        {
+          "location": "الأرصفة ومسارات المشاة",
+          "unit_cm": [
+            "40×20×5"
+          ],
+          "materials": [
+            "حجر طبيعي معالج أو بوشارد، مثل الحجر الجيري",
+            "بلاطات رصف مسبقة الصب"
+          ]
+        },
+        {
+          "location": "الأسطح المشتركة متعددة الاستخدام",
+          "unit_cm": [
+            "10×10×8"
+          ],
+          "materials": [
+            "رصف مصنّع مصنّف لتحمل الأحمال",
+            "رصف حجري طبيعي نافذ ومصنّف لتحمل الأحمال"
+          ]
+        },
+        {
+          "location": "مسارات الدراجات ومناطق اللعب",
+          "unit_cm": [],
+          "materials": [
+            "أرضيات مطاطية من نوع EPDM"
+          ]
+        }
+      ],
+      "documentNote": "المقاسات والمواد مقروءة من رسومات ص 34–35.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-PALETTE",
+      "title": "الالتزام بلوحة المواد والألوان",
+      "category": "paving",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 35,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.2 مواد الأرضيات",
+      "conditionText": "يجب الالتزام بلوحة المواد والألوان الموصى بها لكل موقع؛ وأي بديل يحتاج مبررات تثبت أداءً مماثلاً أو أعلى في المتانة والاستجابة المناخية والجودة البصرية والانسجام.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-SIGNAGE",
+      "title": "اللوحات الإرشادية",
+      "category": "signage",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 36,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.3 اللوحات الإرشادية والتوجيه المكاني",
+      "conditionText": "اللوحات تعزز الهوية والتوجيه وتتسق في مواقع التثبيت والمقاييس والمواد؛ يُفضل لافتات منخفضة الارتفاع ومتكاملة مع التنسيق؛ وإن أمكن لافتات تعريفية بالأشجار تحمل الاسم الشائع والعلمي ورمز QR؛ أولوية للمواد المحلية.",
+      "constraint": null,
+      "strength": "recommended",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-FURNITURE",
+      "title": "عناصر فرش الموقع",
+      "category": "furniture",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 37,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.4 عناصر فرش الموقع",
+      "conditionText": "الجلوس في المناطق المظللة (تحت الأشجار أو البرجولات أو عناصر التظليل الدائمة)؛ مواد متينة مقاومة للأشعة فوق البنفسجية وغير قابلة للصدأ أو التآكل؛ مواءمة الهوية البصرية مع طابع الشريط الأخضر؛ أمثلة: مقاعد وحوامل دراجات وسلال نفايات؛ أولوية للمواد المحلية.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-DG-LIGHTING",
+      "title": "خصائص الإضاءة",
+      "category": "lighting",
+      "appliesTo": [
+        "green_spine_area"
+      ],
+      "page": 38,
+      "section": "2 الموجهات التصميمية للشريط الأخضر — 2.5 الإضاءة",
+      "conditionText": "أنظمة الإضاءة تتوافق مع كود إنارة مدينة الرياض ومعايير سطوع السماء؛ درجة حرارة اللون 2700–3000 كلفن، وشدة الإضاءة 25 لوكس، ومؤشر تجسيد اللون أكبر من 80. التطبيقات: أعمدة مشاة، أعمدة قصيرة لحواف المسارات، إنارة مناطق اللعب، إنارة مدمجة في المقاعد، إنارة شجرية موجهة للأسفل.",
+      "constraint": {
+        "kind": "color_temperature",
+        "comparator": "range",
+        "value": 2700,
+        "valueMax": 3000,
+        "unit": "K"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "شدة الإضاءة 25 لوكس.",
+        "مؤشر تجسيد اللون > 80."
+      ],
+      "documentNote": "لا يحدد الرسم هل 25 لوكس حد أدنى أم قيمة تصميمية.",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-EW-PURPOSE",
+      "title": "الممرات الشرقية–الغربية الإلزامية",
+      "category": "east_west_link",
+      "appliesTo": [
+        "east_west_link_plots"
+      ],
+      "page": 42,
+      "section": "3 الممرات الشرقية – الغربية — 3.1 المبادئ العامة",
+      "conditionText": "يوصي المخطط التنظيمي بإنشاء ممرات ربط إضافية إلزامية باتجاه الشرق–الغرب. ينطبق الفصل على القطع المتأثرة بهذه الممرات وفق المخطط.",
+      "constraint": null,
+      "strength": "informative",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-EW-LOCATION",
+      "title": "موقع الممر وعرضه",
+      "category": "east_west_link",
+      "appliesTo": [
+        "east_west_link_plots"
+      ],
+      "page": 43,
+      "section": "3 الممرات الشرقية – الغربية — 3.2 العناصر",
+      "conditionText": "تقع الممرات ضمن 30 م من المواقع المحددة في المخطط التنظيمي، بعرض لا يقل عن 14 م يستوعب جميع عناصرها؛ والمسافة بين التقاطعات المتباعدة لا تقل عن 40 م.",
+      "constraint": {
+        "kind": "link_width",
+        "comparator": "min",
+        "value": 14,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "الانحراف عن موقع المخطط ≤ 30 م.",
+        "المسافة بين التقاطعات ≥ 40 م."
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-EW-SECTION",
+      "title": "عناصر قطاع الممر",
+      "category": "east_west_link",
+      "appliesTo": [
+        "east_west_link_plots"
+      ],
+      "page": 43,
+      "section": "3 الممرات الشرقية – الغربية — 3.2 العناصر",
+      "conditionText": "مسار الحركة المشتركة 6 م كحد أدنى، وحد جانبي (رصيف ومنطقة تشجير) 4 م كحد أدنى على كل جانب.",
+      "constraint": {
+        "kind": "shared_lane_width",
+        "comparator": "min",
+        "value": 6,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "كل حد جانبي ≥ 4 م."
+      ],
+      "crossSection": [
+        {
+          "element": "حد جانبي: رصيف + منطقة تشجير",
+          "width_m_min": 4
+        },
+        {
+          "element": "مسار الحركة المشتركة",
+          "width_m_min": 6
+        },
+        {
+          "element": "حد جانبي: منطقة تشجير + رصيف",
+          "width_m_min": 4
+        }
+      ],
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-EW-PLANTING",
+      "title": "منطقة التشجير وفرش الموقع في الممر",
+      "category": "east_west_link",
+      "appliesTo": [
+        "east_west_link_plots"
+      ],
+      "page": 44,
+      "section": "3 الممرات الشرقية – الغربية — 3.3 التكوين",
+      "conditionText": "منطقة التشجير وفرش الموقع إلزامية على امتداد الممرات بين الرصيف ومسار الحركة المشتركة، بعرض لا يقل عن 1.5 م، منسقة مع المرافق؛ شريط تشجير مستمر أو أحواض أشجار طولية.",
+      "constraint": {
+        "kind": "planting_zone_width",
+        "comparator": "min",
+        "value": 1.5,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-EW-TREE-CLEAR",
+      "title": "تباعدات الأشجار في الممرات",
+      "category": "landscape",
+      "appliesTo": [
+        "east_west_link_plots"
+      ],
+      "page": 45,
+      "section": "3 الممرات الشرقية – الغربية — 3.3 التكوين",
+      "conditionText": "نفس تباعدات الشريط الأخضر: 0.5 م (حوض منفصل) و1 م (حوض مستمر) عن المسارات والأرصفة؛ 1.5 م عن الأعمدة والمرافق والأسوار؛ 2 م عن المظلات؛ 2.5 م عن الشرفات وبروزات الأسقف؛ ارتفاع صافٍ 2.5 م فوق الأرصفة و4 م فوق الشوارع والمواقف.",
+      "constraint": {
+        "kind": "tree_clear_height_over_sidewalk",
+        "comparator": "min",
+        "value": 2.5,
+        "unit": "m"
+      },
+      "strength": "mandatory",
+      "exceptions": [
+        "فوق الشوارع والمواقف 4 م."
+      ],
+      "tree_clearances": [
+        {
+          "from": "حواف الممرات والأرصفة — حوض شجري منفصل",
+          "min_m": 0.5
+        },
+        {
+          "from": "حواف الممرات والأرصفة — حوض شجري مستمر",
+          "min_m": 1
+        },
+        {
+          "from": "أعمدة الإنارة والمرافق الأرضية والعدادات والأسوار والحوائط والعوائق الأرضية",
+          "min_m": 1.5
+        },
+        {
+          "from": "المظلات والعناصر المرتبطة بمستوى الأرض",
+          "min_m": 2
+        },
+        {
+          "from": "الشرفات وبروزات الأسقف والكورنيش والحواف المعمارية في الأدوار العليا",
+          "min_m": 2.5
+        },
+        {
+          "clearHeightOver": "الأرصفة",
+          "min_m": 2.5
+        },
+        {
+          "clearHeightOver": "الشوارع ومواقف السيارات",
+          "min_m": 4
+        }
+      ],
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-PP-PURPOSE",
+      "title": "غرض ممرات المشاة",
+      "category": "pedestrian_passage",
+      "appliesTo": [
+        "pedestrian_passage_plots"
+      ],
+      "page": 48,
+      "section": "4 ممرات المشاة — 4.1 المبادئ العامة",
+      "conditionText": "ينص المخطط التنظيمي على ممرات مشاة تربط محطات النقل العام بالشريط الأخضر. ينطبق الفصل على القطع المتأثرة بممرات المشاة وفق المخطط.",
+      "constraint": null,
+      "strength": "informative",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-PP-NETWORK",
+      "title": "شبكة ممرات المشاة",
+      "category": "pedestrian_passage",
+      "appliesTo": [
+        "pedestrian_passage_plots"
+      ],
+      "page": 49,
+      "section": "4 ممرات المشاة — 4.2 الموقع والمحاذاة",
+      "conditionText": "ممرات متصلة تضمن الوصول إلى جميع القطع والشريط الأخضر؛ تربط شارع العليا بالشريط الأخضر على مسافات 75–100 م حسب حدود الشوارع والملكية؛ وصول عام دون قيود؛ ويُستحسن أن تكون غير خطية.",
+      "constraint": {
+        "kind": "passage_spacing",
+        "comparator": "range",
+        "value": 75,
+        "valueMax": 100,
+        "unit": "m",
+        "appliesWhen": "بين ممرات تربط شارع العليا بالشريط الأخضر"
+      },
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-PP-WIDTH",
+      "title": "عرض ممر المشاة بين المباني",
+      "category": "pedestrian_passage",
+      "appliesTo": [
+        "pedestrian_passage_plots"
+      ],
+      "page": 49,
+      "section": "4 ممرات المشاة — 4.2 الموقع والمحاذاة",
+      "conditionText": "لا يقل عرض ممر المشاة المحاط بواجهات المباني عن 6 م حتى ارتفاع 4 أدوار، مع إضافة 1 م لكل دور إضافي.",
+      "constraint": {
+        "kind": "passage_width",
+        "comparator": "min",
+        "value": 6,
+        "unit": "m",
+        "appliesWhen": "حتى 4 أدوار؛ +1 م لكل دور إضافي"
+      },
+      "strength": "mandatory",
+      "formula": "width_m = 6 + max(0, floors - 4) * 1",
+      "renderable3d": true,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-AF-FOCAL",
+      "title": "النقاط المحورية",
+      "category": "active_frontage",
+      "appliesTo": [
+        "active_frontage_plots"
+      ],
+      "page": 52,
+      "section": "5 الواجهات النشطة — 5.1 الأنشطة",
+      "conditionText": "النقاط المحورية في المخطط تنهي محاور الرؤية عند التقاطعات الرئيسية لممرات المشاة والشريط الأخضر، ويجب أن تتضمن عنصراً واحداً على الأقل: مساحة عامة مدنية مفتوحة، أو مبنى مرفق عام، أو عنصراً معمارياً مميزاً، أو عناصر فنية عامة دائمة أو شبه دائمة.",
+      "constraint": null,
+      "strength": "mandatory",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    },
+    {
+      "id": "RCV2-AF-RETAIL",
+      "title": "الاستخدامات التجارية على مستوى الشارع",
+      "category": "active_frontage",
+      "appliesTo": [
+        "active_frontage_plots"
+      ],
+      "page": 52,
+      "section": "5 الواجهات النشطة — 5.1 الأنشطة",
+      "conditionText": "تلتزم الواجهات في المواقع المحددة في المخطط التنظيمي بتوفير استخدامات تجارية على مستوى الشارع.",
+      "constraint": null,
+      "strength": "mandatory",
+      "documentNote": "المواقع محددة على خريطة المخطط فقط (ص 13).",
+      "renderable3d": false,
+      "evidenceStatus": "partial"
+    }
+  ]
+}
