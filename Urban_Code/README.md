@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2 and T4.1). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1 and T4.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -9,6 +9,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T3.1_v1.3_requirements.json` | Sports Boulevard (المسار الرياضي) — T3.1 residential: villa, courtyard house, two attached units, large house | 1.3 (cover gives no year; file created Dec 2025) | 81 (51 numeric, 35 `renderable3d`) | all `partial` — not yet human-reviewed |
 | `SportsBoulevard_T3.2_v1.2_requirements.json` | Sports Boulevard — T3.2 residential: courtyard house, two attached units, large house (no villa type) | 1.2 per cover (file name says V1.3; created Feb 2026) | 86 (56 numeric, 40 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T4.1_v1.3_requirements.json` | Sports Boulevard — T4.1: subdivided units, two attached units, residential building, townhouse, courtyard house | 1.3 (cover gives no year; file created Dec 2025) | 92 (61 numeric, 36 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T4.2_v1.3_requirements.json` | Sports Boulevard — T4.2: mixed-use building, subdivided units, residential building, townhouse, live-work building | 1.3 (cover gives no year; file created Dec 2025) | 89 (56 numeric, 30 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -58,9 +59,28 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 - The townhouse page (p. 8) uses the same values and also applies to two attached units.
 - Parking: offices 1 space per 43 m² GFA; hotels 1 per room; ground-floor parking 15 m back from the main street (read from a diagram; see `knownIssues`). Driveway and ramp widths: one-way 3 m, two-way 6 m, ramps 3.5 / 7.5 m. Front glass recess: 0.20 m for residential use, 0.50 m for commercial.
 
+## Sports Boulevard T4.2 — notes
+
+- **Not the Wadi Hanifah T4.2.** Ids use the prefix `SBT42-`. Building controls (pp. 6–14), building front and signage (p. 18), ground floor and garage gates (p. 19), lighting (p. 27) and paving (p. 29) were read again and written from scratch. Driveways (pp. 12–13) and the architectural pages (pp. 20–28, 30) were compared line by line with T4.1 and carried over, with the differences edited (`derivedFrom` = T4.1).
+- Five development types, all 4 floors at most (min 2), parking at the rear or underground: mixed-use building, subdivided units (≥ 2), residential building (≥ 3), townhouse (3–7 units, 6–10 m wide, lot ≥ 21 × 30 m), and live-work building. Other lots ≥ 20 × 30 m; smaller lots need conditional approval. Floor heights in the diagram: 4.5 m ground, 4 m upper.
+- Uses: restaurants, shops and health/medical are permitted on the ground floor and conditional above; offices and hospitality are conditional; government facilities, public services, local community centres and libraries are permitted; education, health centres, the central sports club, museums and theatres are conditional.
+- Coverage is 50–65%, with open space ≥ 35%. Setbacks:
+
+| Floor | Main street | Sides | Rear | Side street |
+|---|---|---|---|---|
+| Ground and first | 3 m | 0 m south/west, 3 m north/east | 4 m | 0 m for the first 12 m from the corner, then 2 m |
+| Second | 7 m for 35–65% of the frontage, the rest on the setback line | ≥ 3 m (0 m with conditional approval) | ≥ 7.5 m | 7 m for 35–65% |
+| Third | 7 m | ≥ 3 m | ≥ 7.5 m | 7 m |
+
+- Special case (pp. 9–10): with a new public sidewalk and on-street parking that encroaches on the lot, the front setback becomes 6 m (instead of 3) and 9 m above (instead of 7).
+- Parking: ground-floor parking 15 m back from the main street; offices 1 per 25 m² GFA; restaurants 8 per 100 m²; supermarkets 5 per 100 m²; retail and other uses 3 per 100 m²; medical 1 per 100 m²; assembly 1 per 5 seats.
+- New compared with T4.1: canopies 3 m deep, 4.5 m high, column bays 4–5 m; sign band 0.9 m with 3 m clear height and 9 NCS background colours; projecting signs ≤ 800 cd/m²; storefront level steps of ≤ 0.8 m; garage-gate bollards; outdoor seating ≤ 3 m deep, balconies 1–2 m, front and internal courtyards ≥ 4 × 4 m (townhouse 3 × 5 m).
+- Changed compared with T4.1: glass 30–40% (20–40% for subdivided units and townhouses) with a 0.50 m recess for all uses; no technical equipment on the main facade; lighting 10–60 cd/m². Paving patterns are listed per segment of Prince Mohammed bin Salman Road (field `paving`).
+- See `metadata.knownIssues`. Examples: the checklist item «فاصل ممر المشاة» has no matching rule in the guide; the 4.5 m vs 5.4 m ground-floor heights; and the fence location.
+
 ## File and record shape
 
-Same as `Json_Wadi_Hanifa/` (`schemaVersion` 1.1): top-level `metadata` (document, extraction, stats, knownIssues, rights), `developmentTypes`, and `requirements`. Each record holds `id`, `title`, `category`, `appliesTo`, `page`, `section`, `conditionText` (a paraphrase), and `constraint` (`kind`, `comparator` min|max|eq|range, `value`, optional `valueMax`, `unit`, optional `appliesWhen`) or `null`. Optional fields: `exceptions`, `documentNote`, `usesByFloor`, `allowedColorsNCS` and `allowedSpecies`. Every record also has `renderable3d` and `evidenceStatus`.
+Same as `Json_Wadi_Hanifa/` (`schemaVersion` 1.1): top-level `metadata` (document, extraction, stats, knownIssues, rights), `developmentTypes`, and `requirements`. Each record holds `id`, `title`, `category`, `appliesTo`, `page`, `section`, `conditionText` (a paraphrase), and `constraint` (`kind`, `comparator` min|max|eq|range, `value`, optional `valueMax`, `unit`, optional `appliesWhen`) or `null`. Optional fields: `exceptions`, `documentNote`, `usesByFloor`, `allowedColorsNCS`, `allowedSpecies` and `paving`. Every record also has `renderable3d` and `evidenceStatus`.
 
 ## Rules for this folder
 

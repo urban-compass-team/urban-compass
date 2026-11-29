@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 3,
-    "requirements": 259,
-    "withNumericConstraint": 168,
-    "renderable3d": 111,
+    "files": 4,
+    "requirements": 348,
+    "withNumericConstraint": 224,
+    "renderable3d": 141,
     "evidenceStatus": {
-      "partial": 259
+      "partial": 348
     },
     "humanReviewedFiles": 0
   },
@@ -29,6 +29,9 @@
       ],
       "T4.1": [
         "SportsBoulevard_T4.1_v1.3_requirements.json"
+      ],
+      "T4.2": [
+        "SportsBoulevard_T4.2_v1.3_requirements.json"
       ]
     }
   },
@@ -41,6 +44,9 @@
     ],
     "T4.1": [
       "SportsBoulevard_T4.1_v1.3_requirements.json"
+    ],
+    "T4.2": [
+      "SportsBoulevard_T4.2_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -160,6 +166,46 @@
         }
       },
       "knownIssuesCount": 11,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T4.2_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T4.2_v1.3_review_checklist.csv",
+      "fileSha256": "10686b8b754347b8505fa50a725cf72cf055f309dda46eedf2dc3014ce2bda06",
+      "documentId": "SB-T4.2-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T4.2",
+      "code": "T4.2",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 44,
+      "geographicScope": "مقطع T4.2 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف تخص القطع المواجهة لطريق الأمير محمد بن سلمان بين طريق الملك خالد وطريق الجنادرية)",
+      "applicabilityNote": "هذا كود المسار الرياضي، وليس كود وادي حنيفة رغم تشابه الرمز T4.2. لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T4.2 وأن هذا الإصدار هو المعتمد. ارتدادات الجوانب تعتمد على اتجاه الواجهة، والحالة الخاصة (ص 9–10) تتوقف على وجود رصيف عام جديد ومواقف تتعدى على القطعة.",
+      "relatedDocument": "SB-T4.1-v1.3",
+      "derivedFrom": "SB-T4.1-v1.3",
+      "sourcePdfSha256": "53c8dbaae88a82620e57c5e9f1a25d1a2155ed1e287b215b17818eab8bfb206d",
+      "sourceUrl": null,
+      "idPrefix": "SBT42-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "subdivided_units",
+        "residential_building",
+        "townhouse",
+        "live_work_building"
+      ],
+      "stats": {
+        "requirements": 89,
+        "withNumericConstraint": 56,
+        "renderable3d": 30,
+        "evidenceStatus": {
+          "partial": 89
+        }
+      },
+      "knownIssuesCount": 10,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     }
