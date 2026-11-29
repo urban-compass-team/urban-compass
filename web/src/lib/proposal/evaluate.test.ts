@@ -49,13 +49,30 @@ describe("evaluateProposal — villa on a T3.1 parcel", () => {
     expect(side1.measures).toEqual([]);
   });
 
-  it("computes the match ratio over checked rules only, with counts", () => {
-    // Checked: lot area (ok), coverage (fix), floors (fix). Everything else is missing, review or not applicable.
+  it("computes the match ratio over the checked design rules only, with counts", () => {
+    // Checked: coverage (fix), floors (fix). The lot area is a fact of the parcel, counted apart.
     expect(example.summary).toMatchObject({
-      satisfied: 1, needsChange: 2, missingInput: 6, needsReview: 1, notApplicable: 1, unresolved: 0,
-      checked: 3, prepared: 11, numericInGuide: 57,
+      satisfied: 0, needsChange: 2, missingInput: 5, needsReview: 1, notApplicable: 1, unresolved: 0,
+      checked: 2, prepared: 9, numericInGuide: 57,
     });
-    expect(example.summary.ratio).toBeCloseTo(1 / 3);
+    expect(example.summary.ratio).toBe(0);
+  });
+
+  it("keeps the parcel's own facts (area, frontage) out of the ratio and reports them apart", () => {
+    expect(outcomeOf(example, "T31-LOT-AREA").scope).toBe("parcel");
+    expect(outcomeOf(example, "T31-LOT-FRONT").scope).toBe("parcel");
+    expect(example.findings.filter(({ scope }) => scope === "parcel")).toHaveLength(2);
+    // Area is fine, frontage not given yet.
+    expect(example.summary.parcel).toEqual({ satisfied: 1, notMet: 0, missingInput: 1, total: 2, status: "incomplete" });
+    expect(villa({ landAreaM2: 1050.01, frontageM: 30 }).summary.parcel.status).toBe("meets");
+    // A 950 m² lot is below the 1,000 m² minimum: the parcel fails, the design ratio is untouched.
+    const small = villa({ landAreaM2: 950, frontageM: 25, coveragePercent: 55, floors: 2 });
+    expect(small.summary.parcel).toEqual({ satisfied: 1, notMet: 1, missingInput: 0, total: 2, status: "fails" });
+    expect(outcomeOf(small, "T31-LOT-AREA").reasonAr).toContain("بيان القطعة");
+    expect(small.summary).toMatchObject({ satisfied: 2, needsChange: 0, checked: 2 });
+    expect(small.summary.ratio).toBe(1);
+    // A failing parcel alone never produces a ratio.
+    expect(villa({ landAreaM2: 950 }).summary.ratio).toBeNull();
   });
 
   it("reaches 100% only when every evaluable rule is satisfied, and still reports the review item", () => {
@@ -63,8 +80,9 @@ describe("evaluateProposal — villa on a T3.1 parcel", () => {
       landAreaM2: 1050.01, frontageM: 30, coveragePercent: 60, floors: 2, upperAnnexPercentOfGround: 40,
       frontShareWithin2mPercent: 30, rearSetbackM: 2, sideSetbackM: 2.2, parkingCount: 2,
     });
-    expect(fixed.summary).toMatchObject({ satisfied: 9, needsChange: 0, missingInput: 0, needsReview: 1, checked: 9 });
+    expect(fixed.summary).toMatchObject({ satisfied: 7, needsChange: 0, missingInput: 0, needsReview: 1, checked: 7 });
     expect(fixed.summary.ratio).toBe(1);
+    expect(fixed.summary.parcel.status).toBe("meets");
   });
 
   it("treats limits as inclusive and reports the shortfall for minimums", () => {
@@ -106,6 +124,12 @@ describe("evaluateProposal — residential apartment building on a T4.1 parcel",
     const open = apartment({ coveragePercent: 75 });
     expect(outcomeOf(open, "T41-APT-COV-CY").applicability).toBe("unresolved");
     expect(outcomeOf(open, "T41-APT-COV-HOSH").applicability).toBe("unresolved");
+  });
+
+  it("treats the apartment lot limits as parcel facts too", () => {
+    const result = apartment({ landAreaM2: 950, frontageM: 70 });
+    expect(result.summary.parcel).toEqual({ satisfied: 1, notMet: 1, missingInput: 0, total: 2, status: "fails" });
+    expect(result.summary.checked).toBe(0);
   });
 
   it("checks both ends of a range", () => {

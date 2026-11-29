@@ -463,8 +463,12 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     expect(form.getByText(/نوع الاستخدام: سكني/)).toBeTruthy();
     expect(form.getByText(/نظام البناء T3.1 على هذه القطعة افتراض توضيحي \(DEMO\)/)).toBeTruthy();
     await user.selectOptions(form.getByLabelText("النشاط"), "villa");
-    const area = production.parcels.find(({ id }) => id === "DEMO-P003")!.approxAreaM2;
-    expect((form.getByLabelText(/مساحة الأرض/) as HTMLInputElement).value).toBe(String(area));
+    // Area and frontage come from the parcel card; nothing to type for them.
+    const { approxAreaM2, frontageM } = production.parcels.find(({ id }) => id === "DEMO-P003")!;
+    expect(form.getByTestId("parcel-fact-landAreaM2").textContent).toBe(`${approxAreaM2} م²`);
+    expect(form.getByTestId("parcel-fact-frontageM").textContent).toBe(`${frontageM} م`);
+    expect(form.queryByLabelText(/مساحة الأرض/)).toBeNull();
+    expect(form.getByTestId("parcel-verdict").textContent).toContain("القطعة تستوفي");
     expect(form.getByLabelText(/عدد الأدوار الكاملة/)).toBeTruthy();
     expect(form.getByLabelText(/نسبة البناء/)).toBeTruthy();
     await user.type(form.getByLabelText(/عدد الأدوار الكاملة/), "3");
@@ -475,6 +479,17 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     const card = within(screen.getByTestId("map-card"));
     expect(card.getByText("T3.1")).toBeTruthy();
     expect(card.queryByRole("note")).toBeNull();
+  });
+
+  it("tells the applicant when the parcel itself is below the lot minimum, apart from the design ratio", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={production} />);
+    // DEMO-P013: 950 m² under an assumed T3.1, whose villa type asks for 1,000 m².
+    await select(user, "DEMO-P013");
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    expect(screen.getByTestId("parcel-fact-landAreaM2").textContent).toBe("950 م²");
+    expect(screen.getByTestId("parcel-verdict").textContent).toContain("القطعة لا تستوفي");
+    expect(screen.getByTestId("match-ratio").textContent).toBe("غير متاحة");
   });
 
   it("starts the check afresh for each parcel, and offers apartments where the assumed system covers them", async () => {
@@ -513,7 +528,7 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     expect(panel.queryByRole("button", { name: /ثلاثية الأبعاد/ })).toBeNull();
     expect(panel.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
     expect(panel.queryByLabelText("النشاط")).toBeNull();
-    expect(panel.queryByLabelText(/مساحة الأرض/)).toBeNull();
+    expect(panel.queryByRole("region", { name: "بيانات القطعة" })).toBeNull();
     // The panel repeats the message, so closing the card does not leave it unexplained.
     expect(panel.getByText(note)).toBeTruthy();
     expect(captured.overlay?.envelope).toBeNull();

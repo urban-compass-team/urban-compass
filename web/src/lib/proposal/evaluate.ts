@@ -11,7 +11,7 @@
  * which edition governs a parcel.
  */
 import {
-  activityById, guides, recordOf, ruleSets,
+  activityById, guides, isParcelRule, recordOf, ruleSets,
   type ActivityId, type Check, type Condition, type FieldDef, type FieldId, type GuideInfo, type RuleDef,
 } from "@/data/proposal/registry";
 
@@ -33,8 +33,12 @@ export type Measure = {
   detailAr: string;
 };
 
+/** What a rule is about: the parcel as it is, or the design the applicant proposes. */
+export type FindingScope = "parcel" | "design";
+
 export type Finding = {
   recordId: string;
+  scope: FindingScope;
   titleAr: string;
   elementAr: string;
   whyAr: string;
@@ -60,6 +64,17 @@ export type Coverage =
   | { kind: "type-not-in-guide"; systemCode: string; guideTypesAr: string[] }
   | { kind: "rules-not-prepared"; systemCode: string };
 
+/** How the parcel itself stands against the lot limits of the chosen type. */
+export type ParcelSummary = {
+  satisfied: number;
+  notMet: number;
+  missingInput: number;
+  total: number;
+  /** fails: a limit is not met; incomplete: a fact is missing; meets: every prepared lot limit is met. */
+  status: "meets" | "fails" | "incomplete";
+};
+
+/** Counts of the DESIGN rules only; the parcel's own facts are in `parcel`. */
 export type ProposalSummary = {
   satisfied: number;
   needsChange: number;
@@ -71,10 +86,11 @@ export type ProposalSummary = {
   checked: number;
   /** satisfied ÷ checked; null when nothing was checked. */
   ratio: number | null;
-  /** Rules prepared for this activity in this version. */
+  /** Design rules prepared for this activity in this version. */
   prepared: number;
   /** Numeric requirements the guide holds for this development type. */
   numericInGuide: number | null;
+  parcel: ParcelSummary;
 };
 
 export type ProposalResult = {
@@ -87,6 +103,7 @@ export type ProposalResult = {
 const emptySummary: ProposalSummary = {
   satisfied: 0, needsChange: 0, missingInput: 0, needsReview: 0, notApplicable: 0, unresolved: 0,
   checked: 0, ratio: null, prepared: 0, numericInGuide: null,
+  parcel: { satisfied: 0, notMet: 0, missingInput: 0, total: 0, status: "incomplete" },
 };
 
 /** Plain Latin digits, at most two decimals, no thousands separator. */
@@ -195,8 +212,9 @@ function runCheck(check: Check, values: ProposalValues, labelOf: (field: FieldId
 
 function evaluateRule(rule: RuleDef, values: ProposalValues, labelOf: (field: FieldId) => string): Finding {
   const record = recordOf(rule.recordId);
+  const scope: FindingScope = isParcelRule(rule) ? "parcel" : "design";
   const base = {
-    recordId: rule.recordId, titleAr: record.title, elementAr: rule.elementAr, whyAr: rule.whyAr,
+    recordId: rule.recordId, scope, titleAr: record.title, elementAr: rule.elementAr, whyAr: rule.whyAr,
     textAr: record.conditionText, exceptionsAr: "exceptions" in record && record.exceptions ? record.exceptions : [],
     page: record.page, sectionAr: record.section, evidenceStatus: record.evidenceStatus,
   };
@@ -218,7 +236,7 @@ function evaluateRule(rule: RuleDef, values: ProposalValues, labelOf: (field: Fi
     : missingFields.length ? "missing-input" : "satisfied";
   const reasonAr = outcome === "missing-input"
     ? note ?? `ينقصه: ${missingFields.map((field) => `«${labelOf(field)}»`).join("، ")}.`
-    : outcome === "needs-change" ? "المدخل لا يطابق الحد في هذا البند." : "المدخل يطابق الحد في هذا البند.";
+    : `${scope === "parcel" ? "بيان القطعة" : "المدخل"} ${outcome === "needs-change" ? "لا يطابق" : "يطابق"} الحد في هذا البند.`;
   return { ...base, applicability: "applicable", outcome, reasonAr: [condition.reasonAr, reasonAr].filter(Boolean).join(" "),
     measures, missingFields };
 }
@@ -242,7 +260,15 @@ export function evaluateProposal(input: { systemCode: string | null; activityId:
   const labels = new Map(activity.fields.map(({ id, labelAr }) => [id, labelAr]));
   const labelOf = (field: FieldId) => labels.get(field) ?? field;
   const findings = ruleSet.rules.map((rule) => evaluateRule(rule, input.values, labelOf));
-  const countOf = (outcome: Outcome) => findings.filter((finding) => finding.outcome === outcome).length;
+  // The ratio is about the design. A parcel below a lot limit is reported apart:
+  // the applicant cannot fix it by changing what they propose.
+  const design = findings.filter(({ scope }) => scope === "design");
+  const lot = findings.filter(({ scope }) => scope === "parcel");
+  const lotCount = (outcome: Outcome) => lot.filter((finding) => finding.outcome === outcome).length;
+  const parcel = {
+    satisfied: lotCount("satisfied"), notMet: lotCount("needs-change"), missingInput: lotCount("missing-input"), total: lot.length,
+  };
+  const countOf = (outcome: Outcome) => design.filter((finding) => finding.outcome === outcome).length;
   const satisfied = countOf("satisfied");
   const needsChange = countOf("needs-change");
   const checked = satisfied + needsChange;
@@ -256,11 +282,15 @@ export function evaluateProposal(input: { systemCode: string | null; activityId:
       satisfied, needsChange, checked,
       missingInput: countOf("missing-input"),
       needsReview: countOf("needs-review"),
-      notApplicable: findings.filter(({ applicability }) => applicability === "not-applicable").length,
-      unresolved: findings.filter(({ applicability }) => applicability === "unresolved").length,
+      notApplicable: design.filter(({ applicability }) => applicability === "not-applicable").length,
+      unresolved: design.filter(({ applicability }) => applicability === "unresolved").length,
       ratio: checked === 0 ? null : satisfied / checked,
-      prepared: ruleSet.rules.length,
+      prepared: design.length,
       numericInGuide: stats?.withNumericConstraint ?? null,
+      parcel: {
+        ...parcel,
+        status: parcel.notMet > 0 ? "fails" : parcel.satisfied === parcel.total ? "meets" : "incomplete",
+      },
     },
   };
 }

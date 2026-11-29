@@ -35,6 +35,7 @@ export function DemoParcelProposal({ parcel }: { parcel: DemoViewModel["parcels"
         systemCode={systemCode}
         systemIsDemo
         parcelAreaM2={parcel.approxAreaM2}
+        parcelFrontageM={parcel.frontageM}
         landUseAr={parcel.landUse.valueAr}
       />
     </section>

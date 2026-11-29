@@ -37,6 +37,12 @@ export type FieldDef = {
   labelAr: string;
   helpAr?: string;
   unitAr?: string;
+  /**
+   * A fact of the parcel itself (its area, its frontage), not a design choice.
+   * It is read from the parcel card when the card holds it, shown apart from
+   * the project inputs, and kept out of the match ratio.
+   */
+  parcelFact?: true;
 } & (
   | { kind: "number"; integer?: boolean; max?: number }
   | { kind: "select"; options: readonly { value: string; labelAr: string }[] }
@@ -56,8 +62,8 @@ const percent = { kind: "number", unitAr: "٪", max: 100 } as const;
 const metres = { kind: "number", unitAr: "م" } as const;
 const count = { kind: "number", integer: true } as const;
 
-const landArea: FieldDef = { id: "landAreaM2", labelAr: "مساحة الأرض", kind: "number", unitAr: "م²" };
-const frontage: FieldDef = { id: "frontageM", labelAr: "عرض القطعة على الشارع الرئيسي", ...metres };
+const landArea: FieldDef = { id: "landAreaM2", labelAr: "مساحة الأرض", kind: "number", unitAr: "م²", parcelFact: true };
+const frontage: FieldDef = { id: "frontageM", labelAr: "عرض القطعة على الشارع الرئيسي", ...metres, parcelFact: true };
 const coverage: FieldDef = {
   id: "coveragePercent", labelAr: "نسبة البناء (التغطية)", ...percent,
   helpAr: "مسقط الدور الأرضي ÷ مساحة الأرض، شاملة الملاحق الأرضية.",
@@ -237,5 +243,17 @@ export const ruleSets: readonly RuleSet[] = [
 
 export type GuideInfo = (typeof extract.guides)[number];
 export const guides: readonly GuideInfo[] = extract.guides;
+
+/** Ids of the fields that describe the parcel rather than the design. */
+export const parcelFactIds: ReadonlySet<FieldId> = new Set(
+  activities.flatMap(({ fields }) => fields.filter(({ parcelFact }) => parcelFact).map(({ id }) => id)),
+);
+
+/**
+ * A rule about the parcel itself: every one of its checks reads a parcel fact.
+ * Such a rule cannot be met by changing the design.
+ */
+export const isParcelRule = (rule: RuleDef): boolean =>
+  rule.checks.length > 0 && rule.checks.every((check) => check.kind !== "parking-per-unit" && parcelFactIds.has(check.field));
 
 export const activityById = (id: ActivityId) => activities.find((activity) => activity.id === id)!;
