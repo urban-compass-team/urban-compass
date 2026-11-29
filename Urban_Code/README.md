@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1 and T4.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2 and T5.1). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -10,6 +10,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T3.2_v1.2_requirements.json` | Sports Boulevard — T3.2 residential: courtyard house, two attached units, large house (no villa type) | 1.2 per cover (file name says V1.3; created Feb 2026) | 86 (56 numeric, 40 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T4.1_v1.3_requirements.json` | Sports Boulevard — T4.1: subdivided units, two attached units, residential building, townhouse, courtyard house | 1.3 (cover gives no year; file created Dec 2025) | 92 (61 numeric, 36 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T4.2_v1.3_requirements.json` | Sports Boulevard — T4.2: mixed-use building, subdivided units, residential building, townhouse, live-work building | 1.3 (cover gives no year; file created Dec 2025) | 89 (56 numeric, 30 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T5.1_v1.3_requirements.json` | Sports Boulevard — T5.1: mixed-use building, live-work building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 27 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -77,6 +78,25 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 - New compared with T4.1: canopies 3 m deep, 4.5 m high, column bays 4–5 m; sign band 0.9 m with 3 m clear height and 9 NCS background colours; projecting signs ≤ 800 cd/m²; storefront level steps of ≤ 0.8 m; garage-gate bollards; outdoor seating ≤ 3 m deep, balconies 1–2 m, front and internal courtyards ≥ 4 × 4 m (townhouse 3 × 5 m).
 - Changed compared with T4.1: glass 30–40% (20–40% for subdivided units and townhouses) with a 0.50 m recess for all uses; no technical equipment on the main facade; lighting 10–60 cd/m². Paving patterns are listed per segment of Prince Mohammed bin Salman Road (field `paving`).
 - See `metadata.knownIssues`. Examples: the checklist item «فاصل ممر المشاة» has no matching rule in the guide; the 4.5 m vs 5.4 m ground-floor heights; and the fence location.
+
+## Sports Boulevard T5.1 — notes
+
+- Ids use the prefix `SBT51-`. Building controls (pp. 6–9), facade types (p. 12), the pedestrian passage (p. 13) and the building front (p. 16) were read again and written from scratch. Driveways (pp. 10–11), signage, ground floor and garage gates (pp. 16–17) and the architectural pages (pp. 18–28) were compared line by line with T4.2 and carried over (`derivedFrom` = T4.2).
+- Three development types, all 4 floors at most (min 2), lot ≥ 30 × 30 m: mixed-use building (rear parking), live-work building (rear parking), and mixed-use building with underground parking. Floor heights in the diagram: 5.4 m ground, 4 m upper.
+- Uses: residential is conditional on the ground floor and permitted above. Education, health (including hospitals under 100 beds), culture, social facilities, offices and hospitality are permitted on all floors. Restaurants and shops are permitted on the ground floor. Open markets, assembly, open spaces and transport facilities are conditional on the ground floor.
+- Coverage is 50–75%. Open space is ≥ 25% on the ground floor and ≥ 15% in terraces (شُرَف). Setbacks:
+
+| Floor | Main street | Sides | Rear | Side street |
+|---|---|---|---|---|
+| Ground | 4 m | 0 or 3 m | 4 m | 4 m |
+| First | 4 m | ≥ 3 m (0 m with conditional approval) | 4 m | 4 m |
+| Second | 5.5–7.5 m for 65% of the frontage, 35% on the setback line | ≥ 3 m | ≥ 7.5 m | 5.5–7.5 m for 65% |
+| Third | 5.5–7.5 m | ≥ 3 m | ≥ 7.5 m | 5.5–7.5 m |
+
+- Special case (pp. 8–9): 6 m in front on the ground and first floors (instead of 4), and 7.5–9.5 m above (instead of 5.5–7.5).
+- Parking: ground-floor parking 15 m back from the main street and **10 m from the side street**; hotels 1 per room; other rates as in T4.2.
+- New compared with T4.2: an arcade type (4 m deep, ≥ 60% of the building width, soffit ≥ 4.6 m) next to canopies (now 5.4 m high); no front garden; balconies may stack vertically on any facade; internal courtyards may also face south or south-east; a 6–10 m pedestrian passage for lots wider than 80 m (each facade part ≥ 30 m); and the fence is optional.
+- See `metadata.knownIssues`. Examples: "0 or 3 m" sides with no rule for choosing; 65% computed on the ground-floor facade in the general case but on the first-floor facade in the special case; and the 15% terrace basis.
 
 ## File and record shape
 
