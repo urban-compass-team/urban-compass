@@ -68,18 +68,23 @@ const fakes = vi.hoisted(() => {
     static instances: FakeMarker[] = [];
     lngLat: unknown = null;
     removed = false;
-    constructor() {
+    options: { element?: HTMLElement; anchor?: string } | undefined;
+    constructor(options?: { element?: HTMLElement; anchor?: string }) {
+      this.options = options;
       FakeMarker.instances.push(this);
+    }
+    addTo() {
+      // Like MapLibre, put a custom element into the document.
+      if (this.options?.element) document.body.appendChild(this.options.element);
+      return this;
     }
     setLngLat(lngLat: unknown) {
       this.lngLat = lngLat;
       return this;
     }
-    addTo() {
-      return this;
-    }
     remove() {
       this.removed = true;
+      this.options?.element?.remove();
       return this;
     }
   }
@@ -198,6 +203,31 @@ describe("MapView", () => {
     );
 
     expect(fakes.FakeMarker.instances.at(-1)!.lngLat).toEqual([46.6753, 24.7136]);
+  });
+
+  it("pins a card just below its coordinate and keeps clicks inside it away from the map", () => {
+    const onSelect = vi.fn();
+    const card = { lngLat: [46.6007, 24.75371] as [number, number], content: <button type="button">card-button</button> };
+    const { rerender } = render(<MapView selected={null} onSelect={onSelect} card={card} />);
+    act(() => latestMap().emit("load"));
+
+    const marker = fakes.FakeMarker.instances.at(-1)!;
+    expect(marker.lngLat).toEqual([46.6007, 24.75371]);
+    expect(marker.options?.anchor).toBe("top");
+    const button = screen.getByText("card-button");
+    expect(marker.options?.element?.contains(button)).toBe(true);
+
+    // A click inside the card stops at the card's host element.
+    const outer = vi.fn();
+    document.body.addEventListener("click", outer);
+    button.click();
+    document.body.removeEventListener("click", outer);
+    expect(outer).not.toHaveBeenCalled();
+    expect(onSelect).not.toHaveBeenCalled();
+
+    rerender(<MapView selected={null} onSelect={onSelect} card={null} />);
+    expect(marker.removed).toBe(true);
+    expect(screen.queryByText("card-button")).toBeNull();
   });
 
   it("removes the map when unmounted", () => {

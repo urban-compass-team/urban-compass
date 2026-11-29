@@ -1,29 +1,29 @@
 {
   "status": "demo",
-  "comment": "Synthetic parcel DEMO-P001 for the public demo. The illustrative scopes were removed on 28 Nov 2026; map scopes now come from src/data/scopes/scopes.json.",
+  "comment": "Synthetic parcel DEMO-P001 for the public demo: a 55 m x 44 m rectangle placed inside a residential block of the Hittin district (between Al Qoweiya and Kinana streets as drawn on OpenStreetMap) and aligned with its street grid. It is NOT a real parcel and matches no municipal record. Moved from central Riyadh on 30 Nov 2026 (team request).",
   "parcel": {
     "type": "Polygon",
     "coordinates": [
       [
         [
-          46.6148,
-          24.6348
+          46.600545,
+          24.753425
         ],
         [
-          46.6153,
-          24.6348
+          46.601039,
+          24.753635
         ],
         [
-          46.6153,
-          24.6352
+          46.600855,
+          24.753995
         ],
         [
-          46.6148,
-          24.6352
+          46.600361,
+          24.753785
         ],
         [
-          46.6148,
-          24.6348
+          46.600545,
+          24.753425
         ]
       ]
     ]

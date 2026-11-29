@@ -11,6 +11,7 @@ import {
   demoParcel,
   demoParcelApproxAreaM2,
   demoViewModel,
+  DEMO_PARCEL_VIEW,
   documentRegister,
   identifyPoint,
   NO_SCOPES_GAP,
@@ -47,9 +48,15 @@ describe("production demo data after the 28 Nov removal", () => {
     expect(demoParcel.identityStatus).toBe("demo");
     expect(demoParcel.provenance?.kind).toBe("demo");
     expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
-    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "parcel" });
-    expect(resolveDemoSelection(46.68, 24.71)).toEqual({ kind: "outside" });
-    expect(resolveDemoSelection(46.612, 24.634)).toEqual({ kind: "outside" });
+    // Production parcel: a synthetic shape inside the Hittin district.
+    expect(resolveDemoSelection(46.6007, 24.75371)).toEqual({ kind: "parcel" });
+    expect(resolveDemoSelection(46.6007, 24.7542)).toEqual({ kind: "outside" });
+    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "outside" });
+    expect(DEMO_PARCEL_VIEW.center).toEqual([46.6007, 24.75371]);
+    // The test scenario keeps its own parcel, where its scopes were drawn.
+    expect(resolveDemoSelection(46.61505, 24.635, TEST_SCENARIO)).toEqual({ kind: "parcel" });
+    expect(resolveDemoSelection(46.612, 24.634, TEST_SCENARIO)).toEqual({ kind: "outside" });
+    expect(demoViewModel(TEST_SCENARIO).views.parcel.center).toEqual([46.61505, 24.635]);
   });
 
   it("registers real documents as partial with official links only", () => {
@@ -100,7 +107,7 @@ describe("scopes from the scope editor's GeoJSON export", () => {
     // A hand-drawn boundary can never arrive as verified.
     expect(far.area.status).toBe("unknown");
 
-    const data = { ...DEMO_DATA, scopes };
+    const data = { ...TEST_SCENARIO, scopes };
     const spatial = Object.fromEntries(assessSpatialIdentity(data).map(({ scope, result }) => [scope.id, result.spatial]));
     expect(spatial).toEqual({ "sector-centre": "inside", "far-away": "outside" });
     expect(identifyPoint(46.61505, 24.635, data).map(({ id }) => id)).toEqual(["sector-centre"]);
@@ -171,7 +178,7 @@ describe("demo logic on the TEST-ONLY legacy scenario", () => {
     expect(envelope!.heightM).toBe(8);
     expect(envelope!.setbackM).toBe(3);
     const ring = envelope!.geometry.coordinates[0];
-    const parcelRing = (demoParcel.geometry as { coordinates: Ring[] }).coordinates[0];
+    const parcelRing = (TEST_SCENARIO.parcel.geometry as { coordinates: Ring[] }).coordinates[0];
     const envelopeArea = approximateAreaM2(ring);
     const parcelArea = approximateAreaM2(parcelRing);
     expect(envelopeArea).toBeGreaterThan(0);

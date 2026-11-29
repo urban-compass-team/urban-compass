@@ -181,6 +181,9 @@ export function DemoPanel({
       ? model.scopes.filter(({ id }) => selection.scopeIds.includes(id))
       : [];
 
+  const explainLocation =
+    selection?.kind === "point" || selection?.kind === "outside" ? selection.location : undefined;
+
   return (
     <aside
       aria-labelledby="panel-title"
@@ -240,7 +243,6 @@ export function DemoPanel({
           </div>
           <CoordinateCards location={selection.location} />
           <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
-          <ExplainBox activity={activity} location={selection.location} />
         </section>
       )}
 
@@ -276,41 +278,11 @@ export function DemoPanel({
             ))}
           </ul>
           <p className="text-xs leading-5 text-ink-muted">{ar.unverifiedNotice}</p>
-          <ExplainBox activity={activity} location={selection.location} />
         </section>
       )}
 
       {selection?.kind === "parcel" && (
         <div aria-live="polite" className="flex flex-col gap-4">
-          <section aria-labelledby="parcel-card-title" className="flex flex-col gap-2 rounded-lg bg-white p-3 ring-1 ring-line">
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="parcel-card-title" className="text-base font-bold text-ink">
-                {ar.demo.parcelCardTitle}
-              </h2>
-              <StatusChip status="demo" />
-            </div>
-            <dl className="flex flex-col gap-1.5 text-sm leading-6">
-              <div className="flex justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.parcelIdLabel}</dt>
-                <dd className="font-mono font-semibold text-ink" dir="ltr">
-                  {model.parcel.id}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.approxAreaLabel}</dt>
-                <dd className="font-semibold tabular-nums text-ink">
-                  {model.parcel.approxAreaM2.toLocaleString("ar-SA")} {ar.demo.areaUnit}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-ink-muted">{ar.demo.landUseLabel}</dt>
-                <dd>
-                  <StatusChip status="unknown" />
-                </dd>
-              </div>
-            </dl>
-          </section>
-
           <section aria-labelledby="identity-title" className="flex flex-col gap-2">
             <h2 id="identity-title" className="text-base font-bold text-ink">
               {ar.demo.identityTitle}
@@ -455,11 +427,18 @@ export function DemoPanel({
             </button>
           </section>
 
-          <ExplainBox activity={activity} />
         </div>
       )}
 
       <HomeProposalCard />
+
+      {/* The explanation agent sits below the applicant's inputs. A free point
+          sends its coordinates; otherwise the question is about the demo parcel. */}
+      <ExplainBox
+        key={explainLocation ? `${explainLocation.longitude},${explainLocation.latitude}` : "parcel"}
+        activity={activity}
+        location={explainLocation}
+      />
 
       <DocumentRegister model={model} />
 

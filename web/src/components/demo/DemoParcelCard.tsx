@@ -1,0 +1,59 @@
+import { ar } from "@/content/ar";
+import type { DemoViewModel } from "@/data/spatialIdentityDemo";
+import { StatusChip } from "./StatusChip";
+
+/**
+ * The demo parcel's card. Shown on the map, just below the point the user
+ * clicked inside the parcel (see `MapView`'s `card` prop).
+ */
+export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["parcel"]; onClose: () => void }) {
+  return (
+    <section
+      dir="rtl"
+      aria-labelledby="parcel-card-title"
+      className="flex w-64 max-w-[80vw] cursor-default flex-col gap-2 rounded-lg bg-white p-3 text-start shadow-lg ring-1 ring-line"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="parcel-card-title" className="text-sm font-bold text-ink">
+          {ar.demo.parcelCardTitle}
+        </h2>
+        <div className="flex items-center gap-1.5">
+          <StatusChip status="demo" />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={ar.demo.parcelCardClose}
+            className="grid size-6 place-items-center rounded-md text-base leading-none text-ink-muted hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand-700"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+      <dl className="flex flex-col gap-1 text-xs leading-5">
+        <div className="flex justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.parcelIdLabel}</dt>
+          <dd className="font-mono font-semibold text-ink" dir="ltr">
+            {parcel.id}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.parcelPlaceLabel}</dt>
+          <dd className="font-semibold text-ink">{ar.demo.parcelPlace}</dd>
+        </div>
+        <div className="flex justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.approxAreaLabel}</dt>
+          <dd className="shrink-0 font-semibold tabular-nums text-ink">
+            {parcel.approxAreaM2.toLocaleString("ar-SA")} {ar.demo.areaUnit}
+          </dd>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <dt className="text-ink-muted">{ar.demo.landUseLabel}</dt>
+          <dd>
+            <StatusChip status="unknown" />
+          </dd>
+        </div>
+      </dl>
+      <p className="text-xs leading-5 text-ink-muted">{ar.demo.parcelCardNote}</p>
+    </section>
+  );
+}
