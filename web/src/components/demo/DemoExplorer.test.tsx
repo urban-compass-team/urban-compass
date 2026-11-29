@@ -8,12 +8,22 @@ import { DemoExplorer } from "./DemoExplorer";
 
 // WebGL is unavailable in jsdom: replace the map with a stub that reports
 // clicks through the same onSelect contract and records the demo props.
-const captured = vi.hoisted(() => ({ overlay: undefined as MapViewProps["overlay"], view: undefined as MapViewProps["view"] }));
+const captured = vi.hoisted(() => ({
+  overlay: undefined as MapViewProps["overlay"],
+  view: undefined as MapViewProps["view"],
+  authorityRegions: undefined as MapViewProps["authorityRegions"],
+}));
+
+// Authority layers are loaded by their own hook (tested in useAuthorityRegions.test.ts);
+// here it returns a fixed state so fetch calls below are only the explain box's.
+const regionsState = vi.hoisted(() => ({ current: { status: "loading", data: null } as unknown }));
+vi.mock("../map/useAuthorityRegions", () => ({ useAuthorityRegions: () => regionsState.current }));
 
 vi.mock("../map/LazyMapView", () => ({
-  LazyMapView: ({ onSelect, overlay, view }: MapViewProps) => {
+  LazyMapView: ({ onSelect, overlay, view, authorityRegions }: MapViewProps) => {
     captured.overlay = overlay;
     captured.view = view;
+    captured.authorityRegions = authorityRegions;
     return (
       <div>
         <button
@@ -50,10 +60,42 @@ function renderExplorer() {
 beforeEach(() => {
   captured.overlay = undefined;
   captured.view = undefined;
+  captured.authorityRegions = undefined;
+  regionsState.current = { status: "loading", data: null };
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("DemoExplorer authority layers", () => {
+  it("passes the loaded authority regions to the map and lists the layers in a legend", async () => {
+    const data = {
+      type: "FeatureCollection",
+      features: [],
+      metadata: {
+        storage: "postgres",
+        authorities: [
+          { id: "a", nameAr: "أمانة منطقة الرياض", color: "#b45309", regionCount: 2 },
+          { id: "b", nameAr: "جهة بلا نطاقات", color: "#0f766e", regionCount: 0 },
+        ],
+      },
+    };
+    regionsState.current = { status: "ready", data };
+    renderExplorer();
+    expect(captured.authorityRegions).toBe(data);
+    const toggle = screen.getByRole("button", { name: /طبقات الجهات \(1\)/ });
+    await userEvent.click(toggle);
+    expect(screen.getByText("أمانة منطقة الرياض")).toBeTruthy();
+    expect(screen.queryByText("جهة بلا نطاقات")).toBeNull();
+    expect(screen.getByText("2 نطاقات")).toBeTruthy();
+  });
+
+  it("shows no legend while the layers are loading or empty", () => {
+    renderExplorer();
+    expect(captured.authorityRegions).toBeNull();
+    expect(screen.queryByRole("button", { name: /طبقات الجهات/ })).toBeNull();
+  });
 });
 
 describe("DemoExplorer", () => {

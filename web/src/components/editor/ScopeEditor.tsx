@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { ar } from "@/content/ar";
 import { arEditor } from "@/content/arEditor";
+import { arLayers, layersErrorMessage } from "@/content/arLayers";
 import { approximateAreaM2 } from "@/lib/demoGeometry";
+import type { Authority, AuthorityInput, Region } from "@/lib/layers/model";
+import { createRegionIndex } from "@/lib/layers/spatial";
+import type { AuthoritySuggestion } from "@/lib/layers/suggestions";
 import {
   closeRing,
   defaultScopeProperties,
@@ -19,9 +23,20 @@ import {
   type ScopeDraft,
   type ScopeProperties,
 } from "@/lib/scopes/scopeDraft";
+import { AuthorityTooltip, type HoverState } from "../map/AuthorityTooltip";
 import EditorMap, { type EditorMapController, type EditorMode, type TraceImage } from "./EditorMap";
+import { EditorSessionBox } from "./EditorSessionBox";
+import { buttonClass, inputClass } from "./editorStyles";
+import { createLayersClient, type SessionInfo, type Storage } from "./layersClient";
+import { LayersPanel } from "./LayersPanel";
+import { draftToRegionInput, regionPatchFrom, regionToDraft, saveFingerprint } from "./regionDrafts";
 
 export const STORAGE_KEY = "urban-compass.scope-editor.v1";
+/** Which authority layer (and documents) each unsaved draft belongs to. */
+export const LAYER_LINKS_KEY = "urban-compass.scope-editor.layer-links.v1";
+
+type LayerLink = { authorityId: string; documentIds: string[] };
+type SavedRecord = { id: string; version: number; fingerprint: string };
 
 function loadStoredDrafts(): { drafts: ScopeDraft[]; storageOk: boolean } {
   try {
@@ -33,6 +48,18 @@ function loadStoredDrafts(): { drafts: ScopeDraft[]; storageOk: boolean } {
   }
 }
 
+function loadLayerLinks(): Record<string, LayerLink> {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(LAYER_LINKS_KEY) ?? "{}") as Record<string, unknown>;
+    return Object.fromEntries(Object.entries(parsed).filter(([, value]) => {
+      const link = value as Partial<LayerLink> | null;
+      return typeof link?.authorityId === "string" && Array.isArray(link.documentIds) && link.documentIds.every((id) => typeof id === "string");
+    })) as Record<string, LayerLink>;
+  } catch {
+    return {};
+  }
+}
+
 function formatArea(ring: Ring) {
   const m2 = approximateAreaM2(closeRing(ring));
   return m2 >= 1_000_000
@@ -40,12 +67,11 @@ function formatArea(ring: Ring) {
     : `≈ ${Math.round(m2).toLocaleString("ar-SA")} م²`;
 }
 
-const inputClass =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand-700";
-const buttonClass =
-  "rounded-lg px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:opacity-40";
-
-/** Internal tool: draw, trace and export approximate scope boundaries. */
+/**
+ * Internal tool: authority layers (team editors), plus drawing, tracing and
+ * exporting approximate boundaries. Regions linked to a layer are saved to the
+ * server; anything else stays a local draft that can be exported as GeoJSON.
+ */
 export default function ScopeEditor() {
   const [initial] = useState(loadStoredDrafts);
   const [rings, setRings] = useState<Record<string, Ring>>(() =>
@@ -60,6 +86,22 @@ export default function ScopeEditor() {
   const controllerRef = useRef<EditorMapController | null>(null);
   const imageRef = useRef<TraceImage | null>(null);
 
+  // Authority layers (server).
+  const client = useMemo(() => createLayersClient(), []);
+  const [session, setSession] = useState<SessionInfo | null>(null);
+  const [layers, setLayers] = useState<Authority[]>([]);
+  const [suggestions, setSuggestions] = useState<AuthoritySuggestion[]>([]);
+  const [storage, setStorage] = useState<Storage | null>(null);
+  const [layersError, setLayersError] = useState<string | null>(null);
+  const [activeLayerId, setActiveLayerId] = useState<string | null>(null);
+  const [links, setLinks] = useState<Record<string, LayerLink>>(loadLayerLinks);
+  const [saved, setSaved] = useState<Record<string, SavedRecord>>({});
+  const [pendingRegions, setPendingRegions] = useState<Region[] | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [hover, setHover] = useState<{ state: HoverState; width: number }>({ state: null, width: 0 });
+  const canEdit = Boolean(session?.editingEnabled && session.editor && storage && storage !== "unconfigured");
+
   useEffect(() => {
     imageRef.current = image;
   }, [image]);
@@ -68,10 +110,13 @@ export default function ScopeEditor() {
     .filter((id) => properties[id])
     .map((id) => ({ id, ring: rings[id], properties: properties[id] }));
 
-  // Keep a browser draft; the export is the real deliverable.
+  // Keep a browser copy of UNSAVED drafts; saved regions come from the server.
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toExportCollection(drafts, new Date().toISOString())));
+      const unsaved = drafts.filter(({ id }) => !saved[id]);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(toExportCollection(unsaved, new Date().toISOString())));
+      window.localStorage.setItem(LAYER_LINKS_KEY, JSON.stringify(
+        Object.fromEntries(unsaved.filter(({ id }) => links[id]).map(({ id }) => [id, links[id]]))));
     } catch {
       // Storage can be unavailable (private mode); the notice is shown at load.
     }
@@ -84,7 +129,72 @@ export default function ScopeEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the colour signature only
   }, [colorSignature]);
 
+  async function refreshSession() {
+    const result = await client.session();
+    if (result.ok) setSession(result.data);
+  }
+
+  async function refreshLayers() {
+    const result = await client.layers();
+    if (!result.ok) {
+      setLayersError(arLayers.errors.load);
+      return;
+    }
+    setLayersError(null);
+    setLayers(result.data.authorities);
+    setSuggestions(result.data.suggestions);
+    setStorage(result.data.storage);
+  }
+
+  // First load: session, layers and saved regions.
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const [sessionResult, layersResult, regionsResult] = await Promise.all([client.session(), client.layers(), client.regions()]);
+      if (cancelled) return;
+      if (sessionResult.ok) setSession(sessionResult.data);
+      if (layersResult.ok) {
+        setLayers(layersResult.data.authorities);
+        setSuggestions(layersResult.data.suggestions);
+        setStorage(layersResult.data.storage);
+        setActiveLayerId((current) => current ?? layersResult.data.authorities[0]?.id ?? null);
+      } else {
+        setLayersError(arLayers.errors.load);
+      }
+      if (regionsResult.ok) setPendingRegions(regionsResult.data);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [client]);
+
+  // Put saved regions on the map once both the map and the regions are ready.
+  useEffect(() => {
+    const controller = controllerRef.current;
+    if (!mapReady || !pendingRegions || !controller) return;
+    const byId = new Map(layers.map((layer) => [layer.id, layer]));
+    const loaded = pendingRegions.map((region) => ({ region, draft: regionToDraft(region, byId.get(region.authorityId)) }));
+    for (const { draft } of loaded) controller.remove(draft.id); // a stale local copy of a saved region
+    setProperties((previous) => ({ ...previous, ...Object.fromEntries(loaded.map(({ draft }) => [draft.id, draft.properties])) }));
+    setLinks((previous) => ({
+      ...previous,
+      ...Object.fromEntries(loaded.map(({ region }) => [region.id, { authorityId: region.authorityId, documentIds: region.documentIds }])),
+    }));
+    setSaved((previous) => ({
+      ...previous,
+      ...Object.fromEntries(loaded.map(({ region, draft }) => [region.id, {
+        id: region.id,
+        version: region.version,
+        fingerprint: saveFingerprint(draftToRegionInput(draft, region.authorityId, region.documentIds)),
+      }])),
+    }));
+    const rejected = controller.addDrafts(loaded.map(({ draft }) => draft));
+    if (rejected.length > 0) setNotes([arEditor.transfer.rejected(rejected.length)]);
+    setPendingRegions(null);
+  }, [mapReady, pendingRegions, layers]);
+
   function handleGeometry(next: { id: string; ring: Ring }[], finishedId?: string) {
+    const active = layers.find(({ id }) => id === activeLayerId);
     setRings(Object.fromEntries(next.map(({ id, ring }) => [id, ring])));
     setProperties((previous) => {
       const updated: Record<string, ScopeProperties> = {};
@@ -94,16 +204,43 @@ export default function ScopeEditor() {
         else {
           count += 1;
           const traced = Boolean(imageRef.current?.visible);
-          updated[id] = defaultScopeProperties(count, traced ? "traced-from-image" : "drawn-on-basemap");
+          const defaults = defaultScopeProperties(count, traced ? "traced-from-image" : "drawn-on-basemap");
+          updated[id] = active ? { ...defaults, authority: active.nameAr, color: active.color } : defaults;
         }
       }
       return updated;
     });
+    if (finishedId && active) {
+      setLinks((previous) => (previous[finishedId] ? previous : { ...previous, [finishedId]: { authorityId: active.id, documentIds: [] } }));
+    }
     if (finishedId) setSelectedId(finishedId);
   }
 
   function updateField<K extends keyof ScopeProperties>(id: string, key: K, value: ScopeProperties[K]) {
     setProperties((previous) => (previous[id] ? { ...previous, [id]: { ...previous[id], [key]: value } } : previous));
+  }
+
+  function assignLayer(id: string, authorityId: string) {
+    const layer = layers.find((candidate) => candidate.id === authorityId);
+    setLinks((previous) => {
+      const next = { ...previous };
+      if (layer) next[id] = { authorityId, documentIds: [] };
+      else delete next[id];
+      return next;
+    });
+    if (layer) {
+      updateField(id, "authority", layer.nameAr);
+      updateField(id, "color", layer.color);
+    }
+  }
+
+  function toggleDocument(id: string, documentId: string, on: boolean) {
+    setLinks((previous) => {
+      const link = previous[id];
+      if (!link) return previous;
+      const documentIds = on ? [...new Set([...link.documentIds, documentId])] : link.documentIds.filter((value) => value !== documentId);
+      return { ...previous, [id]: { ...link, documentIds } };
+    });
   }
 
   function selectScope(id: string) {
@@ -114,15 +251,97 @@ export default function ScopeEditor() {
     controllerRef.current?.fitTo(id);
   }
 
-  function deleteScope(id: string) {
+  async function deleteScope(id: string) {
     if (pendingDelete !== id) {
       setPendingDelete(id);
       return;
+    }
+    const record = saved[id];
+    if (record) {
+      if (!canEdit) {
+        setNotes([arLayers.panel.readOnly]);
+        return;
+      }
+      const result = await client.deleteRegion(record.id);
+      if (!result.ok && result.code !== "not_found") {
+        setNotes([layersErrorMessage(result.code)]);
+        if (result.code === "unauthorized") void refreshSession();
+        return;
+      }
+      setSaved((previous) => {
+        const next = { ...previous };
+        delete next[id];
+        return next;
+      });
+      void refreshLayers();
     }
     controllerRef.current?.remove(id);
     setPendingDelete(null);
     if (selectedId === id) setSelectedId(null);
   }
+
+  async function saveScope(draft: ScopeDraft) {
+    const link = links[draft.id];
+    if (!link) {
+      setNotes([arLayers.region.needsLayer]);
+      return;
+    }
+    const input = draftToRegionInput(draft, link.authorityId, link.documentIds);
+    const record = saved[draft.id];
+    setSavingId(draft.id);
+    const result = record ? await client.updateRegion(record.id, regionPatchFrom(input, record.version)) : await client.createRegion(input);
+    setSavingId(null);
+    if (!result.ok) {
+      setNotes([layersErrorMessage(result.code)]);
+      if (result.code === "unauthorized") void refreshSession();
+      return;
+    }
+    setSaved((previous) => ({ ...previous, [draft.id]: { id: result.data.id, version: result.data.version, fingerprint: saveFingerprint(input) } }));
+    setNotes([]);
+    void refreshLayers();
+  }
+
+  async function createLayer(input: AuthorityInput): Promise<string | null> {
+    const result = await client.createLayer(input);
+    if (!result.ok) {
+      if (result.code === "unauthorized") void refreshSession();
+      return layersErrorMessage(result.code);
+    }
+    setLayers((previous) => [...previous, result.data]);
+    setActiveLayerId(result.data.id);
+    return null;
+  }
+
+  async function addDocument(authorityId: string, input: { titleAr: string; url: string }): Promise<string | null> {
+    const result = await client.addDocument(authorityId, input);
+    if (!result.ok) return layersErrorMessage(result.code);
+    setLayers((previous) => previous.map((layer) =>
+      layer.id === authorityId ? { ...layer, documents: [...layer.documents, result.data] } : layer));
+    return null;
+  }
+
+  async function signIn(name: string, passcode: string): Promise<string | null> {
+    const result = await client.signIn(name, passcode);
+    if (!result.ok) return layersErrorMessage(result.code);
+    await refreshSession();
+    return null;
+  }
+
+  async function signOut() {
+    await client.signOut();
+    await refreshSession();
+  }
+
+  // Hover: which authority layers cover the pointer, from the drafts linked to a layer.
+  const hoverIndex = useMemo(() => {
+    const linked = Object.keys(rings).filter((id) => links[id] && properties[id]).map((id) => ({
+      id,
+      authorityId: links[id].authorityId,
+      nameAr: properties[id].nameAr,
+      geometry: { type: "Polygon" as const, coordinates: [closeRing(rings[id])] },
+    })) as unknown as Region[];
+    return createRegionIndex(linked, layers);
+  }, [rings, links, properties, layers]);
 
   function chooseImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -177,6 +396,17 @@ export default function ScopeEditor() {
 
   const selected = selectedId ? drafts.find(({ id }) => id === selectedId) ?? null : null;
   const urlInvalid = selected ? !scopePropertiesSchema.shape.sourceUrl.safeParse(selected.properties.sourceUrl).success : false;
+  const selectedLink = selected ? links[selected.id] : undefined;
+  const selectedLayer = selectedLink ? layers.find(({ id }) => id === selectedLink.authorityId) : undefined;
+  const selectedRecord = selected ? saved[selected.id] : undefined;
+  const selectedDirty = Boolean(selected && selectedLink &&
+    (!selectedRecord || selectedRecord.fingerprint !== saveFingerprint(draftToRegionInput(selected, selectedLink.authorityId, selectedLink.documentIds))));
+
+  const isSaved = (draft: ScopeDraft) => {
+    const record = saved[draft.id];
+    const link = links[draft.id];
+    return Boolean(record && link && record.fingerprint === saveFingerprint(draftToRegionInput(draft, link.authorityId, link.documentIds)));
+  };
 
   return (
     <div className="fixed inset-0 flex flex-col bg-surface md:flex-row-reverse">
@@ -192,7 +422,13 @@ export default function ScopeEditor() {
             setPendingDelete(null);
           }}
           onImageCorners={(corners: Position[]) => setImage((current) => (current ? { ...current, corners } : current))}
+          onReady={() => setMapReady(true)}
+          onPointer={(pointer) => {
+            const hits = pointer ? hoverIndex.at(pointer.lngLat) : [];
+            setHover(pointer && hits.length > 0 ? { state: { x: pointer.x, y: pointer.y, hits }, width: pointer.width } : { state: null, width: 0 });
+          }}
         />
+        {mode === "browse" && <AuthorityTooltip hover={hover.state} width={hover.width} />}
         <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-center">
           <div role="toolbar" aria-label={arEditor.title} className="pointer-events-auto flex flex-wrap gap-1 rounded-xl bg-white/95 p-1 shadow ring-1 ring-line">
             {(Object.keys(arEditor.modes) as EditorMode[]).map((value) => (
@@ -210,7 +446,7 @@ export default function ScopeEditor() {
           </div>
         </div>
         <p role="status" className="pointer-events-none absolute inset-x-3 bottom-8 mx-auto w-fit max-w-[90%] rounded-lg bg-ink/85 px-3 py-2 text-center text-xs leading-5 text-white">
-          {arEditor.hints[mode]}
+          {mode === "draw" && canEdit && !activeLayerId ? arLayers.panel.noActive : arEditor.hints[mode]}
         </p>
       </div>
 
@@ -222,6 +458,20 @@ export default function ScopeEditor() {
             {arEditor.approximateNotice}
           </p>
         </header>
+
+        <EditorSessionBox session={session} onSignIn={signIn} onSignOut={signOut} />
+
+        <LayersPanel
+          layers={layers}
+          suggestions={suggestions}
+          storage={storage}
+          canEdit={canEdit}
+          activeId={activeLayerId}
+          onActivate={setActiveLayerId}
+          onCreate={createLayer}
+          onAddDocument={addDocument}
+          error={layersError}
+        />
 
         <section aria-labelledby="image-title" className="flex flex-col gap-2 rounded-xl bg-white p-3 ring-1 ring-line">
           <h2 id="image-title" className="text-base font-bold text-ink">{arEditor.image.title}</h2>
@@ -282,19 +532,24 @@ export default function ScopeEditor() {
           </h2>
           {drafts.length === 0 && <p className="text-sm text-ink-muted">{arEditor.scopes.empty}</p>}
           <ul className="flex flex-col gap-1">
-            {drafts.map(({ id, ring, properties: value }) => (
-              <li key={id}>
+            {drafts.map((draft) => (
+              <li key={draft.id}>
                 <button
                   type="button"
-                  onClick={() => selectScope(id)}
-                  aria-current={id === selectedId}
+                  onClick={() => selectScope(draft.id)}
+                  aria-current={draft.id === selectedId}
                   className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-sm ring-1 ${
-                    id === selectedId ? "bg-white ring-brand-700" : "bg-white/60 ring-line hover:bg-white"
+                    draft.id === selectedId ? "bg-white ring-brand-700" : "bg-white/60 ring-line hover:bg-white"
                   }`}
                 >
-                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: value.color }} />
-                  <span className="flex-1 truncate font-medium text-ink">{value.nameAr}</span>
-                  <span className="shrink-0 text-xs text-ink-muted">{formatArea(ring)}</span>
+                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full" style={{ backgroundColor: draft.properties.color }} />
+                  <span className="flex-1 truncate font-medium text-ink">{draft.properties.nameAr}</span>
+                  {links[draft.id] && (
+                    <span className={`shrink-0 text-[11px] ${isSaved(draft) ? "text-brand-800" : "text-warning-900"}`}>
+                      {isSaved(draft) ? arLayers.region.saved : arLayers.region.unsaved}
+                    </span>
+                  )}
+                  <span className="shrink-0 text-xs text-ink-muted">{formatArea(draft.ring)}</span>
                 </button>
               </li>
             ))}
@@ -312,15 +567,48 @@ export default function ScopeEditor() {
             <p className="text-xs text-ink-muted">{arEditor.scopes.area}: {formatArea(selected.ring)}</p>
 
             <label className="flex flex-col gap-1 text-sm text-ink">
+              {arLayers.region.layer}
+              <select
+                className={inputClass}
+                value={selectedLink?.authorityId ?? ""}
+                disabled={Boolean(selectedRecord)}
+                onChange={(event) => assignLayer(selected.id, event.target.value)}
+              >
+                <option value="">—</option>
+                {layers.map((layer) => <option key={layer.id} value={layer.id}>{layer.nameAr}</option>)}
+              </select>
+            </label>
+
+            {selectedLayer && (
+              <fieldset className="flex flex-col gap-1">
+                <legend className="text-sm text-ink">{arLayers.region.documents}</legend>
+                {selectedLayer.documents.length === 0 && <p className="text-xs text-ink-muted">{arLayers.panel.noDocuments}</p>}
+                {selectedLayer.documents.map((document) => (
+                  <label key={document.id} className="flex items-start gap-2 text-sm text-ink">
+                    <input
+                      type="checkbox"
+                      className="mt-1"
+                      checked={selectedLink?.documentIds.includes(document.id) ?? false}
+                      onChange={(event) => toggleDocument(selected.id, document.id, event.target.checked)}
+                    />
+                    {document.titleAr}
+                  </label>
+                ))}
+              </fieldset>
+            )}
+
+            <label className="flex flex-col gap-1 text-sm text-ink">
               {arEditor.fields.nameAr}
               <input className={inputClass} value={selected.properties.nameAr} maxLength={120}
                 onChange={(event) => updateField(selected.id, "nameAr", event.target.value)} />
             </label>
-            <label className="flex flex-col gap-1 text-sm text-ink">
-              {arEditor.fields.authority}
-              <input className={inputClass} value={selected.properties.authority} maxLength={120}
-                onChange={(event) => updateField(selected.id, "authority", event.target.value)} />
-            </label>
+            {!selectedLayer && (
+              <label className="flex flex-col gap-1 text-sm text-ink">
+                {arEditor.fields.authority}
+                <input className={inputClass} value={selected.properties.authority} maxLength={120}
+                  onChange={(event) => updateField(selected.id, "authority", event.target.value)} />
+              </label>
+            )}
             <label className="flex flex-col gap-1 text-sm text-ink">
               {arEditor.fields.kind}
               <select className={inputClass} value={selected.properties.kind}
@@ -361,17 +649,37 @@ export default function ScopeEditor() {
               <textarea className={inputClass} rows={2} value={selected.properties.accuracyNote} maxLength={500}
                 onChange={(event) => updateField(selected.id, "accuracyNote", event.target.value)} />
             </label>
-            <label className="flex items-center gap-2 text-sm text-ink">
-              {arEditor.fields.color}
-              <input type="color" value={selected.properties.color}
-                onChange={(event) => updateField(selected.id, "color", event.target.value)} />
-            </label>
+            {!selectedLayer && (
+              <label className="flex items-center gap-2 text-sm text-ink">
+                {arEditor.fields.color}
+                <input type="color" value={selected.properties.color}
+                  onChange={(event) => updateField(selected.id, "color", event.target.value)} />
+              </label>
+            )}
+
+            {selectedLink && (
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={!canEdit || !selectedDirty || urlInvalid || savingId === selected.id}
+                  onClick={() => void saveScope(selected)}
+                  className={`${buttonClass} bg-brand-700 text-white hover:bg-brand-800`}
+                >
+                  {savingId === selected.id ? arLayers.region.saving : selectedRecord ? arLayers.region.update : arLayers.region.save}
+                </button>
+                <span className={`text-xs ${selectedDirty ? "text-warning-900" : "text-brand-800"}`}>
+                  {selectedDirty ? arLayers.region.unsaved : arLayers.region.saved}
+                </span>
+                {!canEdit && <span className="w-full text-xs text-ink-muted">{arLayers.panel.readOnly}</span>}
+              </div>
+            )}
+
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => controllerRef.current?.fitTo(selected.id)}
                 className={`${buttonClass} bg-surface text-ink ring-1 ring-line`}>
                 {arEditor.actions.zoomTo}
               </button>
-              <button type="button" onClick={() => deleteScope(selected.id)}
+              <button type="button" onClick={() => void deleteScope(selected.id)}
                 className={`${buttonClass} ${pendingDelete === selected.id ? "bg-warning-600 text-white" : "text-warning-900 ring-1 ring-warning-600/40"}`}>
                 {pendingDelete === selected.id ? arEditor.actions.confirmDelete : arEditor.actions.delete}
               </button>

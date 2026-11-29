@@ -5,8 +5,10 @@ import type { DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import type { SelectedLocation } from "@/lib/coordinates";
 import { ringContains, type Ring } from "@/lib/demoGeometry";
+import { AuthorityLegend } from "../map/AuthorityLegend";
 import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
+import { useAuthorityRegions } from "../map/useAuthorityRegions";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
 import { VillaModal } from "./VillaModal";
 
@@ -23,6 +25,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [showVilla, setShowVilla] = useState(false);
   const [villaModalOpen, setVillaModalOpen] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
+  const authorityRegions = useAuthorityRegions();
 
   const overlay: DemoOverlay = useMemo(
     () => ({
@@ -82,8 +85,15 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           onViewScopes={viewScopes}
         />
       </div>
-      <main className="min-h-0 flex-1">
-        <LazyMapView selected={location} onSelect={handleSelect} overlay={overlay} view={view} />
+      <main className="relative min-h-0 flex-1">
+        <LazyMapView
+          selected={location}
+          onSelect={handleSelect}
+          overlay={overlay}
+          view={view}
+          authorityRegions={authorityRegions.data}
+        />
+        <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />
       </main>
       {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
     </div>

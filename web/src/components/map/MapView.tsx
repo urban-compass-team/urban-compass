@@ -6,8 +6,11 @@ import { Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl, type GeoJS
 import { useEffect, useRef, useState } from "react";
 import { ar } from "@/content/ar";
 import { toSelectedLocation, type LngLatInput, type SelectedLocation } from "@/lib/coordinates";
+import type { RegionFeatureCollection } from "@/lib/layers/spatial";
 import { BASEMAP_STYLE_URL, INITIAL_ZOOM, RIYADH_CENTER } from "@/lib/map-config";
 import type { Parcel } from "@/lib/site-resolution";
+import { authorityHitsAt, syncAuthorityRegions } from "./authorityRegionsLayer";
+import { AuthorityTooltip, type HoverState } from "./AuthorityTooltip";
 import { createVillaLayer, VILLA_LAYER_ID } from "./villaModelLayer";
 
 /** Synthetic layers for the public demo. Everything here is labelled DEMO upstream. */
@@ -44,6 +47,8 @@ export type MapViewProps = {
   boundary?: Polygon | MultiPolygon | null;
   activeParcel?: Parcel | null;
   focusParcel?: boolean;
+  /** Authority layers (hand-drawn, approximate). Hovering names the authorities under the cursor. */
+  authorityRegions?: RegionFeatureCollection | null;
 };
 
 type MapStatus = "loading" | "ready" | "error";
@@ -67,7 +72,7 @@ function polygonFeature(geometry: Polygon, properties: Record<string, unknown> =
  */
 export default function MapView({
   selected, onSelect, overlay, view, center = RIYADH_CENTER, zoom = INITIAL_ZOOM,
-  parcels, boundary, activeParcel, focusParcel,
+  parcels, boundary, activeParcel, focusParcel, authorityRegions,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
@@ -77,6 +82,7 @@ export default function MapView({
   const [status, setStatus] = useState<MapStatus>("loading");
   const [tileWarning, setTileWarning] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [hover, setHover] = useState<{ state: HoverState; width: number }>({ state: null, width: 0 });
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -270,6 +276,45 @@ export default function MapView({
     map.triggerRepaint();
   }, [overlay, status, attempt]);
 
+  // Authority layers: one source, data-driven colours, drawn under the demo layers.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || !authorityRegions) return;
+    syncAuthorityRegions(map, authorityRegions, "demo-scopes-fill");
+  }, [authorityRegions, status, attempt]);
+
+  // Hover (and tap, on touch screens) names the authorities under the pointer.
+  const hasAuthorityRegions = Boolean(authorityRegions);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || status !== "ready" || !hasAuthorityRegions) return;
+    let frame = 0;
+    const show = (event: { point: { x: number; y: number } }) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const hits = authorityHitsAt(map, event.point);
+        map.getCanvas().style.cursor = hits.length > 0 ? "help" : "";
+        setHover({ state: hits.length > 0 ? { ...event.point, hits } : null, width: map.getContainer().clientWidth });
+      });
+    };
+    const hide = () => {
+      cancelAnimationFrame(frame);
+      map.getCanvas().style.cursor = "";
+      setHover({ state: null, width: 0 });
+    };
+    map.on("mousemove", show);
+    map.on("click", show);
+    map.on("mouseout", hide);
+    map.on("movestart", hide);
+    return () => {
+      cancelAnimationFrame(frame);
+      map.off("mousemove", show);
+      map.off("click", show);
+      map.off("mouseout", hide);
+      map.off("movestart", hide);
+    };
+  }, [hasAuthorityRegions, status, attempt]);
+
   // Camera commands from the demo UI (fly to the parcel, tilt for 3D, …).
   useEffect(() => {
     const map = mapRef.current;
@@ -305,6 +350,8 @@ export default function MapView({
       {/* MapLibre controls and attribution are laid out left-to-right. MapLibre's CSS
           sets `position: relative` on this element, so size it rather than position it. */}
       <div ref={containerRef} dir="ltr" className="h-full w-full" />
+
+      {status === "ready" && <AuthorityTooltip hover={hover.state} width={hover.width} />}
 
       {status === "loading" && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center bg-surface/80">

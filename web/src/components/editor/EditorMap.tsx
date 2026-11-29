@@ -59,6 +59,10 @@ type EditorMapProps = {
   onGeometry: (rings: { id: string; ring: Ring }[], finishedId?: string) => void;
   onSelect: (id: string | null) => void;
   onImageCorners: (corners: Position[]) => void;
+  /** Called once the map and Terra Draw are ready (the controller works from then on). */
+  onReady?: () => void;
+  /** Pointer position over the map (null when it leaves), for the authority hover tooltip. */
+  onPointer?: (pointer: { x: number; y: number; lngLat: Position; width: number } | null) => void;
 };
 
 const IMAGE_SOURCE = "trace-image";
@@ -215,10 +219,26 @@ export default function EditorMap(props: EditorMapProps) {
       const rejected = latest.current.controllerRef.current.addDrafts(latest.current.initialDrafts);
       if (rejected.length > 0) sync();
       setReady(true);
+      latest.current.onReady?.();
     });
+
+    let pointerFrame = 0;
+    map.on("mousemove", (event) => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = requestAnimationFrame(() => latest.current.onPointer?.({
+        x: event.point.x, y: event.point.y, lngLat: [event.lngLat.lng, event.lngLat.lat], width: map.getContainer().clientWidth,
+      }));
+    });
+    const leave = () => {
+      cancelAnimationFrame(pointerFrame);
+      latest.current.onPointer?.(null);
+    };
+    map.on("mouseout", leave);
+    map.on("movestart", leave);
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(pointerFrame);
       latest.current.controllerRef.current = null;
       drawRef.current?.stop();
       drawRef.current = null;
