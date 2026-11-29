@@ -9,6 +9,7 @@ clearly labelled public demo** of the "spatial identity" idea approved in
   actual boundaries, so the file is currently empty: the map shows no scopes, no demo clauses and no
   3D envelope, and says so. Traced scopes are added by exporting from `/editor` and opening a PR.
 - Synthetic parcels: `DEMO-P001` plus twenty neighbours `DEMO-P002`…`P021` in one block of the Hittin district (since 30 Nov). All are invented shapes, not real parcels; the neighbours also carry invented land use, building status and street width for variety, labelled demo. A parcel's card opens on the map under the clicked point. `DEMO-P001` keeps land use «غير معروف».
+- Residential-only MVP (30 Nov): there is no activity selector. The land use on the parcel card decides what the panel offers. For a parcel classified «سكني» it shows the candidate requirements, the villa 3D model button and the project check; for any other or unknown land use (including mixed «سكني – تجاري» and `DEMO-P001`) these are hidden and the card says so. The ten residential demo parcels carry an **invented** building system (T3.1 or T4.1, labelled demo) so the check has a guide to run against; it is not a zoning record for Hittin. The check on the real Irqah parcel 193 stays on `/irqah`.
 - An explanation agent (`/api/explain`, DeepSeek server-side) answers questions about the
   displayed results only, with a deterministic Arabic fallback when no key is configured.
 - Clicks outside any scope show "not covered", never "no regulations".

@@ -1,12 +1,12 @@
 import { ar } from "@/content/ar";
-import { appliesToActivity, type DemoActivityId } from "@/data/activity";
+import Link from "next/link";
+import { appliesToActivity } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatCoordinate, type SelectedLocation } from "@/lib/coordinates";
 import { ExplainBox } from "./ExplainBox";
-import { HomeProposalCard } from "../proposal/HomeProposalCard";
+import { DemoParcelProposal } from "../proposal/DemoParcelProposal";
 import { StatusChip } from "./StatusChip";
 
-type ActivityId = DemoActivityId;
 type ScopeView = DemoViewModel["scopes"][number];
 type CandidateDocument = ScopeView["candidateDocuments"][number];
 
@@ -19,8 +19,6 @@ export type DemoSelectionState =
 export type DemoPanelProps = {
   model: DemoViewModel;
   selection: DemoSelectionState;
-  activity: ActivityId;
-  onActivityChange: (activity: ActivityId) => void;
   show3D: boolean;
   onToggle3D: () => void;
   showVilla: boolean;
@@ -162,8 +160,6 @@ function DocumentRegister({ model }: { model: DemoViewModel }) {
 export function DemoPanel({
   model,
   selection,
-  activity,
-  onActivityChange,
   show3D,
   onToggle3D,
   showVilla,
@@ -172,11 +168,15 @@ export function DemoPanel({
   onGoToParcel,
   onViewScopes,
 }: DemoPanelProps) {
-  const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, activity));
+  // MVP: residential land only, so the candidate clauses are the residential ones.
+  const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, "residential"));
   // The selected parcel (any of the synthetic ones); scope relations and the 3D envelope are its own.
   const selectedParcel =
     (selection?.kind === "parcel" && model.parcels.find(({ id }) => id === selection.parcelId)) || model.parcel;
   const isPrimaryParcel = selectedParcel.id === model.parcel.id;
+  // The land use on the parcel card decides what is offered: requirements, the
+  // 3D model and the project check appear for residential parcels only.
+  const residentialSelected = selection?.kind === "parcel" && selectedParcel.residential;
   const envelope = selectedParcel.envelope;
   const sortedScopes = model.scopes
     .map((scope) => ({ ...scope, ...selectedParcel.identity[scope.id] }))
@@ -235,6 +235,9 @@ export function DemoPanel({
           <div className="rounded-lg border border-dashed border-line p-4">
             <h2 className="text-base font-bold text-ink">{ar.demo.startTitle}</h2>
             <p className="mt-1 text-sm leading-6 text-ink-muted">{ar.demo.startBody}</p>
+            <Link href="/irqah" className="mt-2 block w-fit text-sm font-medium text-brand-700 underline">
+              {ar.demo.proposalRealParcelLink}
+            </Link>
           </div>
           <ScopeLegend model={model} />
         </section>
@@ -326,122 +329,102 @@ export function DemoPanel({
             <p className="text-xs leading-5 text-ink-muted">{ar.demo.precedenceNote}</p>
           </section>
 
-          <section aria-labelledby="activity-title" className="flex flex-col gap-2">
-            <h2 id="activity-title" className="text-base font-bold text-ink">
-              {ar.demo.activityTitle}
-            </h2>
-            <p className="text-xs leading-5 text-ink-muted">{ar.demo.activityBody}</p>
-            {/* Native radio inputs: arrow-key group navigation comes for free. */}
-            <div role="radiogroup" aria-labelledby="activity-title" className="flex gap-2">
-              {model.activities.map(({ id, labelAr }) => (
-                <label
-                  key={id}
-                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium ring-1 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-700 ${
-                    activity === id
-                      ? "bg-brand-700 text-white ring-brand-700"
-                      : "bg-white text-ink ring-line hover:bg-brand-50"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="demo-activity"
-                    value={id}
-                    checked={activity === id}
-                    onChange={() => onActivityChange(id)}
-                    className="sr-only"
-                  />
-                  {labelAr}
-                </label>
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="clauses-title" className="flex flex-col gap-2">
-            <h2 id="clauses-title" className="text-base font-bold text-ink">
-              {ar.demo.clausesTitle} ({clauses.length.toLocaleString("ar-SA")})
-            </h2>
-            <ul className="flex flex-col gap-2">
-              {clauses.map((clauseItem) => (
-                <li key={clauseItem.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
-                  <p className="text-sm font-medium leading-6 text-ink">{clauseItem.summary}</p>
-                  <p className="text-xs leading-5 text-ink-muted">
-                    {clauseItem.documentTitle}
-                    {clauseItem.issuer ? ` — ${clauseItem.issuer}` : ""} — {ar.demo.editionLabel}
-                    {clauseItem.page !== null ? ` — ${ar.demo.pageAbbrev}${clauseItem.page}` : ""}
-                  </p>
-                  {clauseItem.noteAr && (
-                    <p className="rounded-md bg-warning-50 p-2 text-xs font-medium leading-5 text-warning-900">
-                      {clauseItem.noteAr}
-                    </p>
-                  )}
-                  <StatusChip status={clauseItem.status} />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Offer the 3D view only when an envelope actually exists to draw. */}
-          {envelope && (
-            <section aria-labelledby="massing-title" className="flex flex-col gap-2">
-              <h2 id="massing-title" className="sr-only">
-                3D
-              </h2>
-              <button
-                type="button"
-                aria-pressed={show3D}
-                onClick={onToggle3D}
-                className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-              >
-                {show3D ? ar.demo.hide3D : ar.demo.show3D}
-              </button>
-              {show3D && (
-                <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
-                  {ar.demo.massingNote(envelope.setbackM, envelope.heightM)}
-                </p>
-              )}
-              {show3D && isPrimaryParcel && (
-                <>
-                  <button
-                    type="button"
-                    aria-pressed={showVilla}
-                    onClick={onToggleVilla}
-                    className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-                  >
-                    {showVilla ? ar.demo.hideVilla : ar.demo.showVilla}
-                  </button>
-                  {showVilla && (
-                    <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
-                      {ar.demo.villaNote}
-                    </p>
-                  )}
-                </>
-              )}
-            </section>
+          {!residentialSelected && (
+            <p role="note" className="rounded-lg border-s-4 border-warning-600 bg-warning-50 p-3 text-sm font-medium leading-6 text-warning-900">
+              {ar.demo.residentialOnlyNote}
+            </p>
           )}
 
-          <section aria-labelledby="villa-popup-title" className="flex flex-col gap-2">
-            <h2 id="villa-popup-title" className="sr-only">
-              {ar.demo.villaModalTitle}
-            </h2>
-            <button
-              type="button"
-              onClick={onOpenVillaModal}
-              className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-            >
-              {ar.demo.openVillaModal}
-            </button>
-          </section>
+          {residentialSelected && (
+            <>
+              <section aria-labelledby="clauses-title" className="flex flex-col gap-2">
+                <h2 id="clauses-title" className="text-base font-bold text-ink">
+                  {ar.demo.clausesTitle} ({clauses.length.toLocaleString("ar-SA")})
+                </h2>
+                {clauses.length === 0 && <p className="text-xs leading-5 text-ink-muted">{ar.demo.clausesEmpty}</p>}
+                <ul className="flex flex-col gap-2">
+                  {clauses.map((clauseItem) => (
+                    <li key={clauseItem.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
+                      <p className="text-sm font-medium leading-6 text-ink">{clauseItem.summary}</p>
+                      <p className="text-xs leading-5 text-ink-muted">
+                        {clauseItem.documentTitle}
+                        {clauseItem.issuer ? ` — ${clauseItem.issuer}` : ""} — {ar.demo.editionLabel}
+                        {clauseItem.page !== null ? ` — ${ar.demo.pageAbbrev}${clauseItem.page}` : ""}
+                      </p>
+                      {clauseItem.noteAr && (
+                        <p className="rounded-md bg-warning-50 p-2 text-xs font-medium leading-5 text-warning-900">
+                          {clauseItem.noteAr}
+                        </p>
+                      )}
+                      <StatusChip status={clauseItem.status} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
+              {/* Offer the 3D view only when an envelope actually exists to draw. */}
+              {envelope && (
+                <section aria-labelledby="massing-title" className="flex flex-col gap-2">
+                  <h2 id="massing-title" className="sr-only">
+                    3D
+                  </h2>
+                  <button
+                    type="button"
+                    aria-pressed={show3D}
+                    onClick={onToggle3D}
+                    className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                  >
+                    {show3D ? ar.demo.hide3D : ar.demo.show3D}
+                  </button>
+                  {show3D && (
+                    <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
+                      {ar.demo.massingNote(envelope.setbackM, envelope.heightM)}
+                    </p>
+                  )}
+                  {show3D && isPrimaryParcel && (
+                    <>
+                      <button
+                        type="button"
+                        aria-pressed={showVilla}
+                        onClick={onToggleVilla}
+                        className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                      >
+                        {showVilla ? ar.demo.hideVilla : ar.demo.showVilla}
+                      </button>
+                      {showVilla && (
+                        <p role="note" className="rounded-lg bg-violet-50 p-2 text-xs font-medium leading-5 text-violet-900 ring-1 ring-violet-200">
+                          {ar.demo.villaNote}
+                        </p>
+                      )}
+                    </>
+                  )}
+                </section>
+              )}
+
+              <section aria-labelledby="villa-popup-title" className="flex flex-col gap-2">
+                <h2 id="villa-popup-title" className="sr-only">
+                  {ar.demo.villaModalTitle}
+                </h2>
+                <button
+                  type="button"
+                  onClick={onOpenVillaModal}
+                  className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                >
+                  {ar.demo.openVillaModal}
+                </button>
+              </section>
+
+              <DemoParcelProposal parcel={selectedParcel} />
+            </>
+          )}
         </div>
       )}
-
-      <HomeProposalCard />
 
       {/* The explanation agent sits below the applicant's inputs. A free point
           sends its coordinates; otherwise the question is about the demo parcel. */}
       <ExplainBox
         key={explainLocation ? `${explainLocation.longitude},${explainLocation.latitude}` : selectedParcel.id}
-        activity={activity}
+        activity="residential"
         location={explainLocation}
         parcelId={explainLocation || isPrimaryParcel ? undefined : selectedParcel.id}
       />

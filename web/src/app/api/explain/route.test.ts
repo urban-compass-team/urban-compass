@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { demoAgentContext, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, makeDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { TEST_SCENARIO } from "@/test/demoScenario";
 import { deterministicAnswer, POST, resetExplainGuardsForTests } from "./route";
 
@@ -125,6 +125,15 @@ describe("deterministicAnswer on the TEST-ONLY legacy scenario", () => {
     expect(answer).toContain("المحور التجاري المركزي");
     expect(answer).toContain("https://www.rcrc.gov.sa");
     expect(answer).toContain("توضيحية");
+  });
+
+  it("lists no clauses for a parcel that is not classified residential, and says why", () => {
+    const commercial = { ...TEST_SCENARIO, parcel: makeDemoParcel(TEST_SCENARIO.parcel.geometry, "DEMO-P001", "تجاري"), facts: {} };
+    const answer = deterministicAnswer(demoAgentContext("residential", commercial));
+    expect(answer).toContain("تقع بالكامل داخل");
+    expect(answer).not.toContain("اشتراطات توضيحية مرشّحة");
+    expect(answer).not.toContain("ص12");
+    expect(answer).toContain("متاح حاليًا للقطع المصنّفة سكنية فقط");
   });
 
   it("states inside and partial scopes for the parcel and its candidate clauses", () => {

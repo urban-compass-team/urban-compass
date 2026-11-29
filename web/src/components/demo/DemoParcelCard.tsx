@@ -73,6 +73,17 @@ export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["par
               <dt className="text-ink-muted">{ar.demo.buildingLabel}</dt>
               <dd className="font-semibold text-ink">{building}</dd>
             </div>
+            {facts.buildingSystem && (
+              <div className="flex items-center justify-between gap-2">
+                <dt className="text-ink-muted">{ar.demo.buildingSystemLabel}</dt>
+                <dd className="flex items-center gap-1.5">
+                  <span className="font-semibold text-ink" dir="ltr">
+                    {facts.buildingSystem}
+                  </span>
+                  <StatusChip status="demo" />
+                </dd>
+              </div>
+            )}
             {facts.streetWidthM !== null && (
               <div className="flex justify-between gap-2">
                 <dt className="text-ink-muted">{ar.demo.streetWidthLabel}</dt>
@@ -85,6 +96,11 @@ export function DemoParcelCard({ parcel, onClose }: { parcel: DemoViewModel["par
           </>
         )}
       </dl>
+      {!parcel.residential && (
+        <p role="note" className="rounded-md bg-warning-50 p-2 text-xs font-medium leading-5 text-warning-900 ring-1 ring-warning-600/40">
+          {ar.demo.residentialOnlyNote}
+        </p>
+      )}
       <p className="text-xs leading-5 text-ink-muted">{facts ? ar.demo.parcelFactsNote : ar.demo.parcelCardNote}</p>
     </section>
   );

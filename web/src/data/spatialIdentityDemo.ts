@@ -35,7 +35,7 @@ import { z } from "zod";
 import { checkApplicability } from "../lib/applicability";
 import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
 import { parseImport } from "../lib/scopes/scopeDraft";
-import { appliesToActivity, demoActivities, type ActivityScope, type DemoActivityId } from "./activity";
+import { appliesToActivity, demoActivities, isResidentialLandUse, type ActivityScope, type DemoActivityId } from "./activity";
 import { documentById, documentRegister, type RegisteredDocument } from "./documents";
 import fixture from "./fixtures/spatial-identity-demo.json";
 import scopesFile from "./scopes/scopes.json";
@@ -163,6 +163,8 @@ export type DemoParcelFacts = {
   existingFloors: number | null;
   streetWidthM: number | null;
   corner: boolean;
+  /** Invented building-system code (T3.1, T4.1); null when none is assumed. */
+  buildingSystem: string | null;
 };
 
 /**
@@ -193,6 +195,8 @@ const neighbourSchema = z.strictObject({
   existingFloors: z.number().int().positive().nullable(),
   streetWidthM: z.number().positive().nullable(),
   corner: z.boolean(),
+  /** Invented building system, so the project check has a guide to run against. */
+  buildingSystem: z.enum(["T3.1", "T4.1"]).nullable(),
 });
 const fixtureNeighbours = z.array(neighbourSchema).parse(fixture.neighbours);
 
@@ -204,7 +208,10 @@ export const DEMO_DATA: DemoData = {
   parcel: demoParcel,
   neighbours: fixtureNeighbours.map(({ id, geometry, landUseAr }) => makeDemoParcel(geometry, id, landUseAr)),
   facts: Object.fromEntries(
-    fixtureNeighbours.map(({ id, building, existingFloors, streetWidthM, corner }) => [id, { building, existingFloors, streetWidthM, corner }]),
+    fixtureNeighbours.map(({ id, building, existingFloors, streetWidthM, corner, buildingSystem }) => [
+      id,
+      { building, existingFloors, streetWidthM, corner, buildingSystem },
+    ]),
   ),
   scopes: scopesFromCollection(scopesFile),
   documents: [],
@@ -331,6 +338,8 @@ export function demoViewModel(data: DemoData = DEMO_DATA) {
     approxAreaM2: approxAreaOf(parcel),
     frontageM: frontageOf(parcel),
     landUse: { valueAr: parcel.landUse.valueAr, status: parcel.landUse.status },
+    /** MVP gate: requirements, 3D and the project check are shown for residential parcels only. */
+    residential: isResidentialLandUse(parcel.landUse.valueAr),
     facts: data.facts[parcel.id] ?? null,
     /** This parcel's relation to each scope, by scope id. */
     identity: Object.fromEntries(
@@ -400,10 +409,15 @@ const candidateContext = (scope: DemoScope) =>
  * Facts plus real candidate-document metadata; the model never decides
  * geometry or rules.
  */
+const RESIDENTIAL_ONLY_GAP =
+  "عرض الاشتراطات والمجسّم وفحص المشروع متاح حاليًا للقطع المصنّفة سكنية فقط، وهذه القطعة غير مصنّفة سكنية أو استخدامها غير معروف.";
+
 export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO_DATA, parcel: ParcelEvidence = data.parcel) {
   const activityLabel = demoActivities.find(({ id }) => id === activity)?.labelAr ?? activity;
   const assessments = assessSpatialIdentity(data, parcel);
   const facts = data.facts[parcel.id] ?? null;
+  // Same gate as the UI: nothing is listed for a parcel that is not classified residential.
+  const residential = isResidentialLandUse(parcel.landUse.valueAr);
   return {
     disclaimer:
       "الأشكال والبنود والقيم توضيحية؛ المستندات الحقيقية المذكورة روابط رسمية مرشحة للمراجعة فقط وليست إثبات انطباق.",
@@ -412,6 +426,7 @@ export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO
       identityStatus: parcel.identityStatus,
       approxAreaM2: approxAreaOf(parcel),
       landUse: parcel.landUse.valueAr ? `${parcel.landUse.valueAr} (قيمة توضيحية مخترعة)` : "غير معروف",
+      residential,
       // Invented values for variety; never facts about a real parcel.
       ...(facts
         ? {
@@ -420,11 +435,12 @@ export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO
               existingFloors: facts.existingFloors,
               streetWidthM: facts.streetWidthM,
               corner: facts.corner,
+              buildingSystem: facts.buildingSystem,
             },
           }
         : {}),
     },
-    activity: activityLabel,
+    activity: residential ? activityLabel : "غير محدد",
     scopes: assessments.map(({ scope, result }) => ({
       scope: scope.nameAr,
       role: scope.roleAr,
@@ -432,16 +448,17 @@ export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO
       status: result.status,
       candidateDocuments: candidateContext(scope),
     })),
-    clauses: clausesForActivity(activity, data).map(({ clause: c, noteAr }) => ({
+    clauses: (residential ? clausesForActivity(activity, data) : []).map(({ clause: c, noteAr }) => ({
       id: c.id,
       summary: c.summary,
       page: c.locator.printedPage,
       document: data.documents.find((doc) => doc.id === c.source.documentId)?.title,
       note: noteAr,
     })),
-    constraints: data.constraints.map(({ kind, value, unit }) => ({ kind, value, unit, status: "demo" })),
+    constraints: (residential ? data.constraints : []).map(({ kind, value, unit }) => ({ kind, value, unit, status: "demo" })),
     gaps: [
       "القطعة شكل اصطناعي للعرض، واستخدام الأرض الفعلي غير معروف.",
+      ...(residential ? [] : [RESIDENTIAL_ONLY_GAP]),
       ...(data.scopes.length === 0 ? [NO_SCOPES_GAP] : []),
       ...assessments
         .filter(({ result }) => result.spatial === "partial")

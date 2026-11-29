@@ -28,7 +28,7 @@
       ]
     ]
   },
-  "neighboursComment": "Twenty synthetic neighbour parcels DEMO-P002..P021, added 30 Nov 2026 (team request). They fill the same Hittin block as DEMO-P001 in two back-to-back rows, in a local frame centred on DEMO-P001 and aligned with the street grid (bearing 65 deg). Row depth 38 m; lots run from -105 m west to 190 m east of the centre. Every value (land use, building status, floors, street width) is invented for variety and is demo-only; none describes a real parcel.",
+  "neighboursComment": "Twenty synthetic neighbour parcels DEMO-P002..P021, added 30 Nov 2026 (team request). They fill the same Hittin block as DEMO-P001 in two back-to-back rows, in a local frame centred on DEMO-P001 and aligned with the street grid (bearing 65 deg). Row depth 38 m; lots run from -105 m west to 190 m east of the centre. Every value (land use, building status, floors, street width) is invented for variety and is demo-only; none describes a real parcel. buildingSystem is an invented assumption too (residential parcels only), so the applicant's project check has a guide to run against; it is not a zoning record for Hittin.",
   "neighbours": [
     {
       "id": "DEMO-P002",
@@ -63,7 +63,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 30,
-      "corner": true
+      "corner": true,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P003",
@@ -98,7 +99,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P004",
@@ -133,7 +135,8 @@
       "building": "existing",
       "existingFloors": 1,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P005",
@@ -168,7 +171,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 15,
-      "corner": true
+      "corner": true,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P006",
@@ -203,7 +207,8 @@
       "building": "uncertain",
       "existingFloors": null,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P007",
@@ -238,7 +243,8 @@
       "building": "existing",
       "existingFloors": 3,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P008",
@@ -273,7 +279,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P009",
@@ -308,7 +315,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T4.1"
     },
     {
       "id": "DEMO-P010",
@@ -343,7 +351,8 @@
       "building": "existing",
       "existingFloors": 1,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P011",
@@ -378,7 +387,8 @@
       "building": "existing",
       "existingFloors": 1,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T4.1"
     },
     {
       "id": "DEMO-P012",
@@ -413,7 +423,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P013",
@@ -448,7 +459,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 30,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P014",
@@ -483,7 +495,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 30,
-      "corner": true
+      "corner": true,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P015",
@@ -518,7 +531,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P016",
@@ -553,7 +567,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P017",
@@ -588,7 +603,8 @@
       "building": "uncertain",
       "existingFloors": null,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T3.1"
     },
     {
       "id": "DEMO-P018",
@@ -623,7 +639,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P019",
@@ -658,7 +675,8 @@
       "building": "existing",
       "existingFloors": 3,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": "T4.1"
     },
     {
       "id": "DEMO-P020",
@@ -693,7 +711,8 @@
       "building": "existing",
       "existingFloors": 2,
       "streetWidthM": 15,
-      "corner": false
+      "corner": false,
+      "buildingSystem": null
     },
     {
       "id": "DEMO-P021",
@@ -728,7 +747,8 @@
       "building": "vacant",
       "existingFloors": null,
       "streetWidthM": 15,
-      "corner": true
+      "corner": true,
+      "buildingSystem": null
     }
   ]
 }
