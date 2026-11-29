@@ -1,12 +1,13 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code. Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1 and T3.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
 | File | Code / section | Edition | Records | Status |
 |---|---|---|---|---|
 | `SportsBoulevard_T3.1_v1.3_requirements.json` | Sports Boulevard (المسار الرياضي) — T3.1 residential: villa, courtyard house, two attached units, large house | 1.3 (cover gives no year; file created Dec 2025) | 81 (51 numeric, 35 `renderable3d`) | all `partial` — not yet human-reviewed |
+| `SportsBoulevard_T3.2_v1.2_requirements.json` | Sports Boulevard — T3.2 residential: courtyard house, two attached units, large house (no villa type) | 1.2 per cover (file name says V1.3; created Feb 2026) | 86 (56 numeric, 40 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -21,6 +22,21 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 - Page numbers are the printed ones, which match the PDF page order.
 - Internal inconsistencies are recorded in `metadata.knownIssues`. Examples: the solid-to-glass ratio on p. 14 vs the checklist on p. 32, the fence location on p. 20 vs p. 11, and the large house's "8 or 10 m".
 - Pages 26–29 (illustrative development models) and the separate utilities and sustainability guides were not converted.
+
+## Sports Boulevard T3.2 vs T3.1
+
+T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 12–22, and the palette and open-space pages were also checked visually. Those records were carried over with T3.2 page numbers (`metadata.extraction.derivedFrom`). Pages 6–12 were read again and rewritten. Ids use the prefix `SBT32-` with the same suffixes as T3.1, so the two files compare id by id.
+
+| Control | T3.1 | T3.2 | T3.2 page |
+|---|---|---|---|
+| Development types | villa, courtyard house, two attached units, large house | courtyard house, two attached units, large house (the uses table still mentions the villa) | 6 |
+| Side setbacks | 2 m | **by facade orientation**: 0 m for south or west, 2 m for north or east | 7–9 |
+| First floor | same as ground floor | own rules: 0 m for 35–65% of the frontage and **4 m** for the rest; side street 4 m | 7–9 |
+| Second floor, rear | 2 m | **7.5 m** | 7–9 |
+| Attached-units courtyard | 4 × 4 m | **3 × 5 m** (houses: 4 × 4 m, NE/E/N/middle) | 12 |
+| Services and utilities use | conditional | permitted | 6 |
+| Social facilities | — | conditional (ground and upper floors) | 6 |
+| Rest houses | west of Airport Road | east of Airport Road | 6 |
 
 ## File and record shape
 

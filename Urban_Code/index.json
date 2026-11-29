@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 1,
-    "requirements": 81,
-    "withNumericConstraint": 51,
-    "renderable3d": 35,
+    "files": 2,
+    "requirements": 167,
+    "withNumericConstraint": 107,
+    "renderable3d": 75,
     "evidenceStatus": {
-      "partial": 81
+      "partial": 167
     },
     "humanReviewedFiles": 0
   },
@@ -23,12 +23,18 @@
     "Sports Boulevard": {
       "T3.1": [
         "SportsBoulevard_T3.1_v1.3_requirements.json"
+      ],
+      "T3.2": [
+        "SportsBoulevard_T3.2_v1.2_requirements.json"
       ]
     }
   },
   "byCode": {
     "T3.1": [
       "SportsBoulevard_T3.1_v1.3_requirements.json"
+    ],
+    "T3.2": [
+      "SportsBoulevard_T3.2_v1.2_requirements.json"
     ]
   },
   "files": [
@@ -69,6 +75,45 @@
         }
       },
       "knownIssuesCount": 9,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T3.2_v1.2_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T3.2_v1.2_review_checklist.csv",
+      "fileSha256": "fa64100499c5cfd5373c252d20598b767582a95a72f45bf14402110dca073b2b",
+      "documentId": "SB-T3.2-v1.2",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T3.2",
+      "code": "T3.2",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.2",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 36,
+      "geographicScope": "مقطع T3.2 ضمن نطاق تأثير المسار الرياضي في الرياض",
+      "applicabilityNote": "لا يُطبق على قطعة إلا بعد إثبات أنها ضمن نطاق المسار الرياضي ومصنفة T3.2، وأن هذا الإصدار هو المعتمد. ارتدادات الجوانب تعتمد على اتجاه الواجهة (شمال/شرق أو جنوب/غرب)، فيلزم معرفة اتجاه حدود القطعة.",
+      "relatedDocument": "SB-T3.1-v1.3",
+      "derivedFrom": "SB-T3.1-v1.3",
+      "sourcePdfSha256": "4f5ea49da7291ff728e106454bc6f325ebcc64429bed14e98906cb710012b895",
+      "sourceUrl": null,
+      "idPrefix": "SBT32-",
+      "developmentTypes": [
+        "courtyard_house",
+        "attached_units",
+        "large_house",
+        "rest_house"
+      ],
+      "stats": {
+        "requirements": 86,
+        "withNumericConstraint": 56,
+        "renderable3d": 40,
+        "evidenceStatus": {
+          "partial": 86
+        }
+      },
+      "knownIssuesCount": 10,
       "humanReviewed": false,
       "extractedAt": "2026-11-29"
     }
