@@ -95,6 +95,11 @@ Setup (once):
    `npm run db:migrate` (safe to repeat), or paste
    `db/migrations/0001_authority_layers.sql` into Supabase's SQL editor.
 
+Server functions run in Sydney (`web/vercel.json`, `"regions": ["syd1"]`), next to the
+Supabase database (ap-southeast-2). Running them in the default US region made every
+database request cross the Pacific several times (14–50 s per request on 29 Nov).
+If the database ever moves, move this region with it.
+
 Without `DATABASE_URL`, `npm run dev` uses an in-memory store (lost on restart);
 production shows no layers and refuses edits with a clear message. A
 `DATABASE_URL` that is not a `postgres://` connection string is treated the same
