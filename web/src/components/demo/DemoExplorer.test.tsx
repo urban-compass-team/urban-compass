@@ -191,22 +191,18 @@ describe("DemoExplorer", () => {
     expect(captured.overlay?.parcelSelected).toBe(true);
   });
 
-  it("narrows the candidate clauses when the activity changes", async () => {
+  it("lists the residential candidate clauses with no activity to choose", async () => {
     const user = userEvent.setup();
     renderExplorer();
     await user.click(screen.getByText("simulate-click-inside-parcel"));
 
-    const residentialHeading = screen.getByText(
-      `الاشتراطات المرشّحة (${(5).toLocaleString("ar-SA")})`,
-    );
-    expect(residentialHeading).toBeTruthy();
+    expect(screen.getByText(`الاشتراطات المرشّحة (${(5).toLocaleString("ar-SA")})`)).toBeTruthy();
     expect(screen.getByText(/ارتداد أمامي لا يقل عن 3 أمتار/)).toBeTruthy();
     expect(screen.getByText(/انطباق الاشتراط غير محسوم/)).toBeTruthy();
-
-    await user.click(screen.getByRole("radio", { name: "مطعم" }));
-    expect(screen.getByText(`الاشتراطات المرشّحة (${(3).toLocaleString("ar-SA")})`)).toBeTruthy();
-    expect(screen.queryByText(/ارتداد أمامي/)).toBeNull();
-    expect(screen.getByText(/اختيار النشاط لا يعني السماح به/)).toBeTruthy();
+    // The restaurant-only clause never shows: the MVP covers residential land only.
+    expect(screen.queryByText(/اختيار النشاط لا يعني السماح به/)).toBeNull();
+    expect(screen.queryByText("النشاط المقترح")).toBeNull();
+    expect(screen.queryByRole("radio")).toBeNull();
   });
 
   it("offers no 3D view at all when the model has no envelope to draw", async () => {
@@ -215,7 +211,7 @@ describe("DemoExplorer", () => {
     render(<DemoExplorer model={{ ...flat, parcel: flat.parcels[0] }} />);
     await user.click(screen.getByText("simulate-click-inside-parcel"));
 
-    expect(screen.getByText("DEMO-P001")).toBeTruthy();
+    expect(within(screen.getByTestId("map-card")).getByText("DEMO-P001")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /ثلاثية الأبعاد/ })).toBeNull();
   });
 
@@ -371,7 +367,8 @@ describe("DemoExplorer with the twenty neighbour parcels (production data)", () 
     expect(card.getByText("سكني")).toBeTruthy();
     expect(card.getByText("مبنى قائم (دوران)")).toBeTruthy();
     expect(card.getByText(/قيم مخترعة للعرض/)).toBeTruthy();
-    expect(card.getAllByTestId("status-demo").length).toBe(2);
+    // Card header, land use and the assumed building system are each labelled demo.
+    expect(card.getAllByTestId("status-demo").length).toBe(3);
     expect(captured.overlay?.selectedParcelId).toBe("DEMO-P005");
     expect(captured.card?.lngLat).toEqual(captured.clickAt);
 
@@ -412,31 +409,146 @@ describe("DemoExplorer with the twenty neighbour parcels (production data)", () 
 });
 
 describe("DemoExplorer explanation agent placement", () => {
-  it("offers one explanation box, below the applicant's inputs, in every state", async () => {
+  it("offers one explanation box in every state, below the applicant's inputs when they show", async () => {
     const user = userEvent.setup();
     renderExplorer();
-    const below = () => {
+    const box = () => {
       const boxes = screen.getAllByRole("textbox", { name: "اسأل مساعد الشرح" });
       expect(boxes).toHaveLength(1);
-      const inputs = screen.getByRole("region", { name: "فحص مشروع على قطعة حقيقية" });
-      return Boolean(inputs.compareDocumentPosition(boxes[0]) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return boxes[0];
     };
-    expect(below()).toBe(true);
+    expect(box()).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
     await user.click(screen.getByText("simulate-click-inside-parcel"));
-    expect(below()).toBe(true);
+    const inputs = screen.getByRole("region", { name: "فحص المشروع" });
+    expect(Boolean(inputs.compareDocumentPosition(box()) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
     await user.click(screen.getByText("simulate-click-city-centre"));
-    expect(below()).toBe(true);
+    expect(box()).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
   });
 });
 
-describe("DemoExplorer home page project check", () => {
-  it("offers the project check on the real Irqah parcel on load", async () => {
+describe("DemoExplorer residential-only MVP (land use on the parcel card decides)", () => {
+  const production = demoViewModel();
+  const centreOf = (ring: readonly (readonly number[])[]): [number, number] => {
+    const points = ring.slice(0, -1);
+    return [points.reduce((sum, [lon]) => sum + lon, 0) / points.length, points.reduce((sum, [, lat]) => sum + lat, 0) / points.length];
+  };
+  const select = async (user: ReturnType<typeof userEvent.setup>, id: string) => {
+    captured.clickAt = centreOf(production.parcels.find((parcel) => parcel.id === id)!.ring);
+    await user.click(screen.getByText("simulate-click-at"));
+  };
+  const note = "عرض الاشتراطات والمجسّم وفحص المشروع متاح حاليًا للقطع المصنّفة سكنية فقط.";
+  const follows = (first: Element, second: Element) =>
+    Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+  it("shows requirements, then the villa model button, then the full project check for a residential parcel", async () => {
     const user = userEvent.setup();
-    render(<DemoExplorer model={model} />);
-    const card = within(screen.getByRole("region", { name: "فحص مشروع على قطعة حقيقية" }));
-    expect(card.getByText(/المخطط 3164 · القطعة 193/)).toBeTruthy();
-    await user.selectOptions(card.getByLabelText("النشاط"), "villa");
-    expect(card.getByTestId("match-ratio").textContent).toBe("1 من 1 · 100٪");
+    render(<DemoExplorer model={production} />);
+    await select(user, "DEMO-P003");
+
+    const panel = within(screen.getByRole("complementary"));
+    const clauses = panel.getByRole("heading", { name: /^الاشتراطات المرشّحة/ });
+    const villa = panel.getByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" });
+    const check = panel.getByRole("region", { name: "فحص المشروع" });
+    expect(follows(clauses, villa)).toBe(true);
+    expect(follows(villa, check)).toBe(true);
+    // Production has no scopes, so the list is empty and says why.
+    expect(panel.getByText(/لا توجد اشتراطات مرشّحة لهذه القطعة حاليًا/)).toBeTruthy();
+    expect(screen.queryByText(note)).toBeNull();
+
+    // The check runs on this parcel: its land use, its area, and an assumed system labelled as such.
+    const form = within(check);
+    expect(form.getByText(/DEMO-P003/)).toBeTruthy();
+    expect(form.getByText(/نوع الاستخدام: سكني/)).toBeTruthy();
+    expect(form.getByText(/نظام البناء T3.1 على هذه القطعة افتراض توضيحي \(DEMO\)/)).toBeTruthy();
+    await user.selectOptions(form.getByLabelText("النشاط"), "villa");
+    const area = production.parcels.find(({ id }) => id === "DEMO-P003")!.approxAreaM2;
+    expect((form.getByLabelText(/مساحة الأرض/) as HTMLInputElement).value).toBe(String(area));
+    expect(form.getByLabelText(/عدد الأدوار الكاملة/)).toBeTruthy();
+    expect(form.getByLabelText(/نسبة البناء/)).toBeTruthy();
+    await user.type(form.getByLabelText(/عدد الأدوار الكاملة/), "3");
+    await user.type(form.getByLabelText(/نسبة البناء/), "75");
+    expect(form.getByTestId("match-ratio").textContent).toMatch(/^\d+ من \d+ · \d+٪$/);
+
+    // The card names the assumed building system as a demo value and carries no restriction note.
+    const card = within(screen.getByTestId("map-card"));
+    expect(card.getByText("T3.1")).toBeTruthy();
+    expect(card.queryByRole("note")).toBeNull();
+  });
+
+  it("starts the check afresh for each parcel, and offers apartments where the assumed system covers them", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={production} />);
+    await select(user, "DEMO-P003");
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    await user.type(screen.getByLabelText(/عدد الأدوار الكاملة/), "3");
+
+    await select(user, "DEMO-P009");
+    expect((screen.getByLabelText("النشاط") as HTMLSelectElement).value).toBe("");
+    expect(screen.getByText(/نظام البناء T4.1 على هذه القطعة افتراض توضيحي/)).toBeTruthy();
+    await user.selectOptions(screen.getByLabelText("النشاط"), "apartment");
+    expect(screen.getByTestId("match-ratio")).toBeTruthy();
+  });
+
+  it.each([
+    ["DEMO-P004", "commercial"],
+    ["DEMO-P007", "mixed residential and commercial"],
+    ["DEMO-P006", "unknown"],
+    ["DEMO-P001", "unknown (the primary parcel)"],
+  ])("hides requirements, 3D and the project check for %s (%s) and says so in its card", async (id) => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={production} />);
+    // A residential parcel first, so the test proves the sections go away again.
+    await select(user, "DEMO-P003");
+    expect(screen.getByRole("region", { name: "فحص المشروع" })).toBeTruthy();
+
+    await select(user, id);
+    const card = within(screen.getByTestId("map-card"));
+    expect(card.getByText(id)).toBeTruthy();
+    expect(card.getByRole("note").textContent).toBe(note);
+    const panel = within(screen.getByRole("complementary"));
+    expect(panel.queryByRole("heading", { name: /^الاشتراطات المرشّحة/ })).toBeNull();
+    expect(panel.queryByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" })).toBeNull();
+    expect(panel.queryByRole("button", { name: /ثلاثية الأبعاد/ })).toBeNull();
+    expect(panel.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
+    expect(panel.queryByLabelText("النشاط")).toBeNull();
+    expect(panel.queryByLabelText(/مساحة الأرض/)).toBeNull();
+    // The panel repeats the message, so closing the card does not leave it unexplained.
+    expect(panel.getByText(note)).toBeTruthy();
+    expect(captured.overlay?.envelope).toBeNull();
+  });
+
+  it("draws no 3D envelope for a non-residential parcel even when 3D was left on", async () => {
+    const user = userEvent.setup();
+    // Legacy scenario (it has an envelope) plus a commercial neighbour beside its parcel.
+    const [primary] = model.parcels;
+    const shifted = primary.ring.map(([lon, lat]) => [lon + 0.01, lat]);
+    const commercial = {
+      ...primary,
+      id: "DEMO-P002",
+      ring: shifted,
+      geometry: { type: "Polygon" as const, coordinates: [shifted] },
+      landUse: { valueAr: "تجاري", status: "demo" as const },
+      residential: false,
+      facts: null,
+    };
+    render(<DemoExplorer model={{ ...model, parcels: [primary, commercial] } as typeof model} />);
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    await user.click(screen.getByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ }));
+    expect(captured.overlay?.envelope).not.toBeNull();
+
+    captured.clickAt = centreOf(shifted);
+    await user.click(screen.getByText("simulate-click-at"));
+    expect(within(screen.getByTestId("map-card")).getByText("DEMO-P002")).toBeTruthy();
+    expect(captured.overlay?.envelope).toBeNull();
+    expect(captured.overlay?.villaVisible).toBe(false);
+  });
+
+  it("keeps a way to the real Irqah parcel's check from the start state", () => {
+    render(<DemoExplorer model={production} />);
+    expect(screen.getByRole("link", { name: /فحص مشروع على قطعة حقيقية/ }).getAttribute("href")).toBe("/irqah");
+    expect(screen.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
   });
 });
 

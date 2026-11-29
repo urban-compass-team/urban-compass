@@ -65,5 +65,18 @@ const constraints = [
   geometryConstraintSchema.parse({ ...constraint, streetNameAr: null, conditions: [], status: "demo", provenance: demoProvenance }),
 );
 
-/** The parcel sits where it did when these scopes were drawn around it (central Riyadh). */
-export const TEST_SCENARIO: DemoData = { parcel: makeDemoParcel(legacy.parcel), neighbours: [], facts: {}, scopes, documents, clauses, constraints };
+/**
+ * The parcel sits where it did when these scopes were drawn around it (central
+ * Riyadh). It is classified residential (an invented value) with an assumed
+ * building system, because requirements, 3D and the project check are offered
+ * for residential parcels only.
+ */
+export const TEST_SCENARIO: DemoData = {
+  parcel: makeDemoParcel(legacy.parcel, "DEMO-P001", "سكني"),
+  neighbours: [],
+  facts: { "DEMO-P001": { building: "vacant", existingFloors: null, streetWidthM: null, corner: false, buildingSystem: "T3.1" } },
+  scopes,
+  documents,
+  clauses,
+  constraints,
+};

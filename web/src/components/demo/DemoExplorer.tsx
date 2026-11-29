@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import type { SelectedLocation } from "@/lib/coordinates";
 import { ringContains, type Ring } from "@/lib/demoGeometry";
@@ -22,7 +21,6 @@ import { VillaModal } from "./VillaModal";
 export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [selection, setSelection] = useState<DemoSelectionState>(null);
   const [location, setLocation] = useState<SelectedLocation | null>(null);
-  const [activity, setActivity] = useState<DemoActivityId>("residential");
   const [show3D, setShow3D] = useState(false);
   const [showVilla, setShowVilla] = useState(false);
   const [villaModalOpen, setVillaModalOpen] = useState(false);
@@ -44,9 +42,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
       parcels: model.parcels.map(({ id, geometry }) => ({ id, geometry })),
       parcelSelected: selectedParcel !== null,
       selectedParcelId: selectedParcel?.id ?? null,
-      envelope: show3D ? (selectedParcel ?? model.parcel).envelope : null,
+      // 3D is offered for residential parcels only (MVP), so nothing is drawn for any other selection.
+      envelope: show3D && selectedParcel?.residential ? selectedParcel.envelope : null,
       // The villa model is anchored on the primary parcel only.
-      villaVisible: show3D && showVilla && (selectedParcel ?? model.parcel).id === model.parcel.id,
+      villaVisible: show3D && showVilla && Boolean(selectedParcel?.residential) && selectedParcel?.id === model.parcel.id,
     }),
     [model, selectedParcel, show3D, showVilla],
   );
@@ -91,8 +90,6 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
         <DemoPanel
           model={model}
           selection={selection}
-          activity={activity}
-          onActivityChange={setActivity}
           show3D={show3D}
           onToggle3D={toggle3D}
           showVilla={showVilla}
