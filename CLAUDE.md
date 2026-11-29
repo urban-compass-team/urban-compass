@@ -105,16 +105,18 @@ For **every** issue:
 4. Implement the **smallest** change that passes the test. Prefer small, reviewable files and explicit interfaces; avoid broad rewrites.
 5. Run relevant lint, typecheck, unit tests, and build checks. Do not claim a command ran unless it actually did.
 6. Verify the user-facing behavior, including Arabic labels, mobile layout, map interaction, and empty/error/unknown states.
-7. Report changes, test commands/results, limitations, and new gaps. Submit for teammate review before merge.
+7. Report changes, test commands/results, limitations, and new gaps, then merge once CI is green (see §7). No approval from the repository owner or a reviewer is needed.
 
 Never hide a test failure, bypass an authorization check, hardcode a passing result for a live case, or delete tests just to satisfy CI.
 
 ## 7. Team collaboration and GitHub
 
-- Work from one shared repository with small issue-based branches, e.g. `feat/map-parcel-selection`.
+- Work from one shared repository. Small issue-based branches (e.g. `feat/map-parcel-selection`) are recommended so CI runs before a change reaches `main`; pushing directly to `main` is also allowed.
 - Associate each branch and pull request with one scoped task and a measurable acceptance criterion.
 - Avoid parallel edits of the same core files without coordinating ownership.
-- Require at least one human teammate to review meaningful PRs. Claude Code's own self-review is not a substitute.
+- **Every collaborator may merge their own work into `main` without waiting for the repository owner's permission or a teammate's review** (owner decision, 29 Nov 2026). Merge your own pull request, or push directly to `main`, once CI (lint, typecheck, tests, build) passes. Asking a teammate for a second look is welcome but optional.
+- A green CI run is the only merge gate: never merge over a failing CI check. The Vercel check is different: on a teammate's commit it shows "Deployment was blocked" (see the next point) and does not block merging.
+- Production deploys on Vercel only from commits authored by the repository owner (Hobby plan). A teammate's merge or push reaches `main` but goes live only after the owner's next commit or a manual Redeploy in Vercel. Do not report a change as live until the production site shows it.
 - No secrets or API keys in source control. Use environment variables and a checked-in `.env.example` without real secrets.
 - Keep a short decision/gap note for consequential assumptions, especially data provenance and regulatory logic.
 
@@ -147,7 +149,7 @@ Never hide a test failure, bypass an authorization check, hardcode a passing res
 
 ## 9. Definition of done
 
-An issue is complete only when its acceptance criteria are met, tests/verification are recorded, sources and licensing are respected, uncertain states are honest, and a human reviewer accepts the change. A polished screenshot without validated rules is not “complete.”
+An issue is complete only when its acceptance criteria are met, tests/verification are recorded, sources and licensing are respected, uncertain states are honest, and the change is merged into `main` with CI passing. A polished screenshot without validated rules is not “complete.”
 
 ## 10. How to respond to developers using Claude Code
 
