@@ -10,12 +10,12 @@
     "كل البنود partial حتى تُراجع على الصفحة الأصلية باستخدام reviewChecklist."
   ],
   "totals": {
-    "files": 7,
-    "requirements": 596,
-    "withNumericConstraint": 373,
-    "renderable3d": 220,
+    "files": 8,
+    "requirements": 675,
+    "withNumericConstraint": 420,
+    "renderable3d": 244,
     "evidenceStatus": {
-      "partial": 596
+      "partial": 675
     },
     "humanReviewedFiles": 0
   },
@@ -41,6 +41,9 @@
       ],
       "T5.2": [
         "SportsBoulevard_T5.2_v1.3_requirements.json"
+      ],
+      "T5.3": [
+        "SportsBoulevard_T5.3_v1.3_requirements.json"
       ]
     }
   },
@@ -65,6 +68,9 @@
     ],
     "T5.2": [
       "SportsBoulevard_T5.2_v1.3_requirements.json"
+    ],
+    "T5.3": [
+      "SportsBoulevard_T5.3_v1.3_requirements.json"
     ]
   },
   "files": [
@@ -334,6 +340,43 @@
         "renderable3d": 26,
         "evidenceStatus": {
           "partial": 82
+        }
+      },
+      "knownIssuesCount": 10,
+      "humanReviewed": false,
+      "extractedAt": "2026-11-29"
+    },
+    {
+      "fileName": "SportsBoulevard_T5.3_v1.3_requirements.json",
+      "reviewChecklist": "SportsBoulevard_T5.3_v1.3_review_checklist.csv",
+      "fileSha256": "c57956ff732d52c1c9adae4ac79dacefb2dacf98a4f549a06e7dc2c0c8014310",
+      "documentId": "SB-T5.3-v1.3",
+      "title": "الدليل التطبيقي للكود العمراني للمسار الرياضي — T5.3",
+      "code": "T5.3",
+      "variant": "Sports Boulevard",
+      "role": "section_guide",
+      "roleNote": "الدليل التطبيقي الأساسي للمقطع (للمباني الجديدة).",
+      "documentVersion": "1.3",
+      "editionYear": null,
+      "issuer": "مؤسسة المسار الرياضي",
+      "pages": 40,
+      "geographicScope": "مقطع T5.3 ضمن نطاق تأثير المسار الرياضي في الرياض (اشتراطات الرصف والمواد تخص القطع المواجهة لطريق الأمير محمد بن سلمان)",
+      "applicabilityNote": "لا يُطبق إلا بعد إثبات أن القطعة ضمن نطاق المسار الرياضي ومصنفة T5.3 وأن هذا الإصدار هو المعتمد. لا توجد حالة خاصة للرصيف العام الجديد، وممر المشاة الفاصل (ص 12) يتوقف على أن يتجاوز عرض القطعة 80 م.",
+      "relatedDocument": "SB-T5.2-v1.3",
+      "derivedFrom": "SB-T5.2-v1.3",
+      "sourcePdfSha256": "584dfb13be67e8b09c2f9b8df33f8cd7fa63ffbe12ec30a8c858c7aea82e1176",
+      "sourceUrl": null,
+      "idPrefix": "SBT53-",
+      "developmentTypes": [
+        "mixed_use_building",
+        "mixed_use_underground_parking"
+      ],
+      "stats": {
+        "requirements": 79,
+        "withNumericConstraint": 47,
+        "renderable3d": 24,
+        "evidenceStatus": {
+          "partial": 79
         }
       },
       "knownIssuesCount": 10,

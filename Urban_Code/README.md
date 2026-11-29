@@ -1,6 +1,6 @@
 # Urban_Code — الكود العمراني
 
-Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1, T5.1 TOD and T5.2). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
+Structured requirements extracted from urban-code applied guides outside the Wadi Hanifah code (so far: Sports Boulevard T3.1, T3.2, T4.1, T4.2, T5.1, T5.1 TOD, T5.2 and T5.3). Each guide is stored as one JSON file with a `metadata` block, plus a review checklist. Wadi Hanifah guides live in `Json_Wadi_Hanifa/` (PR #60).
 
 ## Files
 
@@ -13,6 +13,7 @@ Structured requirements extracted from urban-code applied guides outside the Wad
 | `SportsBoulevard_T5.1_v1.3_requirements.json` | Sports Boulevard — T5.1: mixed-use building, live-work building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 27 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.1TOD_v1.3_requirements.json` | Sports Boulevard — T5.1 TOD (within 400 m of a metro station): mixed-use tower | 1.3 (cover gives no year; file created Dec 2025) | 83 (50 numeric, 26 `renderable3d`) | all `partial` |
 | `SportsBoulevard_T5.2_v1.3_requirements.json` | Sports Boulevard — T5.2: live-work building, residential building, mixed-use building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 82 (49 numeric, 26 `renderable3d`) | all `partial` |
+| `SportsBoulevard_T5.3_v1.3_requirements.json` | Sports Boulevard — T5.3: mixed-use building, mixed-use building with underground parking | 1.3 (cover gives no year; file created Dec 2025) | 79 (47 numeric, 24 `renderable3d`) | all `partial` |
 | `*_review_checklist.csv` | One review sheet per JSON file (opens in Excel) | — | one row per record | to be filled by reviewer |
 | `index.json` | Folder index built from every file's `metadata` block | — | — | regenerate after any change |
 | `build_index.py` | Builds `index.json`; refuses to write if a file lacks metadata, an id prefix is shared, or a record id repeats | — | — | — |
@@ -144,6 +145,24 @@ T3.2 uses the same layout as T3.1. Pages 14–24 have the same text as T3.1 pp. 
 | Fence type 2 | decorative elements | divided into units | 24 |
 
 - See `metadata.knownIssues`. Examples: the uses table names "building with multiple residential units" rather than the four types; and paving segment 4 is labelled "Rub' al Khali – Eastern Ring", which overlaps segment 5.
+
+## Sports Boulevard T5.3 — notes
+
+- Ids use the prefix `SBT53-`. Development types, heights, uses, setbacks and main facade types (pp. 6–8, 11) were read again from the page images. Parking and every other page were compared line by line with T5.2 and carried over (`derivedFrom` = T5.2).
+- Two types, 4–5 floors, lot ≥ 30 × 30 m: mixed-use building (rear parking) and mixed-use building with underground parking.
+- Coverage 50–75%, open space as in T5.1. Setbacks:
+
+| Floor | Main street | Sides | Rear | Side street |
+|---|---|---|---|---|
+| Ground | 4 m | 0 or 3 m | 4 m | 4 m |
+| First and second | **0 or 4 m** | ≥ 3 m (0 m with conditional approval) | 4 m | 0 or 4 m |
+| Third | 5.5–7.5 m for 65% (computed on the **second-floor** facade) | ≥ 3 m | ≥ 7.5 m | 5.5–7.5 m for 65% |
+| Fourth | 5.5–7.5 m | ≥ 3 m | ≥ 7.5 m | 5.5–7.5 m |
+
+- Main facades: three types (arcade, arcade with terrace, fixed canopies). Arcades together must cover ≥ 60% of the facade; the rest may use any of the three.
+- Uses: hospitals under 100 beds and central health centres are permitted. Education, social facilities, government, and local health centres are conditional. The sports club is conditional on the ground floor. Open spaces are permitted on the ground floor.
+- Same as T5.1 (not T5.2): the glazing exemption covers side **and** rear facades, and paving segment 4 is labelled correctly. Fence type 2 is "divided into units", as in T5.2.
+- See `metadata.knownIssues`. Examples: "0 or 4 m" on the first and second floors with no rule for choosing, and the 65% basis changing to the second-floor facade.
 
 ## File and record shape
 
