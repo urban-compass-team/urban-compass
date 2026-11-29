@@ -313,6 +313,17 @@ describe("DemoExplorer", () => {
   });
 });
 
+describe("DemoExplorer home page project check", () => {
+  it("offers the project check on the real Irqah parcel on load", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={model} />);
+    const card = within(screen.getByRole("region", { name: "فحص مشروع على قطعة حقيقية" }));
+    expect(card.getByText(/المخطط 3164 · القطعة 193/)).toBeTruthy();
+    await user.selectOptions(card.getByLabelText("النشاط"), "villa");
+    expect(card.getByTestId("match-ratio").textContent).toBe("1 من 1 · 100٪");
+  });
+});
+
 describe("DemoExplorer on production data (scopes removed 28 Nov)", () => {
   it("says plainly that no scopes are on the map, offers no scope overview and no 3D", async () => {
     const user = userEvent.setup();

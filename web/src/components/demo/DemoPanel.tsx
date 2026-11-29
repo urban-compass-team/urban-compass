@@ -3,6 +3,7 @@ import { appliesToActivity, type DemoActivityId } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatCoordinate, type SelectedLocation } from "@/lib/coordinates";
 import { ExplainBox } from "./ExplainBox";
+import { HomeProposalCard } from "../proposal/HomeProposalCard";
 import { StatusChip } from "./StatusChip";
 
 type ActivityId = DemoActivityId;
@@ -457,6 +458,8 @@ export function DemoPanel({
           <ExplainBox activity={activity} />
         </div>
       )}
+
+      <HomeProposalCard />
 
       <DocumentRegister model={model} />
 
