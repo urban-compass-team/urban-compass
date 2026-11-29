@@ -8,6 +8,7 @@ import { ringContains, type Ring } from "@/lib/demoGeometry";
 import { AuthorityLegend } from "../map/AuthorityLegend";
 import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
+import { RequirementsAtPointCard, useRequirementsAt } from "../map/RequirementsAtPoint";
 import { useAuthorityRegions } from "../map/useAuthorityRegions";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
 import { VillaModal } from "./VillaModal";
@@ -26,6 +27,9 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [villaModalOpen, setVillaModalOpen] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
   const authorityRegions = useAuthorityRegions();
+  // "What applies here": only asked when the map has authority regions at all.
+  const [clicked, setClicked] = useState<{ lon: number; lat: number } | null>(null);
+  const requirements = useRequirementsAt(clicked, (authorityRegions.data?.features.length ?? 0) > 0);
 
   const overlay: DemoOverlay = useMemo(
     () => ({
@@ -40,6 +44,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
 
   const handleSelect = (next: SelectedLocation) => {
     setLocation(next);
+    setClicked({ lon: next.longitude, lat: next.latitude });
     if (ringContains(model.parcel.ring as Ring, next.longitude, next.latitude)) {
       setSelection({ kind: "parcel" });
       return;
@@ -94,6 +99,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           authorityRegions={authorityRegions.data}
         />
         <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />
+        <RequirementsAtPointCard state={requirements} onClose={() => setClicked(null)} />
       </main>
       {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
     </div>

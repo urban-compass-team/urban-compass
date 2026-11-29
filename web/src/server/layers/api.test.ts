@@ -221,3 +221,52 @@ describe("reads without a database", () => {
     expect((await make().listLayers()).headers.get("cache-control")).toBe("no-store");
   });
 });
+
+describe("requirements at a point", () => {
+  it("returns each covering region's documents with the requirement set behind them", async () => {
+    const { requirementSetSummaries } = await import("@/lib/requirements/catalog");
+    const t21 = requirementSetSummaries().find(({ documentId }) => documentId === "WH-T2.1-v4.0")!;
+    const api = make();
+    const cookie = await signIn(api);
+    const created = await api.createLayer(request("/api/layers", {
+      method: "POST", cookie,
+      body: {
+        nameAr: "الهيئة الملكية لمدينة الرياض",
+        documents: [
+          { titleAr: t21.title.slice(0, 200), registerId: t21.id },
+          { titleAr: "مستند بلا بنود مستخرجة", url: "https://www.rcrc.gov.sa/publications/" },
+        ],
+      },
+    }));
+    const layer = (await body(created)).authority;
+    const [withSet, plain] = layer.documents;
+    await api.createRegion(request("/api/regions", {
+      method: "POST", cookie,
+      body: {
+        authorityId: layer.id, nameAr: "نطاق المزارع (تجربة)", geometry: { type: "Polygon", coordinates: [square(46.70, 24.70)] },
+        method: "traced-from-image", status: "demo", documentIds: [withSet.id, plain.id],
+      },
+    }));
+
+    const result = await body(await api.requirementsAt(request("/api/requirements-at?lon=46.705&lat=24.705")));
+    expect(result.note).toContain("مرشّحة");
+    expect(result.authorities).toHaveLength(1);
+    const [region] = result.authorities[0].regions;
+    expect(region).toMatchObject({ nameAr: "نطاق المزارع (تجربة)", status: "demo", geometryPrecision: "approximate" });
+    expect(region.documents).toHaveLength(2);
+    expect(region.documents[0].requirementSet).toMatchObject({
+      id: t21.id, documentId: "WH-T2.1-v4.0", code: "T2.1", humanReviewed: false,
+      counts: { requirements: t21.counts.requirements },
+    });
+    expect(region.documents[0].requirementSet.requirements).toBeUndefined();
+    expect(region.documents[1].requirementSet).toBeNull();
+  });
+
+  it("is empty outside every region, rejects a bad point, and works without a database", async () => {
+    const api = make();
+    expect((await body(await api.requirementsAt(request("/api/requirements-at?lon=46.9&lat=24.9")))).authorities).toEqual([]);
+    expect((await api.requirementsAt(request("/api/requirements-at?lon=x&lat=1"))).status).toBe(400);
+    expect(await body(await make(null).requirementsAt(request("/api/requirements-at?lon=46.7&lat=24.7"))))
+      .toMatchObject({ storage: "unconfigured", authorities: [] });
+  });
+});

@@ -2,10 +2,23 @@
 export const arLayers = {
   tooltipTitle: "الجهات في هذا الموقع",
   approximate: "حدود تقريبية مرسومة يدويًا، وليست حدودًا رسمية.",
+  approximateShort: "حدود تقريبية",
+
+  atPoint: {
+    title: "ما ينطبق هنا (مرشّح)",
+    close: "إغلاق",
+    loading: "جارٍ البحث عن النطاقات والمستندات…",
+    error: "تعذّر جلب النطاقات لهذه النقطة.",
+    none: "لا توجد نطاقات مرسومة تغطي هذه النقطة.",
+    noDocuments: "لم يُربط بهذا النطاق أي مستند بعد.",
+    viewRequirements: (count: number) => `عرض البنود المستخرجة (${count.toLocaleString("ar-SA")})`,
+    openSource: "فتح المصدر الرسمي",
+  },
   legendTitle: "طبقات الجهات",
   legendToggle: (count: number) => `طبقات الجهات (${count})`,
   regionCount: (count: number) => (count === 0 ? "لا نطاقات" : count === 1 ? "نطاق واحد" : `${count} نطاقات`),
   documentCount: (count: number) => (count === 0 ? "لا مستندات" : count === 1 ? "مستند واحد" : `${count} مستندات`),
+  requirementCount: (count: number) => (count === 1 ? "بند واحد مستخرج" : `${count} بنداً مستخرجاً`),
 
   panel: {
     title: "طبقات الجهات",
