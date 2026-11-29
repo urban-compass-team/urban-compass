@@ -22,14 +22,12 @@ import {
   documentInputSchema,
   regionInputSchema,
   regionPatchSchema,
-  type DocumentRef,
-  type Region,
 } from "@/lib/layers/model";
 import { regionsToFeatureCollection } from "@/lib/layers/spatial";
 import { registerSuggestions } from "@/lib/layers/suggestions";
-import { isRequirementSetId, requirementSet } from "@/lib/requirements/catalog";
 import type { EditorAuth, EditorIdentity } from "@/server/auth/editorSession";
 import { clientAddress, type RateLimiter } from "@/server/rateLimit";
+import { requirementsAtPoint, REQUIREMENTS_AT_NOTE } from "./requirementsAt";
 import { LayerStoreError, type LayerStore } from "./store";
 
 export type StorageKind = "postgres" | "memory" | "unconfigured";
@@ -92,39 +90,7 @@ const sessionInputSchema = z.strictObject({
   passcode: z.string().min(1).max(200),
 });
 
-export const REQUIREMENTS_AT_NOTE =
-  "نتائج مرشّحة فقط: حدود النطاقات تقريبية مرسومة يدويًا، والبنود مستخرجة بحالة «جزئي» لم تُراجع على الصفحة الأصلية. " +
-  "وقوع نقطة داخل نطاق لا يثبت تصنيف قطعة بعينها ولا انطباق مستند عليها.";
-
-/** What a point lookup shows about a requirement set: enough to cite it, without its records. */
-function requirementSetBrief(registerId: string | null) {
-  if (!isRequirementSetId(registerId)) return null;
-  const set = requirementSet(registerId)!;
-  return {
-    id: set.id,
-    documentId: set.documentId,
-    code: set.code,
-    variant: set.variant,
-    title: set.title,
-    issuer: set.issuer,
-    documentVersion: set.documentVersion,
-    editionYear: set.editionYear,
-    geographicScope: set.geographicScope,
-    applicabilityNote: set.applicabilityNote,
-    humanReviewed: set.humanReviewed,
-    counts: set.counts,
-  };
-}
-
-const documentAtPoint = (document: DocumentRef) => ({
-  id: document.id,
-  titleAr: document.titleAr,
-  url: document.url,
-  edition: document.edition,
-  status: document.status,
-  registerId: document.registerId,
-  requirementSet: requirementSetBrief(document.registerId),
-});
+export { REQUIREMENTS_AT_NOTE };
 
 const pointQuerySchema = z.object({
   lon: z.coerce.number().min(-180).max(180),
@@ -262,43 +228,11 @@ export function createLayersApi(deps: LayersApiDeps) {
       const parsed = pointQuerySchema.safeParse({ lon: searchParams.get("lon") ?? undefined, lat: searchParams.get("lat") ?? undefined });
       if (!parsed.success) return invalid(parsed.error);
       const point = parsed.data;
-      return read(
-        async (active) => {
-          const hits = await active.authoritiesAt([point.lon, point.lat]);
-          if (hits.length === 0) return json({ storage, point, authorities: [], note: REQUIREMENTS_AT_NOTE });
-          const [authorities, regions] = await Promise.all([
-            active.listAuthorities(),
-            Promise.all(hits.flatMap(({ regions: covering }) => covering.map(({ id }) => active.getRegion(id)))),
-          ]);
-          const documents = new Map(authorities.flatMap(({ documents: list }) => list).map((document) => [document.id, document]));
-          const regionById = new Map(regions.filter((region): region is Region => region !== null).map((region) => [region.id, region]));
-          return json({
-            storage,
-            point,
-            note: REQUIREMENTS_AT_NOTE,
-            authorities: hits.map(({ authorityId, nameAr, color, regions: covering }) => ({
-              authorityId,
-              nameAr,
-              color,
-              regions: covering.flatMap(({ id }) => {
-                const region = regionById.get(id);
-                if (!region) return [];
-                return [{
-                  id,
-                  nameAr: region.nameAr,
-                  status: region.status,
-                  geometryPrecision: region.geometryPrecision,
-                  documents: region.documentIds.flatMap((documentId) => {
-                    const document = documents.get(documentId);
-                    return document ? [documentAtPoint(document)] : [];
-                  }),
-                }];
-              }),
-            })),
-          });
-        },
-        () => json({ storage, point, authorities: [], note: REQUIREMENTS_AT_NOTE }),
-      );
+      try {
+        return json(await requirementsAtPoint(store, point));
+      } catch (error) {
+        return storeFailure(error);
+      }
     },
 
     async mapRegions() {

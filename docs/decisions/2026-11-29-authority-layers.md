@@ -39,7 +39,7 @@ A point lookup (`/api/requirements-at`) walks from point to region, to documents
 
 - **One shared passcode, no per-person accounts.** Audit fields record the name an editor types. Rotate the passcode or secret to sign everyone out.
 - **Rate limits are per server instance** (best effort, as for the explain route).
-- **The agents (`/api/explain`, `/api/compliance`) do not read authority layers or requirement sets yet.** `/api/requirements-at` already returns the candidate documents and sets for a point; passing that to the agent context is the next step (ADR #50, area-scoped RAG).
+- **The agents only see requirement *samples*.** `/api/explain` gets up to 36 cited sample requirements per point; `/api/compliance` shows candidate sets beside its reviewed answer, not inside it. Full retrieval over all records (ADR #50, area-scoped RAG) is still to come.
 - **No undo history.** A deleted region is gone, apart from database backups.
 - **Moving a saved region to another authority layer is not supported.** Delete it and draw it again.
 - **The Supabase region and data residency are still open questions** (ADR #50 §3).
