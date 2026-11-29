@@ -1,34 +1,31 @@
 {
   "status": "demo",
-  "comment": "Synthetic geometries drawn by the team for the public demo. They are NOT official boundaries. Simple geometric shapes are used on purpose so nobody mistakes them for surveyed data. Decision record: docs/decisions/2026-11-21-spatial-identity-regulation-discovery.md",
+  "comment": "Synthetic parcel DEMO-P001 for the public demo. The illustrative scopes were removed on 28 Nov 2026; map scopes now come from src/data/scopes/scopes.json.",
   "parcel": {
     "type": "Polygon",
-    "coordinates": [[[46.6148, 24.6348], [46.6153, 24.6348], [46.6153, 24.6352], [46.6148, 24.6352], [46.6148, 24.6348]]]
-  },
-  "scopes": {
-    "demo-scope-a": {
-      "type": "Polygon",
-      "coordinates": [[[46.605, 24.628], [46.625, 24.628], [46.625, 24.642], [46.605, 24.642], [46.605, 24.628]]]
-    },
-    "demo-scope-b": {
-      "type": "Polygon",
-      "coordinates": [[[46.61, 24.63], [46.62, 24.63], [46.62, 24.64], [46.61, 24.64], [46.61, 24.63]]]
-    },
-    "demo-scope-c": {
-      "type": "Polygon",
-      "coordinates": [[[46.6032, 24.626], [46.6102, 24.626], [46.6202, 24.644], [46.6132, 24.644], [46.6032, 24.626]]]
-    },
-    "demo-scope-d": {
-      "type": "Polygon",
-      "coordinates": [[[46.672, 24.68], [46.703, 24.68], [46.712, 24.775], [46.681, 24.775], [46.672, 24.68]]]
-    },
-    "demo-scope-e": {
-      "type": "Polygon",
-      "coordinates": [[[46.6, 24.6], [46.78, 24.6], [46.78, 24.82], [46.6, 24.82], [46.6, 24.6]]]
-    },
-    "demo-scope-f": {
-      "type": "Polygon",
-      "coordinates": [[[46.52, 24.5], [46.565, 24.5], [46.65, 24.66], [46.605, 24.66], [46.52, 24.5]]]
-    }
+    "coordinates": [
+      [
+        [
+          46.6148,
+          24.6348
+        ],
+        [
+          46.6153,
+          24.6348
+        ],
+        [
+          46.6153,
+          24.6352
+        ],
+        [
+          46.6148,
+          24.6352
+        ],
+        [
+          46.6148,
+          24.6348
+        ]
+      ]
+    ]
   }
 }

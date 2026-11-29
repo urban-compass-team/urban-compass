@@ -205,3 +205,62 @@ export function fitImageCorners(
 export function translateCorners(corners: readonly Position[], dLon: number, dLat: number): Position[] {
   return corners.map(([lon, lat]) => [lon + dLon, lat + dLat]);
 }
+
+const METRES_PER_DEG_LAT = 110_574;
+const METRES_PER_DEG_LON_AT_EQUATOR = 111_320;
+
+/** Local metric frame (x east, y north) around an origin; fine at image scale. */
+function localFrame([lon0, lat0]: Position) {
+  const kx = METRES_PER_DEG_LON_AT_EQUATOR * Math.cos((lat0 * Math.PI) / 180);
+  return {
+    toLocal: ([lon, lat]: Position): Position => [(lon - lon0) * kx, (lat - lat0) * METRES_PER_DEG_LAT],
+    toGeo: ([x, y]: Position): Position => [lon0 + x / kx, lat0 + y / METRES_PER_DEG_LAT],
+  };
+}
+
+export function cornersCentroid(corners: readonly Position[]): Position {
+  return [
+    corners.reduce((sum, [lon]) => sum + lon, 0) / corners.length,
+    corners.reduce((sum, [, lat]) => sum + lat, 0) / corners.length,
+  ];
+}
+
+/**
+ * Rotate image corners around their centre. Positive degrees turn clockwise on
+ * a north-up map. Done in a local metric frame, because a degree of longitude
+ * is shorter than a degree of latitude in Riyadh.
+ */
+export function rotateCorners(corners: readonly Position[], degrees: number): Position[] {
+  if (degrees % 360 === 0) return corners.map(([lon, lat]) => [lon, lat]);
+  const { toLocal, toGeo } = localFrame(cornersCentroid(corners));
+  const theta = (degrees * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(theta), Math.sin(theta)];
+  return corners.map((corner) => {
+    const [x, y] = toLocal(corner);
+    return toGeo([x * cos + y * sin, -x * sin + y * cos]);
+  });
+}
+
+/** Where the rotation handle sits: beyond the middle of the image's top edge. */
+export function rotationHandle(corners: readonly Position[]): Position {
+  const { toLocal, toGeo } = localFrame(cornersCentroid(corners));
+  const [tlx, tly] = toLocal(corners[0]);
+  const [trx, try_] = toLocal(corners[1]);
+  return toGeo([((tlx + trx) / 2) * 1.35, ((tly + try_) / 2) * 1.35]);
+}
+
+/**
+ * Rotate the image so its rotation handle points at `pointer`. The start angle
+ * comes from the corners (where the handle is drawn), never from the dragged
+ * marker: MapLibre 6 moves a marker before it fires `dragstart`.
+ */
+export function rotateTowards(corners: readonly Position[], pointer: Position): Position[] {
+  const centre = cornersCentroid(corners);
+  return rotateCorners(corners, bearingDegrees(centre, pointer) - bearingDegrees(centre, rotationHandle(corners)));
+}
+
+/** Compass bearing in degrees (0 = north, clockwise) from one point to another. */
+export function bearingDegrees(from: Position, to: Position): number {
+  const [x, y] = localFrame(from).toLocal(to);
+  return (Math.atan2(x, y) * 180) / Math.PI;
+}

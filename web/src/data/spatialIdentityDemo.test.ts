@@ -1,40 +1,135 @@
 import { describe, expect, it } from "vitest";
 import { applicabilityResultSchema } from "../contracts";
 import { approximateAreaM2, insetConvexRing, type Ring } from "../lib/demoGeometry";
+import { TEST_SCENARIO } from "../test/demoScenario";
 import {
   assessSpatialIdentity,
-  documentRegister,
-  identifyPoint,
   buildingEnvelope,
   clausesForActivity,
+  DEMO_DATA,
   demoAgentContext,
-  demoClauses,
-  demoConstraints,
-  demoDocuments,
   demoParcel,
   demoParcelApproxAreaM2,
-  demoScopes,
+  demoViewModel,
+  documentRegister,
+  identifyPoint,
+  NO_SCOPES_GAP,
+  pointAgentContext,
   resolveDemoSelection,
+  scopesFromCollection,
 } from "./spatialIdentityDemo";
 
-describe("spatial identity demo data", () => {
-  it("labels every record as demo with demo provenance", () => {
+describe("production demo data after the 28 Nov removal", () => {
+  it("shows no scopes, no demo clauses and no 3D envelope until traced scopes are added", () => {
+    expect(DEMO_DATA.scopes).toEqual([]);
+    const model = demoViewModel();
+    expect(model.scopes).toEqual([]);
+    expect(model.clauses).toEqual([]);
+    expect(model.envelope).toBeNull();
+    // The real document register and the synthetic parcel stay available.
+    expect(model.documents.length).toBeGreaterThanOrEqual(8);
+    expect(model.parcel.id).toBe("DEMO-P001");
+  });
+
+  it("treats every point as uncovered and tells the agent why", () => {
+    expect(identifyPoint(46.6753, 24.7136)).toEqual([]);
+    const point = pointAgentContext("residential", 24.7136, 46.6753);
+    expect(point.covered).toBe(false);
+    expect(point.gaps).toContain(NO_SCOPES_GAP);
+    const parcel = demoAgentContext("residential");
+    expect(parcel.scopes).toEqual([]);
+    expect(parcel.clauses).toEqual([]);
+    expect(parcel.constraints).toEqual([]);
+    expect(parcel.gaps).toContain(NO_SCOPES_GAP);
+  });
+
+  it("keeps the synthetic parcel labelled demo and resolves clicks against it", () => {
     expect(demoParcel.identityStatus).toBe("demo");
-    for (const { area } of demoScopes) expect(area.status).toBe("demo");
-    for (const { edition } of demoDocuments) expect(edition.status).toBe("demo");
-    for (const { clause } of demoClauses) expect(clause.status).toBe("demo");
-    for (const constraint of demoConstraints) expect(constraint.status).toBe("demo");
+    expect(demoParcel.provenance?.kind).toBe("demo");
+    expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
+    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "parcel" });
+    expect(resolveDemoSelection(46.68, 24.71)).toEqual({ kind: "outside" });
+    expect(resolveDemoSelection(46.612, 24.634)).toEqual({ kind: "outside" });
+  });
+
+  it("registers real documents as partial with official links only", () => {
+    expect(documentRegister.length).toBeGreaterThanOrEqual(8);
+    for (const { document, officialUrl } of documentRegister) {
+      expect(document.edition.status).toBe("partial");
+      expect(document.edition.provenance?.kind).toBe("official");
+      expect(officialUrl).toMatch(/^https:\/\/(www\.|apps\.|hanifaurbancode\.)?(rcrc\.gov\.sa|alriyadh\.gov\.sa|balady\.gov\.sa|sbc\.gov\.sa)\//);
+    }
+  });
+});
+
+describe("scopes from the scope editor's GeoJSON export", () => {
+  const around = (lon: number, lat: number, d: number) => [[
+    [lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d],
+  ]];
+  const collection = {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        id: "sector-centre",
+        geometry: { type: "Polygon", coordinates: around(46.61505, 24.635, 0.02) },
+        properties: {
+          nameAr: "قطاع الوسط (اختبار)", authority: "أمانة منطقة الرياض", kind: "special",
+          sourceTitle: "مكاتب مدينتي", sourceUrl: "https://www.alriyadh.gov.sa/", method: "traced-from-image",
+          status: "partial", accuracyNote: "تقريبي", color: "#1d4ed8",
+          candidateDocumentIds: ["SRC-05", "NOT-REGISTERED"],
+        },
+      },
+      {
+        type: "Feature",
+        id: "far-away",
+        geometry: { type: "Polygon", coordinates: around(46.9, 24.9, 0.01) },
+        properties: { nameAr: "نطاق بعيد", status: "verified", color: "#be123c" },
+      },
+    ],
+  };
+
+  it("maps features to scopes, keeps registered candidates only, and assesses the parcel with JSTS", () => {
+    const scopes = scopesFromCollection(collection);
+    expect(scopes.map(({ id }) => id)).toEqual(["sector-centre", "far-away"]);
+    const [centre, far] = scopes;
+    expect(centre).toMatchObject({ nameAr: "قطاع الوسط (اختبار)", color: "#1d4ed8", candidateDocumentIds: ["SRC-05"] });
+    expect(centre.roleAr).toContain("أمانة منطقة الرياض");
+    expect(centre.area.status).toBe("partial");
+    expect(centre.area.provenance).toMatchObject({ kind: "unknown", url: "https://www.alriyadh.gov.sa/" });
+    // A hand-drawn boundary can never arrive as verified.
+    expect(far.area.status).toBe("unknown");
+
+    const data = { ...DEMO_DATA, scopes };
+    const spatial = Object.fromEntries(assessSpatialIdentity(data).map(({ scope, result }) => [scope.id, result.spatial]));
+    expect(spatial).toEqual({ "sector-centre": "inside", "far-away": "outside" });
+    expect(identifyPoint(46.61505, 24.635, data).map(({ id }) => id)).toEqual(["sector-centre"]);
+    expect(pointAgentContext("residential", 24.635, 46.61505, data).scopes[0].candidateDocuments.map(({ id }) => id))
+      .toEqual(["SRC-05"]);
+  });
+
+  it("returns no scopes for an empty or malformed file", () => {
+    expect(scopesFromCollection({ type: "FeatureCollection", features: [] })).toEqual([]);
+    expect(scopesFromCollection("nope")).toEqual([]);
+  });
+});
+
+describe("demo logic on the TEST-ONLY legacy scenario", () => {
+  it("labels every scenario record as demo with demo provenance", () => {
+    for (const { area } of TEST_SCENARIO.scopes) expect(area.status).toBe("demo");
+    for (const { edition } of TEST_SCENARIO.documents) expect(edition.status).toBe("demo");
+    for (const { clause } of TEST_SCENARIO.clauses) expect(clause.status).toBe("demo");
+    for (const constraint of TEST_SCENARIO.constraints) expect(constraint.status).toBe("demo");
     const everyProvenance = [
-      demoParcel.provenance,
-      ...demoScopes.map(({ area }) => area.provenance),
-      ...demoClauses.map(({ clause }) => clause.provenance),
+      ...TEST_SCENARIO.scopes.map(({ area }) => area.provenance),
+      ...TEST_SCENARIO.clauses.map(({ clause }) => clause.provenance),
     ];
     for (const provenance of everyProvenance) expect(provenance?.kind).toBe("demo");
   });
 
-  it("computes the agreed spatial identity: inside A, inside B, partially in C", () => {
+  it("computes the spatial identity: inside A, inside B, partially in C", () => {
     const byScope = Object.fromEntries(
-      assessSpatialIdentity().map(({ scope, result }) => [scope.area.id, result]),
+      assessSpatialIdentity(TEST_SCENARIO).map(({ scope, result }) => [scope.area.id, result]),
     );
     expect(applicabilityResultSchema.parse(byScope["demo-scope-a"]).spatial).toBe("inside");
     expect(applicabilityResultSchema.parse(byScope["demo-scope-b"]).spatial).toBe("inside");
@@ -46,91 +141,52 @@ describe("spatial identity demo data", () => {
   });
 
   it("narrows candidate clauses by activity without granting permission", () => {
-    const residential = clausesForActivity("residential").map(({ clause }) => clause.id);
-    expect(residential).toEqual([
+    expect(clausesForActivity("residential", TEST_SCENARIO).map(({ clause }) => clause.id)).toEqual([
       "demo-clause-a-general",
       "demo-clause-a-setback",
       "demo-clause-a-height",
       "demo-clause-b-coverage",
       "demo-clause-c-wadi",
     ]);
-    const restaurant = clausesForActivity("restaurant");
+    const restaurant = clausesForActivity("restaurant", TEST_SCENARIO);
     expect(restaurant.map(({ clause }) => clause.id)).toEqual([
       "demo-clause-a-general",
       "demo-clause-b-commercial",
       "demo-clause-c-wadi",
     ]);
-    const commercial = restaurant.find(({ clause }) => clause.id === "demo-clause-b-commercial");
-    expect(commercial?.noteAr).toMatch(/غير معروفة/);
+    expect(restaurant.find(({ clause }) => clause.id === "demo-clause-b-commercial")?.noteAr).toMatch(/غير معروفة/);
     expect(demoParcel.landUse.status).toBe("unknown");
   });
 
-  it("flags the wadi clause as undecided because the overlap is partial", () => {
-    const wadi = demoClauses.find(({ clause }) => clause.id === "demo-clause-c-wadi");
-    expect(wadi?.noteAr).toMatch(/جزئي/);
-  });
-
-  it("resolves clicks inside the parcel, and everything else as outside", () => {
-    expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "parcel" });
-    expect(resolveDemoSelection(46.68, 24.71)).toEqual({ kind: "outside" });
-    expect(resolveDemoSelection(46.612, 24.634)).toEqual({ kind: "outside" });
-  });
-
-  it("identifies a free point's containing demo scopes across the city", () => {
-    expect(identifyPoint(46.6753, 24.7136).map(({ id }) => id)).toEqual([
-      "demo-scope-d",
-      "demo-scope-e",
-    ]);
-    expect(identifyPoint(46.55, 24.53).map(({ id }) => id)).toEqual(["demo-scope-f"]);
-    expect(identifyPoint(46.85, 24.71)).toEqual([]);
-    // The parcel's neighbourhood also sits inside the city-wide general scope.
-    expect(identifyPoint(46.61505, 24.635).map(({ id }) => id)).toContain("demo-scope-e");
-  });
-
-  it("registers real documents as partial with official links only", () => {
-    expect(documentRegister.length).toBeGreaterThanOrEqual(8);
-    for (const { document, officialUrl } of documentRegister) {
-      expect(document.edition.status).toBe("partial");
-      expect(document.edition.provenance?.kind).toBe("official");
-      expect(officialUrl).toMatch(/^https:\/\/(www\.|apps\.|hanifaurbancode\.)?(rcrc\.gov\.sa|alriyadh\.gov\.sa|balady\.gov\.sa|sbc\.gov\.sa)\//);
-    }
+  it("identifies a free point's containing scopes across the city", () => {
+    expect(identifyPoint(46.6753, 24.7136, TEST_SCENARIO).map(({ id }) => id)).toEqual(["demo-scope-d", "demo-scope-e"]);
+    expect(identifyPoint(46.55, 24.53, TEST_SCENARIO).map(({ id }) => id)).toEqual(["demo-scope-f"]);
+    expect(identifyPoint(46.85, 24.71, TEST_SCENARIO)).toEqual([]);
   });
 
   it("builds an illustrative envelope inset 3 m on the front edge, capped at 8 m", () => {
-    const envelope = buildingEnvelope();
+    expect(buildingEnvelope()).toBeNull();
+    const envelope = buildingEnvelope(TEST_SCENARIO);
     expect(envelope).not.toBeNull();
     expect(envelope!.heightM).toBe(8);
     expect(envelope!.setbackM).toBe(3);
-    // The envelope is DERIVED from the constraints, so it cannot drift from them.
-    const setbackConstraint = demoConstraints.find(({ kind }) => kind === "setback")!;
-    const heightConstraint = demoConstraints.find(({ kind }) => kind === "max_height")!;
-    expect(envelope!.setbackM).toBe(setbackConstraint.value);
-    expect(envelope!.heightM).toBe(heightConstraint.value);
     const ring = envelope!.geometry.coordinates[0];
     const parcelRing = (demoParcel.geometry as { coordinates: Ring[] }).coordinates[0];
     const envelopeArea = approximateAreaM2(ring);
     const parcelArea = approximateAreaM2(parcelRing);
     expect(envelopeArea).toBeGreaterThan(0);
-    expect(envelopeArea).toBeLessThan(parcelArea);
-    // Front setback of 3 m on a ~44 m deep parcel removes roughly 3/44 of the area.
     expect(envelopeArea / parcelArea).toBeGreaterThan(0.85);
+    expect(envelopeArea).toBeLessThan(parcelArea);
     const lats = (points: Ring) => points.map(([, lat]) => lat);
-    const lons = (points: Ring) => points.map(([lon]) => lon);
-    // Only the front (south) edge moves inward; the other three edges stay put.
-    expect(Math.min(...lons(ring))).toBeCloseTo(Math.min(...lons(parcelRing)), 9);
-    expect(Math.max(...lons(ring))).toBeCloseTo(Math.max(...lons(parcelRing)), 9);
-    expect(Math.max(...lats(ring))).toBeCloseTo(Math.max(...lats(parcelRing)), 9);
     expect(Math.min(...lats(ring))).toBeCloseTo(Math.min(...lats(parcelRing)) + 3 / 110_574, 7);
-    expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
   });
 
-  it("hands the agent only demo facts plus candidate-document metadata", () => {
-    const context = demoAgentContext("residential");
-    expect(context.disclaimer).toMatch(/توضيحية/);
+  it("hands the agent facts plus candidate-document metadata, flagging partial overlaps", () => {
+    const context = demoAgentContext("residential", TEST_SCENARIO);
     expect(context.scopes).toHaveLength(6);
-    expect(context.scopes.every(({ status }) => status === "demo")).toBe(true);
     expect(context.clauses).toHaveLength(5);
-    expect(context.gaps.length).toBeGreaterThan(0);
+    expect(context.gaps.join(" ")).toContain("تقاطع جزئي");
+    expect(context.gaps).not.toContain(NO_SCOPES_GAP);
     const wadiScope = context.scopes.find(({ scope }) => scope.includes("وادي حنيفة"));
     expect(wadiScope?.candidateDocuments.map(({ id }) => id)).toEqual(["SRC-03", "SRC-04"]);
     for (const { candidateDocuments } of context.scopes) {

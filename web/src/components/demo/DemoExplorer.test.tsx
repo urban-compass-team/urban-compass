@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { demoViewModel } from "@/data/spatialIdentityDemo";
+import { TEST_SCENARIO } from "@/test/demoScenario";
 import type { MapViewProps } from "../map/MapView";
 import { DemoExplorer } from "./DemoExplorer";
 
@@ -38,7 +39,9 @@ vi.mock("../map/LazyMapView", () => ({
   },
 }));
 
-const model = demoViewModel();
+// UI behaviour is tested on the TEST-ONLY legacy scenario; production data is
+// currently empty (see the "production data" block at the end).
+const model = demoViewModel(TEST_SCENARIO);
 
 function renderExplorer() {
   return render(<DemoExplorer model={model} />);
@@ -265,5 +268,19 @@ describe("DemoExplorer", () => {
 
     const section = screen.getByText("اسأل مساعد الشرح").closest("section")!;
     expect((await within(section).findByRole("alert")).textContent).toContain("تجاوز حد الطلبات");
+  });
+});
+
+describe("DemoExplorer on production data (scopes removed 28 Nov)", () => {
+  it("says plainly that no scopes are on the map, offers no scope overview and no 3D", async () => {
+    const user = userEvent.setup();
+    render(<DemoExplorer model={demoViewModel()} />);
+    expect(screen.getByText("لا توجد نطاقات على الخريطة حاليًا")).toBeTruthy();
+    expect(screen.queryByText("عرض نطاقات المدينة")).toBeNull();
+    expect(captured.overlay?.scopes).toEqual([]);
+    await user.click(screen.getByText("simulate-click-city-centre"));
+    expect(screen.getByRole("alert").textContent).toContain("لا يعني عدم وجود اشتراطات");
+    await user.click(screen.getByText("simulate-click-inside-parcel"));
+    expect(screen.queryByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ })).toBeNull();
   });
 });

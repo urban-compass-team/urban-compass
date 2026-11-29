@@ -17,7 +17,10 @@ import { arEditor } from "@/content/arEditor";
 import { BASEMAP_STYLE_URL, INITIAL_ZOOM, RIYADH_CENTER } from "@/lib/map-config";
 import {
   closeRing,
+  cornersCentroid,
   fitImageCorners,
+  rotateTowards,
+  rotationHandle,
   translateCorners,
   type Position,
   type Ring,
@@ -87,20 +90,18 @@ function toStoreFeature({ id, ring, properties }: ScopeDraft): GeoJSONStoreFeatu
   };
 }
 
-function cornerElement(label: string, center = false) {
+function handleElement(label: string, variant: "corner" | "center" | "rotate") {
   const element = document.createElement("button");
   element.type = "button";
   element.setAttribute("aria-label", label);
-  element.className = center
-    ? "size-6 cursor-move rounded-full border-2 border-white bg-brand-700 shadow"
-    : "size-4 cursor-move rounded-full border-2 border-white bg-warning-600 shadow";
+  element.className = {
+    corner: "size-4 cursor-move rounded-full border-2 border-white bg-warning-600 shadow",
+    center: "size-6 cursor-move rounded-full border-2 border-white bg-brand-700 shadow",
+    rotate: "grid size-7 cursor-grab place-items-center rounded-full border-2 border-white bg-ink text-sm font-bold text-white shadow",
+  }[variant];
+  if (variant === "rotate") element.textContent = "↻";
   return element;
 }
-
-const centroid = (corners: readonly Position[]): Position => [
-  corners.reduce((sum, [lon]) => sum + lon, 0) / corners.length,
-  corners.reduce((sum, [, lat]) => sum + lat, 0) / corners.length,
-];
 
 /**
  * Map canvas of the scope editor: MapLibre basemap, Terra Draw for drawing
@@ -116,6 +117,8 @@ export default function EditorMap(props: EditorMapProps) {
   const cornersRef = useRef<Position[] | null>(null);
   const imageUrlRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
+  const handlesRef = useRef<{ place: (corners: Position[]) => void } | null>(null);
+  const draggingRef = useRef(false);
 
   useEffect(() => {
     latest.current = props;
@@ -267,7 +270,8 @@ export default function EditorMap(props: EditorMapProps) {
     map.setLayoutProperty(IMAGE_LAYER, "visibility", image.visible ? "visible" : "none");
   }, [image, ready]);
 
-  // Alignment handles: four draggable corners plus a centre handle that moves the whole image.
+  // Alignment handles: four corners, a centre handle that moves the whole
+  // image, and a rotation handle beyond the top edge.
   const hasCorners = Boolean(image?.corners);
   useEffect(() => {
     const map = mapRef.current;
@@ -280,45 +284,88 @@ export default function EditorMap(props: EditorMapProps) {
         ?.setCoordinates(next as [Position, Position, Position, Position]);
     };
     const commit = () => {
-      if (cornersRef.current) latest.current.onImageCorners(cornersRef.current);
+      draggingRef.current = false;
+      if (cornersRef.current) {
+        place(cornersRef.current);
+        latest.current.onImageCorners(cornersRef.current);
+      }
     };
+    const current = () => cornersRef.current ?? start;
 
     const corners = start.map((position, index) => {
-      const marker = new Marker({ element: cornerElement(`${arEditor.image.cornerLabel} ${index + 1}`), draggable: true })
+      const marker = new Marker({ element: handleElement(`${arEditor.image.cornerLabel} ${index + 1}`, "corner"), draggable: true })
         .setLngLat(position)
         .addTo(map);
+      marker.on("dragstart", () => {
+        draggingRef.current = true;
+      });
       marker.on("drag", () => {
         const { lng, lat } = marker.getLngLat();
-        const next = [...(cornersRef.current ?? start)];
+        const next = [...current()];
         next[index] = [lng, lat];
         apply(next);
-        center.setLngLat(centroid(next));
+        center.setLngLat(cornersCentroid(next));
+        rotate.setLngLat(rotationHandle(next));
       });
       marker.on("dragend", commit);
       return marker;
     });
 
-    const center = new Marker({ element: cornerElement(arEditor.image.centerLabel, true), draggable: true })
-      .setLngLat(centroid(start))
+    const center = new Marker({ element: handleElement(arEditor.image.centerLabel, "center"), draggable: true })
+      .setLngLat(cornersCentroid(start))
       .addTo(map);
-    let origin: Position = centroid(start);
+    let origin: Position = cornersCentroid(start);
     center.on("dragstart", () => {
-      origin = centroid(cornersRef.current ?? start);
+      draggingRef.current = true;
+      origin = cornersCentroid(current());
     });
     center.on("drag", () => {
       const { lng, lat } = center.getLngLat();
-      const next = translateCorners(cornersRef.current ?? start, lng - origin[0], lat - origin[1]);
+      const next = translateCorners(current(), lng - origin[0], lat - origin[1]);
       origin = [lng, lat];
       apply(next);
       next.forEach((position, index) => corners[index].setLngLat(position));
+      rotate.setLngLat(rotationHandle(next));
     });
     center.on("dragend", commit);
 
+    const rotate = new Marker({ element: handleElement(arEditor.image.rotateLabel, "rotate"), draggable: true })
+      .setLngLat(rotationHandle(start))
+      .addTo(map);
+    // The start angle comes from the corners, not the marker: MapLibre 6 has
+    // already moved the marker by the time it fires dragstart.
+    let rotateFrom: Position[] = start;
+    rotate.on("dragstart", () => {
+      draggingRef.current = true;
+      rotateFrom = current();
+    });
+    rotate.on("drag", () => {
+      const { lng, lat } = rotate.getLngLat();
+      const next = rotateTowards(rotateFrom, [lng, lat]);
+      apply(next);
+      next.forEach((position, index) => corners[index].setLngLat(position));
+    });
+    rotate.on("dragend", commit);
+
+    function place(next: Position[]) {
+      next.forEach((position, index) => corners[index].setLngLat(position));
+      center.setLngLat(cornersCentroid(next));
+      rotate.setLngLat(rotationHandle(next));
+    }
+    handlesRef.current = { place };
+
     return () => {
+      handlesRef.current = null;
       corners.forEach((marker) => marker.remove());
       center.remove();
+      rotate.remove();
     };
   }, [hasCorners, mode, ready, image?.url]);
+
+  // Corner changes made outside the map (e.g. the rotate buttons) move the handles too.
+  useEffect(() => {
+    if (!draggingRef.current && image?.corners) handlesRef.current?.place(image.corners);
+  }, [image?.corners]);
 
   return <div ref={containerRef} dir="ltr" className="size-full" role="region" aria-label={arEditor.title} />;
 }

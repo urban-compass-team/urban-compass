@@ -89,6 +89,14 @@ function CoordinateCards({ location }: { location: SelectedLocation }) {
 }
 
 function ScopeLegend({ model }: { model: DemoViewModel }) {
+  if (model.scopes.length === 0) {
+    return (
+      <div role="status" className="flex flex-col gap-1 rounded-lg bg-warning-50 p-3 ring-1 ring-warning-600/40">
+        <h3 className="text-sm font-bold text-warning-900">{ar.demo.noScopesTitle}</h3>
+        <p className="text-xs leading-5 text-warning-900">{ar.demo.noScopesBody}</p>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-2 rounded-lg bg-white p-3 ring-1 ring-line">
       <h3 className="text-sm font-bold text-ink">{ar.demo.legendTitle}</h3>
@@ -202,13 +210,15 @@ export function DemoPanel({
         >
           {ar.demo.goToParcel}
         </button>
-        <button
-          type="button"
-          onClick={onViewScopes}
-          className="rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
-        >
-          {ar.demo.viewScopes}
-        </button>
+        {model.scopes.length > 0 && (
+          <button
+            type="button"
+            onClick={onViewScopes}
+            className="rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            {ar.demo.viewScopes}
+          </button>
+        )}
       </div>
 
       {selection === null && (

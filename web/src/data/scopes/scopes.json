@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "generator": "Urban Compass scope editor",
+    "exportedAt": null,
+    "crs": "EPSG:4326 (WGS84 longitude, latitude)",
+    "note": "Empty since 28 Nov 2026: the six illustrative scopes were removed from the public map because they did not match actual boundaries (owner decision). Replace this file with scopes traced in /editor, reviewed by pull request."
+  },
+  "features": []
+}

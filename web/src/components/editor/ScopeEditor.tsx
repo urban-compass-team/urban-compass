@@ -8,6 +8,7 @@ import {
   closeRing,
   defaultScopeProperties,
   parseImport,
+  rotateCorners,
   SCOPE_KINDS,
   SCOPE_METHODS,
   SCOPE_STATUSES,
@@ -243,6 +244,23 @@ export default function ScopeEditor() {
                   className="flex-1"
                 />
               </label>
+              <div className="flex flex-wrap items-center gap-1 text-sm text-ink">
+                <span className="me-1">{arEditor.image.rotate}</span>
+                {[-5, -1, 1, 5].map((degrees) => (
+                  <button
+                    key={degrees}
+                    type="button"
+                    aria-label={arEditor.image.rotateBy(degrees)}
+                    disabled={!image.corners}
+                    onClick={() =>
+                      setImage((current) =>
+                        current?.corners ? { ...current, corners: rotateCorners(current.corners, degrees) } : current)}
+                    className={`${buttonClass} bg-surface px-2 py-1 text-ink ring-1 ring-line hover:bg-white`}
+                  >
+                    {degrees < 0 ? "↺" : "↻"} {Math.abs(degrees)}°
+                  </button>
+                ))}
+              </div>
               <label className="flex items-center gap-2 text-sm text-ink">
                 <input
                   type="checkbox"
