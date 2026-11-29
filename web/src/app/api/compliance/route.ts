@@ -6,7 +6,10 @@ import card from "@/data/fixtures/parcel-001.json";
 import { irqahTrack3Reader } from "@/data/track3Reader";
 import { createSiteAnalyzer } from "@/lib/analyzeSite";
 import { createUrbanComplianceAgent, urbanComplianceAgent } from "@/server/agents/compliance";
+import { agentLayerContext, type AgentLayerContext } from "@/server/agents/layerContext";
 import { adaptMunicipalParcelCard } from "@/server/agents/municipal-parcel";
+import { requirementsAtPoint } from "@/server/layers/requirementsAt";
+import { layersStore } from "@/server/layers/runtime";
 import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
 
 const inputSchema = z.strictObject({
@@ -49,5 +52,23 @@ export async function POST(request: Request) {
     matches: [parcel],
   }, "سكني");
   const agent = modelBudget.allow(clientAddress(request), Date.now()) ? urbanComplianceAgent : deterministicAgent;
-  return Response.json(await agent({ analysis, question }));
+  const [output, authorityLayers] = await Promise.all([agent({ analysis, question }), layersAtParcel()]);
+  // The answer stays grounded in reviewed evidence fragments only; authority
+  // layers (approximate regions, `partial` requirement sets) travel beside it.
+  return Response.json({ ...output, authorityLayers });
+}
+
+/**
+ * Authority layers at the parcel's reference point (same lookup as
+ * GET /api/requirements-at). Null when the parcel has no point or the store
+ * fails, so the compliance answer never depends on it.
+ */
+async function layersAtParcel(): Promise<AgentLayerContext | null> {
+  const point = card.referencePoint;
+  if (!point) return null;
+  try {
+    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon: point.longitude, lat: point.latitude }));
+  } catch {
+    return null;
+  }
 }

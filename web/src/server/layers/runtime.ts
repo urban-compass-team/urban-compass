@@ -15,7 +15,12 @@ import { createPostgresStore } from "./postgresStore";
 import type { LayerStore } from "./store";
 import { selectLayerStore } from "./storeSelection";
 
-const globalCache = globalThis as typeof globalThis & { __ucLayersApi?: LayersApi; __ucLayersMemory?: LayerStore };
+const globalCache = globalThis as typeof globalThis & {
+  __ucLayersApi?: LayersApi;
+  __ucLayersMemory?: LayerStore;
+  /** undefined = not chosen yet; null = no store configured. */
+  __ucLayersStore?: LayerStore | null;
+};
 
 function configuredStore(): LayerStore | null {
   return selectLayerStore(process.env, {
@@ -26,9 +31,20 @@ function configuredStore(): LayerStore | null {
   });
 }
 
+/** The one store per server instance, shared by the layers API and the agents. */
+export function layersStore(): LayerStore | null {
+  if (globalCache.__ucLayersStore === undefined) globalCache.__ucLayersStore = configuredStore();
+  return globalCache.__ucLayersStore;
+}
+
+/** Test hook: the store the agents read (undefined resets to the configured one). */
+export function setLayersStoreForTests(store: LayerStore | null | undefined) {
+  globalCache.__ucLayersStore = store;
+}
+
 export function layersApi(): LayersApi {
   globalCache.__ucLayersApi ??= createLayersApi({
-    store: configuredStore(),
+    store: layersStore(),
     auth: createEditorAuth({
       passcode: process.env.EDITOR_PASSCODE,
       secret: process.env.EDITOR_SESSION_SECRET,

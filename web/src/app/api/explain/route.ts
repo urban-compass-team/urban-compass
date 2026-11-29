@@ -7,13 +7,18 @@
  *  - parcel flow (no location): the analysis snapshot of one synthetic parcel
  *    (`parcelId`, default DEMO-P001);
  *  - point flow (location given): the server re-derives which demo scopes
- *    contain the point and which REAL register documents are candidates there.
+ *    contain the point and which REAL register documents are candidates there,
+ *    plus the authority layers at the point (regions → documents → requirement
+ *    sets, via the same lookup as GET /api/requirements-at).
  * The model only explains those snapshots; it never decides geometry or rules.
  * Without a key (or on any upstream failure) the route falls back to a
  * deterministic Arabic summary, so the demo works offline too.
  */
 import { z } from "zod";
 import { demoAgentContext, findDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { agentLayerContext, layerContextLinesAr, type AgentLayerContext } from "@/server/agents/layerContext";
+import { requirementsAtPoint } from "@/server/layers/requirementsAt";
+import { layersStore } from "@/server/layers/runtime";
 import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
 
 const requestSchema = z.strictObject({
@@ -48,10 +53,29 @@ const SYSTEM_PROMPT = [
   "الحدود المرسومة توضيحية من إعداد الفريق وليست النطاقات الرسمية، فذكّر بذلك عند الحديث عن الاحتواء.",
   "اختم دائمًا بتذكير بأن النتائج توضيحية وليست رأيًا نظاميًا ولا موافقة رسمية.",
   "إن سُئلت عن شيء لا يغطيه JSON فقل صراحةً إن البيانات التوضيحية لا تجيب عنه.",
+  "قد يحوي JSON الحقل authorityLayers: نطاقات جهات مرسومة يدويًا تغطي النقطة، والمستندات المرتبطة بكل نطاق، ومجموعات بنود مستخرجة من ملفات الأدلة.",
+  "هذه كلها مرشّحة: الحدود تقريبية، والبنود بحالة «جزئي» لم تُراجع على الصفحة الأصلية، ولا يثبت وقوع النقطة في نطاق تصنيفَ القطعة ولا انطباق البند.",
+  "عند ذكر بند من sampleRequirements اذكر رمز المجموعة (code) ومعرّف البند وصفحته، واذكر رابط المجموعة (link) لمن أراد كل البنود، واذكر شرط الانطباق (applicabilityNote) إن كان مهمًا.",
+  "العيّنة ليست كل البنود؛ لا تقل إن بندًا غير موجود لأنه لم يرد في العيّنة.",
 ].join(" ");
 
 type ParcelContext = ReturnType<typeof demoAgentContext>;
-type PointContext = ReturnType<typeof pointAgentContext>;
+type PointContext = ReturnType<typeof pointAgentContext> & { authorityLayers?: AgentLayerContext | null };
+
+/** Authority layers at a point for the agent; a store failure becomes a stated gap, never a 500. */
+async function layersAt(lon: number, lat: number): Promise<AgentLayerContext | null> {
+  try {
+    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon, lat }));
+  } catch {
+    return null;
+  }
+}
+
+function layerSection(context: PointContext): string[] {
+  const layers = context.authorityLayers;
+  if (!layers || layers.authorities.length === 0) return [];
+  return ["طبقات الجهات التي تغطي النقطة (مرشّحة):", layerContextLinesAr(layers).join("\n"), layers.note];
+}
 
 const candidateLines = (documents: { title: string; issuer: string | null; editionObserved: string | null; officialUrl: string }[]) =>
   documents
@@ -64,12 +88,16 @@ const candidateLines = (documents: { title: string; issuer: string | null; editi
 /** Scripted Arabic answer built only from the server context (exported for tests). */
 export function deterministicAnswer(context: ParcelContext | PointContext): string {
   if ("point" in context) {
+    const layers = layerSection(context);
     if (!context.covered) {
       return [
-        `النقطة المختارة خارج تغطية البيانات الحالية.`,
+        layers.length > 0
+          ? "النقطة خارج النطاقات التوضيحية، لكنها داخل نطاقات مرسومة لجهات:"
+          : `النقطة المختارة خارج تغطية البيانات الحالية.`,
+        ...layers,
         context.gaps.join(" "),
         context.disclaimer,
-      ].join("\n\n");
+      ].filter(Boolean).join("\n\n");
     }
     const scopeLines = context.scopes
       .map(({ scope, role, candidateDocuments }) => `• ${scope} — ${role}\n${candidateLines(candidateDocuments)}`)
@@ -77,6 +105,7 @@ export function deterministicAnswer(context: ParcelContext | PointContext): stri
     return [
       `تقع النقطة داخل ${context.scopes.length} من النطاقات التوضيحية. المستندات المرشحة للمراجعة في هذه المنطقة:`,
       scopeLines,
+      ...layers,
       `فجوات معلنة: ${context.gaps.join(" ")}`,
       context.disclaimer,
     ].join("\n\n");
@@ -135,8 +164,11 @@ export async function POST(request: Request) {
   if (parcel === null) {
     return Response.json({ error: "طلب غير صالح: القطعة التوضيحية المطلوبة غير موجودة." }, { status: 400 });
   }
-  const context = parsed.location
-    ? pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon)
+  const context: ParcelContext | PointContext = parsed.location
+    ? {
+      ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon),
+      authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat),
+    }
     : demoAgentContext(parsed.activity, undefined, parcel);
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {

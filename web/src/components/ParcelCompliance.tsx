@@ -1,9 +1,36 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import type { urbanComplianceAgent } from "@/server/agents/compliance";
+import type { AgentLayerContext } from "@/server/agents/layerContext";
 
-type Answer = Awaited<ReturnType<typeof urbanComplianceAgent>>;
+type Answer = Awaited<ReturnType<typeof urbanComplianceAgent>> & { authorityLayers?: AgentLayerContext | null };
+
+/** Candidate requirement sets from authority layers at the parcel: shown apart from the reviewed answer. */
+function CandidateLayers({ layers }: { layers: AgentLayerContext }) {
+  const documents = layers.authorities.flatMap(({ nameAr, regions }) =>
+    regions.flatMap((region) => region.documents.map((document) => ({ authority: nameAr, region: region.nameAr, document }))));
+  if (documents.length === 0) return null;
+  return (
+    <div className="space-y-1 rounded border border-warning-600/40 bg-warning-50 p-2 text-sm">
+      <p className="font-semibold">مجموعات بنود مرشّحة من طبقات الجهات (غير مراجعة)</p>
+      <ul className="space-y-1">
+        {documents.map(({ authority, region, document }) => (
+          <li key={`${region}-${document.titleAr}`}>
+            {authority} · {region}:{" "}
+            {document.requirementSet
+              ? <Link className="underline" href={document.requirementSet.link}>
+                {document.requirementSet.code} — {document.requirementSet.totalRequirements} بنداً مستخرجاً
+              </Link>
+              : document.titleAr}
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs">{layers.note}</p>
+    </div>
+  );
+}
 
 export function ParcelCompliance({ planNumber, parcelNumber }: {
   planNumber: string;
@@ -62,6 +89,7 @@ export function ParcelCompliance({ planNumber, parcelNumber }: {
         {answer.gapsAr.length > 0 && <ul className="list-inside list-disc">
           {answer.gapsAr.map((gap) => <li key={gap}>{gap}</li>)}
         </ul>}
+        {answer.authorityLayers && <CandidateLayers layers={answer.authorityLayers} />}
       </div>}
     </section>
   );

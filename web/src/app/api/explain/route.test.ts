@@ -1,7 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { demoAgentContext, makeDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { requirementSetSummaries } from "@/lib/requirements/catalog";
+import { authorityInputSchema, regionInputSchema } from "@/lib/layers/model";
+import { createMemoryStore } from "@/server/layers/memoryStore";
+import { setLayersStoreForTests } from "@/server/layers/runtime";
+import type { LayerStore } from "@/server/layers/store";
 import { TEST_SCENARIO } from "@/test/demoScenario";
-import { deterministicAnswer, POST, resetExplainGuardsForTests } from "./route";
+
+vi.mock("server-only", () => ({}));
+
+const { deterministicAnswer, POST, resetExplainGuardsForTests } = await import("./route");
 
 function post(body: unknown, ip = "203.0.113.7") {
   return POST(
@@ -17,6 +25,7 @@ const question = { activity: "residential", question: "ما الاشتراطات
 
 beforeEach(() => {
   resetExplainGuardsForTests();
+  setLayersStoreForTests(null);
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -141,5 +150,62 @@ describe("deterministicAnswer on the TEST-ONLY legacy scenario", () => {
     expect(answer).toContain("تقع بالكامل داخل");
     expect(answer).toContain("تتقاطع جزئيًا");
     expect(answer).toContain("ص12");
+  });
+});
+
+describe("authority layers in the explain agent", () => {
+  const t21 = requirementSetSummaries().find(({ documentId }) => documentId === "WH-T2.1-v4.0")!;
+  const ring: [number, number][] = [[46.66, 24.69], [46.70, 24.69], [46.70, 24.73], [46.66, 24.73], [46.66, 24.69]];
+  const inside = { ...question, location: { lon: 46.68, lat: 24.71 } };
+
+  async function storeWithZone(): Promise<LayerStore> {
+    const store = createMemoryStore();
+    const layer = await store.createAuthority(authorityInputSchema.parse({
+      nameAr: "الهيئة الملكية لمدينة الرياض", documents: [{ titleAr: t21.title.slice(0, 200), registerId: t21.id }],
+    }), "اختبار");
+    await store.createRegion(regionInputSchema.parse({
+      authorityId: layer.id, nameAr: "مقطع المزارع (تجربة)", geometry: { type: "Polygon", coordinates: [ring] },
+      method: "drawn-on-basemap", status: "demo", documentIds: [layer.documents[0].id],
+    }), "اختبار");
+    return store;
+  }
+
+  it("lists the requirement set behind a covering zone in the deterministic answer", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    setLayersStoreForTests(await storeWithZone());
+    const { answer, source } = await (await post(inside)).json();
+    expect(source).toBe("deterministic");
+    expect(answer).toContain("داخل نطاقات مرسومة لجهات");
+    expect(answer).toContain("مقطع المزارع (تجربة)");
+    expect(answer).toContain(`T2.1: ${t21.title}`);
+    expect(answer).toContain(`/requirements/${t21.id}`);
+    expect(answer).toContain("مرشّحة فقط");
+  });
+
+  it("sends the layers, with cited sample requirements, to the model", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "test-key");
+    setLayersStoreForTests(await storeWithZone());
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ choices: [{ message: { content: "إجابة" } }] }));
+    vi.stubGlobal("fetch", fetchMock);
+    await post(inside);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.messages[0].content).toContain("authorityLayers");
+    const sent = JSON.parse(body.messages[1].content.split("البيانات (JSON):\n")[1].split("\n\nسؤال الزائر")[0]);
+    const set = sent.authorityLayers.authorities[0].regions[0].documents[0].requirementSet;
+    expect(set).toMatchObject({ id: t21.id, code: "T2.1", link: `/requirements/${t21.id}` });
+    expect(set.sampleRequirements.length).toBeGreaterThan(0);
+    expect(set.sampleRequirements[0]).toMatchObject({ id: expect.stringMatching(/^T21-/), evidenceStatus: "partial" });
+  });
+
+  it("keeps the old answer outside every zone and survives a failing store", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    setLayersStoreForTests(await storeWithZone());
+    const outside = await (await post({ ...question, location: { lon: 46.9, lat: 24.9 } })).json();
+    expect(outside.answer).toContain("النقطة المختارة خارج تغطية البيانات الحالية.");
+    const broken = { ...createMemoryStore(), authoritiesAt: async () => { throw new Error("db down"); } } as LayerStore;
+    setLayersStoreForTests(broken);
+    const response = await post(inside);
+    expect(response.status).toBe(200);
+    expect((await response.json()).answer).toContain("خارج تغطية البيانات الحالية");
   });
 });

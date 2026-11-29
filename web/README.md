@@ -149,6 +149,17 @@ layer document can point at it through its `registerId`, with no database change
 Nothing here proves that a requirement applies to a parcel: regions are
 approximate, records are unreviewed, and the original PDFs are never re-hosted.
 
+**Agents.** Both agents use the same point lookup (`src/server/layers/requirementsAt.ts`):
+
+- `/api/explain` (point flow) adds `authorityLayers` to the model context: covering
+  regions, their documents and, per requirement set, a capped sample of numeric
+  requirements with ids and pages (36 in total at most; `src/server/agents/layerContext.ts`).
+  The prompt tells the model they are candidates to cite, not findings. The
+  scripted fallback lists them too.
+- `/api/compliance` returns `authorityLayers` for the parcel's reference point
+  **beside** its answer; the answer itself stays built only from reviewed evidence
+  fragments. The Irqah page shows them as "candidate, unreviewed".
+
 ## Structure
 
 ```
