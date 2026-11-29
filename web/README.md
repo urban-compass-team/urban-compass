@@ -74,6 +74,49 @@ shows all problems at once.
 The explain route is rate-limited per address and per instance, but the limits are
 best-effort; rotate the key if usage looks wrong.
 
+## Authority layers (`/editor` → `/`)
+
+One map layer per authority, each with its document references and hand-drawn
+regions. Team editors sign in on `/editor`, press **+** to add an authority (its
+documents can be picked from the document register), draw regions into the active
+layer and save them. The public map (`/`) loads every region from the API and,
+on hover (or tap), names the authorities whose regions cover that point. Saving a
+region updates the map without a redeploy. Boundaries are always labelled
+approximate and can never be marked verified. Decision note:
+`docs/decisions/2026-11-29-authority-layers.md`.
+
+Setup (once):
+
+1. Create a Supabase project and copy its **Transaction pooler** connection string.
+2. In Vercel, set `DATABASE_URL`, `EDITOR_PASSCODE` and `EDITOR_SESSION_SECRET`
+   (see `.env.example`), then redeploy.
+3. Apply the schema: put `DATABASE_URL` in `web/.env.local` and run
+   `npm run db:migrate` (safe to repeat), or paste
+   `db/migrations/0001_authority_layers.sql` into Supabase's SQL editor.
+
+Without `DATABASE_URL`, `npm run dev` uses an in-memory store (lost on restart);
+production shows no layers and refuses edits with a clear message.
+
+API (handlers and tests: `src/server/layers/api.ts`, `api.test.ts`):
+
+| Method | Path | Who |
+|---|---|---|
+| GET | `/api/layers` | public: authorities, documents, register suggestions |
+| POST | `/api/layers` | editor: new authority layer |
+| POST | `/api/layers/:authorityId/documents` | editor: add a document reference |
+| GET | `/api/regions[?authority=id]` | public: regions with all attributes |
+| POST | `/api/regions` | editor: new region |
+| PATCH / DELETE | `/api/regions/:regionId` | editor: update (send the current `version`) / delete |
+| GET | `/api/authorities-at?lon=&lat=` | public: authorities covering a point |
+| GET | `/api/map/authority-regions` | public: GeoJSON for the map |
+| GET / POST / DELETE | `/api/editor/session` | editor sign-in state / sign in / sign out |
+
+Each part is tested on its own: the data contract (`src/lib/layers/model.test.ts`),
+the spatial lookup (`spatial.test.ts`), one behavioural contract run against both
+stores (`src/server/layers/storeContract.ts`: memory locally, PostGIS in CI), the
+editor session, every API handler, the route wiring, the browser client against the
+real handlers, and the map and editor components.
+
 ## Structure
 
 ```
