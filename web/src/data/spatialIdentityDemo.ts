@@ -470,9 +470,18 @@ export function demoAgentContext(activity: DemoActivityId, data: DemoData = DEMO
 
 /**
  * Snapshot for the POINT flow: which scopes contain the clicked point, and
- * which real documents are candidates there.
+ * which real documents are candidates there. `covered` is about these demo
+ * scopes only; when an authority layer covers the point
+ * (`coveredByAuthorityLayers`), the "outside coverage / no zones on the map"
+ * gaps are dropped so the agent does not contradict the zone it then lists.
  */
-export function pointAgentContext(activity: DemoActivityId, lat: number, lon: number, data: DemoData = DEMO_DATA) {
+export function pointAgentContext(
+  activity: DemoActivityId,
+  lat: number,
+  lon: number,
+  data: DemoData = DEMO_DATA,
+  { coveredByAuthorityLayers = false }: { coveredByAuthorityLayers?: boolean } = {},
+) {
   const containing = identifyPoint(lon, lat, data);
   const activityLabel = demoActivities.find(({ id }) => id === activity)?.labelAr ?? activity;
   return {
@@ -488,7 +497,7 @@ export function pointAgentContext(activity: DemoActivityId, lat: number, lon: nu
       candidateDocuments: candidateContext(scope),
     })),
     gaps:
-      containing.length > 0
+      containing.length > 0 || coveredByAuthorityLayers
         ? ["النقطة ليست قطعة مُعرَّفة ولا يوجد سجل ملكية أو استخدام أرض.", ...SHARED_GAPS]
         : [
           "النقطة خارج تغطية البيانات الحالية؛ هذا لا يعني عدم وجود اشتراطات عليها.",

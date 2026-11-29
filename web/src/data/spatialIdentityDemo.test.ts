@@ -47,6 +47,15 @@ describe("production demo data after the 28 Nov removal", () => {
     expect(parcel.gaps).toContain(NO_SCOPES_GAP);
   });
 
+  it("drops the 'outside coverage, no zones' gaps when an authority layer covers the point", () => {
+    const point = pointAgentContext("residential", 24.7136, 46.6753, DEMO_DATA, { coveredByAuthorityLayers: true });
+    // `covered` still describes the (removed) demo scopes only.
+    expect(point.covered).toBe(false);
+    expect(point.gaps).not.toContain(NO_SCOPES_GAP);
+    expect(point.gaps.join(" ")).not.toContain("خارج تغطية");
+    expect(point.gaps).toContain("النقطة ليست قطعة مُعرَّفة ولا يوجد سجل ملكية أو استخدام أرض.");
+  });
+
   it("keeps the synthetic parcel labelled demo and resolves clicks against it", () => {
     expect(demoParcel.identityStatus).toBe("demo");
     expect(demoParcel.provenance?.kind).toBe("demo");

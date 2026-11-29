@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { demoAgentContext, makeDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, makeDemoParcel, NO_SCOPES_GAP, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { requirementSetSummaries } from "@/lib/requirements/catalog";
 import { authorityInputSchema, regionInputSchema } from "@/lib/layers/model";
 import { createMemoryStore } from "@/server/layers/memoryStore";
@@ -195,6 +195,26 @@ describe("authority layers in the explain agent", () => {
     expect(set).toMatchObject({ id: t21.id, code: "T2.1", link: `/requirements/${t21.id}` });
     expect(set.sampleRequirements.length).toBeGreaterThan(0);
     expect(set.sampleRequirements[0]).toMatchObject({ id: expect.stringMatching(/^T21-/), evidenceStatus: "partial" });
+  });
+
+  it("never says 'outside coverage' or 'no zones on the map' for a point inside a zone", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "");
+    setLayersStoreForTests(await storeWithZone());
+    const { answer } = await (await post(inside)).json();
+    expect(answer).toContain("مقطع المزارع (تجربة)");
+    expect(answer).not.toContain("خارج تغطية");
+    expect(answer).not.toContain(NO_SCOPES_GAP);
+
+    vi.stubEnv("DEEPSEEK_API_KEY", "test-key");
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ choices: [{ message: { content: "إجابة" } }] }));
+    vi.stubGlobal("fetch", fetchMock);
+    await post(inside);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    const sent = JSON.parse(body.messages[1].content.split("البيانات (JSON):\n")[1].split("\n\nسؤال الزائر")[0]);
+    expect(sent.gaps).not.toContain(NO_SCOPES_GAP);
+    expect(sent.gaps.join(" ")).not.toContain("خارج تغطية");
+    // The prompt says `covered` is about the old demo scopes, not the authority zones.
+    expect(body.messages[0].content).toContain("الحقل covered");
   });
 
   it("keeps the old answer outside every zone and survives a failing store", async () => {
