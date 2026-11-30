@@ -1,10 +1,11 @@
 import { ar } from "@/content/ar";
-import Link from "next/link";
 import { appliesToActivity } from "@/data/activity";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatCoordinate, type SelectedLocation } from "@/lib/coordinates";
 import { ExplainBox } from "./ExplainBox";
+import { CandidateList } from "../proposal/CandidateRequirements";
 import { DemoParcelProposal } from "../proposal/DemoParcelProposal";
+import type { ParcelCandidates } from "./useCandidateRequirements";
 import { StatusChip } from "./StatusChip";
 
 type ScopeView = DemoViewModel["scopes"][number];
@@ -26,6 +27,8 @@ export type DemoPanelProps = {
   onOpenVillaModal: () => void;
   onGoToParcel: () => void;
   onViewScopes: () => void;
+  /** Requirement sets linked to the authority regions of the selected parcel; null when the map has no regions. */
+  candidates?: ParcelCandidates | null;
 };
 
 const spatialLabel = (spatial: "inside" | "partial" | "outside" | "unknown") =>
@@ -167,7 +170,9 @@ export function DemoPanel({
   onOpenVillaModal,
   onGoToParcel,
   onViewScopes,
+  candidates = null,
 }: DemoPanelProps) {
+  const candidateCount = candidates?.groups.reduce((sum, { sets }) => sum + sets.reduce((n, { requirements }) => n + requirements.length, 0), 0) ?? 0;
   // MVP: residential land only, so the candidate clauses are the residential ones.
   const clauses = model.clauses.filter(({ appliesTo }) => appliesToActivity(appliesTo, "residential"));
   // The selected parcel (any of the synthetic ones); scope relations and the 3D envelope are its own.
@@ -235,9 +240,6 @@ export function DemoPanel({
           <div className="rounded-lg border border-dashed border-line p-4">
             <h2 className="text-base font-bold text-ink">{ar.demo.startTitle}</h2>
             <p className="mt-1 text-sm leading-6 text-ink-muted">{ar.demo.startBody}</p>
-            <Link href="/irqah" className="mt-2 block w-fit text-sm font-medium text-brand-700 underline">
-              {ar.demo.proposalRealParcelLink}
-            </Link>
           </div>
           <ScopeLegend model={model} />
         </section>
@@ -339,9 +341,11 @@ export function DemoPanel({
             <>
               <section aria-labelledby="clauses-title" className="flex flex-col gap-2">
                 <h2 id="clauses-title" className="text-base font-bold text-ink">
-                  {ar.demo.clausesTitle} ({clauses.length.toLocaleString("ar-SA")})
+                  {ar.demo.clausesTitle} ({(candidates ? candidateCount : clauses.length).toLocaleString("ar-SA")})
                 </h2>
-                {clauses.length === 0 && <p className="text-xs leading-5 text-ink-muted">{ar.demo.clausesEmpty}</p>}
+                {/* With authority regions on the map, candidates are the records linked to the parcel's regions. */}
+                {candidates && <CandidateList candidates={candidates} />}
+                {!candidates && clauses.length === 0 && <p className="text-xs leading-5 text-ink-muted">{ar.demo.clausesEmpty}</p>}
                 <ul className="flex flex-col gap-2">
                   {clauses.map((clauseItem) => (
                     <li key={clauseItem.id} className="flex flex-col gap-1.5 rounded-lg bg-white p-3 ring-1 ring-line">
@@ -414,7 +418,7 @@ export function DemoPanel({
                 </button>
               </section>
 
-              <DemoParcelProposal parcel={selectedParcel} />
+              <DemoParcelProposal parcel={selectedParcel} candidates={candidates} />
             </>
           )}
         </div>

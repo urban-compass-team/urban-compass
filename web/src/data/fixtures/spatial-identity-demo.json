@@ -28,7 +28,7 @@
       ]
     ]
   },
-  "neighboursComment": "Twenty synthetic neighbour parcels DEMO-P002..P021, added 30 Nov 2026 (team request), in two back-to-back rows (row depth 38 m). Moved the same day (team request) next to DEMO-P001 at the crossing of the two approximate regions drawn on the map, shapes unchanged: the six-lot group P002..P007 lies inside the Sports Boulevard region only (north of its south edge, east of the Wadi Hanifah east edge), and the fourteen-lot group P008..P021 inside the Wadi Hanifah region only (south of that edge, west of the other). Each group keeps 2.5 m clear of a boundary, so a click anywhere in a parcel meets the same regions. All parcels were turned by 2.4 deg to run parallel to the Sports Boulevard edge. Every value (land use, building status, floors, street width) is invented for variety and is demo-only; none describes a real parcel. buildingSystem is an invented assumption too (residential parcels only), so the applicant's project check has a guide to run against; it is not a zoning record for Hittin.",
+  "neighboursComment": "Twenty synthetic neighbour parcels DEMO-P002..P021, added 30 Nov 2026 (team request), in two back-to-back rows (row depth 38 m). Moved the same day (team request) next to DEMO-P001 at the crossing of the two approximate regions drawn on the map, shapes unchanged: the six-lot group P002..P007 lies inside the Sports Boulevard region only (north of its south edge, east of the Wadi Hanifah east edge), and the fourteen-lot group P008..P021 inside the Wadi Hanifah region only (south of that edge, west of the other). Each group keeps 2.5 m clear of a boundary, so a click anywhere in a parcel meets the same regions. All parcels were turned by 2.4 deg to run parallel to the Sports Boulevard edge. Every value (land use, building status, floors, street width) is invented for variety and is demo-only; none describes a real parcel. buildingSystem is an invented assumption too (residential parcels only), so the applicant's project check has a guide to run against; it is not a zoning record for Hittin. DEMO-P022 was added the same day (team request) as the one parcel outside both regions: south of the Sports Boulevard edge and east of the Wadi Hanifah edge.",
   "neighbours": [
     {
       "id": "DEMO-P002",
@@ -749,6 +749,51 @@
       "streetWidthM": 15,
       "corner": true,
       "buildingSystem": null
+    },
+    {
+      "id": "DEMO-P022",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.58969064,
+              24.75362913
+            ],
+            [
+              46.5899417,
+              24.75372488
+            ],
+            [
+              46.58979697,
+              24.75404205
+            ],
+            [
+              46.58954591,
+              24.7539463
+            ],
+            [
+              46.58969064,
+              24.75362913
+            ]
+          ]
+        ]
+      },
+      "landUseAr": "سكني",
+      "building": "vacant",
+      "existingFloors": null,
+      "streetWidthM": 15,
+      "corner": true,
+      "buildingSystem": "T3.1"
     }
-  ]
+  ],
+  "primaryFacts": {
+    "landUseAr": "سكني",
+    "building": "vacant",
+    "existingFloors": null,
+    "streetWidthM": 15,
+    "corner": true,
+    "buildingSystem": "T3.1"
+  },
+  "primaryFactsComment": "Invented for DEMO-P001 on 30 Nov 2026 (team request): the only parcel inside both drawn regions, made residential with an assumed T3.1 so the two authorities' requirements can be shown side by side. Demo-only."
 }

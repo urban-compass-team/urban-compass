@@ -86,11 +86,12 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
   };
 
   it("adds twenty parcels with unique ids next to DEMO-P001, every one labelled demo", () => {
-    expect(DEMO_DATA.neighbours).toHaveLength(20);
-    expect(model.parcels).toHaveLength(21);
+    // Twenty neighbours, plus DEMO-P022 added outside both regions.
+    expect(DEMO_DATA.neighbours).toHaveLength(21);
+    expect(model.parcels).toHaveLength(22);
     expect(model.parcels[0]).toBe(model.parcel);
     const ids = model.parcels.map(({ id }) => id);
-    expect(ids).toEqual(Array.from({ length: 21 }, (_, index) => `DEMO-P${String(index + 1).padStart(3, "0")}`));
+    expect(ids).toEqual(Array.from({ length: 22 }, (_, index) => `DEMO-P${String(index + 1).padStart(3, "0")}`));
     for (const parcel of demoParcels()) {
       expect(parcel.identityStatus, parcel.id).toBe("demo");
       expect(parcel.provenance?.kind, parcel.id).toBe("demo");
@@ -144,7 +145,8 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
     for (const parcel of model.parcels) {
       const number = Number(parcel.id.slice(-3));
       // DEMO-P001 in both; the six-lot group in the Sports Boulevard region only; the fourteen-lot group in Wadi Hanifah only.
-      expect(zonesOf(parcel), parcel.id).toBe(number === 1 ? "WHSB" : number <= 7 ? "SB" : "WH");
+      // DEMO-P022 was added outside both, as the fourth case.
+      expect(zonesOf(parcel), parcel.id).toBe(number === 1 ? "WHSB" : number === 22 ? "" : number <= 7 ? "SB" : "WH");
       const [lon, lat] = centre(parcel.ring);
       expect(Math.hypot((lon - crossing[0]) * 101_085, (lat - crossing[1]) * 110_574), `${parcel.id} near the crossing`).toBeLessThan(190);
     }
@@ -162,12 +164,12 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
     expect(uses.has(null)).toBe(true);
     expect(new Set(neighbours.map(({ facts }) => facts!.building))).toEqual(new Set(["vacant", "existing", "uncertain"]));
     expect(new Set(neighbours.map(({ facts }) => facts!.streetWidthM)).size).toBe(2);
-    expect(neighbours.filter(({ facts }) => facts!.corner).length).toBe(4);
+    expect(neighbours.filter(({ facts }) => facts!.corner).length).toBe(5);
     // Floors are given exactly for existing buildings.
     for (const { id, facts } of neighbours) expect(facts!.existingFloors !== null, id).toBe(facts!.building === "existing");
-    // The primary parcel keeps no invented facts and an unknown land use.
-    expect(model.parcel.facts).toBeNull();
-    expect(model.parcel.landUse).toEqual({ valueAr: null, status: "unknown" });
+    // The primary parcel is residential by an invented value (30 Nov), so the overlap of the two regions can be checked.
+    expect(model.parcel.facts).toMatchObject({ building: "vacant", buildingSystem: "T3.1" });
+    expect(model.parcel.landUse).toEqual({ valueAr: "سكني", status: "demo" });
   });
 
   it("resolves a click to the parcel under it and hands the agent that parcel, flagged as invented", () => {
@@ -178,8 +180,9 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
     expect(context.parcel.id).toBe("DEMO-P007");
     expect(context.parcel.landUse).toBe("سكني – تجاري (قيمة توضيحية مخترعة)");
     expect(context.parcel).toHaveProperty("inventedDemoFacts.building", "existing");
-    expect(demoAgentContext("residential").parcel).not.toHaveProperty("inventedDemoFacts");
-    expect(demoAgentContext("residential").parcel.landUse).toBe("غير معروف");
+    expect(demoAgentContext("residential").parcel).toHaveProperty("inventedDemoFacts.buildingSystem", "T3.1");
+    expect(demoAgentContext("residential").parcel.landUse).toBe("سكني (قيمة توضيحية مخترعة)");
+    expect(demoAgentContext("residential", DEMO_DATA, DEMO_DATA.neighbours[4]).parcel.landUse).toBe("غير معروف");
   });
 });
 
@@ -195,9 +198,9 @@ describe("residential-only MVP gate", () => {
   it("flags each parcel from the land use on its card", () => {
     const { parcels, parcel } = demoViewModel();
     for (const { id, landUse, residential } of parcels) expect(residential, id).toBe(landUse.valueAr === "سكني");
-    expect(parcels.filter(({ residential }) => residential)).toHaveLength(10);
-    // The primary parcel's land use is unknown, so it is not residential.
-    expect(parcel.residential).toBe(false);
+    // Ten of the first twenty neighbours, plus DEMO-P001 and DEMO-P022 (both made residential on 30 Nov).
+    expect(parcels.filter(({ residential }) => residential)).toHaveLength(12);
+    expect(parcel.residential).toBe(true);
   });
 
   it("assumes a building system for residential parcels only, as an invented demo value", () => {
@@ -206,7 +209,7 @@ describe("residential-only MVP gate", () => {
       expect(facts!.buildingSystem !== null, id).toBe(residential);
     }
     const systems = parcels.map(({ facts }) => facts?.buildingSystem).filter(Boolean);
-    expect(systems.filter((code) => code === "T3.1")).toHaveLength(7);
+    expect(systems.filter((code) => code === "T3.1")).toHaveLength(9);
     expect(systems.filter((code) => code === "T4.1")).toHaveLength(3);
     const context = demoAgentContext("residential", DEMO_DATA, DEMO_DATA.neighbours[1]);
     expect(context.parcel).toHaveProperty("inventedDemoFacts.buildingSystem", "T3.1");
@@ -321,7 +324,7 @@ describe("demo logic on the TEST-ONLY legacy scenario", () => {
       "demo-clause-c-wadi",
     ]);
     expect(restaurant.find(({ clause }) => clause.id === "demo-clause-b-commercial")?.noteAr).toMatch(/غير معروفة/);
-    expect(demoParcel.landUse.status).toBe("unknown");
+    expect(demoParcel.landUse.status).toBe("demo");
   });
 
   it("identifies a free point's containing scopes across the city", () => {
