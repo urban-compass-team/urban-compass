@@ -246,3 +246,7 @@ Limits and assumptions:
   check. Demo parcel `0001/002` carries an **assumed** T4.1 system (labelled DEMO) to try it.
 - `T31-SB-SIDE1` is never auto-evaluated: the source records inconsistent wording on p. 9.
 - Not built yet: sending the request to a reviewer, saved design revisions, and 3D from these inputs.
+
+## Reference apartment preview
+
+On the home map, select a residential DEMO parcel and open **«عمارة تفاعلية — تغيير عدد الأدوار»**. This lazy-loaded popup offers 2–10 total floors, orbit/zoom and automatic roof placement, while preserving the existing villa preview. Its controls are illustrative and independent of the project-check form. See [the source, manifest contract and verification notes](../assets/reference-building/README.md).

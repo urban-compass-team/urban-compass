@@ -450,9 +450,12 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     const panel = within(screen.getByRole("complementary"));
     const clauses = panel.getByRole("heading", { name: /^الاشتراطات المرشّحة/ });
     const villa = panel.getByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" });
+    const apartment = panel.getByRole("button", { name: "عمارة تفاعلية — تغيير عدد الأدوار" });
     const check = panel.getByRole("region", { name: "فحص المشروع" });
     expect(follows(clauses, villa)).toBe(true);
     expect(follows(villa, check)).toBe(true);
+    expect(follows(villa, apartment)).toBe(true);
+    expect(follows(apartment, check)).toBe(true);
     // Production has no scopes, so the list is empty and says why.
     expect(panel.getByText(/لا توجد اشتراطات مرشّحة لهذه القطعة حاليًا/)).toBeTruthy();
     expect(screen.queryByText(note)).toBeNull();
@@ -525,6 +528,7 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     const panel = within(screen.getByRole("complementary"));
     expect(panel.queryByRole("heading", { name: /^الاشتراطات المرشّحة/ })).toBeNull();
     expect(panel.queryByRole("button", { name: "مجسم الفيلا في نافذة تفاعلية" })).toBeNull();
+    expect(panel.queryByRole("button", { name: "عمارة تفاعلية — تغيير عدد الأدوار" })).toBeNull();
     expect(panel.queryByRole("button", { name: /ثلاثية الأبعاد/ })).toBeNull();
     expect(panel.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
     expect(panel.queryByLabelText("النشاط")).toBeNull();

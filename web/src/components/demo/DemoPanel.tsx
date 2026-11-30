@@ -24,6 +24,7 @@ export type DemoPanelProps = {
   showVilla: boolean;
   onToggleVilla: () => void;
   onOpenVillaModal: () => void;
+  onOpenReferenceBuilding: () => void;
   onGoToParcel: () => void;
   onViewScopes: () => void;
 };
@@ -165,6 +166,7 @@ export function DemoPanel({
   showVilla,
   onToggleVilla,
   onOpenVillaModal,
+  onOpenReferenceBuilding,
   onGoToParcel,
   onViewScopes,
 }: DemoPanelProps) {
@@ -411,6 +413,13 @@ export function DemoPanel({
                   className="w-fit rounded-lg bg-white px-3 py-2 text-sm font-medium text-brand-800 ring-1 ring-brand-200 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
                 >
                   {ar.demo.openVillaModal}
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenReferenceBuilding}
+                  className="w-fit rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+                >
+                  {ar.referenceBuilding.open}
                 </button>
               </section>
 
