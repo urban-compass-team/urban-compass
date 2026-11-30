@@ -1,5 +1,7 @@
 # Urban Compass — Claude Code Project Guide
 
+> **CURRENT TEAM DECISION (2026-11-20):** Five active participants choose their **own** unassigned tracks; see `.claude/skills/urban-compass-pm/SKILL.md`. Active GitHub issues are TRACK 1 #11 (map, site search and app shell — integration host), TRACK 2 #20 (site evidence, land use and applicability — demo narrative after its research limit), TRACK 3 #14 (requirements, editions and relationships), TRACK 4 #16 (contracts, deterministic pipeline and AI agent — contract steward), TRACK 5 #18 (**mandatory interactive 3D**). Cross-track checklist #19 is a shared gate, not a sixth track; it holds Step 0, contracts v0 and the checkpoints. **GitHub is the only task system; no Linear.** Earlier references to individual owners, four participants, 3D as optional, the agent as optional, or a strictly sequential milestone order are superseded by this decision. **Both map click and plan+parcel search are required**. 3D works on labelled demo/user inputs and must not claim official regulation compliance. A track is done only when its output is visible in the running app on `main` through the shared contracts.
+
 > **Status:** Hackathon project | **Working language for project documentation:** English | **End-user UI:** Arabic
 > **Purpose:** Shared instructions for Claude Code used by all team members. This file guides development; it is not a source of urban-planning law.
 
@@ -53,7 +55,7 @@ Existing candidate test parcels (Al Dhubbat, Al Difa, Al Olaya) are **not yet va
 - **Spatial predicates:** Turf.js or a similarly tested library. Do not confuse point-in-polygon with full parcel-polygon intersection.
 - **Requirements registry:** small, versioned structured dataset (JSON or database), linked to original source pages/clauses.
 - **3D:** simple deterministic massing / extrusion in the browser; do not ask an LLM to invent building geometry or regulatory dimensions.
-- **AI layer:** optional after the deterministic end-to-end path works. An LLM/RAG can explain and retrieve evidence; deterministic functions decide geometry and numerical checks.
+- **AI layer:** required by the brief (p.12) and built in parallel by Track 4 against labelled fixtures. The main path is a deterministic `analyzeSite()` pipeline; the LLM explains its output and may call the same typed tools for follow-up questions. Deterministic functions decide applicability, geometry and numerical checks. RAG/embeddings are not needed for a handful of clauses.
 
 **Do not install an agent framework, vector database, or cloud service merely to appear “agentic.”** First identify the missing capability and build the smallest test that justifies it.
 
@@ -122,6 +124,8 @@ Never hide a test failure, bypass an authorization check, hardcode a passing res
 
 ## 8. First implementation milestones and acceptance criteria
 
+These milestones are **acceptance levels for the integrated product, not a work order**. The five tracks work in parallel against shared contracts and labelled fixtures (see #19); the milestones describe what the combined app must show.
+
 ### Milestone A — Interactive map, no regulatory claims
 
 - Riyadh basemap is visible with attribution.
@@ -137,13 +141,13 @@ Never hide a test failure, bypass an authorization check, hardcode a passing res
 
 ### Milestone C — Bounded 3D explanation
 
-- “Show 3D” renders only numerical constraints with validated units, provenance, parcel geometry and applicability.
+- “Show 3D” renders the selected parcel from explicit inputs. A value is presented as a regulatory constraint only with validated units, provenance, parcel geometry and applicability.
 - If using illustrative inputs, label them as a **conceptual demonstration, not an official compliance result**.
 - Compare generated geometry against known test values and edge cases.
 
-### Milestone D — Optional runtime agent
+### Milestone D — Runtime agent (Track 4)
 
-- Add retrieval and tool-selection only when it demonstrably improves the existing workflow.
+- The agent explains the deterministic `analyzeSite()` result and may call the same typed tools for follow-up questions; it never drives the main decision path.
 - Tools return typed, auditable results; the agent does not make binding regulatory approvals.
 - Unknown data produces an explicit request for clarification or a safe stop.
 
@@ -161,7 +165,7 @@ Keep replies compact and actionable. For each implementation task use:
 - **Verification:** commands actually run and results.
 - **Next issue:** smallest unblocked follow-up.
 
-If the repository is empty, start with **Milestone A only**. Do not autonomously proceed through all milestones in one large generation.
+Work on **one mini-task of one track at a time**. Do not autonomously proceed through several mini-tasks, tracks or milestones in one large generation.
 
 ---
 
