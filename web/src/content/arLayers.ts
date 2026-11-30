@@ -15,6 +15,8 @@ export const arLayers = {
     openSource: "فتح المصدر الرسمي",
   },
   legendTitle: "طبقات الجهات",
+  loadFailed: "تعذّر تحميل طبقات الجهات.",
+  retry: "إعادة المحاولة",
   legendToggle: (count: number) => `طبقات الجهات (${count})`,
   regionCount: (count: number) => (count === 0 ? "لا نطاقات" : count === 1 ? "نطاق واحد" : `${count} نطاقات`),
   documentCount: (count: number) => (count === 0 ? "لا مستندات" : count === 1 ? "مستند واحد" : `${count} مستندات`),

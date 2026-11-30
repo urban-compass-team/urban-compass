@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import type { SelectedLocation } from "@/lib/coordinates";
 import { ringContains, type Ring } from "@/lib/demoGeometry";
-import { AuthorityLegend } from "../map/AuthorityLegend";
+import { AuthorityLayersError, AuthorityLegend } from "../map/AuthorityLegend";
 import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
 import { RequirementsAtPointCard, useRequirementsAt } from "../map/RequirementsAtPoint";
@@ -112,6 +112,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           }}
         />
         <AuthorityLegend authorities={authorityRegions.data?.metadata.authorities ?? []} />
+        {authorityRegions.status === "error" && <AuthorityLayersError onRetry={authorityRegions.retry} />}
         <RequirementsAtPointCard state={requirements} onClose={() => setClicked(null)} />
       </main>
       {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
