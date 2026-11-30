@@ -103,7 +103,6 @@ export const ar = {
     proposalTitle: "فحص المشروع",
     proposalBody:
       "اختر النشاط وأدخل تصوّر مشروعك لترى ما يطابق الاشتراطات. القطعة ونظام البناء المفترض لها بيانات توضيحية، وليست من سجل رسمي.",
-    proposalRealParcelLink: "فحص مشروع على قطعة حقيقية (عرقة، القطعة 193) ←",
     buildingSystemLabel: "نظام البناء",
     pageAbbrev: "ص",
     editionLabel: "نسخة توضيحية 1",

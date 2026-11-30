@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppHeader } from "@/components/AppHeader";
+import { linkForIssuer } from "@/data/requirements/authorityLinks";
 import { requirementSetSummaries } from "@/lib/requirements/catalog";
 
 export const metadata: Metadata = {
@@ -31,6 +32,11 @@ export default function RequirementSetsPage() {
       {issuers.map((issuer) => (
         <section key={issuer} className="flex flex-col gap-2">
           <h2 className="text-lg font-bold text-ink">{issuer}</h2>
+          {linkForIssuer(issuer) && (
+            <p className="text-xs leading-5 text-ink-muted">
+              مرتبطة على الخريطة بنطاق هذه الجهة حصراً: تظهر بنودها مرشّحة للقطع الواقعة داخل نطاقها المرسوم (حدود تقريبية).
+            </p>
+          )}
           <ul className="flex flex-col gap-2">
             {sets.filter((set) => set.issuer === issuer).map((set) => (
               <li key={set.id}>

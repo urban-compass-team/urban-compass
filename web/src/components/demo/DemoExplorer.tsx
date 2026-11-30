@@ -9,6 +9,7 @@ import type { DemoOverlay, ViewCommand } from "../map/MapView";
 import { LazyMapView } from "../map/LazyMapView";
 import { RequirementsAtPointCard, useRequirementsAt } from "../map/RequirementsAtPoint";
 import { useAuthorityRegions } from "../map/useAuthorityRegions";
+import { useCandidateRequirements } from "./useCandidateRequirements";
 import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
 import { DemoParcelCard } from "./DemoParcelCard";
 import { VillaModal } from "./VillaModal";
@@ -34,6 +35,12 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
 
   const selectedParcel =
     selection?.kind === "parcel" ? model.parcels.find(({ id }) => id === selection.parcelId) ?? model.parcel : null;
+
+  // Candidate requirements: the sets linked to the authority regions this parcel lies in (residential parcels only).
+  const candidates = useCandidateRequirements(
+    selectedParcel?.residential && authorityRegions.status === "ready" ? selectedParcel.ring : null,
+    authorityRegions.data,
+  );
 
   const overlay: DemoOverlay = useMemo(
     () => ({
@@ -97,6 +104,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           onOpenVillaModal={() => setVillaModalOpen(true)}
           onGoToParcel={goToParcel}
           onViewScopes={viewScopes}
+          candidates={candidates}
         />
       </div>
       <main className="relative min-h-0 flex-1">
