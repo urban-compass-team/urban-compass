@@ -1,7 +1,13 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applicabilityResultSchema } from "../contracts";
 import { approximateAreaM2, insetConvexRing, ringContains, type Ring } from "../lib/demoGeometry";
 import { TEST_SCENARIO } from "../test/demoScenario";
+
+const hittinDraft: { features: { properties: { id: string }; geometry: { coordinates: number[][][] } }[] } = JSON.parse(
+  // Read from the package root (vitest's cwd): this file runs under jsdom, where import.meta.url is not a file URL.
+  readFileSync("src/data/scopes/drafts/hittin-approx.geojson", "utf8"),
+);
 import { isResidentialLandUse } from "./activity";
 import {
   assessSpatialIdentity,
@@ -51,11 +57,11 @@ describe("production demo data after the 28 Nov removal", () => {
     expect(demoParcel.identityStatus).toBe("demo");
     expect(demoParcel.provenance?.kind).toBe("demo");
     expect(demoParcelApproxAreaM2).toBeGreaterThan(1000);
-    // Production parcel: a synthetic shape inside the Hittin district.
-    expect(resolveDemoSelection(46.6007, 24.75371)).toEqual({ kind: "parcel", parcelId: "DEMO-P001" });
-    expect(resolveDemoSelection(46.6007, 24.7542)).toEqual({ kind: "outside" });
+    // Production parcel: a synthetic shape inside the Hittin district, where the two drawn regions cross.
+    expect(resolveDemoSelection(46.589148, 24.754059)).toEqual({ kind: "parcel", parcelId: "DEMO-P001" });
+    expect(resolveDemoSelection(46.589148, 24.7546)).toEqual({ kind: "outside" });
     expect(resolveDemoSelection(46.61505, 24.635)).toEqual({ kind: "outside" });
-    expect(DEMO_PARCEL_VIEW.center).toEqual([46.6007, 24.75371]);
+    expect(DEMO_PARCEL_VIEW.center).toEqual([46.589148, 24.754059]);
     // The test scenario keeps its own parcel, where its scopes were drawn.
     expect(resolveDemoSelection(46.61505, 24.635, TEST_SCENARIO)).toEqual({ kind: "parcel", parcelId: "DEMO-P001" });
     expect(resolveDemoSelection(46.612, 24.634, TEST_SCENARIO)).toEqual({ kind: "outside" });
@@ -118,6 +124,29 @@ describe("the twenty synthetic neighbour parcels in Hittin", () => {
           expect(inside, `${a.id} corner in ${b.id}`).toBe(false);
         }
       }
+    }
+  });
+
+  it("sits each group inside the drawn Hittin regions, on different sides of their boundaries (moved 30 Nov)", () => {
+    // The two regions on the public map were loaded from this draft file; the live ones are in the database.
+    const region = (id: string) => hittinDraft.features.find(({ properties }) => properties.id === id)!.geometry.coordinates[0] as Ring;
+    const wadiHanifah = region("hittin-wh-approx");
+    const sportsBoulevard = region("hittin-sb-approx");
+    const crossing = [46.589514, 24.753958]; // WH east edge meets the SB south edge
+    const zonesOf = ({ id, ring }: (typeof model.parcels)[number]) => {
+      // Corners and centre agree, so a click anywhere in the parcel meets the same regions.
+      const answers = [...ring.slice(0, -1), centre(ring)].map(
+        ([lon, lat]) => `${ringContains(wadiHanifah, lon, lat) ? "WH" : ""}${ringContains(sportsBoulevard, lon, lat) ? "SB" : ""}`,
+      );
+      expect(new Set(answers).size, `${id}: one answer for the whole parcel`).toBe(1);
+      return answers[0];
+    };
+    for (const parcel of model.parcels) {
+      const number = Number(parcel.id.slice(-3));
+      // DEMO-P001 in both; the six-lot group in the Sports Boulevard region only; the fourteen-lot group in Wadi Hanifah only.
+      expect(zonesOf(parcel), parcel.id).toBe(number === 1 ? "WHSB" : number <= 7 ? "SB" : "WH");
+      const [lon, lat] = centre(parcel.ring);
+      expect(Math.hypot((lon - crossing[0]) * 101_085, (lat - crossing[1]) * 110_574), `${parcel.id} near the crossing`).toBeLessThan(190);
     }
   });
 
