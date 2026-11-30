@@ -17,6 +17,9 @@ export const AUTHORITY_REGIONS_URL = "/api/map/authority-regions";
 /** Waits before each automatic retry of a failed load (a cold start or a brief outage). */
 export const DEFAULT_RETRY_DELAYS_MS: readonly number[] = [1_000, 3_000];
 
+/** A request that has not answered by then is abandoned and retried (the server can hang). */
+export const DEFAULT_ATTEMPT_TIMEOUT_MS = 8_000;
+
 const wait = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
     const timer = setTimeout(resolve, ms);
@@ -36,6 +39,7 @@ const wait = (ms: number, signal: AbortSignal) =>
 export function useAuthorityRegions(
   fetcher: typeof fetch = fetch,
   retryDelaysMs: readonly number[] = DEFAULT_RETRY_DELAYS_MS,
+  attemptTimeoutMs: number = DEFAULT_ATTEMPT_TIMEOUT_MS,
 ): AuthorityRegionsState & { retry: () => void } {
   const [state, setState] = useState<AuthorityRegionsState>({ status: "loading", data: null });
   const [attempt, setAttempt] = useState(0);
@@ -49,11 +53,21 @@ export function useAuthorityRegions(
     let controller: AbortController | null = null;
 
     async function fetchOnce(signal: AbortSignal): Promise<AuthorityRegionsData> {
-      const response = await fetcher(AUTHORITY_REGIONS_URL, { signal, cache: "no-store" });
-      if (!response.ok) throw new Error(String(response.status));
-      const data = (await response.json()) as AuthorityRegionsData;
-      if (data?.type !== "FeatureCollection" || !Array.isArray(data.features)) throw new Error("invalid");
-      return data;
+      // One attempt ends when the page cancels it OR when it hangs past the timeout.
+      const attemptController = new AbortController();
+      const abortAttempt = () => attemptController.abort();
+      signal.addEventListener("abort", abortAttempt);
+      const timer = setTimeout(abortAttempt, attemptTimeoutMs);
+      try {
+        const response = await fetcher(AUTHORITY_REGIONS_URL, { signal: attemptController.signal, cache: "no-store" });
+        if (!response.ok) throw new Error(String(response.status));
+        const data = (await response.json()) as AuthorityRegionsData;
+        if (data?.type !== "FeatureCollection" || !Array.isArray(data.features)) throw new Error("invalid");
+        return data;
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", abortAttempt);
+      }
     }
 
     async function load() {
@@ -67,8 +81,9 @@ export function useAuthorityRegions(
           const data = await fetchOnce(current.signal);
           if (!cancelled) setState({ status: "ready", data });
           return;
-        } catch (error) {
-          if (cancelled || (error as Error).name === "AbortError") return;
+        } catch {
+          // Stop only when the page cancelled; a timed-out attempt falls through to the next retry.
+          if (cancelled || current.signal.aborted) return;
         }
       }
       setState((previous) => (previous.status === "ready" ? previous : { status: "error", data: null }));
@@ -84,7 +99,7 @@ export function useAuthorityRegions(
       controller?.abort();
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [fetcher, delaysKey, attempt]);
+  }, [fetcher, delaysKey, attemptTimeoutMs, attempt]);
 
   return { ...state, retry };
 }

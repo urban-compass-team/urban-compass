@@ -41,6 +41,21 @@ describe("useAuthorityRegions", () => {
     expect(result.current.data?.features).toHaveLength(2);
   });
 
+  it("abandons a request that never answers and retries it", async () => {
+    // A server that hangs: the request only ends when its signal aborts.
+    const hang = (_url: string, init: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        init.signal?.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+      });
+    const fetcher = vi.fn()
+      .mockImplementationOnce(hang)
+      .mockResolvedValueOnce(Response.json(collection(2)));
+    const { result } = renderHook(() => useAuthorityRegions(fetcher as unknown as typeof fetch, [0], 20));
+    await waitFor(() => expect(result.current.status).toBe("ready"));
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(result.current.data?.features).toHaveLength(2);
+  });
+
   it("stops after the retries and loads again when asked", async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response("down", { status: 500 }));
     const { result } = renderHook(() => useAuthorityRegions(fetcher as unknown as typeof fetch, [0, 0]));
