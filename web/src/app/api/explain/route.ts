@@ -17,6 +17,7 @@
 import { z } from "zod";
 import { demoAgentContext, findDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { agentLayerContext, layerContextLinesAr, type AgentLayerContext } from "@/server/agents/layerContext";
+import { pointContextForModel } from "@/server/agents/pointCoverage";
 import { requirementsAtPoint } from "@/server/layers/requirementsAt";
 import { layersStore } from "@/server/layers/runtime";
 import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
@@ -193,7 +194,7 @@ export async function POST(request: Request) {
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `البيانات (JSON):\n${JSON.stringify(context)}\n\nسؤال الزائر: ${parsed.question}`,
+            content: `البيانات (JSON):\n${JSON.stringify("point" in context ? pointContextForModel(context) : context)}\n\nسؤال الزائر: ${parsed.question}`,
           },
         ],
       }),
