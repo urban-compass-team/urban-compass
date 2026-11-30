@@ -57,15 +57,18 @@ const SYSTEM_PROMPT = [
   "هذه كلها مرشّحة: الحدود تقريبية، والبنود بحالة «جزئي» لم تُراجع على الصفحة الأصلية، ولا يثبت وقوع النقطة في نطاق تصنيفَ القطعة ولا انطباق البند.",
   "عند ذكر بند من sampleRequirements اذكر رمز المجموعة (code) ومعرّف البند وصفحته، واذكر رابط المجموعة (link) لمن أراد كل البنود، واذكر شرط الانطباق (applicabilityNote) إن كان مهمًا.",
   "العيّنة ليست كل البنود؛ لا تقل إن بندًا غير موجود لأنه لم يرد في العيّنة.",
+  "إذا وُجد الحقل authorityLayers.focus فقد اختيرت البنود حسب موضوع السؤال: أجب من نص البند (text) وقيده (constraint) فقط، واذكر لكل معلومة رمز المجموعة ومعرّف البند وصفحته.",
+  "إن لم يرد بند يطابق موضوع السؤال فقل إنه لم يُعثر على بند مستخرج مطابق في المجموعات المرتبطة بهذا النطاق، دون أن تقول إن الدليل يخلو منه.",
 ].join(" ");
 
 type ParcelContext = ReturnType<typeof demoAgentContext>;
 type PointContext = ReturnType<typeof pointAgentContext> & { authorityLayers?: AgentLayerContext | null };
 
 /** Authority layers at a point for the agent; a store failure becomes a stated gap, never a 500. */
-async function layersAt(lon: number, lat: number): Promise<AgentLayerContext | null> {
+async function layersAt(lon: number, lat: number, question: string): Promise<AgentLayerContext | null> {
   try {
-    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon, lat }));
+    // The question picks which extracted requirements the model sees (deterministic; see questionFocus).
+    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon, lat }), undefined, question);
   } catch {
     return null;
   }
@@ -167,7 +170,7 @@ export async function POST(request: Request) {
   const context: ParcelContext | PointContext = parsed.location
     ? {
       ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon),
-      authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat),
+      authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat, parsed.question),
     }
     : demoAgentContext(parsed.activity, undefined, parcel);
   const apiKey = process.env.DEEPSEEK_API_KEY;
