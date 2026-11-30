@@ -3,11 +3,17 @@ import { describe, expect, it } from "vitest";
 import { AppHeader } from "./AppHeader";
 
 describe("AppHeader", () => {
-  it("links the map, the Irqah parcel and the requirement sets", () => {
+  it("links the map, the Irqah parcel, the requirement sets and the restricted editor", () => {
     render(<AppHeader active="map" />);
     const nav = screen.getByRole("navigation", { name: "أقسام التطبيق" });
     const hrefs = [...nav.querySelectorAll("a")].map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual(["/", "/irqah", "/requirements"]);
+    expect(hrefs).toEqual(["/", "/irqah", "/requirements", "/editor"]);
+  });
+
+  it("marks the editor tab as restricted to the responsible authorities", () => {
+    render(<AppHeader active="map" />);
+    const editor = screen.getByRole("link", { name: /محرر النطاقات/ });
+    expect(editor.getAttribute("title")).toContain("للجهات المختصة");
   });
 
   it("marks only the active section as the current page", () => {

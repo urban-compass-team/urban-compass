@@ -25,6 +25,7 @@ import {
 } from "@/lib/scopes/scopeDraft";
 import { AuthorityTooltip, type HoverState } from "../map/AuthorityTooltip";
 import EditorMap, { type EditorMapController, type EditorMode, type TraceImage } from "./EditorMap";
+import { EditorGate } from "./EditorGate";
 import { EditorSessionBox } from "./EditorSessionBox";
 import { buttonClass, inputClass } from "./editorStyles";
 import { createLayersClient, type SessionInfo, type Storage } from "./layersClient";
@@ -89,6 +90,7 @@ export default function ScopeEditor() {
   // Authority layers (server).
   const client = useMemo(() => createLayersClient(), []);
   const [session, setSession] = useState<SessionInfo | null>(null);
+  const [sessionFailed, setSessionFailed] = useState(false);
   const [layers, setLayers] = useState<Authority[]>([]);
   const [suggestions, setSuggestions] = useState<AuthoritySuggestion[]>([]);
   const [storage, setStorage] = useState<Storage | null>(null);
@@ -153,6 +155,7 @@ export default function ScopeEditor() {
       const [sessionResult, layersResult, regionsResult] = await Promise.all([client.session(), client.layers(), client.regions()]);
       if (cancelled) return;
       if (sessionResult.ok) setSession(sessionResult.data);
+      else setSessionFailed(true);
       if (layersResult.ok) {
         setLayers(layersResult.data.authorities);
         setSuggestions(layersResult.data.suggestions);
@@ -408,8 +411,13 @@ export default function ScopeEditor() {
     return Boolean(record && link && record.fingerprint === saveFingerprint(draftToRegionInput(draft, link.authorityId, link.documentIds)));
   };
 
+  // Stakeholders only: until an editor signs in, show the sign-in gate instead of the tools.
+  if (!session?.editor) {
+    return <EditorGate session={session} sessionFailed={sessionFailed} onSignIn={signIn} />;
+  }
+
   return (
-    <div className="fixed inset-0 flex flex-col bg-surface md:flex-row-reverse">
+    <div className="fixed inset-x-0 bottom-0 top-14 flex flex-col bg-surface md:flex-row-reverse">
       <div className="relative h-[55dvh] md:h-full md:flex-1">
         <EditorMap
           mode={mode}

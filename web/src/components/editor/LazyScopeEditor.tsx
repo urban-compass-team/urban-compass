@@ -7,7 +7,7 @@ import { ar } from "@/content/ar";
 export const LazyScopeEditor = dynamic(() => import("./ScopeEditor"), {
   ssr: false,
   loading: () => (
-    <div className="grid h-dvh place-items-center bg-surface">
+    <div className="grid h-[calc(100dvh-3.5rem)] place-items-center bg-surface">
       <p className="text-sm font-medium text-ink-muted">{ar.mapLoading}</p>
     </div>
   ),
