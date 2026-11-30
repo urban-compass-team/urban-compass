@@ -31,3 +31,21 @@ export function pointContextForModel<T extends PointLike>(context: T): T | (Omit
     gaps: context.gaps.filter((gap) => gap !== NO_SCOPES_GAP && !gap.includes(OUTSIDE_COVERAGE)),
   };
 }
+
+export const PARCEL_COVERAGE_NOTE =
+  "القطعة التوضيحية داخل نطاقات مرسومة تقريبيًا لجهات (انظر authorityLayers). لا يثبت ذلك تصنيف القطعة ولا انطباق أي بند.";
+
+type ParcelLike = { scopes: unknown[]; gaps: string[]; authorityLayers?: AgentLayerContext | null };
+
+/**
+ * Same idea for the chat's parcel questions: when authority zones cover the
+ * demo parcel, the stale "no zones on the map" gap and the empty illustrative
+ * `scopes` are replaced by one coverage note.
+ */
+export function parcelContextForModel<T extends ParcelLike>(context: T): T | (Omit<T, "scopes"> & { coverage: string }) {
+  const regions = context.authorityLayers?.authorities.flatMap(({ regions: list }) => list) ?? [];
+  if (regions.length === 0 || context.scopes.length > 0) return context;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- dropped on purpose
+  const { scopes, ...rest } = context;
+  return { ...rest, coverage: PARCEL_COVERAGE_NOTE, gaps: context.gaps.filter((gap) => gap !== NO_SCOPES_GAP) };
+}

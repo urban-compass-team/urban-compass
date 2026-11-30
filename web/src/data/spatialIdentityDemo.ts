@@ -227,6 +227,15 @@ export const findDemoParcel = (parcelId: string, data: DemoData = DEMO_DATA): Pa
 
 const geometryOf = (parcel: ParcelEvidence) => parcel.geometry as { type: "Polygon"; coordinates: Ring[] };
 const ringOf = (parcel: ParcelEvidence) => geometryOf(parcel).coordinates[0];
+
+/** Average of a parcel's vertices (the demo parcels are convex, so it lies inside): where the agent looks up zones. */
+export function demoParcelPoint(parcel: ParcelEvidence): { lon: number; lat: number } {
+  const vertices = ringOf(parcel).slice(0, -1);
+  return {
+    lon: vertices.reduce((sum, [lon]) => sum + lon, 0) / vertices.length,
+    lat: vertices.reduce((sum, [, lat]) => sum + lat, 0) / vertices.length,
+  };
+}
 const approxAreaOf = (parcel: ParcelEvidence) => Math.round(approximateAreaM2(ringOf(parcel)));
 /** Length of edge 0 (the illustrative front), in metres, from the drawn shape. */
 const frontageOf = (parcel: ParcelEvidence) => {
