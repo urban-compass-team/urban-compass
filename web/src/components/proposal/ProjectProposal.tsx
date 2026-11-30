@@ -7,6 +7,10 @@ import {
   evaluateProposal, formatNumber, limitsForField, parseFieldValue,
   type Finding, type ProposalResult, type ProposalValues,
 } from "@/lib/proposal/evaluate";
+import { arCandidates as tc } from "@/content/arCandidates";
+import { assessCandidates } from "@/lib/requirements/candidateCheck";
+import type { ParcelCandidates } from "../demo/useCandidateRequirements";
+import { CandidateAssessmentView } from "./CandidateRequirements";
 
 type Raw = Partial<Record<FieldId, string>>;
 
@@ -40,7 +44,14 @@ function Chip({ finding }: { finding: Finding }) {
   );
 }
 
-export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2, parcelFrontageM = null, landUseAr }: {
+export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2, parcelFrontageM = null, landUseAr, candidates = null }: {
+  /**
+   * Candidate requirement sets from the authority regions the parcel lies in.
+   * When given, the check runs on this list: prepared checks count only if
+   * their guide is among the candidates, and the two ratios are reported on it.
+   * Null (no regions to decide from): the check runs on the building system alone.
+   */
+  candidates?: ParcelCandidates | null;
   /** Building-system code from the parcel card; null when unknown. */
   systemCode: string | null;
   systemIsDemo?: boolean;
@@ -175,6 +186,18 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
 
   const summary = result?.summary;
   const source = result?.source;
+  // The prepared checks belong to one guide; they count only when that guide is a candidate for this parcel.
+  const preparedInScope = !candidates
+    || (candidates.status === "ready" && Boolean(source) && candidates.groups.some(({ sets }) => sets.some(({ documentId }) => documentId === source?.id)));
+  const assessment = useMemo(
+    () => (candidates?.status === "ready"
+      ? assessCandidates({
+          groups: candidates.groups, buildingSystem: systemCode, activityId: activityId || null,
+          findings: preparedInScope ? result?.findings ?? [] : [], findingsDocumentId: source?.id ?? null,
+        })
+      : null),
+    [candidates, systemCode, activityId, preparedInScope, result, source],
+  );
   const parcelFields = activity?.fields.filter(({ parcelFact }) => parcelFact) ?? [];
   const designFields = activity?.fields.filter(({ parcelFact }) => !parcelFact) ?? [];
   const parcelFindings = result?.findings.filter(({ scope }) => scope === "parcel") ?? [];
@@ -200,11 +223,18 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
         </select>
       </div>
 
-      {activity && result && result.coverage.kind !== "ready" && (
+      {activity && result && result.coverage.kind !== "ready" && !candidates && (
         <p role="status" className="rounded-lg bg-warning-50 p-3 text-warning-900">{t.coverage(result.coverage, activity.labelAr)}</p>
       )}
 
-      {activity && result?.coverage.kind === "ready" && summary && source && (
+      {candidates?.status === "loading" && <p className="text-xs text-ink-muted">{tc.loading}</p>}
+      {candidates?.status === "error" && <p role="alert" className="text-xs text-warning-900">{tc.error}</p>}
+      {candidates && !activity && <p className="text-xs text-ink-muted">{tc.chooseActivity}</p>}
+      {candidates?.status === "ready" && activity && !(result?.coverage.kind === "ready" && preparedInScope) && (
+        <p role="status" data-testid="no-prepared-checks" className="rounded-lg bg-warning-50 p-3 text-xs text-warning-900">{tc.noPreparedChecks}</p>
+      )}
+
+      {activity && result?.coverage.kind === "ready" && summary && source && preparedInScope && candidates?.status !== "loading" && candidates?.status !== "error" && (
         <>
           {parcelFields.length > 0 && (
             <section aria-label={t.parcelFactsTitle} className="space-y-2 rounded-xl border border-line bg-surface p-3">
@@ -227,7 +257,7 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
             {designFields.map(renderField)}
           </fieldset>
 
-          <div role="status" aria-label={t.summaryTitle} className="space-y-2 rounded-xl border border-line bg-brand-50 p-3">
+          {!candidates && <div role="status" aria-label={t.summaryTitle} className="space-y-2 rounded-xl border border-line bg-brand-50 p-3">
             <p className="font-semibold">{t.summaryTitle}</p>
             <p className="text-2xl font-bold text-brand-900" data-testid="match-ratio">
               {summary.ratio === null ? t.ratioUnavailable : t.ratio(summary.satisfied, summary.checked, Math.round(summary.ratio * 100))}
@@ -250,7 +280,7 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
             <p className="text-xs text-ink-muted">
               {t.source(source.title, source.documentVersion, source.editionYear)}. {t.sourceCaveat}
             </p>
-          </div>
+          </div>}
 
           <div className="space-y-2">
             <h4 className="font-semibold">{t.findingsTitle}</h4>
@@ -260,6 +290,8 @@ export function ProjectProposal({ systemCode, systemIsDemo = false, parcelAreaM2
           </div>
         </>
       )}
+
+      {assessment && <CandidateAssessmentView assessment={assessment} />}
     </section>
   );
 }

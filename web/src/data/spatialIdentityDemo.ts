@@ -201,14 +201,15 @@ const neighbourSchema = z.strictObject({
 const fixtureNeighbours = z.array(neighbourSchema).parse(fixture.neighbours);
 
 /** Production parcel: a synthetic shape placed in the Hittin district (see the fixture's comment). */
-export const demoParcel: ParcelEvidence = makeDemoParcel(fixture.parcel);
+const primaryFacts = neighbourSchema.omit({ id: true, geometry: true }).parse(fixture.primaryFacts);
+export const demoParcel: ParcelEvidence = makeDemoParcel(fixture.parcel, "DEMO-P001", primaryFacts.landUseAr);
 
 /** Production data: scopes from the reviewed data file; no demo clauses without scopes. */
 export const DEMO_DATA: DemoData = {
   parcel: demoParcel,
   neighbours: fixtureNeighbours.map(({ id, geometry, landUseAr }) => makeDemoParcel(geometry, id, landUseAr)),
   facts: Object.fromEntries(
-    fixtureNeighbours.map(({ id, building, existingFloors, streetWidthM, corner, buildingSystem }) => [
+    [{ id: "DEMO-P001", ...primaryFacts }, ...fixtureNeighbours].map(({ id, building, existingFloors, streetWidthM, corner, buildingSystem }) => [
       id,
       { building, existingFloors, streetWidthM, corner, buildingSystem },
     ]),

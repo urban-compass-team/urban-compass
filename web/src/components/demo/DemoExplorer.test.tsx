@@ -1,10 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { AUTHORITY_REQUIREMENT_LINKS } from "@/data/requirements/authorityLinks";
 import { demoViewModel } from "@/data/spatialIdentityDemo";
+import { candidateSetsForAuthority } from "@/lib/requirements/candidateSets";
+import { liveRegions } from "@/test/liveRegions";
 import { TEST_SCENARIO } from "@/test/demoScenario";
 import type { MapViewProps } from "../map/MapView";
 import { DemoExplorer } from "./DemoExplorer";
+import { resetCandidateRequirementsCache } from "./useCandidateRequirements";
 
 // WebGL is unavailable in jsdom: replace the map with a stub that reports
 // clicks through the same onSelect contract and records the demo props.
@@ -353,10 +357,10 @@ describe("DemoExplorer with the twenty neighbour parcels (production data)", () 
     return [points.reduce((sum, [lon]) => sum + lon, 0) / points.length, points.reduce((sum, [, lat]) => sum + lat, 0) / points.length];
   };
 
-  it("draws all 21 parcels and opens the card of whichever one is clicked", async () => {
+  it("draws all 22 parcels and opens the card of whichever one is clicked", async () => {
     const user = userEvent.setup();
     render(<DemoExplorer model={production} />);
-    expect(captured.overlay?.parcels).toHaveLength(21);
+    expect(captured.overlay?.parcels).toHaveLength(22);
     expect(captured.overlay?.selectedParcelId).toBeNull();
 
     // DEMO-P005: residential, existing building of two floors.
@@ -381,12 +385,13 @@ describe("DemoExplorer with the twenty neighbour parcels (production data)", () 
     expect(card.getByText("غير مؤكدة")).toBeTruthy();
     expect(captured.overlay?.selectedParcelId).toBe("DEMO-P006");
 
-    // The primary parcel keeps its original card: no invented facts.
+    // The primary parcel: residential by an invented value since 30 Nov.
     captured.clickAt = centreOf(production.parcel.ring);
     await user.click(screen.getByText("simulate-click-at"));
     card = within(screen.getByTestId("map-card"));
     expect(card.getByText("DEMO-P001")).toBeTruthy();
-    expect(card.queryByText("حالة البناء")).toBeNull();
+    expect(card.getByText("سكني")).toBeTruthy();
+    expect(card.queryByRole("note")).toBeNull();
   });
 
   it("tells the explanation agent which neighbour the question is about", async () => {
@@ -510,7 +515,6 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     ["DEMO-P004", "commercial"],
     ["DEMO-P007", "mixed residential and commercial"],
     ["DEMO-P006", "unknown"],
-    ["DEMO-P001", "unknown (the primary parcel)"],
   ])("hides requirements, 3D and the project check for %s (%s) and says so in its card", async (id) => {
     const user = userEvent.setup();
     render(<DemoExplorer model={production} />);
@@ -560,10 +564,10 @@ describe("DemoExplorer residential-only MVP (land use on the parcel card decides
     expect(captured.overlay?.villaVisible).toBe(false);
   });
 
-  it("keeps a way to the real Irqah parcel's check from the start state", () => {
+  it("no longer links to the removed Irqah page", () => {
     render(<DemoExplorer model={production} />);
-    expect(screen.getByRole("link", { name: /فحص مشروع على قطعة حقيقية/ }).getAttribute("href")).toBe("/irqah");
-    expect(screen.queryByRole("region", { name: "فحص المشروع" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /عرقة/ })).toBeNull();
+    expect(document.querySelector('a[href="/irqah"]')).toBeNull();
   });
 });
 
@@ -578,5 +582,95 @@ describe("DemoExplorer on production data (scopes removed 28 Nov)", () => {
     expect(screen.getByRole("alert").textContent).toContain("لا يعني عدم وجود اشتراطات");
     await user.click(screen.getByText("simulate-click-inside-parcel"));
     expect(screen.queryByRole("button", { name: /عرض الكتلة ثلاثية الأبعاد/ })).toBeNull();
+  });
+});
+
+describe("DemoExplorer with authority regions on the map: candidates and the two ratios", () => {
+  const production = demoViewModel();
+  const [SB, RCRC] = AUTHORITY_REQUIREMENT_LINKS;
+  const centreOf = (ring: readonly (readonly number[])[]): [number, number] => {
+    const points = ring.slice(0, -1);
+    return [points.reduce((sum, [lon]) => sum + lon, 0) / points.length, points.reduce((sum, [, lat]) => sum + lat, 0) / points.length];
+  };
+  const open = async (user: ReturnType<typeof userEvent.setup>, id: string) => {
+    regionsState.current = { status: "ready", data: { ...liveRegions, metadata: { storage: "postgres", authorities: [] } }, retry: () => {} };
+    resetCandidateRequirementsCache();
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (!String(url).startsWith("/api/candidate-requirements")) return new Response("{}", { status: 404 });
+      const ids = new URL(String(url), "http://x").searchParams.getAll("authorityId");
+      return new Response(JSON.stringify({ authorities: ids.map((authorityId) => ({ authorityId, ...candidateSetsForAuthority(authorityId)! })) }), { status: 200 });
+    }));
+    render(<DemoExplorer model={production} />);
+    captured.clickAt = centreOf(production.parcels.find((parcel) => parcel.id === id)!.ring);
+    await user.click(screen.getByText("simulate-click-at"));
+  };
+  const ratio = (id: string) => screen.getByTestId(id).textContent;
+  afterEach(() => {
+    regionsState.current = { status: "loading", data: null };
+  });
+
+  it("Royal Commission region only: its sets under its name, and both ratios with their counts", async () => {
+    const user = userEvent.setup();
+    await open(user, "DEMO-P017");
+    const authority = await screen.findByTestId(`candidate-authority-${RCRC.authorityId}`);
+    expect(within(authority).getByText("الهيئة الملكية لمدينة الرياض")).toBeTruthy();
+    expect(screen.queryByTestId(`candidate-authority-${SB.authorityId}`)).toBeNull();
+    expect(within(authority).getByTestId("candidate-set-RQ-015")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^الاشتراطات المرشّحة \(٩٦٢\)/ })).toBeTruthy();
+
+    // Before an activity is chosen nothing is proven applicable.
+    expect(ratio("applicability-ratio")).toBe("0 من 962 · 0٪");
+    expect(ratio("match-ratio")).toBe("النسبة غير متاحة");
+
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    await user.type(screen.getByLabelText(/عدد الأدوار الكاملة/), "2");
+    await user.type(screen.getByLabelText(/نسبة البناء/), "75");
+    expect(ratio("match-ratio")).toBe("1 من 2 · 50٪");
+    expect(ratio("applicability-ratio")).toMatch(/^\d+ من 962 · \d+٪$/);
+    const counts = screen.getByTestId("applicability-counts").textContent!;
+    expect(counts).toMatch(/منطبق: \d+ · غير منطبق: \d+ · لم يُحسم انطباقه: 136/);
+    expect(screen.getByText(/حدود النطاقات تقريبية مرسومة يدوياً/)).toBeTruthy();
+    // Each record sits under its authority and set, with its status.
+    await user.click(within(screen.getByTestId("assessed-set-RQ-015")).getByText(/الدليل التطبيقي للمقطع السكني/));
+    const coverage = within(screen.getByTestId("candidate-item-T31-COV-SMALL"));
+    expect(coverage.getByText("منطبق")).toBeTruthy();
+    expect(coverage.getByText("غير مطابق")).toBeTruthy();
+    expect(within(screen.getByTestId("candidate-item-T31-COV-LARGE")).getByText("غير منطبق")).toBeTruthy();
+  });
+
+  it("Sports Boulevard region only: the foundation's sets, no machine-checked items, no project inputs", async () => {
+    const user = userEvent.setup();
+    await open(user, "DEMO-P003");
+    expect(await screen.findByTestId(`candidate-authority-${SB.authorityId}`)).toBeTruthy();
+    expect(screen.queryByTestId(`candidate-authority-${RCRC.authorityId}`)).toBeNull();
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    expect(screen.getByTestId("no-prepared-checks")).toBeTruthy();
+    expect(screen.queryByLabelText(/نسبة البناء/)).toBeNull();
+    expect(ratio("applicability-ratio")).toMatch(/^\d+ من 835 · \d+٪$/);
+    expect(ratio("match-ratio")).toBe("النسبة غير متاحة");
+  });
+
+  it("both regions: both authorities listed, each with its own sets", async () => {
+    const user = userEvent.setup();
+    await open(user, "DEMO-P001");
+    expect(await screen.findByTestId(`candidate-authority-${SB.authorityId}`)).toBeTruthy();
+    expect(screen.getByTestId(`candidate-authority-${RCRC.authorityId}`)).toBeTruthy();
+    expect(within(screen.getByTestId(`candidate-authority-${SB.authorityId}`)).queryByTestId("candidate-set-RQ-015")).toBeNull();
+    expect(ratio("applicability-ratio")).toBe("0 من 1797 · 0٪");
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    expect(screen.getByTestId(`assessed-authority-${SB.authorityId}`)).toBeTruthy();
+    expect(screen.getByTestId(`assessed-authority-${RCRC.authorityId}`)).toBeTruthy();
+    expect(screen.getByLabelText(/نسبة البناء/)).toBeTruthy();
+  });
+
+  it("outside both regions: no candidates and both ratios unavailable", async () => {
+    const user = userEvent.setup();
+    await open(user, "DEMO-P022");
+    expect(screen.getByTestId("candidates-outside")).toBeTruthy();
+    expect(ratio("applicability-ratio")).toBe("النسبة غير متاحة");
+    expect(ratio("match-ratio")).toBe("النسبة غير متاحة");
+    await user.selectOptions(screen.getByLabelText("النشاط"), "villa");
+    expect(screen.queryByLabelText(/نسبة البناء/)).toBeNull();
+    expect(ratio("applicability-ratio")).toBe("النسبة غير متاحة");
   });
 });

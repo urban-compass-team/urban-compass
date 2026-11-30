@@ -1,12 +1,11 @@
 import Link from "next/link";
 
-export type AppSection = "map" | "irqah" | "requirements" | "editor";
+export type AppSection = "map" | "requirements" | "editor";
 
 type Section = { key: AppSection; href: string; label: string; restricted?: string };
 
 const SECTIONS: Section[] = [
   { key: "map", href: "/", label: "الخريطة" },
-  { key: "irqah", href: "/irqah", label: "قطعة عرقة 193" },
   { key: "requirements", href: "/requirements", label: "البنود المستخرجة" },
   {
     key: "editor",

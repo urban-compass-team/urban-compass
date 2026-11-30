@@ -1,6 +1,7 @@
 import { ar } from "@/content/ar";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import { formatNumber } from "@/lib/proposal/evaluate";
+import type { ParcelCandidates } from "../demo/useCandidateRequirements";
 import { ProjectProposal } from "./ProjectProposal";
 
 /**
@@ -9,7 +10,11 @@ import { ProjectProposal } from "./ProjectProposal";
  * building system it checks against is an invented assumption, and
  * `ProjectProposal` says so above the form.
  */
-export function DemoParcelProposal({ parcel }: { parcel: DemoViewModel["parcels"][number] }) {
+export function DemoParcelProposal({ parcel, candidates = null }: {
+  parcel: DemoViewModel["parcels"][number];
+  /** Candidate requirement sets from the authority regions; null when the map has no regions. */
+  candidates?: ParcelCandidates | null;
+}) {
   const systemCode = parcel.facts?.buildingSystem ?? null;
   return (
     <section
@@ -37,6 +42,7 @@ export function DemoParcelProposal({ parcel }: { parcel: DemoViewModel["parcels"
         parcelAreaM2={parcel.approxAreaM2}
         parcelFrontageM={parcel.frontageM}
         landUseAr={parcel.landUse.valueAr}
+        candidates={candidates}
       />
     </section>
   );
