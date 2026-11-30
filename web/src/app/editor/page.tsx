@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { AppHeader } from "@/components/AppHeader";
 import { LazyScopeEditor } from "@/components/editor/LazyScopeEditor";
 
 export const metadata: Metadata = {
   title: "محرر النطاقات — بوصلة العمران",
-  description: "أداة داخلية لرسم نطاقات تقريبية وتصديرها كملف GeoJSON.",
+  description: "أداة للجهات المختصة لرسم نطاقات تقريبية وحفظها بعد تسجيل الدخول.",
   robots: { index: false, follow: false },
 };
 
-/** Internal team tool. Nothing is saved on the server; output is a GeoJSON file for review. */
+/** Editor for the responsible authorities. The tools appear only after an editor signs in. */
 export default function EditorPage() {
-  return <LazyScopeEditor />;
+  return (
+    <>
+      <AppHeader active="editor" />
+      <LazyScopeEditor />
+    </>
+  );
 }

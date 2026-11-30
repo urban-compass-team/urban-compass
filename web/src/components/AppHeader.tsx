@@ -1,15 +1,33 @@
 import Link from "next/link";
 
-export type AppSection = "map" | "requirements";
+export type AppSection = "map" | "requirements" | "editor";
 
-const SECTIONS: { key: AppSection; href: string; label: string }[] = [
+type Section = { key: AppSection; href: string; label: string; restricted?: string };
+
+const SECTIONS: Section[] = [
   { key: "map", href: "/", label: "الخريطة" },
   { key: "requirements", href: "/requirements", label: "البنود المستخرجة" },
+  {
+    key: "editor",
+    href: "/editor",
+    label: "محرر النطاقات",
+    restricted: "للجهات المختصة فقط (مثل أمانة منطقة الرياض) — يتطلب تسجيل الدخول",
+  },
 ];
+
+function LockIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5 fill-none stroke-current stroke-2">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  );
+}
 
 /**
  * Navy top bar in the Tiktech brand style: logo, the app's pages, prototype label.
  * It is `h-14` (3.5rem); full-viewport pages below it subtract that height.
+ * The editor tab carries a lock: the page asks for an editor sign-in first.
  */
 export function AppHeader({ active }: { active: AppSection }) {
   return (
@@ -24,18 +42,21 @@ export function AppHeader({ active }: { active: AppSection }) {
       </Link>
 
       <nav aria-label="أقسام التطبيق" className="flex min-w-0 items-center gap-1 overflow-x-auto">
-        {SECTIONS.map(({ key, href, label }) => {
+        {SECTIONS.map(({ key, href, label, restricted }) => {
           const current = key === active;
           return (
             <Link
               key={key}
               href={href}
+              title={restricted}
               aria-current={current ? "page" : undefined}
-              className={`shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
                 current ? "bg-teal-400 text-navy-900" : "text-white/80 hover:bg-white/10 hover:text-white"
-              }`}
+              } ${restricted && !current ? "ring-1 ring-white/20" : ""}`}
             >
+              {restricted && <LockIcon />}
               {label}
+              {restricted && <span className="sr-only"> ({restricted})</span>}
             </Link>
           );
         })}

@@ -25,6 +25,7 @@ import {
 } from "@/lib/scopes/scopeDraft";
 import { AuthorityTooltip, type HoverState } from "../map/AuthorityTooltip";
 import EditorMap, { type EditorMapController, type EditorMode, type TraceImage } from "./EditorMap";
+import { EditorGate } from "./EditorGate";
 import { EditorSessionBox } from "./EditorSessionBox";
 import { buttonClass, inputClass } from "./editorStyles";
 import { createLayersClient, type SessionInfo, type Storage } from "./layersClient";
@@ -89,6 +90,7 @@ export default function ScopeEditor() {
   // Authority layers (server).
   const client = useMemo(() => createLayersClient(), []);
   const [session, setSession] = useState<SessionInfo | null>(null);
+  const [entered, setEntered] = useState(false);
   const [layers, setLayers] = useState<Authority[]>([]);
   const [suggestions, setSuggestions] = useState<AuthoritySuggestion[]>([]);
   const [storage, setStorage] = useState<Storage | null>(null);
@@ -408,8 +410,13 @@ export default function ScopeEditor() {
     return Boolean(record && link && record.fingerprint === saveFingerprint(draftToRegionInput(draft, link.authorityId, link.documentIds)));
   };
 
+  // Stakeholders only: the tools appear after the entry screen (Enter in this demo) or an editor session.
+  if (!entered && !session?.editor) {
+    return <EditorGate onEnter={() => setEntered(true)} />;
+  }
+
   return (
-    <div className="fixed inset-0 flex flex-col bg-surface md:flex-row-reverse">
+    <div className="fixed inset-x-0 bottom-0 top-14 flex flex-col bg-surface md:flex-row-reverse">
       <div className="relative h-[55dvh] md:h-full md:flex-1">
         <EditorMap
           mode={mode}
