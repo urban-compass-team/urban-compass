@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import type { DemoViewModel } from "@/data/spatialIdentityDemo";
 import type { SelectedLocation } from "@/lib/coordinates";
 import { ringContains, type Ring } from "@/lib/demoGeometry";
@@ -14,6 +15,8 @@ import { DemoPanel, type DemoSelectionState } from "./DemoPanel";
 import { DemoParcelCard } from "./DemoParcelCard";
 import { VillaModal } from "./VillaModal";
 
+const ReferenceBuildingModal = dynamic(() => import("./ReferenceBuildingModal").then(module => module.ReferenceBuildingModal), { ssr: false });
+
 /**
  * Public demo shell: synthetic overlapping scopes + one DEMO parcel.
  * The heavy topology work happened on the server (see `demoViewModel`);
@@ -25,6 +28,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const [show3D, setShow3D] = useState(false);
   const [showVilla, setShowVilla] = useState(false);
   const [villaModalOpen, setVillaModalOpen] = useState(false);
+  const [referenceOpen, setReferenceOpen] = useState(false);
   const [view, setView] = useState<ViewCommand | null>(null);
   const authorityRegions = useAuthorityRegions();
   // "What applies here": only asked when the map has authority regions at all.
@@ -102,6 +106,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
           showVilla={showVilla}
           onToggleVilla={toggleVilla}
           onOpenVillaModal={() => setVillaModalOpen(true)}
+          onOpenReferenceBuilding={() => setReferenceOpen(true)}
           onGoToParcel={goToParcel}
           onViewScopes={viewScopes}
           candidates={candidates}
@@ -124,6 +129,7 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
         <RequirementsAtPointCard state={requirements} onClose={() => setClicked(null)} />
       </main>
       {villaModalOpen && <VillaModal onClose={() => setVillaModalOpen(false)} />}
+      {referenceOpen && <ReferenceBuildingModal onClose={() => setReferenceOpen(false)} />}
     </div>
   );
 }
