@@ -82,10 +82,10 @@ export function DemoExplorer({ model }: { model: DemoViewModel }) {
   const toggleVilla = () => setShowVilla((value) => !value);
 
   return (
-    // `fixed inset-0`: the demo owns the whole viewport and its panels scroll
+    // `fixed`, below the 3.5rem AppHeader: the demo owns the rest of the viewport and its panels scroll
     // internally, so none of its (clipped) content can ever create page-level
     // scroll via wheel chaining — without locking scrolling for other routes.
-    <div className="fixed inset-0 flex flex-col-reverse md:flex-row">
+    <div className="fixed inset-x-0 bottom-0 top-14 flex flex-col-reverse md:flex-row">
       <div className="h-[48dvh] shrink-0 border-t border-line md:h-full md:w-[26rem] md:border-t-0 md:border-e">
         <DemoPanel
           model={model}

@@ -61,7 +61,7 @@ export type MapViewProps = {
 
 type MapStatus = "loading" | "ready" | "error";
 
-const MARKER_COLOR = "#2f6b55";
+const MARKER_COLOR = "#0e7c72";
 const PARCEL_COLOR = "#1d4ed8";
 
 // MapLibre 6 derives its worker URL from its own module URL, which does not
@@ -138,7 +138,7 @@ export default function MapView({
       if (boundary) {
         map.addSource("irqah-boundary", { type: "geojson", data: boundary });
         map.addLayer({ id: "irqah-boundary", type: "line", source: "irqah-boundary",
-          paint: { "line-color": "#255645", "line-width": 2, "line-dasharray": [3, 2] } });
+          paint: { "line-color": "#173c58", "line-width": 2, "line-dasharray": [3, 2] } });
       }
       if (parcels) {
         map.addSource("land-parcels", { type: "geojson", data: {
@@ -148,11 +148,11 @@ export default function MapView({
           }] : []),
         } });
         map.addLayer({ id: "land-parcels", type: "fill", source: "land-parcels",
-          paint: { "fill-color": ["case", ["==", ["get", "status"], "demo"], "#b7791f", "#2f6b55"],
-            "fill-opacity": 0.45, "fill-outline-color": "#255645" } });
+          paint: { "fill-color": ["case", ["==", ["get", "status"], "demo"], "#b7791f", "#0e7c72"],
+            "fill-opacity": 0.45, "fill-outline-color": "#0b655d" } });
         map.addLayer({ id: "active-parcel", type: "line", source: "land-parcels",
           filter: ["==", ["get", "id"], ""],
-          paint: { "line-color": "#1b3f33", "line-width": 4 } });
+          paint: { "line-color": "#101b2c", "line-width": 4 } });
       }
       for (const parcel of parcels ?? []) {
         if (parcel.geometry || !parcel.referencePoint) continue;

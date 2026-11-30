@@ -27,7 +27,7 @@ export function LocationExplorer() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col-reverse md:h-dvh md:flex-row">
+    <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col-reverse md:h-[calc(100dvh-3.5rem)] md:flex-row">
       <aside className="shrink-0 border-t border-line md:h-full md:w-96 md:overflow-y-auto md:border-t-0 md:border-e">
         <ParcelPanel result={result} parcel={parcel} hasDemo={irqahDataset.parcels.some((entry) => entry.status === "demo")}
           onSearch={search} onChoose={setChosen} />
