@@ -75,6 +75,23 @@ describe("layers client ↔ API", () => {
     expect(await client.createLayer({ nameAr: "أخرى" })).toEqual({ ok: false, code: "unauthorized" });
   });
 
+  it("gives up on a request that does not answer in time", async () => {
+    let signal: AbortSignal | null | undefined;
+    const silent = ((_input: RequestInfo | URL, init: RequestInit = {}) => {
+      signal = init.signal;
+      return new Promise<Response>((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason)));
+    }) as typeof fetch;
+    const started = Date.now();
+    expect(await createLayersClient(silent, { timeoutMs: 40 }).regions()).toEqual({ ok: false, code: "timeout" });
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it("passes on the server's code when the database did not answer", async () => {
+    const unavailable = (async () => Response.json({ error: "unavailable", message: "…" }, { status: 503 })) as typeof fetch;
+    expect(await createLayersClient(unavailable).regions()).toEqual({ ok: false, code: "unavailable" });
+  });
+
   it("reports a network failure instead of throwing", async () => {
     const client = createLayersClient((async () => { throw new TypeError("offline"); }) as typeof fetch);
     expect(await client.layers()).toEqual({ ok: false, code: "network" });

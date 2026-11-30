@@ -17,7 +17,6 @@ type Props = {
   onActivate: (id: string) => void;
   onCreate: (input: AuthorityInput) => Promise<string | null>;
   onAddDocument: (authorityId: string, input: { titleAr: string; url: string }) => Promise<string | null>;
-  error: string | null;
 };
 
 function AddDocument({ onAdd }: { onAdd: (input: { titleAr: string; url: string }) => Promise<string | null> }) {
@@ -50,7 +49,7 @@ function AddDocument({ onAdd }: { onAdd: (input: { titleAr: string; url: string 
 }
 
 /** One layer per authority: pick the active layer, see its documents, add new layers with +. */
-export function LayersPanel({ layers, suggestions, storage, canEdit, activeId, onActivate, onCreate, onAddDocument, error }: Props) {
+export function LayersPanel({ layers, suggestions, storage, canEdit, activeId, onActivate, onCreate, onAddDocument }: Props) {
   const [adding, setAdding] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -72,7 +71,6 @@ export function LayersPanel({ layers, suggestions, storage, canEdit, activeId, o
       <p className="text-xs leading-5 text-ink-muted">{arLayers.panel.help}</p>
       {storage === "memory" && <p className="text-xs text-warning-900">{arLayers.storage.memory}</p>}
       {storage === "unconfigured" && <p className="text-xs text-warning-900">{arLayers.storage.unconfigured}</p>}
-      {error && <p role="alert" className="text-xs text-warning-900">{error}</p>}
 
       {adding && (
         <NewLayerForm
