@@ -90,7 +90,7 @@ export default function ScopeEditor() {
   // Authority layers (server).
   const client = useMemo(() => createLayersClient(), []);
   const [session, setSession] = useState<SessionInfo | null>(null);
-  const [sessionFailed, setSessionFailed] = useState(false);
+  const [entered, setEntered] = useState(false);
   const [layers, setLayers] = useState<Authority[]>([]);
   const [suggestions, setSuggestions] = useState<AuthoritySuggestion[]>([]);
   const [storage, setStorage] = useState<Storage | null>(null);
@@ -155,7 +155,6 @@ export default function ScopeEditor() {
       const [sessionResult, layersResult, regionsResult] = await Promise.all([client.session(), client.layers(), client.regions()]);
       if (cancelled) return;
       if (sessionResult.ok) setSession(sessionResult.data);
-      else setSessionFailed(true);
       if (layersResult.ok) {
         setLayers(layersResult.data.authorities);
         setSuggestions(layersResult.data.suggestions);
@@ -411,9 +410,9 @@ export default function ScopeEditor() {
     return Boolean(record && link && record.fingerprint === saveFingerprint(draftToRegionInput(draft, link.authorityId, link.documentIds)));
   };
 
-  // Stakeholders only: until an editor signs in, show the sign-in gate instead of the tools.
-  if (!session?.editor) {
-    return <EditorGate session={session} sessionFailed={sessionFailed} onSignIn={signIn} />;
+  // Stakeholders only: the tools appear after the entry screen (Enter in this demo) or an editor session.
+  if (!entered && !session?.editor) {
+    return <EditorGate onEnter={() => setEntered(true)} />;
   }
 
   return (
