@@ -82,3 +82,13 @@ Append new decisions with the date, what was actually tested, and links to code/
 - **Team priorities:** P0 Spatial Identity [#43](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/43) under Track 2 [#20](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/20); Track 3 [#14](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/14) reopened for T3.8 integration verification; full end-to-end acceptance remains [#19](https://github.com/KhaledWaleedAlkamel/urban-compass/issues/19).
 
 **Status of this entry:** conversation decisions recorded in GitHub; feature integration and official data access remain unverified until tested. See team brief for detailed data-flow diagram, ownership, constraints and acceptance checks.
+
+## 2026-11-26 — Database, area-scoped RAG and soft-coded platform (PROPOSED)
+
+**Record:** [Database, Area-Scoped RAG & Soft-Coded Platform](decisions/2026-11-26-database-rag-softcoded-platform.md). Status: proposed, awaiting approval from every track.
+
+- **SQL, not NoSQL:** one PostgreSQL with PostGIS (spatial) and pgvector (retrieval). The graph database stays deferred.
+- **Soft-coded:** areas, documents, clauses, conditions, activities and tunables become data and validated config. Status rules, "AI never verifies", "demo never promoted" and "no precedence by date" stay in code on purpose.
+- **Area-scoped RAG:** deterministic spatial candidates first, retrieval only inside them, citation post-check after generation.
+- **Rights:** document text only in an internal index until reuse permission is confirmed; the public surface stays citations and links.
+- **Explicitly amends:** the TASK-002 "no database" non-goal, CLAUDE.md §4 GeoJSON/AI-ordering wording, and the 21 Nov "no PostGIS for the first demo" note (now justified). CLAUDE.md is not edited until approval.

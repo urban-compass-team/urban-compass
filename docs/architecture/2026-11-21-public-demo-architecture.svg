@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 770" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f5a54"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="770" fill="#f7f6f2"/>
+  <text x="530" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1b3f33">Urban Compass — Public Demo Architecture</text>
+  <text x="530" y="58" text-anchor="middle" font-size="12" fill="#4f5a54">Next.js + TypeScript on Vercel · everything regulatory is labelled: verified / partial / unknown / conflicting / DEMO</text>
+
+  <!-- CLIENT -->
+  <rect x="40" y="78" width="980" height="240" rx="10" fill="#eef5f1" stroke="#2f6b55" stroke-width="1.5"/>
+  <text x="58" y="102" font-size="14" font-weight="bold" fill="#1b3f33">CLIENT — Visitor's browser (Arabic, RTL)</text>
+
+  <rect x="60" y="116" width="290" height="96" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="74" y="138" font-size="12.5" font-weight="bold" fill="#1f2522">Sidebar panel</text>
+  <text x="74" y="156" font-size="11" fill="#4f5a54">Spatial identity of point / parcel</text>
+  <text x="74" y="172" font-size="11" fill="#4f5a54">Candidate clauses + activity filter</text>
+  <text x="74" y="188" font-size="11" fill="#4f5a54">Official document register · explain box</text>
+
+  <rect x="380" y="116" width="300" height="96" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="394" y="138" font-size="12.5" font-weight="bold" fill="#1f2522">MapLibre GL map</text>
+  <text x="394" y="156" font-size="11" fill="#4f5a54">OpenFreeMap basemap (visual context only)</text>
+  <text x="394" y="172" font-size="11" fill="#4f5a54">6 DEMO scopes · parcel · 3D envelope</text>
+  <text x="394" y="188" font-size="11" fill="#4f5a54">(setback + max height, fill-extrusion)</text>
+
+  <rect x="710" y="116" width="290" height="96" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="724" y="138" font-size="12.5" font-weight="bold" fill="#1f2522">three.js — Track 5 villa</text>
+  <text x="724" y="156" font-size="11" fill="#4f5a54">Custom map layer: villa inside envelope</text>
+  <text x="724" y="172" font-size="11" fill="#4f5a54">Popup viewer: orbit + zoom (modal)</text>
+  <text x="724" y="188" font-size="11" fill="#4f5a54">Same public GLB (0.2 MB), WebGL fallback</text>
+
+  <rect x="60" y="228" width="290" height="70" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="74" y="250" font-size="12" font-weight="bold" fill="#1f2522">Client geometry</text>
+  <text x="74" y="268" font-size="11" fill="#4f5a54">Tiny ray-casting point-in-ring test —</text>
+  <text x="74" y="284" font-size="11" fill="#4f5a54">heavy topology never ships to the browser</text>
+
+  <rect x="380" y="228" width="300" height="70" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="394" y="250" font-size="12" font-weight="bold" fill="#1f2522">Honest states everywhere</text>
+  <text x="394" y="268" font-size="11" fill="#4f5a54">Outside coverage ≠ "no regulations" ·</text>
+  <text x="394" y="284" font-size="11" fill="#4f5a54">partial overlap = "undecided", DEMO badges</text>
+
+  <rect x="710" y="228" width="290" height="70" rx="7" fill="#ffffff" stroke="#b9d4c5"/>
+  <text x="724" y="250" font-size="12" font-weight="bold" fill="#1f2522">Static assets (public/)</text>
+  <text x="724" y="268" font-size="11" fill="#4f5a54">Villa GLB + manifest, copied verbatim</text>
+  <text x="724" y="284" font-size="11" fill="#4f5a54">from Track 5 (architectural DEMO)</text>
+
+  <!-- SERVER -->
+  <rect x="40" y="356" width="650" height="170" rx="10" fill="#fff6e0" stroke="#b7791f" stroke-width="1.5"/>
+  <text x="58" y="380" font-size="14" font-weight="bold" fill="#5a3a06">SERVER — Next.js on Vercel</text>
+
+  <rect x="60" y="394" width="295" height="112" rx="7" fill="#ffffff" stroke="#e7cf9b"/>
+  <text x="74" y="416" font-size="12.5" font-weight="bold" fill="#1f2522">demoViewModel (build/render time)</text>
+  <text x="74" y="434" font-size="11" fill="#4f5a54">Validates every record with zod contracts</text>
+  <text x="74" y="450" font-size="11" fill="#4f5a54">JSTS polygon topology: inside / partial /</text>
+  <text x="74" y="466" font-size="11" fill="#4f5a54">outside per scope (deterministic facts)</text>
+  <text x="74" y="486" font-size="11" fill="#8a5a00">Geometry is decided by code, never by AI</text>
+
+  <rect x="380" y="394" width="295" height="112" rx="7" fill="#ffffff" stroke="#e7cf9b"/>
+  <text x="394" y="416" font-size="12.5" font-weight="bold" fill="#1f2522">POST /api/explain</text>
+  <text x="394" y="434" font-size="11" fill="#4f5a54">Rate limits (per-IP + daily cap)</text>
+  <text x="394" y="450" font-size="11" fill="#4f5a54">Re-derives the point's scopes itself</text>
+  <text x="394" y="466" font-size="11" fill="#4f5a54">→ DeepSeek (optional, key in env only)</text>
+  <text x="394" y="486" font-size="11" fill="#8a5a00">→ deterministic Arabic fallback, no key</text>
+
+  <!-- EXTERNAL -->
+  <rect x="710" y="356" width="310" height="170" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="728" y="380" font-size="14" font-weight="bold" fill="#334155">EXTERNAL</text>
+  <rect x="728" y="392" width="274" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="742" y="416" font-size="11.5" fill="#1f2522">OpenFreeMap tiles (no key, attribution)</text>
+  <rect x="728" y="436" width="274" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="742" y="460" font-size="11.5" fill="#1f2522">DeepSeek API — server-side only, optional</text>
+  <rect x="728" y="480" width="274" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="742" y="498" font-size="11.5" fill="#1f2522">Official publishers (RCRC, Balady, SBC…)</text>
+  <text x="742" y="512" font-size="10.5" fill="#64748b">outbound links only — nothing re-hosted</text>
+
+  <!-- DATA -->
+  <rect x="40" y="564" width="650" height="150" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="58" y="588" font-size="14" font-weight="bold" fill="#4c1d95">DATA — versioned in the repo (no database)</text>
+
+  <rect x="60" y="602" width="148" height="96" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="72" y="622" font-size="11.5" font-weight="bold" fill="#1f2522">Track 4 contracts</text>
+  <text x="72" y="640" font-size="10.5" fill="#4f5a54">zod schemas: evidence</text>
+  <text x="72" y="654" font-size="10.5" fill="#4f5a54">status, provenance,</text>
+  <text x="72" y="668" font-size="10.5" fill="#4f5a54">geometry, analysis</text>
+
+  <rect x="220" y="602" width="148" height="96" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="232" y="622" font-size="11.5" font-weight="bold" fill="#1f2522">Synthetic fixtures</text>
+  <text x="232" y="640" font-size="10.5" fill="#4f5a54">GeoJSON: 6 scopes +</text>
+  <text x="232" y="654" font-size="10.5" fill="#4f5a54">parcel DEMO-P001,</text>
+  <text x="232" y="668" font-size="10.5" fill="#4f5a54">clauses — all DEMO</text>
+
+  <rect x="380" y="602" width="148" height="96" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="392" y="622" font-size="11.5" font-weight="bold" fill="#1f2522">Document register</text>
+  <text x="392" y="640" font-size="10.5" fill="#4f5a54">8 real official docs:</text>
+  <text x="392" y="654" font-size="10.5" fill="#4f5a54">title, edition, link —</text>
+  <text x="392" y="668" font-size="10.5" fill="#4f5a54">status "partial"</text>
+
+  <rect x="540" y="602" width="134" height="96" rx="7" fill="#ffffff" stroke="#ddd6fe"/>
+  <text x="552" y="622" font-size="11.5" font-weight="bold" fill="#1f2522">Villa asset</text>
+  <text x="552" y="640" font-size="10.5" fill="#4f5a54">GLB + manifest</text>
+  <text x="552" y="654" font-size="10.5" fill="#4f5a54">from Track 5</text>
+  <text x="552" y="668" font-size="10.5" fill="#4f5a54">(Blender, DEMO)</text>
+
+  <!-- CI/CD -->
+  <rect x="710" y="564" width="310" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="728" y="588" font-size="14" font-weight="bold" fill="#065f46">CI / CD</text>
+  <text x="728" y="612" font-size="11.5" fill="#1f2522">GitHub (PR per feature, human review)</text>
+  <text x="728" y="632" font-size="11.5" fill="#1f2522">→ Actions: lint · typecheck · 110 tests · build</text>
+  <text x="728" y="652" font-size="11.5" fill="#1f2522">→ Vercel: preview URL per PR,</text>
+  <text x="748" y="670" font-size="11.5" fill="#1f2522">auto production deploy from main</text>
+  <text x="728" y="696" font-size="10.5" fill="#059669">urban-compass-khpdry-7974.vercel.app</text>
+
+  <!-- ARROWS -->
+  <!-- data -> server -->
+  <path d="M 360 600 L 360 530" stroke="#4f5a54" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <text x="252" y="550" font-size="10.5" fill="#4f5a54">read + validated at load</text>
+  <!-- server -> client -->
+  <path d="M 205 392 L 205 322" stroke="#4f5a54" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <text x="213" y="345" font-size="10.5" fill="#4f5a54">serialized view model (props)</text>
+  <!-- client -> api -->
+  <path d="M 500 322 L 520 390" stroke="#4f5a54" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <text x="508" y="348" font-size="10.5" fill="#4f5a54">question + coords</text>
+  <!-- api -> deepseek -->
+  <path d="M 677 455 L 724 455" stroke="#4f5a54" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <!-- map -> tiles -->
+  <path d="M 682 170 C 760 170 820 300 860 390" stroke="#4f5a54" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="800 " y="300" font-size="10.5" fill="#4f5a54">tiles</text>
+  <!-- register -> publishers -->
+  <path d="M 530 650 C 640 650 720 560 860 522" stroke="#4f5a54" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="648" y="600" font-size="10.5" fill="#4f5a54">outbound links</text>
+
+  <text x="530" y="748" text-anchor="middle" font-size="11" fill="#4f5a54">DEMO boundaries are team-drawn illustrations, never official jurisdictions · AI explains, code decides · decision record: docs/decisions/2026-11-21</text>
+</svg>
