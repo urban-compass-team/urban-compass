@@ -10,6 +10,7 @@
 import { requirementSet, type Requirement } from "@/lib/requirements/catalog";
 import { categoryLabel, formatConstraint } from "@/lib/requirements/format";
 import type { RequirementsAtPoint } from "@/server/layers/requirementsAt";
+import { questionFocus, termsMatched, type QuestionFocus } from "./questionFocus";
 
 /** Categories most asked about; sampled in this order. */
 const KEY_CATEGORIES = ["height", "setback", "coverage", "built_area", "lot", "parking", "use", "massing", "fence"] as const;
@@ -23,6 +24,8 @@ export type AgentRequirement = {
   constraint: string | null;
   appliesTo: string[];
   evidenceStatus: string;
+  /** The requirement's own wording, only for records chosen because they match the question. */
+  text?: string;
 };
 
 export type AgentRequirementSet = {
@@ -43,6 +46,8 @@ export type AgentRequirementSet = {
 
 export type AgentLayerContext = {
   note: string;
+  /** Set when the requirements were chosen by the question's topic; null for the default sample. */
+  focus: { categoriesAr: string[]; matchedRequirements: number; note: string } | null;
   authorities: {
     nameAr: string;
     regions: {
@@ -54,7 +59,11 @@ export type AgentLayerContext = {
   }[];
 };
 
-function sample(setId: string, limit: number): AgentRequirement[] {
+const TEXT_LIMIT = 220;
+const FOCUS_NOTE =
+  "اختيرت البنود المرفقة لأنها تطابق موضوع سؤال الزائر أولاً، ثم أُكملت بعينة ثابتة؛ ما لم يُرفق لم يُفحص.";
+
+function sample(setId: string, limit: number, focus: QuestionFocus | null = null): AgentRequirement[] {
   const set = requirementSet(setId);
   if (!set) return [];
   const names = new Map([...set.developmentTypes, ...set.applicabilityScopes].map(({ id, nameAr }) => [id, nameAr]));
@@ -63,31 +72,61 @@ function sample(setId: string, limit: number): AgentRequirement[] {
     return index < 0 ? KEY_CATEGORIES.length : index;
   };
   const pageOf = (record: Requirement) => (typeof record.page === "number" ? record.page : Number.MAX_SAFE_INTEGER);
-  return set.requirements
+  const byDefaultOrder = (a: Requirement, b: Requirement) => rank(a) - rank(b) || pageOf(a) - pageOf(b) || a.id.localeCompare(b.id);
+  const fallback = set.requirements
     .filter((record) => record.constraint !== null && rank(record) < KEY_CATEGORIES.length)
-    .sort((a, b) => rank(a) - rank(b) || pageOf(a) - pageOf(b) || a.id.localeCompare(b.id))
-    .slice(0, limit)
-    .map((record) => ({
-      id: record.id,
-      title: record.title,
-      category: record.category,
-      page: record.page,
-      constraint: formatConstraint(record.constraint as Parameters<typeof formatConstraint>[0]),
-      appliesTo: record.appliesTo.map((id) => (id === "all" ? "الكل" : names.get(id) ?? id)),
-      evidenceStatus: record.evidenceStatus,
-    }));
+    .sort(byDefaultOrder);
+
+  // Question first: a category match counts 2, each question word in the title or text counts 1.
+  const scored = focus
+    ? set.requirements
+      .map((record) => ({
+        record,
+        score: (focus.categories.includes(record.category) ? 2 : 0) + termsMatched(focus.terms, record.title, record.conditionText),
+      }))
+      .filter(({ score }) => score >= 2)
+      .sort((a, b) => b.score - a.score || byDefaultOrder(a.record, b.record))
+      .map(({ record }) => record)
+    : [];
+  const matched = new Set(scored.map(({ id }) => id));
+  const chosen = [...scored, ...fallback.filter(({ id }) => !matched.has(id))].slice(0, limit);
+
+  return chosen.map((record) => ({
+    id: record.id,
+    title: record.title,
+    category: record.category,
+    page: record.page,
+    constraint: record.constraint === null ? null : formatConstraint(record.constraint as Parameters<typeof formatConstraint>[0]),
+    appliesTo: record.appliesTo.map((id) => (id === "all" ? "الكل" : names.get(id) ?? id)),
+    evidenceStatus: record.evidenceStatus,
+    ...(matched.has(record.id) && record.conditionText
+      ? { text: record.conditionText.length > TEXT_LIMIT ? `${record.conditionText.slice(0, TEXT_LIMIT)}…` : record.conditionText }
+      : {}),
+  }));
 }
 
 /** Upper bound on sample requirements across ALL sets at a point, so a zone linked to many sets stays small. */
 export const TOTAL_RECORD_BUDGET = 36;
 
-export function agentLayerContext(result: RequirementsAtPoint, maxPerSet = DEFAULT_RECORDS_PER_SET): AgentLayerContext {
+/**
+ * `question` (optional): the visitor's question. When it names a topic (height,
+ * parking, fences, …) the matching requirements of each linked set come first,
+ * with their wording; otherwise the default sample is unchanged.
+ */
+export function agentLayerContext(
+  result: RequirementsAtPoint,
+  maxPerSet = DEFAULT_RECORDS_PER_SET,
+  question?: string,
+): AgentLayerContext {
+  const detected = question ? questionFocus(question) : null;
+  const focus = detected && detected.categories.length > 0 ? detected : null;
   const setCount = result.authorities
     .flatMap(({ regions }) => regions.flatMap(({ documents }) => documents))
     .filter(({ requirementSet }) => requirementSet).length;
   const recordsPerSet = Math.min(maxPerSet, Math.max(2, Math.floor(TOTAL_RECORD_BUDGET / Math.max(1, setCount))));
-  return {
+  const context: AgentLayerContext = {
     note: result.note,
+    focus: null,
     authorities: result.authorities.map(({ nameAr, regions }) => ({
       nameAr,
       regions: regions.map((region) => ({
@@ -112,13 +151,21 @@ export function agentLayerContext(result: RequirementsAtPoint, maxPerSet = DEFAU
               humanReviewed: document.requirementSet.humanReviewed,
               totalRequirements: document.requirementSet.counts.requirements,
               link: `/requirements/${document.requirementSet.id}`,
-              sampleRequirements: sample(document.requirementSet.id, recordsPerSet),
+              sampleRequirements: sample(document.requirementSet.id, recordsPerSet, focus),
             }
             : null,
         })),
       })),
     })),
   };
+  if (focus) {
+    const matchedRequirements = context.authorities
+      .flatMap(({ regions }) => regions.flatMap(({ documents }) => documents))
+      .flatMap(({ requirementSet }) => requirementSet?.sampleRequirements ?? [])
+      .filter(({ text, category }) => text !== undefined || focus.categories.includes(category)).length;
+    context.focus = { categoriesAr: focus.categories.map(categoryLabel), matchedRequirements, note: FOCUS_NOTE };
+  }
+  return context;
 }
 
 /** Scripted Arabic lines (no model): one per document, then up to 3 sample requirements per set. */

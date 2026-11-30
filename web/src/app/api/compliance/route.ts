@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     matches: [parcel],
   }, "سكني");
   const agent = modelBudget.allow(clientAddress(request), Date.now()) ? urbanComplianceAgent : deterministicAgent;
-  const [output, authorityLayers] = await Promise.all([agent({ analysis, question }), layersAtParcel()]);
+  const [output, authorityLayers] = await Promise.all([agent({ analysis, question }), layersAtParcel(question)]);
   // The answer stays grounded in reviewed evidence fragments only; authority
   // layers (approximate regions, `partial` requirement sets) travel beside it.
   return Response.json({ ...output, authorityLayers });
@@ -63,11 +63,11 @@ export async function POST(request: Request) {
  * GET /api/requirements-at). Null when the parcel has no point or the store
  * fails, so the compliance answer never depends on it.
  */
-async function layersAtParcel(): Promise<AgentLayerContext | null> {
+async function layersAtParcel(question: string): Promise<AgentLayerContext | null> {
   const point = card.referencePoint;
   if (!point) return null;
   try {
-    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon: point.longitude, lat: point.latitude }));
+    return agentLayerContext(await requirementsAtPoint(layersStore(), { lon: point.longitude, lat: point.latitude }), undefined, question);
   } catch {
     return null;
   }
