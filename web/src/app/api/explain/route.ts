@@ -15,9 +15,9 @@
  * deterministic Arabic summary, so the demo works offline too.
  */
 import { z } from "zod";
-import { demoAgentContext, findDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, demoParcelPoint, demoParcels, findDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { agentLayerContext, layerContextLinesAr, type AgentLayerContext } from "@/server/agents/layerContext";
-import { pointContextForModel } from "@/server/agents/pointCoverage";
+import { parcelContextForModel, pointContextForModel } from "@/server/agents/pointCoverage";
 import { requirementsAtPoint } from "@/server/layers/requirementsAt";
 import { layersStore } from "@/server/layers/runtime";
 import { clientAddress, createRateLimiter, DEMO_MODEL_BUDGET } from "@/server/rateLimit";
@@ -62,7 +62,7 @@ const SYSTEM_PROMPT = [
   "إن لم يرد بند يطابق موضوع السؤال فقل إنه لم يُعثر على بند مستخرج مطابق في المجموعات المرتبطة بهذا النطاق، دون أن تقول إن الدليل يخلو منه.",
 ].join(" ");
 
-type ParcelContext = ReturnType<typeof demoAgentContext>;
+type ParcelContext = ReturnType<typeof demoAgentContext> & { authorityLayers?: AgentLayerContext | null };
 type PointContext = ReturnType<typeof pointAgentContext> & { authorityLayers?: AgentLayerContext | null };
 
 /** Authority layers at a point for the agent; a store failure becomes a stated gap, never a 500. */
@@ -173,7 +173,16 @@ export async function POST(request: Request) {
       ...pointAgentContext(parsed.activity, parsed.location.lat, parsed.location.lon),
       authorityLayers: await layersAt(parsed.location.lon, parsed.location.lat, parsed.question),
     }
-    : demoAgentContext(parsed.activity, undefined, parcel);
+    : {
+      ...demoAgentContext(parsed.activity, undefined, parcel),
+      // The chat asks about a parcel: look up the zones at its centre, so the
+      // model gets the extracted requirements that match the question.
+      authorityLayers: await layersAt(
+        demoParcelPoint(parcel ?? demoParcels()[0]).lon,
+        demoParcelPoint(parcel ?? demoParcels()[0]).lat,
+        parsed.question,
+      ),
+    };
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
     return Response.json({ answer: deterministicAnswer(context), source: "deterministic" });
@@ -194,7 +203,7 @@ export async function POST(request: Request) {
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `البيانات (JSON):\n${JSON.stringify("point" in context ? pointContextForModel(context) : context)}\n\nسؤال الزائر: ${parsed.question}`,
+            content: `البيانات (JSON):\n${JSON.stringify("point" in context ? pointContextForModel(context) : parcelContextForModel(context))}\n\nسؤال الزائر: ${parsed.question}`,
           },
         ],
       }),

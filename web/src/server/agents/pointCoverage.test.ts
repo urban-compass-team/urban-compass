@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NO_SCOPES_GAP } from "@/data/spatialIdentityDemo";
-import { pointContextForModel, AUTHORITY_COVERAGE_NOTE } from "./pointCoverage";
+import { parcelContextForModel, pointContextForModel, AUTHORITY_COVERAGE_NOTE, PARCEL_COVERAGE_NOTE } from "./pointCoverage";
 
 const outside = {
   disclaimer: "النقطة المختارة إحداثيات على الخريطة وليست قطعة أرض مُعرَّفة.",
@@ -31,5 +31,21 @@ describe("pointContextForModel", () => {
     expect(pointContextForModel(context)).toBe(context);
     const noLayers = { ...outside, authorityLayers: null };
     expect(pointContextForModel(noLayers)).toBe(noLayers);
+  });
+});
+
+describe("parcelContextForModel", () => {
+  const parcel = { parcel: { id: "DEMO-P001" }, scopes: [], gaps: ["القطعة شكل اصطناعي.", NO_SCOPES_GAP] };
+
+  it("replaces the 'no zones on the map' gap when authority zones cover the parcel", () => {
+    const sent = parcelContextForModel({ ...parcel, authorityLayers: layers(1) });
+    expect(sent).not.toHaveProperty("scopes");
+    expect((sent as { coverage?: string }).coverage).toBe(PARCEL_COVERAGE_NOTE);
+    expect(sent.gaps).toEqual(["القطعة شكل اصطناعي."]);
+  });
+
+  it("leaves the parcel context alone without covering zones", () => {
+    const context = { ...parcel, authorityLayers: layers(0) };
+    expect(parcelContextForModel(context)).toBe(context);
   });
 });

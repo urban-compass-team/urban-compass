@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { demoAgentContext, makeDemoParcel, pointAgentContext } from "@/data/spatialIdentityDemo";
+import { demoAgentContext, demoParcelPoint, demoParcels, makeDemoParcel, NO_SCOPES_GAP, pointAgentContext } from "@/data/spatialIdentityDemo";
 import { requirementSetSummaries } from "@/lib/requirements/catalog";
 import { authorityInputSchema, regionInputSchema } from "@/lib/layers/model";
 import { createMemoryStore } from "@/server/layers/memoryStore";
@@ -158,13 +158,13 @@ describe("authority layers in the explain agent", () => {
   const ring: [number, number][] = [[46.66, 24.69], [46.70, 24.69], [46.70, 24.73], [46.66, 24.73], [46.66, 24.69]];
   const inside = { ...question, location: { lon: 46.68, lat: 24.71 } };
 
-  async function storeWithZone(): Promise<LayerStore> {
+  async function storeWithZone(zone: [number, number][] = ring): Promise<LayerStore> {
     const store = createMemoryStore();
     const layer = await store.createAuthority(authorityInputSchema.parse({
       nameAr: "الهيئة الملكية لمدينة الرياض", documents: [{ titleAr: t21.title.slice(0, 200), registerId: t21.id }],
     }), "اختبار");
     await store.createRegion(regionInputSchema.parse({
-      authorityId: layer.id, nameAr: "مقطع المزارع (تجربة)", geometry: { type: "Polygon", coordinates: [ring] },
+      authorityId: layer.id, nameAr: "مقطع المزارع (تجربة)", geometry: { type: "Polygon", coordinates: [zone] },
       method: "drawn-on-basemap", status: "demo", documentIds: [layer.documents[0].id],
     }), "اختبار");
     return store;
@@ -195,6 +195,22 @@ describe("authority layers in the explain agent", () => {
     expect(set).toMatchObject({ id: t21.id, code: "T2.1", link: `/requirements/${t21.id}` });
     expect(set.sampleRequirements.length).toBeGreaterThan(0);
     expect(set.sampleRequirements[0]).toMatchObject({ id: expect.stringMatching(/^T21-/), evidenceStatus: "partial" });
+  });
+
+  it("gives the chat's parcel question the zone requirements that match it", async () => {
+    vi.stubEnv("DEEPSEEK_API_KEY", "test-key");
+    const { lon, lat } = demoParcelPoint(demoParcels()[0]);
+    const d = 0.01;
+    setLayersStoreForTests(await storeWithZone([[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]));
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ choices: [{ message: { content: "إجابة" } }] }));
+    vi.stubGlobal("fetch", fetchMock);
+    await post({ activity: "residential", question: "كم عدد المواقف المطلوبة؟", parcelId: demoParcels()[0].id });
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    const sent = JSON.parse(body.messages[1].content.split("البيانات (JSON):\n")[1].split("\n\nسؤال الزائر")[0]);
+    expect(sent.parcel.id).toBe(demoParcels()[0].id);
+    expect(sent.authorityLayers.focus.categoriesAr).toEqual(["المواقف"]);
+    expect(sent.authorityLayers.authorities[0].regions[0].documents[0].requirementSet.sampleRequirements[0].category).toBe("parking");
+    expect(sent.gaps).not.toContain(NO_SCOPES_GAP);
   });
 
   it("keeps the old answer outside every zone and survives a failing store", async () => {
