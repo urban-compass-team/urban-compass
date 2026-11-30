@@ -1,3 +1,4 @@
+import { AppHeader } from "@/components/AppHeader";
 import { DemoExplorer } from "@/components/demo/DemoExplorer";
 import { demoViewModel } from "@/data/spatialIdentityDemo";
 
@@ -7,5 +8,10 @@ import { demoViewModel } from "@/data/spatialIdentityDemo";
  * synthetic and labelled `demo`.
  */
 export default function Home() {
-  return <DemoExplorer model={demoViewModel()} />;
+  return (
+    <>
+      <AppHeader active="map" />
+      <DemoExplorer model={demoViewModel()} />
+    </>
+  );
 }

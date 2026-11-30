@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AppHeader } from "@/components/AppHeader";
 import { requirementSetSummaries } from "@/lib/requirements/catalog";
 
 export const metadata: Metadata = {
@@ -13,6 +14,8 @@ export default function RequirementSetsPage() {
   const issuers = [...new Set(sets.map(({ issuer }) => issuer))];
   const total = sets.reduce((sum, { counts }) => sum + counts.requirements, 0);
   return (
+    <>
+    <AppHeader active="requirements" />
     <main className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
       <header className="flex flex-col gap-2">
         <Link href="/" className="text-sm text-brand-700 underline">← الخريطة</Link>
@@ -49,5 +52,6 @@ export default function RequirementSetsPage() {
         </section>
       ))}
     </main>
+    </>
   );
 }

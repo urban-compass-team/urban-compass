@@ -1,3 +1,4 @@
+import { AppHeader } from "@/components/AppHeader";
 import { LocationExplorer } from "@/components/LocationExplorer";
 
 /**
@@ -6,5 +7,10 @@ import { LocationExplorer } from "@/components/LocationExplorer";
  * demo stays on `/`; linking the two into one journey is AG-3 (#55).
  */
 export default function IrqahPage() {
-  return <LocationExplorer />;
+  return (
+    <>
+      <AppHeader active="irqah" />
+      <LocationExplorer />
+    </>
+  );
 }
