@@ -4,6 +4,7 @@ import { createRateLimiter } from "@/server/rateLimit";
 import { createLayersApi, type LayersApi } from "./api";
 import { createMemoryStore } from "./memoryStore";
 import type { LayerStore } from "./store";
+import { createTimeLimitedStore } from "./timeLimitedStore";
 
 const BASE = "https://uc.test";
 const PASSCODE = "team passcode 2026";
@@ -204,6 +205,47 @@ describe("layers, documents and regions", () => {
     expect(collection.type).toBe("FeatureCollection");
     expect(collection.features[0].properties).toMatchObject({ authorityNameAr: "جهة", color: layer.color, geometryPrecision: "approximate" });
     expect(collection.metadata).toMatchObject({ storage: "memory", authorities: [{ id: layer.id, regionCount: 1 }] });
+  });
+});
+
+describe("a database that stops answering", () => {
+  /** Every call waits forever, like a query written to a socket that died while the instance was frozen. */
+  const hanging = (): LayerStore => new Proxy({} as LayerStore, {
+    get: (_target, key) => (key === "kind" ? "postgres" : () => new Promise<never>(() => {})),
+  });
+
+  it("answers 503 within the time limit instead of hanging, and the next request gets a fresh pool", async () => {
+    const stores = [hanging(), createMemoryStore()];
+    const closed: number[] = [];
+    const api = make(createTimeLimitedStore({
+      open: () => {
+        const index = closed.push(0) - 1;
+        return { store: stores[index], close: () => void (closed[index] += 1) };
+      },
+      timeLimitMs: 50,
+      log: () => {},
+    }));
+
+    const started = Date.now();
+    const stuck = await api.listRegions(request("/api/regions"));
+    expect(Date.now() - started).toBeLessThan(1_000);
+    expect(stuck.status).toBe(503);
+    expect(stuck.headers.get("cache-control")).toBe("no-store");
+    expect(await body(stuck)).toMatchObject({ error: "unavailable" });
+    expect(closed).toEqual([1]);
+
+    const next = await api.listRegions(request("/api/regions"));
+    expect(next.status).toBe(200);
+    expect(await body(next)).toEqual({ storage: "postgres", regions: [] });
+    expect(closed).toEqual([1, 0]);
+  });
+
+  it("answers a write with 503 too, and the agents' point lookup fails instead of hanging", async () => {
+    const api = make(createTimeLimitedStore({ open: () => ({ store: hanging(), close: () => {} }), timeLimitMs: 30, log: () => {} }));
+    const cookie = await signIn(api);
+    const write = await api.createLayer(request("/api/layers", { method: "POST", body: { nameAr: "جهة" }, cookie }));
+    expect(write.status).toBe(503);
+    expect((await api.requirementsAt(request("/api/requirements-at?lon=46.7&lat=24.7"))).status).toBe(503);
   });
 });
 

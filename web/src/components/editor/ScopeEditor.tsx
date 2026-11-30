@@ -27,7 +27,7 @@ import { AuthorityTooltip, type HoverState } from "../map/AuthorityTooltip";
 import EditorMap, { type EditorMapController, type EditorMode, type TraceImage } from "./EditorMap";
 import { EditorSessionBox } from "./EditorSessionBox";
 import { buttonClass, inputClass } from "./editorStyles";
-import { createLayersClient, type SessionInfo, type Storage } from "./layersClient";
+import { createLayersClient, type LayersClient, type Result, type SessionInfo, type Storage } from "./layersClient";
 import { LayersPanel } from "./LayersPanel";
 import { draftToRegionInput, regionPatchFrom, regionToDraft, saveFingerprint } from "./regionDrafts";
 
@@ -36,6 +36,9 @@ export const STORAGE_KEY = "urban-compass.scope-editor.v1";
 export const LAYER_LINKS_KEY = "urban-compass.scope-editor.layer-links.v1";
 
 type LayerLink = { authorityId: string; documentIds: string[] };
+/** Server data the editor loads at start; each part loads (and can be retried) on its own. */
+const SERVER_PARTS = ["session", "layers", "regions"] as const;
+type ServerPart = (typeof SERVER_PARTS)[number];
 type SavedRecord = { id: string; version: number; fingerprint: string };
 
 function loadStoredDrafts(): { drafts: ScopeDraft[]; storageOk: boolean } {
@@ -71,8 +74,9 @@ function formatArea(ring: Ring) {
  * Internal tool: authority layers (team editors), plus drawing, tracing and
  * exporting approximate boundaries. Regions linked to a layer are saved to the
  * server; anything else stays a local draft that can be exported as GeoJSON.
+ * `client` is for tests; the page uses the browser client.
  */
-export default function ScopeEditor() {
+export default function ScopeEditor({ client: providedClient }: { client?: LayersClient } = {}) {
   const [initial] = useState(loadStoredDrafts);
   const [rings, setRings] = useState<Record<string, Ring>>(() =>
     Object.fromEntries(initial.drafts.map(({ id, ring }) => [id, ring])));
@@ -87,12 +91,13 @@ export default function ScopeEditor() {
   const imageRef = useRef<TraceImage | null>(null);
 
   // Authority layers (server).
-  const client = useMemo(() => createLayersClient(), []);
+  const client = useMemo(() => providedClient ?? createLayersClient(), [providedClient]);
   const [session, setSession] = useState<SessionInfo | null>(null);
   const [layers, setLayers] = useState<Authority[]>([]);
   const [suggestions, setSuggestions] = useState<AuthoritySuggestion[]>([]);
   const [storage, setStorage] = useState<Storage | null>(null);
-  const [layersError, setLayersError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState<readonly ServerPart[]>([]);
+  const [retrying, setRetrying] = useState(false);
   const [activeLayerId, setActiveLayerId] = useState<string | null>(null);
   const [links, setLinks] = useState<Record<string, LayerLink>>(loadLayerLinks);
   const [saved, setSaved] = useState<Record<string, SavedRecord>>({});
@@ -129,43 +134,57 @@ export default function ScopeEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the colour signature only
   }, [colorSignature]);
 
-  async function refreshSession() {
-    const result = await client.session();
-    if (result.ok) setSession(result.data);
+  function markLoaded(part: ServerPart, ok: boolean) {
+    setLoadFailed((previous) => {
+      const others = previous.filter((value) => value !== part);
+      return ok ? (others.length === previous.length ? previous : others) : [...others, part];
+    });
   }
 
-  async function refreshLayers() {
-    const result = await client.layers();
-    if (!result.ok) {
-      setLayersError(arLayers.errors.load);
-      return;
-    }
-    setLayersError(null);
+  function applySession(result: Result<SessionInfo>) {
+    if (result.ok) setSession(result.data);
+    markLoaded("session", result.ok);
+  }
+
+  function applyLayers(result: Awaited<ReturnType<LayersClient["layers"]>>) {
+    markLoaded("layers", result.ok);
+    if (!result.ok) return;
     setLayers(result.data.authorities);
     setSuggestions(result.data.suggestions);
     setStorage(result.data.storage);
+    setActiveLayerId((current) => current ?? result.data.authorities[0]?.id ?? null);
   }
 
-  // First load: session, layers and saved regions.
+  function applyRegions(result: Result<Region[]>) {
+    markLoaded("regions", result.ok);
+    if (result.ok) setPendingRegions(result.data);
+  }
+
+  const loadSession = () => client.session().then(applySession);
+  const loadLayers = () => client.layers().then(applyLayers);
+  const loadRegions = () => client.regions().then(applyRegions);
+  const loaders: Record<ServerPart, () => Promise<void>> = { session: loadSession, layers: loadLayers, regions: loadRegions };
+
+  async function retryLoad() {
+    setRetrying(true);
+    await Promise.all(loadFailed.map((part) => loaders[part]()));
+    setRetrying(false);
+  }
+
+  // First load. Each part loads on its own, so one slow or failing request (GET /api/regions
+  // hung on 30 Nov 2026) cannot hide the sign-in box or the layers.
   useEffect(() => {
     let cancelled = false;
-    void (async () => {
-      const [sessionResult, layersResult, regionsResult] = await Promise.all([client.session(), client.layers(), client.regions()]);
-      if (cancelled) return;
-      if (sessionResult.ok) setSession(sessionResult.data);
-      if (layersResult.ok) {
-        setLayers(layersResult.data.authorities);
-        setSuggestions(layersResult.data.suggestions);
-        setStorage(layersResult.data.storage);
-        setActiveLayerId((current) => current ?? layersResult.data.authorities[0]?.id ?? null);
-      } else {
-        setLayersError(arLayers.errors.load);
-      }
-      if (regionsResult.ok) setPendingRegions(regionsResult.data);
-    })();
+    const whileMounted = <T,>(apply: (result: T) => void) => (result: T) => {
+      if (!cancelled) apply(result);
+    };
+    void client.session().then(whileMounted(applySession));
+    void client.layers().then(whileMounted(applyLayers));
+    void client.regions().then(whileMounted(applyRegions));
     return () => {
       cancelled = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per client; the handlers use only state setters
   }, [client]);
 
   // Put saved regions on the map once both the map and the regions are ready.
@@ -265,7 +284,7 @@ export default function ScopeEditor() {
       const result = await client.deleteRegion(record.id);
       if (!result.ok && result.code !== "not_found") {
         setNotes([layersErrorMessage(result.code)]);
-        if (result.code === "unauthorized") void refreshSession();
+        if (result.code === "unauthorized") void loadSession();
         return;
       }
       setSaved((previous) => {
@@ -273,7 +292,7 @@ export default function ScopeEditor() {
         delete next[id];
         return next;
       });
-      void refreshLayers();
+      void loadLayers();
     }
     controllerRef.current?.remove(id);
     setPendingDelete(null);
@@ -293,18 +312,18 @@ export default function ScopeEditor() {
     setSavingId(null);
     if (!result.ok) {
       setNotes([layersErrorMessage(result.code)]);
-      if (result.code === "unauthorized") void refreshSession();
+      if (result.code === "unauthorized") void loadSession();
       return;
     }
     setSaved((previous) => ({ ...previous, [draft.id]: { id: result.data.id, version: result.data.version, fingerprint: saveFingerprint(input) } }));
     setNotes([]);
-    void refreshLayers();
+    void loadLayers();
   }
 
   async function createLayer(input: AuthorityInput): Promise<string | null> {
     const result = await client.createLayer(input);
     if (!result.ok) {
-      if (result.code === "unauthorized") void refreshSession();
+      if (result.code === "unauthorized") void loadSession();
       return layersErrorMessage(result.code);
     }
     setLayers((previous) => [...previous, result.data]);
@@ -323,13 +342,13 @@ export default function ScopeEditor() {
   async function signIn(name: string, passcode: string): Promise<string | null> {
     const result = await client.signIn(name, passcode);
     if (!result.ok) return layersErrorMessage(result.code);
-    await refreshSession();
+    await loadSession();
     return null;
   }
 
   async function signOut() {
     await client.signOut();
-    await refreshSession();
+    await loadSession();
   }
 
   // Hover: which authority layers cover the pointer, from the drafts linked to a layer.
@@ -459,6 +478,16 @@ export default function ScopeEditor() {
           </p>
         </header>
 
+        {loadFailed.length > 0 && (
+          <div role="alert" className="flex flex-col gap-2 rounded-lg bg-warning-50 px-3 py-2 text-sm leading-6 text-warning-900 ring-1 ring-warning-600/40">
+            {SERVER_PARTS.filter((part) => loadFailed.includes(part)).map((part) => <p key={part}>{arLayers.load[part]}</p>)}
+            <button type="button" onClick={retryLoad} disabled={retrying}
+              className={`${buttonClass} w-fit bg-white px-2 py-1 text-ink ring-1 ring-line hover:bg-surface`}>
+              {retrying ? arLayers.load.retrying : arLayers.load.retry}
+            </button>
+          </div>
+        )}
+
         <EditorSessionBox session={session} onSignIn={signIn} onSignOut={signOut} />
 
         <LayersPanel
@@ -470,7 +499,6 @@ export default function ScopeEditor() {
           onActivate={setActiveLayerId}
           onCreate={createLayer}
           onAddDocument={addDocument}
-          error={layersError}
         />
 
         <section aria-labelledby="image-title" className="flex flex-col gap-2 rounded-xl bg-white p-3 ring-1 ring-line">

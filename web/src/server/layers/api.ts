@@ -49,7 +49,7 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
 const fail = (status: number, error: string, message: string, extra: Record<string, unknown> = {}) =>
   json({ error, message, ...extra }, status);
 
-const STORE_ERROR_STATUS = { not_found: 404, duplicate: 409, conflict: 409, invalid: 400 } as const;
+const STORE_ERROR_STATUS = { not_found: 404, duplicate: 409, conflict: 409, invalid: 400, unavailable: 503 } as const;
 
 function storeFailure(error: unknown): Response {
   if (error instanceof LayerStoreError) return fail(STORE_ERROR_STATUS[error.code], error.code, error.message);

@@ -15,7 +15,9 @@ import {
   type RegionPolygon,
 } from "@/lib/layers/model";
 import { groupAuthorityHits } from "@/lib/layers/spatial";
+import { connectPostgres } from "./postgresConnection";
 import { assertDocumentStatus, assertRegionRules, LayerStoreError, type LayerStore } from "./store";
+import { createTimeLimitedStore } from "./timeLimitedStore";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const isUuid = (value: string) => UUID.test(value);
@@ -240,4 +242,18 @@ export function createPostgresStore(sql: Sql): LayerStore {
       })));
     },
   };
+}
+
+/**
+ * The store production uses: every call is time-limited, and a call that runs
+ * past the limit closes the pool so the next call reconnects (timeLimitedStore.ts).
+ */
+export function openPostgresLayerStore(url: string, options: { timeLimitMs?: number; log?: (message: string) => void } = {}): LayerStore {
+  return createTimeLimitedStore({
+    ...options,
+    open: () => {
+      const sql = connectPostgres(url);
+      return { store: createPostgresStore(sql), close: () => sql.end({ timeout: 0 }) };
+    },
+  });
 }

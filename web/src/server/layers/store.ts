@@ -19,7 +19,8 @@ import {
   type RegionPolygon,
 } from "@/lib/layers/model";
 
-export type LayerStoreErrorCode = "not_found" | "duplicate" | "conflict" | "invalid";
+/** `unavailable`: the database did not answer in time (see timeLimitedStore.ts). */
+export type LayerStoreErrorCode = "not_found" | "duplicate" | "conflict" | "invalid" | "unavailable";
 
 export class LayerStoreError extends Error {
   constructor(readonly code: LayerStoreErrorCode, message: string) {

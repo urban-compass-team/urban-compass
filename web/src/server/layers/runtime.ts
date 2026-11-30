@@ -10,8 +10,7 @@ import { createEditorAuth } from "@/server/auth/editorSession";
 import { createRateLimiter } from "@/server/rateLimit";
 import { createLayersApi, type LayersApi } from "./api";
 import { createMemoryStore } from "./memoryStore";
-import { connectPostgres } from "./postgresConnection";
-import { createPostgresStore } from "./postgresStore";
+import { openPostgresLayerStore } from "./postgresStore";
 import type { LayerStore } from "./store";
 import { selectLayerStore } from "./storeSelection";
 
@@ -24,7 +23,7 @@ const globalCache = globalThis as typeof globalThis & {
 
 function configuredStore(): LayerStore | null {
   return selectLayerStore(process.env, {
-    postgres: (url) => createPostgresStore(connectPostgres(url)),
+    postgres: (url) => openPostgresLayerStore(url, { log: (message) => console.error(message) }),
     // Kept on globalThis so dev hot reloads do not wipe the drawings.
     memory: () => (globalCache.__ucLayersMemory ??= createMemoryStore()),
     log: (message) => console.error(message),
